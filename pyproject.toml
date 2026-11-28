@@ -1,0 +1,28 @@
+[project]
+name = "tcf_core"
+authors = [{ name = "FabioTessaro" }]
+description = "The core of the TCF systems"
+requires-python = ">=3.14,<3.15"
+readme = "README.md"
+license = "AGPL-3.0-only"
+dynamic = ["version"]
+# Frappe and pydantic come from the bench (BE-LAY-006: apps never pin pydantic).
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+
+# Import boundaries (SYS-DEP-004, BE-STR-004/005, BE-SDK-001), checked by
+# `just lint` (import-linter). Add one contract per new rule, never remove one.
+[tool.importlinter]
+root_packages = ["tcf_core"]
+
+[[tool.importlinter.contracts]]
+name = "The sdk does not depend on the rest of the core app (BE-SDK-004, FE-SDK-001)"
+type = "forbidden"
+source_modules = ["tcf_core.sdk"]
+forbidden_modules = ["tcf_core.www", "tcf_core.tcf_core_shared"]
