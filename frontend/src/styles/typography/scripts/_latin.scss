@@ -1,0 +1,30 @@
+// Script: Latin. Typeface-independent rules, desktop and mobile (guide 106).
+// Emits no CSS.
+
+$name: "latin";
+$rules: (
+  "desktop": (
+    // Multiplier on the role's line height.
+    "line-height-factor": 1,
+    // Added to the role's letter spacing.
+    "letter-spacing": 0em,
+    "word-break": normal,
+    "line-break": auto,
+    "hyphens": manual,
+    "italics": true,
+    "capitalisation": true,
+    "figures": normal,
+    "punctuation": none,
+  ),
+  "mobile": (
+    "line-height-factor": 1,
+    "letter-spacing": 0em,
+    "word-break": normal,
+    "line-break": auto,
+    "hyphens": manual,
+    "italics": true,
+    "capitalisation": true,
+    "figures": normal,
+    "punctuation": none,
+  ),
+);

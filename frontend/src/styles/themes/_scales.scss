@@ -1,0 +1,105 @@
+@use "sass:map";
+@use "tokens";
+
+// Theme-independent tokens as custom properties: spacing, sizes, density,
+// lines, motion and stacking. Density switches with data-density on the root
+// (the density store); phones and reduced motion switch by media query.
+
+@mixin -density($name) {
+  @each $key, $value in map.get(tokens.$density, $name) {
+    --density-#{$key}: #{$value};
+  }
+}
+
+:root {
+  @each $name, $value in tokens.$space {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$control-height {
+    --size-control-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$icon-size {
+    --size-icon-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$icon-weight {
+    --icon-weight-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$target {
+    --size-target-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$width {
+    --width-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$line {
+    --line-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$focus-ring {
+    --focus-ring-#{$name}: #{$value};
+  }
+
+  --radius: #{tokens.$radius};
+  --cut-slope: #{tokens.$cut-slope};
+
+  @each $name, $value in tokens.$duration-desktop {
+    --dur-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$easing {
+    --ease-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$delay {
+    --delay-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$distance {
+    --distance-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$layer {
+    --layer-#{$name}: #{$value};
+  }
+
+  @include -density("default");
+}
+
+:root[data-density="compact"] {
+  @include -density("compact");
+}
+
+:root[data-density="comfortable"] {
+  @include -density("comfortable");
+}
+
+// Phones: every control and list row is at least the touch height, whatever
+// the density (01.04); things that travel take one step longer (01.13.1).
+@media (width < #{map.get(tokens.$breakpoint, "tablet")}) {
+  :root,
+  :root[data-density] {
+    --density-control-height: #{map.get(tokens.$control-height, "l")};
+    --density-item-height: #{map.get(tokens.$control-height, "l")};
+  }
+
+  :root {
+    @each $name, $value in tokens.$duration-mobile {
+      --dur-#{$name}: #{$value};
+    }
+  }
+}
+
+// Reduced motion: state changes are instant; overlays fade with
+// --delay-reduced-fade (01.13.1).
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    @each $name, $value in tokens.$duration-desktop {
+      --dur-#{$name}: 0ms;
+    }
+  }
+}

@@ -18,9 +18,7 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | CT-REG-001, 002 | No app-list method; the launcher view is blank | The launcher is built |
 | FE-SHELL-002, 003, 004 | The guard checks the session only (no roles or party types); the login view is blank, so no destination to validate; errors are not reported with `trace_id` | The auth views, the client and the app routes exist |
 | FE-CLI-001…005, FE-CACHE-005 | `shared/frappe` has only `session.ts`: no client, call, resource, realtime, errors, permissions; no `ConnectionBanner` | The first API call |
-| FE-TYP-001…003, FE-FONT-001…004 | No typography system and no self-hosted fonts | The design system is defined |
-| FE-ICON-001, 003, 004, 005, FE-ASSET-001 | No Material Symbols subset font, `Icon` or `Logo` primitive, favicons or brand files; `emit-shared-assets` writes only the icon union | The design system is defined |
-| FE-STY-006, guide 403 | Placeholder tokens; the `tokens`, `typography` and `icons` contract tests and the backend contract tests do not exist | The design system and the sdk exist |
+| Guide 403 | The backend contract tests do not exist | The sdk exists |
 | CT-GEN-001, guide 31 | No API types, error catalog or role constants exporters | The sdk modules they read exist |
 | TST-STR-004, TST-E2E-001 | The mandatory core journeys (guide 404) have no specs | The views they exercise exist |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
@@ -38,4 +36,9 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | FE-CLI-001 | `frontend/eslint.config.js` (`fetch`, `XMLHttpRequest` and `axios` outside `shared/frappe/client.ts`) |
 | FE-SHELL-001, 005, FE-CACHE-002, 003 | Auth routes only are public; catch-all route; `www/portal.py` (`no_cache`); `src/app/providers/error-handler.ts` |
 | FE-I18N-002, 003, 004 | `src/shared/i18n/merge-locales.ts`, `tests/contract/locales-parity.test.ts` |
+| FE-STY-001, 002, 005, 006 | `src/styles/themes/` (tokens, light and dark themes, scales), `tailwind.preset.ts` (scales replaced by tokens), `stylelint.config.js` (raw values only in token and typography files, lengths only through tokens), `tests/contract/tokens.test.ts` |
+| FE-TYP-001…003 | `src/styles/typography/` (typefaces, scripts, devices, roles, resolver), `type-<role>` utilities, `tests/contract/typography.test.ts` |
+| FE-FONT-001…004 | `src/assets/fonts/` (Noto Sans, Noto Sans Mono, `LICENSE.txt`, `SOURCE.md`), `plugins/copy-index-html.ts` (critical font preload) |
+| FE-ICON-001…005, FE-ASSET-001 | `src/assets/icons/material-symbols/`, `plugins/emit-shared-assets.ts` (subset font, stylesheet, `public/shared-assets/` with manifest version), `Icon` and `Logo` in `src/shared/components/primitives/`, `public/` favicons, `tests/contract/icons.test.ts` |
+| Guide 101 (component categories) | `frontend/eslint.config.js` (direction primitives → forms, overlays, data, feedback → layout, navigation) |
 | TST-FE-001, 002, TST-STR-003 | `vitest.config.ts` (every app's frontend, coverage thresholds), `tests/setup.ts` (MSW, unhandled requests fail) |

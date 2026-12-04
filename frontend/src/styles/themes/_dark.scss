@@ -1,7 +1,30 @@
+@use "sass:map";
 @use "tokens";
 
-// Every theme defines every token (FE-STY-006).
+// The dark theme: data-theme="dark" on the root (the theme store), or the
+// system preference while no theme is set yet (before the portal starts).
+// Defines the same tokens as the light theme (FE-STY-006).
+
+@mixin -tokens {
+  color-scheme: dark;
+
+  @each $name, $value in tokens.$color-dark {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$shadow-dark {
+    --shadow-#{$name}: #{$value};
+  }
+
+  --icon-grade: #{map.get(tokens.$icon-grade, "dark")};
+}
+
 :root[data-theme="dark"] {
-  --color-surface: #{tokens.$surface-dark};
-  --color-on-surface: #{tokens.$on-surface-dark};
+  @include -tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include -tokens;
+  }
 }

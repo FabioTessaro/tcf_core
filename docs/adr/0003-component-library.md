@@ -1,0 +1,181 @@
+# 0003 · The portal component library
+
+- Status: accepted
+- Date: 2026-12-04
+- Guide version: 1.8.0
+- Rules concerned: FE-STR-003, FE-STR-004, FE-STY-001…006, FE-TYP-001…003,
+  FE-FONT-001…004, FE-ICON-001…005, FE-ASSET-001, TST-STR-001, DEL-TOOL-001,
+  DEL-TOOL-002
+
+## Context
+
+The portal needs a library of shared components (`frontend/src/shared/components/`)
+before any feature is built on it. A design specification of the TCF portal
+components exists: about 110 components on 222 pages, in 12 sections (common
+rules, layout, elements, buttons, form fields, panel, navigation, overlays,
+feedback, data, media, example screens). Each component page covers desktop,
+mobile, motion and accessibility.
+
+The guide fixes the structure (101), styling (105), typography (106), fonts and
+icons (107), the toolchain (504) and the tests (40). It does not say how the
+specification is kept, which runtime libraries the components may use, how the
+work is split, or where the specification's media components and example
+screens go.
+
+## Decision
+
+### The specification is a reference, not a source
+
+- The specification is kept locally in `docs/portal-components/` and is never
+  committed (`.gitignore`). CI and the build never read it.
+- Nothing is copied from it: tokens, Tailwind preset, mixins and components are
+  written to the guide. Design values (colours, spacing, durations) are taken
+  from it by hand.
+- Fonts and the icon font come from their official sources (FE-FONT-001,
+  FE-ICON-001), not from the specification.
+- Brand files in `frontend/src/assets/brand/` are provided by the owner: the
+  lockup, wordmark and symbol, light and dark, and `symbol-square.svg`, from
+  which the favicons in `frontend/public/` are made (FE-ICON-005).
+
+### Tools and runtime libraries
+
+- **Storybook** shows the components: one `<Name>.stories.ts` in each
+  component folder (FE-STR-003), every state of the specification as a story.
+  It runs locally (`just storybook`, port 6006) and is not published with the
+  portal. This is the tool of guide 504 for component stories; the optional
+  visual layer of TST-STR-001 runs Playwright against its static build.
+- **`vitest-axe`** is added for the axe scan of component tests (guide 401,
+  504).
+- Two runtime libraries, without styling of their own:
+  - `@floating-ui/dom`: positioning of popups (select, menu, tooltip, popover);
+  - `@tanstack/vue-virtual`: the virtual scroller and large tables.
+
+  Everything else (behaviour, focus, keyboard, styling) is written in the
+  repository. The guide does not cover runtime libraries: **guide candidate**.
+
+### Tokens, density and the Tailwind preset
+
+- `themes/` gains one file beyond those of guide 105: `_scales.scss` emits the
+  tokens that do not change with the theme (spacing, sizes, widths, lines,
+  focus ring, motion, stacking, density). `_light.scss` and `_dark.scss` emit
+  only colours and shadows. Raw values stay in `_tokens.scss` (FE-STY-002).
+- Colour roles are named after the specification's groups: `ink-*` for text
+  and icons, `line-*` for borders, so Tailwind reads `text-ink`, `border-line`.
+  Three roles the specification shows only in its examples are tokens too:
+  `surface-raised` (menus and dialogs, one tone lighter in dark),
+  `on-danger` and `scrim`; so are the touch ripple's tints, `ripple` and
+  `ripple-on-fill`.
+- Before the portal starts, the dark theme follows the system
+  (`prefers-color-scheme` while no `data-theme` is set); then the theme store
+  (light, dark or system, default system) sets `data-theme`. The theme and
+  density stores keep the choice in local storage (`shared/constants`).
+- **Density** is a root attribute, `data-density="compact" | "comfortable"`
+  (default when absent). It sets `--density-*` (control height and padding,
+  row and item height, card padding, form gap) and, on desktop, the compact
+  type sizes. Phones always use comfortable control heights. The guide does
+  not cover density: **guide candidate**.
+- On phones the durations of things that travel across the screen are one step
+  longer; with `prefers-reduced-motion` every duration is 0 ms.
+- The Tailwind preset **replaces** Tailwind's scales (colours, spacing, borders,
+  shadows, stacking, durations, easings, breakpoints) with the tokens, so no
+  utility carries a raw value (FE-STY-001). Tailwind's font utilities are
+  removed: text is set only with the `type-<role>` utilities, which read the
+  resolver's variables (FE-TYP-001). `p-5` is therefore `--space-5` (24 px),
+  not Tailwind's 20 px.
+- Breakpoints are in em (tablet 40.0625em, desktop 64.0625em, wide
+  90.0625em); the preset repeats them because media queries cannot read custom
+  properties, and the `tokens` contract test keeps the two equal.
+- The phone minimum type size is 11 px, set by the specification's tag role.
+- The type utilities are always generated (Tailwind safelist), so a role
+  chosen at runtime works.
+- Stylelint allows lengths in component styles only through tokens: spacing,
+  insets, borders and outlines take no units but percentages; sizes add
+  viewport units. Raw values stay in the token and typography files.
+- Shared mixins (`abstracts/`) carry the common rules: hover only where a
+  pointer hovers, the pressed state (also `data-pressed` from `v-ripple`),
+  the colour transition, reduced motion, the focus ring, the 10° cut with its
+  outline and a focus ring following it, the touch hit area, visually hidden.
+  The cut draws its fill with `::before` and the ring with `::after`, so the
+  element itself is not clipped.
+
+### Fonts, icons and brand files
+
+- Noto Sans and Noto Sans Mono come from Google Fonts, Latin and Latin
+  Extended slices as served, each folder with `LICENSE.txt` and `SOURCE.md`
+  (FE-FONT-001, 004). Files are referenced through the `@/` alias, so Vite
+  hashes them; the build preloads only the Latin body file (FE-FONT-003).
+- Material Symbols Sharp is stored as Google Fonts serves it, with the code
+  points file of Google's repository (FE-ICON-001). The icon subset is made by
+  the npm package **`subset-font`** (a development dependency, run by
+  `emit-shared-assets`), keeping the axes the design uses: FILL 0–1, wght
+  200–400, GRAD −25–0, opsz 20–48. Guide 504 names no subsetting tool:
+  **guide candidate**.
+- Icons are drawn by **code point**, not by ligature: a ligature subset keeps
+  every icon spelled with the same letters. The generated stylesheet has one
+  `ms-<name>` class per icon; the website links it as it is, and the `Icon`
+  primitive imports it, so the portal bundles the font with a hashed name.
+  The specification's "ligature names" stay the names apps write.
+- `Logo` shows the brand files by background (`-light` files sit on light
+  backgrounds), following the theme unless told; its accessible name is the
+  brand name from the shared locale.
+- The favicons in `frontend/public/` (`favicon.svg` with a dark-scheme
+  variant, `favicon.ico` 16 and 32 px, `apple-touch-icon.png` 180 px) were
+  generated once from `symbol-square.svg` and are committed; the build does
+  not regenerate them.
+
+### Where components go
+
+- The categories of guide 101 are used as they are, with their direction
+  primitives → forms, overlays, data, feedback → layout, navigation. ESLint
+  enforces it: primitives import no other category; forms, overlays, data and
+  feedback import primitives and each other; layout and navigation import
+  every category. Only primitives import from `assets/` (icons, brand). The
+  rest of `shared/` imports no component.
+- Behaviour shared by several components (positioning, dismissal, stacking,
+  focus trap, roving focus, ids, media queries, reduced motion) is a
+  composable in `shared/composables/`, so components of any category reuse it.
+- The specification's media components (carousel, compare, gallery) go in
+  `data/`: the guide's categories are not extended. **Guide candidate**.
+- The specification's example screens (sign-in, part record, bill of materials,
+  …) name business entities, which `shared/` must not know (FE-STR-004). They
+  are stories outside `src/`, with fixture data, used as integration targets.
+
+### How the work is split
+
+- `feat/component-library` collects the work; each phase is a branch
+  `feat/component-library-phase-<n>-<name>` with a pull request into it:
+  1. foundations: tokens and themes, typography, fonts, icons, `Icon` and
+     `Logo`, favicons, mixins, shared composables, the `tokens`, `typography`
+     and `icons` contract tests, Storybook;
+  2. layout and elements;
+  3. buttons, feedback and overlays;
+  4. form fields;
+  5. panel and navigation;
+  6. data and media;
+  7. example screens, then `docs/conformance.md`.
+- A component is done when its folder is complete (FE-STR-003), it implements
+  the desktop, mobile, motion and accessibility parts of its specification, its
+  tests cover keyboard, focus and an axe scan, its stories show every state in
+  both themes, and its built-in strings are in the shared locale.
+
+## Consequences
+
+- Phase 1 closed FE-TYP-001…003, FE-FONT-001…004, FE-ICON-001, 003, 004,
+  005, FE-ASSET-001 and FE-STY-006 in `docs/conformance.md`.
+- Storybook runs from the portal's Vite configuration without the portal page
+  plugin; foundations pages (colours, type roles, spacing and density, lines,
+  elevation and the cut, the icon union) are stories in `frontend/stories/`.
+- eslint-plugin-vue's template layout rules are turned off in the core app's
+  ESLint configuration, since Prettier formats templates; the change belongs
+  in the platform's shared configuration.
+- Storybook and the two runtime libraries are new dependencies of the core
+  frontend; Renovate keeps them current.
+- Storybook's port 6006 is published by the development container (the
+  workspace's `docker-compose.yml.template`).
+- Contract tests compile the style entry points with Sass and read the emitted
+  CSS (`frontend/tests/utils/styles.ts`), so a token or role missing from a
+  theme, script or device fails CI, not a page.
+- Two guide candidates come from the foundations (density, the subsetting
+  tool), besides the runtime libraries and the media category above.
+- Without the specification in the repository, a reviewer compares a component
+  with its page in the local copy.

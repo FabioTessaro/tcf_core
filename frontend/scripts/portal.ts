@@ -7,8 +7,8 @@
 //   format     ESLint --fix, Prettier --write
 //   typecheck  vue-tsc over the whole portal (every app: one program)
 //   test       Vitest with coverage
-//   generate   generated files (src/icon-names.d.ts, the apps' editor
-//              tsconfig.json)
+//   generate   generated files (src/icon-names.d.ts, the icon subset and its
+//              stylesheet, the apps' editor tsconfig.json)
 // APP limits lint, format and test to one app (the core app: its own frontend);
 // without it every app takes part. Every task first refreshes the generated
 // files.
@@ -20,7 +20,7 @@ import path from "node:path";
 import * as prettier from "prettier";
 
 import { appsDir, coreApp, coreFrontend, discoverApps, type PortalApp } from "../plugins/apps.ts";
-import { writeIconNames } from "../plugins/emit-shared-assets.ts";
+import { writeIconAssets } from "../plugins/emit-shared-assets.ts";
 
 const [task, only] = process.argv.slice(2);
 const apps = discoverApps();
@@ -46,6 +46,10 @@ function run(cmd: string, args: string[], cwd: string, env: NodeJS.ProcessEnv = 
 const selected = only ? [only] : known;
 const targets = selected.map((name) => path.join(name, "frontend"));
 const cwd = appsDir();
+// The same folders by real path. Outside a development bench apps/<app> is a
+// link to the checkout, and tools that match ignore files or overrides by
+// folder (Stylelint, Prettier) need the path where the configuration is.
+const realTargets = targets.map((t) => realpathSync(path.join(cwd, t)));
 
 // An app's frontend has no tooling (FE-COMP-006), so the editor would not find
 // the sdk aliases and the dependencies there. Each gets a generated, gitignored
@@ -72,14 +76,20 @@ async function writeEditorConfig(app: PortalApp): Promise<void> {
 }
 
 async function generate(): Promise<void> {
-  writeIconNames();
+  await writeIconAssets();
   for (const app of apps) await writeEditorConfig(app);
 }
 
 function typecheck(): void {
-  const core = ["src/**/*", "tests/**/*", "plugins/**/*", "scripts/**/*", "*.ts"].map((g) =>
-    path.join(coreFrontend, g),
-  );
+  const core = [
+    "src/**/*",
+    "tests/**/*",
+    "plugins/**/*",
+    "scripts/**/*",
+    "stories/**/*",
+    ".storybook/**/*",
+    "*.ts",
+  ].map((g) => path.join(coreFrontend, g));
   const others = apps.flatMap((app) => [
     path.join(app.frontend, "**/*.ts"),
     path.join(app.frontend, "**/*.vue"),
@@ -109,13 +119,11 @@ switch (task) {
         "--config",
         config("stylelint.config.js"),
         "--allow-empty-input",
-        ...["coverage", ".cache", "test-results", "playwright-report"].flatMap((d) => [
+        ...["coverage", ".cache", "test-results", "playwright-report", "generated"].flatMap((d) => [
           "--ignore-pattern",
           `**/${d}/**`,
         ]),
-        // Real paths: the overrides of the configuration (token files) match
-        // paths inside the core app's frontend, where the configuration is.
-        ...targets.map((t) => `${realpathSync(path.join(cwd, t))}/**/*.{css,scss,vue}`),
+        ...realTargets.map((t) => `${t}/**/*.{css,scss,vue}`),
       ],
       coreFrontend,
     );
@@ -127,7 +135,7 @@ switch (task) {
         config(".prettierrc.json"),
         "--ignore-path",
         config(".prettierignore"),
-        ...targets,
+        ...realTargets,
       ],
       cwd,
     );
@@ -142,7 +150,7 @@ switch (task) {
         config(".prettierrc.json"),
         "--ignore-path",
         config(".prettierignore"),
-        ...targets,
+        ...realTargets,
       ],
       cwd,
     );
