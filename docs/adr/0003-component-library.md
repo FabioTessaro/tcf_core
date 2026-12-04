@@ -161,6 +161,39 @@ screens go.
   region, with per-source throttling), `usePlatform`, and `v-reveal`
   (animate on scroll, 03.01).
 
+### Buttons, feedback and overlays (phase 3)
+
+- `@floating-ui/dom` positions popovers, tooltips and speed-dial menus through
+  one composable, `useFloating` (fixed strategy, flip, shift, size).
+- Overlays share their plumbing as composables: `useLayer` (a modal layer
+  provides itself as the teleport target, so popups opened inside a dialog
+  are not made inert by its focus trap), `useDismiss` (Escape closes the
+  innermost layer holding focus; a press outside closes it), `useScrollLock`
+  (counted), `useDialog` (`openDialog()` returns a promise; one FIFO queue),
+  `useToast`, `useScrollable` and `useHideOnScroll`.
+- Three hosts are mounted once, in `App.vue` and in Storybook's preview:
+  `DialogHost`, `TooltipHost` and `ToastRegion`. The toast region is teleported
+  to `body` with `data-inert-exempt`, so the focus trap of a dialog leaves it
+  usable.
+- The tooltip is split for the category rules: `v-tooltip`
+  (`shared/directives`) owns timing and the accessible description (a hidden
+  `role="tooltip"` element referenced by `aria-describedby`); the bubble is
+  drawn by `TooltipHost` (overlays), which reads the directive's state.
+- A scrolling region that overflows is focusable (`tabindex="0"`) and marked
+  `data-scroller`, which the focus trap skips as its first target.
+- A labelled button with a badge is named by its content (the visible label,
+  then the badge's hidden text), so the accessible name starts with what is
+  seen (WCAG 2.5.3); only icon-only buttons take an `aria-label`.
+- New tokens: `warning-fill`, `on-warning` and `on-success` (text on solid
+  warning and success buttons at 4.5 : 1); the drop shadows as `filter`
+  values (`--drop-shadow-1/2`) for raised and cut buttons; dialog, drawer,
+  toast, tooltip and confirm widths; the speed-dial and tooltip delays. The
+  drawers are 320 · 400 · 560 px as on their component page (08.05), not the
+  320 · 480 of the widths table (01.04). New type roles
+  `button-l` and `body-s-strong`.
+- `vue/no-reserved-component-names` flags `Dialog` registered in an options
+  component; tests and stories register it as `PortalDialog`.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
@@ -178,7 +211,11 @@ screens go.
   one of a later phase moves to that phase. So: page shell to phase 5
   (navigation, drawer); hotkeys help and scroll top to phase 3 (dialog,
   button); inplace and fluid to phase 4 (form fields); meter group to phase 6
-  (its hover tooltip).
+  (its hover tooltip). In phase 3: hotkeys help to the end of phase 4, and the
+  confirm dialog to phase 4 (type-to-confirm needs a text field, "don't ask
+  again" a checkbox); split button and button group to phase 5 (with the
+  menu); the mobile back gesture that closes overlays to phase 5 (router and
+  page shell).
 - A component is done when its folder is complete (FE-STR-003), it implements
   the desktop, mobile, motion and accessibility parts of its specification, its
   tests cover keyboard, focus and an axe scan, its stories show every state in

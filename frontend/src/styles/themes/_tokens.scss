@@ -60,6 +60,11 @@ $color-light: (
   // Keyboard keys (03.10): frame and text.
   "key-line": #8e9195,
   "key-ink": #2a2b2d,
+  // Solid warning buttons (04.01.2): yellow with dark text in both themes;
+  // text on solid success buttons.
+  "warning-fill": #f3bb19,
+  "on-warning": #161718,
+  "on-success": #fff,
 );
 $color-dark: (
   "bg": #161718,
@@ -103,6 +108,9 @@ $color-dark: (
   "wash": rgb(31 32 34 / 72%),
   "key-line": #3a3c3f,
   "key-ink": #a7a9ac,
+  "warning-fill": #f3bb19,
+  "on-warning": #161718,
+  "on-success": #161718,
 );
 
 // --- Shadows (01.08): graphite in light, deeper in dark ----------------------
@@ -193,8 +201,22 @@ $width: (
   "dialog-s": 25rem,
   "dialog-m": 35rem,
   "dialog-l": 50rem,
+  "dialog-xl": 65rem,
+  // Drawers (08.05): 320 · 400 · 560 (01.04 lists 320 · 480; the component
+  // page is the later, more specific value).
   "drawer-s": 20rem,
-  "drawer-m": 30rem,
+  "drawer-m": 25rem,
+  "drawer-l": 35rem,
+  // Toasts (09.02): 320, between 280 and 400.
+  "toast": 20rem,
+  "toast-min": 17.5rem,
+  "toast-max": 25rem,
+  // Tooltips (08.07): wrap at 240, 200 on phones.
+  "tooltip-max": 15rem,
+  "tooltip-max-phone": 12.5rem,
+  // Confirm popups (08.03): 200–320.
+  "confirm-min": 12.5rem,
+  "confirm-max": 20rem,
   "sidebar": 15rem,
   "rail": 3.5rem,
   "field-min": 7.5rem,
@@ -243,6 +265,12 @@ $element-size: (
   "skeleton-title": 0.625rem,
   "bar-bottom": 3.5rem,
   "bar-bottom-phone": 4rem,
+  // The bottom sheet's handle (08.01): 32 wide, 4 tall (--line-track).
+  "sheet-handle": 2rem,
+  // Button minimum widths (04.01.1): 56 · 64 · 80.
+  "button-min-s": 3.5rem,
+  "button-min-m": 4rem,
+  "button-min-l": 5rem,
 );
 
 // Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
@@ -251,6 +279,11 @@ $element-offset: (
   "chip-gap": 0.375rem,
   "badge-count": 7px,
   "badge-dot": 4px,
+  // The tooltip's arrow (08.07): 5 px deep.
+  "tooltip-arrow": 5px,
+  // Buttons (04.01.1): the small icon-to-label gap, the large padding.
+  "button-gap-s": 0.375rem,
+  "button-padding-l": 1.25rem,
 );
 
 // --- Density (01.03): default 36 / 40; compact and comfortable on opt-in ------
@@ -347,6 +380,11 @@ $delay: (
   "progress-loop": 1400ms,
   "block": 200ms,
   "reduced-fade": 100ms,
+  // Tooltips (08.07): hide after leaving; a long-press shows one this long.
+  "tooltip-hide": 100ms,
+  "tooltip-hold": 1500ms,
+  // Hover-to-open of a speed dial in a desktop toolbar (04.02.2).
+  "speed-dial-hover": 200ms,
 );
 
 // Travel distances: px.

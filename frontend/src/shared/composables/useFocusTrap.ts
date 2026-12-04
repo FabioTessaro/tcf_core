@@ -67,7 +67,11 @@ function initialTarget(trap: Trap): HTMLElement {
   const all = tabbables(layer);
   const marked = layer.querySelector<HTMLElement>("[autofocus], [data-autofocus]");
   const field = all.find((element) => element.matches(fields));
-  const work = all.find((element) => !element.hasAttribute("data-dismiss"));
+  // Not a dismiss control (×), nor a scrolling body made focusable only so
+  // the keyboard can scroll it (data-scroller).
+  const work = all.find(
+    (element) => !element.hasAttribute("data-dismiss") && !element.hasAttribute("data-scroller"),
+  );
   const target = marked ?? field ?? work ?? all[0];
   if (target) return target;
   if (!layer.hasAttribute("tabindex")) layer.setAttribute("tabindex", "-1");
@@ -75,7 +79,8 @@ function initialTarget(trap: Trap): HTMLElement {
 }
 
 // The page behind the top layer: every child of <body> except the one
-// holding the layer (layers are teleported to <body>) and live regions.
+// holding the layer (layers are teleported to <body>), live regions and
+// elements marked data-inert-exempt.
 function applyInert(): void {
   const top = stack.at(-1);
   const keep = new Set<Element>();
@@ -94,7 +99,14 @@ function applyInert(): void {
   if (!top) return;
   for (const child of document.body.children) {
     if (!(child instanceof HTMLElement) || keep.has(child) || child.hasAttribute("inert")) continue;
-    if (child.hasAttribute("aria-live") || child.tagName === "SCRIPT") continue;
+    // Live regions, and the toast region (data-inert-exempt: notices stay
+    // reachable while a dialog is open).
+    if (
+      child.hasAttribute("aria-live") ||
+      child.hasAttribute("data-inert-exempt") ||
+      child.tagName === "SCRIPT"
+    )
+      continue;
     child.setAttribute("inert", "");
     madeInert.add(child);
   }

@@ -58,6 +58,38 @@
     },
     "skeleton": {
       "slow": "This is taking longer than usual."
-    }
+    },
+    "close": "Close",
+    "cancel": "Cancel",
+    "button": {
+      "badge": "{label}, {badge}",
+      "working": "Working…"
+    },
+    "dialog": {
+      "maximise": "Maximise",
+      "restore": "Restore",
+      "move": "Move dialog",
+      "moveHint": "Arrow keys move it, Home puts it back.",
+      "discard": {
+        "title": "Discard your changes?",
+        "message": "Your edits are not saved.",
+        "keep": "Keep editing",
+        "confirm": "Discard"
+      }
+    },
+    "severity": {
+      "info": "Info:",
+      "success": "Success:",
+      "warning": "Warning:",
+      "danger": "Error:",
+      "help": "Help:"
+    },
+    "toast": {
+      "region": "Notifications",
+      "more": "+{count} more",
+      "showAll": "Show all",
+      "showFewer": "Show fewer"
+    },
+    "scrollTop": "Back to top"
   }
 }

@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "tokens";
+@use "../abstracts/functions";
 
 // The dark theme: data-theme="dark" on the root (the theme store), or the
 // system preference while no theme is set yet (before the portal starts).
@@ -14,6 +15,11 @@
 
   @each $name, $value in tokens.$shadow-dark {
     --shadow-#{$name}: #{$value};
+  }
+
+  // The same shadows as a filter, for clipped shapes (functions.drop-shadows).
+  @each $name, $value in tokens.$shadow-dark {
+    --drop-shadow-#{$name}: #{functions.drop-shadows($value)};
   }
 
   --icon-grade: #{map.get(tokens.$icon-grade, "dark")};

@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "tokens";
+@use "../abstracts/functions";
 
 // The light theme, the default: every colour role and shadow as a custom
 // property (FE-STY-006). Theme-independent scales are in _scales.scss.
@@ -13,6 +14,11 @@
 
   @each $name, $value in tokens.$shadow-light {
     --shadow-#{$name}: #{$value};
+  }
+
+  // The same shadows as a filter, for clipped shapes (functions.drop-shadows).
+  @each $name, $value in tokens.$shadow-light {
+    --drop-shadow-#{$name}: #{functions.drop-shadows($value)};
   }
 
   --icon-grade: #{map.get(tokens.$icon-grade, "light")};

@@ -1,0 +1,197 @@
+@use "@/styles/abstracts" as *;
+
+// Message (09.01): padding 10 · 12, text 13 (14 on phones), icon 20 filled;
+// small 6 · 10, 12, icon 16; large 14 · 16, 14, icon 22 (24 box). Normal: the
+// severity's tint and a 3 px edge; outlined: a 1 px severity border; subtle:
+// no box, icon and text in the severity colour; contrast: ink. Help is
+// neutral. The life bar runs along the bottom.
+
+.message-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.message {
+  --message-ink: var(--color-info);
+  --message-tint: var(--color-info-bg);
+
+  @include type-role("body-s");
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--line-severity) solid var(--message-ink);
+  background: var(--message-tint);
+  color: var(--color-ink);
+  overflow: hidden;
+
+  @include phone {
+    @include type-role("body");
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &[data-severity="success"] {
+    --message-ink: var(--color-success);
+    --message-tint: var(--color-success-bg);
+  }
+
+  &[data-severity="warning"] {
+    --message-ink: var(--color-warning);
+    --message-tint: var(--color-warning-bg);
+  }
+
+  &[data-severity="danger"] {
+    --message-ink: var(--color-danger);
+    --message-tint: var(--color-danger-bg);
+  }
+
+  &[data-severity="help"] {
+    --message-ink: var(--color-ink-muted);
+    --message-tint: var(--color-surface-2);
+  }
+
+  &[data-size="s"] {
+    @include type-role("caption");
+
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  &[data-size="l"] {
+    @include type-role("body");
+
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  &[data-variant="outlined"] {
+    border: var(--line-hair) solid var(--message-ink);
+    background: var(--color-surface);
+  }
+
+  &[data-variant="subtle"] {
+    @include type-role("caption");
+
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--message-ink);
+  }
+
+  &[data-variant="contrast"] {
+    border: 0;
+    background: var(--color-contrast);
+    color: var(--color-on-contrast);
+  }
+}
+
+.message-icon {
+  flex: none;
+  color: var(--message-ink);
+
+  [data-variant="contrast"] > & {
+    color: inherit;
+  }
+}
+
+.message-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.message-title {
+  @include type-role("body-s-strong");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+
+  [data-size="l"] & {
+    @include type-role("body-strong");
+  }
+
+  [data-variant="contrast"] & {
+    color: inherit;
+  }
+}
+
+.message-text {
+  margin: 0;
+}
+
+.message-severity {
+  @include visually-hidden;
+}
+
+.message-link {
+  color: var(--color-accent);
+  text-decoration-line: none;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+
+  [data-variant="contrast"] & {
+    color: var(--color-accent-subtle);
+  }
+}
+
+// Up to two small buttons under the text, primary on the right.
+.message-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.message-close {
+  flex: none;
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)) 0 0;
+  color: inherit;
+}
+
+.message-life {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+// --- Motion: appear 160 (fade, 4 px down); close 120 (fade), height 160 ---------------
+
+.message-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-enter),
+    translate var(--dur-base) var(--ease-enter);
+}
+
+.message-enter-from {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--distance-s));
+}
+
+.message-leave-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-exit),
+    grid-template-rows var(--dur-base) var(--ease-exit);
+}
+
+.message-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
