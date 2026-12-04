@@ -1,0 +1,83 @@
+@use "@/styles/abstracts" as *;
+
+// Tooltip (08.07): ink fill, 6 · 10 padding, 12 / 16, wraps at 240 (200 on
+// phones), above everything (--layer-tooltip). The arrow is a 5 px triangle
+// on the side facing the target. In 120 ms after the delay, out in 80 ms;
+// no fade with reduced motion.
+
+.tooltip {
+  // Key chips on the ink fill.
+  --color-key-line: color-mix(in srgb, var(--color-on-contrast) 45%, transparent);
+  --color-key-ink: var(--color-on-contrast);
+  --color-surface: var(--color-contrast);
+
+  @include type-role("tooltip");
+
+  display: flex;
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--width-tooltip-max);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  pointer-events: none;
+  overflow-wrap: break-word;
+
+  @include phone {
+    max-width: var(--width-tooltip-max-phone);
+  }
+}
+
+.tooltip-keys {
+  flex: none;
+}
+
+.tooltip-arrow {
+  position: absolute;
+  width: calc(2 * var(--offset-tooltip-arrow));
+  height: var(--offset-tooltip-arrow);
+  background: var(--color-contrast);
+
+  [data-side="top"] > & {
+    top: 100%;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  [data-side="bottom"] > & {
+    bottom: 100%;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  [data-side="left"] > &,
+  [data-side="right"] > & {
+    width: var(--offset-tooltip-arrow);
+    height: calc(2 * var(--offset-tooltip-arrow));
+  }
+
+  [data-side="left"] > & {
+    left: 100%;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  [data-side="right"] > & {
+    right: 100%;
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+}
+
+.tooltip-fade-enter-active {
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.tooltip-fade-leave-active {
+  transition: opacity var(--dur-quick) var(--ease-standard);
+}
+
+.tooltip-fade-enter-from,
+.tooltip-fade-leave-to {
+  opacity: 0;
+}

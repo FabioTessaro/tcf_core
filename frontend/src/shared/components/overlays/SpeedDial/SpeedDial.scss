@@ -1,0 +1,190 @@
+@use "@/styles/abstracts" as *;
+
+// Speed dial (04.02): trigger 44 (56 on phones), square, solid accent; items
+// 36 (44 on phones), 8 apart, in a line from the trigger. Floating: 24 from
+// the screen edges (16 on phones, above the tab bar and the safe area).
+// Trigger icon turns 45° in 160 (200 on phones); items enter in 160 (200)
+// from 0.8 scale, 30 ms apart, closest first; close together in 120 (160).
+// Phones: a scrim, hides on scroll (200, translate 150 %). Reduced motion:
+// no turn, no scale, a 100 ms fade, all at once.
+
+.speed-dial {
+  // Room for a tab bar under it (set by the shell).
+  --speed-dial-bottom-offset: 0px;
+
+  display: inline-flex;
+  position: relative;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  align-items: center;
+  transition: translate var(--dur-moderate) var(--ease-exit);
+
+  &[data-direction="down"] {
+    flex-direction: column;
+  }
+
+  &[data-direction="right"] {
+    flex-direction: row;
+  }
+
+  &[data-direction="left"] {
+    flex-direction: row-reverse;
+  }
+
+  &[data-floating] {
+    position: fixed;
+    z-index: var(--layer-sticky);
+    right: var(--space-5);
+    bottom: var(--space-5);
+
+    @include phone {
+      right: calc(var(--space-4) + var(--safe-right));
+      bottom: calc(var(--space-4) + var(--safe-bottom) + var(--speed-dial-bottom-offset));
+    }
+
+    &[data-open] {
+      z-index: var(--layer-menu);
+    }
+  }
+
+  &[data-hidden] {
+    translate: 0 150%;
+    pointer-events: none;
+
+    @include reduced-motion {
+      translate: none;
+      opacity: 0;
+    }
+  }
+}
+
+.speed-dial-trigger {
+  z-index: 1;
+
+  @include phone {
+    --button-height: var(--size-control-xl);
+  }
+
+  :deep(.icon) {
+    transition: rotate var(--dur-base) var(--ease-standard);
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  [data-open] > & :deep(.icon) {
+    rotate: 45deg;
+
+    @include reduced-motion {
+      rotate: none;
+    }
+  }
+}
+
+.speed-dial-items {
+  display: flex;
+  z-index: 1;
+  flex-direction: inherit;
+  gap: var(--space-2);
+  align-items: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speed-dial-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+
+  // Phones: the label sits left of its button.
+  @include phone {
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+
+.speed-dial-label {
+  @include type-role("body-s-strong");
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink-strong);
+  white-space: nowrap;
+
+  // Disabled: muted, not the disabled ink: the reason must stay readable
+  // (4.5 : 1).
+  &[data-disabled] {
+    color: var(--color-ink-muted);
+  }
+}
+
+.speed-dial-reason {
+  @include type-role("caption");
+}
+
+.speed-dial-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+// --- Motion ------------------------------------------------------------------------
+
+.speed-dial-items-enter-active {
+  transition: opacity var(--dur-moderate) linear;
+
+  > .speed-dial-item {
+    transition:
+      opacity var(--dur-base) var(--ease-enter),
+      scale var(--dur-base) var(--ease-enter);
+    transition-delay: calc(var(--speed-dial-index) * var(--delay-stagger));
+  }
+}
+
+.speed-dial-items-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+
+  > .speed-dial-item {
+    transition:
+      opacity var(--dur-fast) var(--ease-exit),
+      scale var(--dur-fast) var(--ease-exit);
+  }
+}
+
+.speed-dial-items-enter-from,
+.speed-dial-items-leave-to {
+  > .speed-dial-item {
+    opacity: 0;
+    scale: 0.8;
+
+    @include reduced-motion {
+      scale: none;
+    }
+  }
+}
+
+@include reduced-motion {
+  .speed-dial-items-enter-active > .speed-dial-item {
+    transition: opacity var(--delay-reduced-fade) linear;
+    transition-delay: 0ms;
+  }
+}
+
+.speed-dial-scrim-enter-active {
+  transition: opacity var(--dur-moderate) var(--ease-standard);
+}
+
+.speed-dial-scrim-leave-active {
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.speed-dial-scrim-enter-from,
+.speed-dial-scrim-leave-to {
+  opacity: 0;
+}

@@ -2,6 +2,7 @@
 // other component category.
 export * from "./Avatar";
 export * from "./Badge";
+export * from "./Button";
 export * from "./Chip";
 export * from "./ChipGroup";
 export * from "./Icon";

@@ -150,6 +150,42 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
   }
 }
 
+// The slanted shape (04.01.4): both sides at 10°, drawn like the cut (fill
+// in ::before from --cut-fill, ring in ::after), for slanted buttons.
+@mixin slant($height) {
+  @include cut($height);
+
+  --cut-clip: #{functions.slant-shape($height)};
+}
+
+// An outline along the slanted shape, in --cut-line.
+@mixin slant-outline($height, $width: var(--line-hair)) {
+  @include slant($height);
+
+  &::before {
+    background: var(--cut-line, currentcolor);
+    clip-path: functions.slant-frame($height, 0, calc(-1 * #{$width}));
+  }
+}
+
+// The focus ring following the slanted shape (01.11).
+@mixin slant-focus-ring($height) {
+  $reach: calc(var(--focus-ring-offset) + var(--focus-ring-width));
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * #{$reach}) calc(-2 * #{$reach});
+    background: var(--color-accent);
+    pointer-events: none;
+    clip-path: functions.slant-frame($height, $reach, var(--focus-ring-offset), $reach, $reach);
+  }
+}
+
 // A slanted square (03.02, 03.03, 03.16): a parallelogram leaning forward
 // at 10°, for dots and presence marks. HEIGHT as in cut().
 @mixin slanted($height) {

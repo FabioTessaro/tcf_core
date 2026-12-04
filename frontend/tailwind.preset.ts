@@ -7,6 +7,8 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 
+import { breakpoints } from "./src/shared/constants/breakpoints";
+
 /** The type roles of src/styles/typography/_roles.scss. */
 export const typeRoles = [
   "display",
@@ -21,9 +23,11 @@ export const typeRoles = [
   "body",
   "body-strong",
   "body-s",
+  "body-s-strong",
   "caption",
   "button",
   "button-s",
+  "button-l",
   "field-label",
   "input",
   "help",
@@ -87,14 +91,12 @@ export const colorRoles = [
   "wash",
   "key-line",
   "key-ink",
+  "warning-fill",
+  "on-warning",
+  "on-success",
 ] as const;
 
-/** Breakpoints in em, as $breakpoint in src/styles/themes/_tokens.scss (media queries cannot read custom properties). */
-export const breakpoints = {
-  tablet: "40.0625em",
-  desktop: "64.0625em",
-  wide: "90.0625em",
-} as const;
+export { breakpoints };
 
 const token = (name: string) => `var(--${name})`;
 const scale = <K extends string>(keys: readonly K[], prefix: string) =>
@@ -127,8 +129,17 @@ const widths = scale(
     "dialog-s",
     "dialog-m",
     "dialog-l",
+    "dialog-xl",
     "drawer-s",
     "drawer-m",
+    "drawer-l",
+    "toast",
+    "toast-min",
+    "toast-max",
+    "tooltip-max",
+    "tooltip-max-phone",
+    "confirm-min",
+    "confirm-max",
     "sidebar",
     "rail",
     "field-min",

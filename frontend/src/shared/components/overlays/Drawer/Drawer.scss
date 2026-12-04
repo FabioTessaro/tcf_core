@@ -1,0 +1,212 @@
+@use "@/styles/abstracts" as *;
+
+// Drawer (08.05): 320 · 400 · 560 wide; header 44 (title 14 / 600, ×), body
+// 12 · 14, a sticky footer 10 · 14. In 280 (decelerate, from the edge), out
+// 200 (accelerate), scrim 160; push and slide move page and drawer together.
+
+.drawer {
+  --drawer-width: var(--width-drawer-m);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--drawer-width);
+  max-width: 100%;
+  height: 100%;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-size="s"],
+  [data-size="s"] > & {
+    --drawer-width: var(--width-drawer-s);
+  }
+
+  &[data-size="l"],
+  [data-size="l"] > & {
+    --drawer-width: var(--width-drawer-l);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.drawer-title {
+  @include type-role("subsection");
+
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.drawer-footer {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--line-hair) solid var(--color-line);
+}
+
+// --- Modal -------------------------------------------------------------------------
+
+.drawer-layer {
+  display: flex;
+  position: fixed;
+  z-index: var(--layer-drawer);
+  inset: 0;
+  justify-content: flex-end;
+
+  &[data-position="left"] {
+    justify-content: flex-start;
+  }
+
+  > .drawer {
+    position: relative;
+    box-shadow: var(--shadow-2);
+  }
+}
+
+.drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+// The layer's own transition only times the whole (Vue reads the root's).
+.drawer-enter-active {
+  transition: opacity var(--dur-slow) linear;
+}
+
+.drawer-leave-active {
+  transition: opacity var(--dur-moderate) linear;
+}
+
+.drawer-enter-active,
+.drawer-leave-active {
+  > .drawer {
+    transition: transform var(--dur-slow) var(--ease-enter);
+  }
+
+  > .drawer-scrim {
+    transition: opacity var(--dur-base) var(--ease-standard);
+  }
+}
+
+.drawer-leave-active > .drawer {
+  transition-duration: var(--dur-moderate);
+  transition-timing-function: var(--ease-exit);
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  > .drawer {
+    transform: translateX(100%);
+  }
+
+  &[data-position="left"] > .drawer {
+    transform: translateX(-100%);
+  }
+
+  > .drawer-scrim {
+    opacity: 0;
+  }
+}
+
+// --- Push and slide: the frame -------------------------------------------------------
+
+.drawer-frame {
+  --drawer-width: var(--width-drawer-m);
+
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  &[data-size="s"] {
+    --drawer-width: var(--width-drawer-s);
+  }
+
+  &[data-size="l"] {
+    --drawer-width: var(--width-drawer-l);
+  }
+
+  &[data-position="left"] {
+    flex-direction: row-reverse;
+  }
+
+  > .drawer {
+    flex: none;
+    width: 0;
+    border-left: var(--line-hair) solid var(--color-line);
+    overflow: hidden;
+    visibility: hidden;
+    transition:
+      width var(--dur-moderate) var(--ease-exit),
+      visibility 0s linear var(--dur-moderate);
+  }
+
+  &[data-position="left"] > .drawer {
+    border-right: var(--line-hair) solid var(--color-line);
+    border-left: 0;
+  }
+
+  &[data-open] > .drawer {
+    width: var(--drawer-width);
+    visibility: visible;
+    transition:
+      width var(--dur-slow) var(--ease-enter),
+      visibility 0s;
+  }
+}
+
+.drawer-page {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+// Slide: the page keeps its width and moves out by the drawer's.
+.drawer-frame[data-mode="slide"] {
+  > .drawer-page {
+    flex: none;
+    width: 100%;
+    transition: margin var(--dur-moderate) var(--ease-exit);
+  }
+
+  &[data-open] > .drawer-page {
+    margin-left: calc(-1 * var(--drawer-width));
+    transition: margin var(--dur-slow) var(--ease-enter);
+  }
+
+  &[data-position="left"][data-open] > .drawer-page {
+    margin-right: calc(-1 * var(--drawer-width));
+    margin-left: 0;
+  }
+}
+
+// The drawer's parts keep their width while it opens.
+.drawer-frame > .drawer > * {
+  min-width: var(--drawer-width);
+  box-sizing: border-box;
+}

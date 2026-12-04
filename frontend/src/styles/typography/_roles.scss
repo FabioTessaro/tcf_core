@@ -80,6 +80,11 @@ $roles: (
       )
     ),
   "body-s": -role(),
+  "body-s-strong": -role(
+      (
+        "weight": 600,
+      )
+    ),
   "caption": -role(),
   // Controls
   "button": -role(
@@ -88,6 +93,11 @@ $roles: (
       )
     ),
   "button-s": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "button-l": -role(
       (
         "weight": 600,
       )

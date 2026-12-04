@@ -1,5 +1,6 @@
 // Every story renders as in the portal: the global styles, Pinia, the core
-// strings, and the theme and density stores driven by the toolbar.
+// strings, the theme and density stores driven by the toolbar, and the
+// hosts of dialogs, tooltips and toasts.
 import "../src/styles/main.scss";
 
 import { setup, type Preview } from "@storybook/vue3-vite";
@@ -17,6 +18,8 @@ import {
   type ThemePreference,
 } from "../src/shared/stores";
 import { breakpoints } from "../tailwind.preset";
+import { ToastRegion } from "../src/shared/components/feedback";
+import { DialogHost, TooltipHost } from "../src/shared/components/overlays";
 
 const pinia = createPinia();
 const i18n = createI18n({ legacy: false, locale: "en", messages: { en } });
@@ -58,6 +61,11 @@ const preview: Preview = {
       useDensityStore(pinia).setDensity(context.globals.density as Density);
       return story();
     },
+    // The app's hosts for layers opened from code, as in App.vue.
+    () => ({
+      components: { DialogHost, TooltipHost, ToastRegion },
+      template: `<story /><DialogHost /><TooltipHost /><ToastRegion />`,
+    }),
   ],
   parameters: {
     layout: "padded",

@@ -1,0 +1,139 @@
+@use "@/styles/abstracts" as *;
+
+// Toast (09.02.1): 320 wide (280–400; the screen less 16 on phones), padding
+// 12 · 15 left (the 3 px edge included), summary 13 / 600 (14 on phones),
+// detail 12 / 17 (13), icon 20 filled. Optional 10° cut on the side away from
+// the screen edge (desktop; square on phones). The life bar along the bottom.
+
+.toast {
+  --toast-ink: var(--color-info);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: var(--width-toast);
+  min-width: var(--width-toast-min);
+  max-width: var(--width-toast-max);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+  border: var(--line-hair) solid var(--color-line);
+  border-left: var(--line-severity) solid var(--toast-ink);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  touch-action: pan-y;
+  transition:
+    translate var(--dur-moderate) var(--ease-standard),
+    opacity var(--dur-moderate) var(--ease-standard);
+
+  @include phone {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  &[data-swiping] {
+    transition: none;
+  }
+
+  &[data-severity="success"] {
+    --toast-ink: var(--color-success);
+  }
+
+  &[data-severity="warning"] {
+    --toast-ink: var(--color-warning);
+  }
+
+  &[data-severity="danger"] {
+    --toast-ink: var(--color-danger);
+  }
+
+  &[data-contrast] {
+    --toast-ink: var(--color-on-contrast);
+
+    border-color: var(--color-contrast);
+    background: var(--color-contrast);
+    color: var(--color-on-contrast);
+  }
+
+  // The cut: the corner away from the screen edge.
+  @include from("tablet") {
+    &[data-cut="right"] {
+      $k: calc(var(--size-control-xl) * var(--cut-slope));
+
+      padding-right: calc(var(--space-2) + #{$k});
+      clip-path: polygon(0 0, 100% 0, calc(100% - #{$k}) 100%, 0 100%);
+    }
+
+    &[data-cut="left"] {
+      $k: calc(var(--size-control-xl) * var(--cut-slope));
+
+      clip-path: polygon(0 0, 100% 0, 100% 100%, #{$k} 100%);
+    }
+  }
+}
+
+.toast-icon {
+  flex: none;
+  color: var(--toast-ink);
+}
+
+.toast-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.toast-summary {
+  @include type-role("body-s-strong");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+
+  [data-contrast] & {
+    color: inherit;
+  }
+}
+
+.toast-detail {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+
+  @include phone {
+    @include type-role("body-s");
+  }
+
+  [data-contrast] & {
+    color: inherit;
+  }
+}
+
+.toast-actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: calc(-1 * var(--space-3));
+}
+
+.toast-close {
+  flex: none;
+  margin-top: calc(-1 * var(--space-1));
+  color: inherit;
+}
+
+.toast-life {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+// Actions on the ink fill.
+[data-contrast] .toast-actions :deep(.button) {
+  --button-ink: var(--color-on-contrast);
+  --button-tint: color-mix(in srgb, var(--color-on-contrast) 12%, transparent);
+  --button-tint-pressed: color-mix(in srgb, var(--color-on-contrast) 20%, transparent);
+}

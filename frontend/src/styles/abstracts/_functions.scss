@@ -1,4 +1,5 @@
 @use "sass:list";
+@use "sass:string";
 @use "sass:math";
 @use "sass:meta";
 @use "../themes/tokens";
@@ -53,6 +54,65 @@ $-sec-cut: math.sqrt(1 + tokens.$cut-slope * tokens.$cut-slope);
 
   // Outer path, back to its start, inner path the other way round, back to
   // its start: with evenodd the inner shape is a hole.
+  @return polygon(
+    evenodd,
+    list.nth($o, 1),
+    list.nth($o, 2),
+    list.nth($o, 3),
+    list.nth($o, 4),
+    list.nth($o, 1),
+    list.nth($i, 1),
+    list.nth($i, 4),
+    list.nth($i, 3),
+    list.nth($i, 2),
+    list.nth($i, 1)
+  );
+}
+
+// A shadow list (box-shadow syntax, no spread) as a filter of drop shadows,
+// which follow the shape of a clipped fill (raised cut buttons, 04.01.5).
+@function drop-shadows($shadows) {
+  $filters: ();
+
+  @each $shadow in $shadows {
+    $filters: list.append($filters, string.unquote("drop-shadow(#{$shadow})"), space);
+  }
+
+  @return $filters;
+}
+
+// The slanted shape (04.01.4): a parallelogram with both sides at 10°,
+// leaning forward, k = HEIGHT × --cut-slope. Box, PAD and GROW as in
+// cut-points (EXTRA on both sides).
+@function slant-points($height, $grow: 0, $pad: 0, $extra: 0) {
+  $grow: -length($grow);
+  $pad: -length($pad);
+  $extra: -length($extra);
+  $top: calc(#{$pad} - #{$grow});
+  $bottom: calc(100% - #{$pad} + #{$grow});
+  $left: calc(#{$pad} + #{$extra});
+  $right: calc(100% - #{$pad} - #{$extra});
+  $k: calc(#{$height} * var(--cut-slope));
+  $lean: calc(#{$grow} * var(--cut-slope));
+  $side: calc(#{$grow} * #{$-sec-cut});
+
+  @return (
+    calc(#{$left} + #{$k} + #{$lean} - #{$side}) $top,
+    calc(#{$right} + #{$lean} + #{$side}) $top,
+    calc(#{$right} - #{$k} - #{$lean} + #{$side}) $bottom,
+    calc(#{$left} - #{$lean} - #{$side}) $bottom
+  );
+}
+
+@function slant-shape($height) {
+  @return polygon(slant-points($height));
+}
+
+// A frame between two slanted shapes (see cut-frame).
+@function slant-frame($height, $outer, $inner, $pad: 0, $extra: 0) {
+  $o: slant-points($height, $outer, $pad, $extra);
+  $i: slant-points($height, $inner, $pad, $extra);
+
   @return polygon(
     evenodd,
     list.nth($o, 1),

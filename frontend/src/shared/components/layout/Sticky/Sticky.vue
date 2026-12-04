@@ -7,6 +7,8 @@
 // while the on-screen keyboard is open.
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
+import { useKeyboardOpen } from "@shared/composables";
+
 import { register, scrollRegion } from "./sticky-stack";
 import type { StickyProps } from "./Sticky.types";
 
@@ -17,7 +19,8 @@ const props = withDefaults(defineProps<StickyProps>(), { edge: "top" });
 const bar = ref<HTMLElement>();
 const sentinel = ref<HTMLElement>();
 const stuck = ref(false);
-const keyboard = ref(false);
+// The on-screen keyboard (only bottom bars hide for it).
+const keyboard = useKeyboardOpen();
 
 let unregister: (() => void) | undefined;
 let region: HTMLElement | undefined;
@@ -38,17 +41,6 @@ function onScroll(): void {
   if (!frame) frame = requestAnimationFrame(measure);
 }
 
-// The on-screen keyboard: the visual viewport is much shorter than the
-// layout viewport while a field has focus.
-function onViewport(): void {
-  const viewport = window.visualViewport;
-  if (!viewport) return;
-  const editing = document.activeElement?.matches(
-    "input, textarea, select, [contenteditable='true']",
-  );
-  keyboard.value = Boolean(editing) && window.innerHeight - viewport.height > 150;
-}
-
 // The document scrolls through window's scroll events.
 const scrollTarget = (): HTMLElement | Window =>
   !region || region === document.scrollingElement || region === document.documentElement
@@ -60,14 +52,12 @@ onMounted(() => {
   unregister = register(bar.value, props.edge);
   region = scrollRegion(bar.value);
   scrollTarget().addEventListener("scroll", onScroll, { passive: true });
-  if (props.edge === "bottom") window.visualViewport?.addEventListener("resize", onViewport);
   measure();
 });
 
 onBeforeUnmount(() => {
   unregister?.();
   scrollTarget().removeEventListener("scroll", onScroll);
-  window.visualViewport?.removeEventListener("resize", onViewport);
   if (frame) cancelAnimationFrame(frame);
 });
 </script>
@@ -80,7 +70,7 @@ onBeforeUnmount(() => {
     class="sticky"
     :data-edge="props.edge"
     :data-stuck="stuck || undefined"
-    :data-keyboard="keyboard || undefined"
+    :data-keyboard="(props.edge === 'bottom' && keyboard) || undefined"
   >
     <slot />
   </div>
