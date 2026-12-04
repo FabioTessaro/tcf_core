@@ -1,0 +1,21 @@
+// The role mixin (FE-TYP-001): the only way component SCSS sets type. It
+// reads the resolver's variables, so script, device and density apply without
+// the component knowing. Forwarded by abstracts/_index.scss. Emits no CSS.
+@mixin type-role($role) {
+  font-family: var(--type-#{$role}-family);
+  font-size: var(--type-#{$role}-size);
+  font-stretch: var(--type-#{$role}-stretch);
+  font-variant-numeric: var(--type-#{$role}-numeric);
+  font-optical-sizing: var(--type-#{$role}-optical-sizing);
+  font-weight: var(--type-#{$role}-weight);
+  line-height: var(--type-#{$role}-line);
+  letter-spacing: var(--type-#{$role}-tracking);
+  text-transform: var(--type-#{$role}-transform);
+}
+
+// Form controls take their type from the surrounding text, not the browser's
+// defaults: used by the reset only.
+@mixin type-inherit {
+  font: inherit;
+  letter-spacing: inherit;
+}

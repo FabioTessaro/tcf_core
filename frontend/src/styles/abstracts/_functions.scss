@@ -1,1 +1,69 @@
-// Functions: none yet. Emits no CSS.
+@use "sass:list";
+@use "sass:math";
+@use "sass:meta";
+@use "../themes/tokens";
+
+// Functions for component SCSS. Emits no CSS.
+
+// sec 10° (from tan 10°): how much further a slanted edge moves than a
+// straight one when the shape grows by a distance (01.06).
+$-sec-cut: math.sqrt(1 + tokens.$cut-slope * tokens.$cut-slope);
+
+@function -length($value) {
+  @if meta.type-of($value) == number and math.is-unitless($value) {
+    @return $value * 1px;
+  }
+
+  @return $value;
+}
+
+// The four corners of the 10° cut shape (01.06): square, with the bottom-right
+// corner sliced along the whole right edge, k = HEIGHT × --cut-slope.
+
+// The shape is drawn in a box that extends PAD beyond the element on every
+// side and PAD + EXTRA on the right (EXTRA leaves room for the slanted edge as
+// the shape grows), and grows outward by GROW (negative: shrinks). HEIGHT is
+// the element's height: a length or a custom property, never a percentage.
+@function cut-points($height, $grow: 0, $pad: 0, $extra: 0) {
+  // calc() needs lengths: a unitless 0 becomes 0 px.
+  $grow: -length($grow);
+  $pad: -length($pad);
+  $extra: -length($extra);
+  $near: calc(#{$pad} - #{$grow});
+  $far-y: calc(100% - #{$pad} + #{$grow});
+  $right: calc(100% - #{$pad} - #{$extra});
+  $top-right: calc(#{$right} + #{$grow} * var(--cut-slope) + #{$grow} * #{$-sec-cut});
+  $bottom-right: calc(
+    #{$right} - (#{$height} + #{$grow}) * var(--cut-slope) + #{$grow} * #{$-sec-cut}
+  );
+
+  @return ($near $near, $top-right $near, $bottom-right $far-y, $near $far-y);
+}
+
+// clip-path of the cut shape filling the element.
+@function cut-shape($height) {
+  @return polygon(cut-points($height));
+}
+
+// clip-path of a frame between two cut shapes, OUTER and INNER growth, in a
+// box padded by PAD (+ EXTRA on the right): a ring, an outline.
+@function cut-frame($height, $outer, $inner, $pad: 0, $extra: 0) {
+  $o: cut-points($height, $outer, $pad, $extra);
+  $i: cut-points($height, $inner, $pad, $extra);
+
+  // Outer path, back to its start, inner path the other way round, back to
+  // its start: with evenodd the inner shape is a hole.
+  @return polygon(
+    evenodd,
+    list.nth($o, 1),
+    list.nth($o, 2),
+    list.nth($o, 3),
+    list.nth($o, 4),
+    list.nth($o, 1),
+    list.nth($i, 1),
+    list.nth($i, 4),
+    list.nth($i, 3),
+    list.nth($i, 2),
+    list.nth($i, 1)
+  );
+}

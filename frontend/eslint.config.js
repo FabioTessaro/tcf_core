@@ -1,6 +1,7 @@
 // ESLint of the portal: the shared configuration (eslint.shared.js, copied by
 // `just sync-config`, DEL-TOOL-003) plus the boundary rules of the layout
-// (FE-STR-001, 004, 006) and the request rules (FE-CLI-001).
+// (FE-STR-001, 004, 006), the direction of the shared component categories
+// (guide 101) and the request rules (FE-CLI-001).
 //
 // scripts/portal.ts runs it from the bench's apps folder with --config, so the
 // same configuration covers the core app and every installed app's frontend.
@@ -18,16 +19,39 @@ export default [
   { ignores: ["**/node_modules/**", "**/coverage/**", "**/.cache/**", "**/dist/**", "**/*.d.ts"] },
   ...shared,
   {
+    // Template layout is Prettier's (the shared configuration: "ESLint does
+    // not format"); eslint-plugin-vue's layout rules contradict it on void
+    // elements and attribute wrapping. To move into eslint.shared.js in the
+    // platform repository.
+    files: ["**/*.vue"],
+    rules: {
+      "vue/html-self-closing": "off",
+      "vue/max-attributes-per-line": "off",
+      "vue/singleline-html-element-content-newline": "off",
+      "vue/multiline-html-element-content-newline": "off",
+      "vue/html-indent": "off",
+      "vue/html-closing-bracket-newline": "off",
+    },
+  },
+  {
     files: ["**/*.{ts,vue}"],
     plugins: { boundaries },
     settings: {
       "import/resolver": {
         typescript: { project: path.join(here, "tsconfig.json") },
       },
+      // Generated declarations (src/icon-names.d.ts): types for every layer.
+      "boundaries/ignore": ["*/frontend/src/*.d.ts"],
       "boundaries/elements": [
         { type: "shell", pattern: "*/frontend/src/app" },
         { type: "platform", pattern: "*/frontend/src/platform/*", capture: ["core", "feature"] },
         { type: "sdk", pattern: "*/frontend/src/sdk" },
+        // Shared components by category, matched before the rest of shared/.
+        {
+          type: "shared-component",
+          pattern: "*/frontend/src/shared/components/*",
+          capture: ["app", "category"],
+        },
         { type: "shared", pattern: "*/frontend/src/shared" },
         { type: "styles", pattern: "*/frontend/src/styles" },
         { type: "assets", pattern: "*/frontend/src/assets" },
@@ -45,6 +69,78 @@ export default [
           default: "disallow",
           policies: [
             { allow: { to: { element: { types: ["shared"] } } } },
+            // Shared components: for everything outside shared/; inside it,
+            // only other components, in the direction primitives → forms,
+            // overlays, data, feedback → layout, navigation (guide 101).
+            {
+              from: {
+                element: { types: ["shell", "platform", "app-root", "app-feature", "app-shared"] },
+              },
+              allow: { to: { element: { types: ["shared-component"] } } },
+            },
+            {
+              from: { element: { types: ["shared-component"] } },
+              allow: {
+                to: {
+                  element: {
+                    types: ["shared-component"],
+                    captured: { category: "{{ from.element.captured.category }}" },
+                  },
+                },
+              },
+            },
+            {
+              from: {
+                element: {
+                  types: ["shared-component"],
+                  captured: { category: "{forms,overlays,data,feedback,layout,navigation}" },
+                },
+              },
+              allow: {
+                to: {
+                  element: { types: ["shared-component"], captured: { category: "primitives" } },
+                },
+              },
+            },
+            {
+              from: {
+                element: {
+                  types: ["shared-component"],
+                  captured: { category: "{forms,overlays,data,feedback,layout,navigation}" },
+                },
+              },
+              allow: {
+                to: {
+                  element: {
+                    types: ["shared-component"],
+                    captured: { category: "{forms,overlays,data,feedback}" },
+                  },
+                },
+              },
+            },
+            {
+              from: {
+                element: {
+                  types: ["shared-component"],
+                  captured: { category: "{layout,navigation}" },
+                },
+              },
+              allow: {
+                to: {
+                  element: {
+                    types: ["shared-component"],
+                    captured: { category: "{layout,navigation}" },
+                  },
+                },
+              },
+            },
+            // Icon and Logo render the icon font and the brand files (FE-ICON-004).
+            {
+              from: {
+                element: { types: ["shared-component"], captured: { category: "primitives" } },
+              },
+              allow: { to: { element: { types: ["assets"] } } },
+            },
             {
               from: { element: { types: ["sdk"] } },
               allow: { to: { element: { types: ["sdk"] } } },
@@ -137,6 +233,9 @@ export default [
       "*/frontend/scripts/**",
       "**/*.test.ts",
       "*/frontend/tests/**",
+      "*/frontend/.storybook/**",
+      "*/frontend/stories/**",
+      "**/*.stories.ts",
     ],
     rules: { "boundaries/dependencies": "off" },
   },

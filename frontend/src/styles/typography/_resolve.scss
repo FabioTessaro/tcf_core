@@ -1,0 +1,114 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "roles";
+@use "typefaces/registry" as typefaces;
+@use "scripts/registry" as scripts;
+@use "devices/desktop";
+@use "devices/mobile";
+@use "../themes/tokens";
+
+// The resolver (guide 106): the only place combining typeface, script and
+// device (and, on desktop, density) into runtime variables. Every role gets
+// --type-<role>-{family,size,line,weight,stretch,tracking,transform,numeric};
+// the role mixin and the Tailwind type utilities read them. Changing language
+// (data-script), viewport or density changes the variables, never a component.
+
+// Precedence: typeface → family, weights, size adjustment; script → spacing
+// and breaking; device → sizes.
+
+$-tablet: map.get(tokens.$breakpoint, "tablet");
+
+@function -pick($condition, $then, $else) {
+  @if $condition {
+    @return $then;
+  }
+
+  @return $else;
+}
+
+// @font-face for every typeface and script: the only declarations of font
+// files (FE-FONT-002).
+@mixin -font-faces {
+  @each $key, $typeface in typefaces.$typefaces {
+    @each $script, $faces in map.get($typeface, "faces") {
+      @each $face in $faces {
+        @font-face {
+          font-family: list.nth(map.get($typeface, "families", $script), 1);
+          font-style: map.get($face, "style");
+          font-weight: map.get($typeface, "weight");
+          font-stretch: map.get($typeface, "stretch");
+          font-display: swap;
+          src: url(map.get($face, "file")) format("woff2");
+          unicode-range: #{map.get($face, "range")};
+        }
+      }
+    }
+  }
+}
+
+// Script rules that are inherited properties: set once on the root.
+@mixin -script-rules($script, $device) {
+  $rules: map.get(scripts.$scripts, $script, $device);
+
+  word-break: map.get($rules, "word-break");
+  line-break: map.get($rules, "line-break");
+  hyphens: map.get($rules, "hyphens");
+  hanging-punctuation: map.get($rules, "punctuation");
+  font-synthesis-style: -pick(map.get($rules, "italics"), auto, none);
+}
+
+// Every role's variables for SCRIPT on DEVICE with SIZES (role → size, line).
+@mixin -role-variables($script, $device, $sizes) {
+  $rules: map.get(scripts.$scripts, $script, $device);
+
+  @each $role, $def in roles.$roles {
+    $typeface: map.get(typefaces.$typefaces, map.get($def, "face"));
+    $profile: map.get($typeface, "profiles", $device);
+    $size: map.get($sizes, $role);
+    $caps: map.get($def, "caps") and map.get($rules, "capitalisation");
+
+    --type-#{$role}-family: #{meta.inspect(map.get($typeface, "families", $script))};
+    --type-#{$role}-size: #{list.nth($size, 1) * map.get($profile, "size-adjust")};
+    --type-#{$role}-line: #{list.nth($size, 2) * map.get($rules, "line-height-factor")};
+    --type-#{$role}-weight: #{map.get($def, "weight") + map.get($profile, "weight-offset")};
+    --type-#{$role}-stretch: #{map.get($def, "stretch")};
+    --type-#{$role}-tracking: #{map.get($def, "tracking") + map.get($rules, "letter-spacing")};
+    --type-#{$role}-transform: #{-pick($caps, uppercase, none)};
+    --type-#{$role}-numeric: #{map.get($def, "numeric")};
+    --type-#{$role}-optical-sizing: #{map.get($profile, "optical-sizing")};
+  }
+}
+
+@include -font-faces;
+
+@each $script, $rules in scripts.$scripts {
+  $selector: -pick(
+    $script == scripts.$default,
+    ':root, :root[data-script="#{$script}"]',
+    ':root[data-script="#{$script}"]'
+  );
+  $compact: -pick(
+    $script == scripts.$default,
+    ':root[data-density="compact"], :root[data-script="#{$script}"][data-density="compact"]',
+    ':root[data-script="#{$script}"][data-density="compact"]'
+  );
+
+  #{$selector} {
+    @include -script-rules($script, desktop.$name);
+    @include -role-variables($script, desktop.$name, map.get(desktop.$sizes, "default"));
+  }
+
+  @media (width >= $-tablet) {
+    #{$compact} {
+      @include -role-variables($script, desktop.$name, map.get(desktop.$sizes, "compact"));
+    }
+  }
+
+  @media (width < $-tablet) {
+    #{$selector} {
+      @include -script-rules($script, mobile.$name);
+      @include -role-variables($script, mobile.$name, map.get(mobile.$sizes, "default"));
+    }
+  }
+}

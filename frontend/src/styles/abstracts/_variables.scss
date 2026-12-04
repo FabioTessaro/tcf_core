@@ -1,1 +1,7 @@
-// Variables: none yet. Emits no CSS.
+@use "../themes/tokens";
+
+// Variables for component SCSS. Values come from the tokens; components use
+// custom properties for everything else. Emits no CSS.
+
+// Breakpoints in em (01.04): media queries cannot read custom properties.
+$breakpoint: tokens.$breakpoint;

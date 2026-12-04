@@ -1,0 +1,142 @@
+@use "sass:map";
+
+// The type roles (specification 01.02.1): what a role is, independent of the
+// device. Sizes and line heights come from the device files. Components ask
+// for a role by name only (FE-TYP-001). Emits no CSS.
+
+// face: "sans" or "mono" (typefaces/_registry.scss); weight; stretch (font
+// width, 87.5 % is the narrow width); tracking (letter spacing); caps
+// (uppercase, when the script allows it); numeric (font-variant-numeric).
+
+$-text: (
+  "face": "sans",
+  "weight": 400,
+  "stretch": 100%,
+  "tracking": 0em,
+  "caps": false,
+  "numeric": normal,
+);
+
+@function -role($overrides: ()) {
+  @return map.merge($-text, $overrides);
+}
+
+$roles: (
+  // Display
+  "display": -role(
+      (
+        "weight": 250,
+        "stretch": 87.5%,
+        "tracking": -0.01em,
+      )
+    ),
+  "kpi": -role(
+      (
+        "weight": 300,
+        "stretch": 87.5%,
+        "numeric": tabular-nums,
+      )
+    ),
+  // Headings
+  "page-title": -role(
+      (
+        "weight": 400,
+        "stretch": 87.5%,
+      )
+    ),
+  "section-title": -role(
+      (
+        "weight": 500,
+      )
+    ),
+  "panel-title": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "subsection": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "overline": -role(
+      (
+        "weight": 700,
+        "tracking": 0.1em,
+        "caps": true,
+      )
+    ),
+  "bar-title": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  // Body
+  "body-l": -role(),
+  "body": -role(),
+  "body-strong": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "body-s": -role(),
+  "caption": -role(),
+  // Controls
+  "button": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "button-s": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "field-label": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "input": -role(),
+  "help": -role(),
+  "navigation": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "menu-item": -role(),
+  "tag": -role(
+      (
+        "weight": 700,
+        "tracking": 0.06em,
+        "caps": true,
+      )
+    ),
+  "tooltip": -role(),
+  // Data
+  "table-header": -role(
+      (
+        "weight": 700,
+        "tracking": 0.08em,
+        "caps": true,
+      )
+    ),
+  "cell": -role(),
+  "numeric": -role(
+      (
+        "face": "mono",
+        "numeric": tabular-nums,
+      )
+    ),
+  "identifier": -role(
+      (
+        "face": "mono",
+        "weight": 600,
+      )
+    ),
+  "mono-s": -role(
+      (
+        "face": "mono",
+      )
+    ),
+);

@@ -1,0 +1,39 @@
+@use "../units" as *;
+
+// Device class: mobile (phones, below the tablet breakpoint). Values and
+// inputs go to 16 px so iOS never zooms; secondary text stays at 12–13
+// (specification 01.02.1). Density does not apply on phones. Emits no CSS.
+
+$name: "mobile";
+$min-size: rem(11);
+$sizes: (
+  "default": (
+    "display": rem(28) rem(36),
+    "kpi": rem(28) rem(32),
+    "page-title": rem(22) rem(28),
+    "section-title": rem(18) rem(24),
+    "panel-title": rem(16) rem(22),
+    "subsection": rem(14) rem(20),
+    "overline": rem(12) rem(16),
+    "bar-title": rem(16) rem(22),
+    "body-l": rem(16) rem(24),
+    "body": rem(14) rem(20),
+    "body-strong": rem(14) rem(20),
+    "body-s": rem(13) rem(18),
+    "caption": rem(12) rem(16),
+    "button": rem(15) rem(20),
+    "button-s": rem(12) rem(16),
+    "field-label": rem(13) rem(18),
+    "input": rem(16) rem(22),
+    "help": rem(12) rem(16),
+    "navigation": rem(14) rem(20),
+    "menu-item": rem(14) rem(20),
+    "tag": rem(11) rem(16),
+    "tooltip": rem(13) rem(18),
+    "table-header": rem(12) rem(16),
+    "cell": rem(14) rem(20),
+    "numeric": rem(14) rem(20),
+    "identifier": rem(14) rem(20),
+    "mono-s": rem(12) rem(16),
+  ),
+);

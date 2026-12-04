@@ -1,0 +1,36 @@
+// Icon (01.09): a square box centred on the text line; the optical size
+// follows the rendered size; the weight follows the size; the grade follows
+// the theme. The glyph reads --ms-size, --ms-weight and --ms-grad (the
+// generated icon stylesheet).
+
+.icon {
+  --ms-size: var(--size-icon-l);
+  --ms-weight: var(--icon-weight-default);
+  --ms-grad: var(--icon-grade);
+
+  flex: none;
+  vertical-align: middle;
+
+  &[data-size="s"] {
+    --ms-size: var(--size-icon-s);
+    --ms-weight: var(--icon-weight-dense);
+  }
+
+  &[data-size="m"] {
+    --ms-size: var(--size-icon-m);
+  }
+
+  &[data-size="xl"] {
+    --ms-size: var(--size-icon-xl);
+  }
+
+  &[data-size="2xl"] {
+    --ms-size: var(--size-icon-2xl);
+    --ms-weight: var(--icon-weight-large);
+  }
+
+  &[data-size="3xl"] {
+    --ms-size: var(--size-icon-3xl);
+    --ms-weight: var(--icon-weight-large);
+  }
+}

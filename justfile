@@ -203,6 +203,14 @@ dev:
 build:
     cd frontend && PORTAL_APPS_DIR="{{ apps }}" yarn build
 
+# Storybook of the shared components on port 6006, local only (ADR 0003)
+storybook:
+    cd frontend && PORTAL_APPS_DIR="{{ apps }}" yarn storybook
+
+# Build Storybook into frontend/.cache/storybook/ (static, for visual checks)
+build-storybook:
+    cd frontend && PORTAL_APPS_DIR="{{ apps }}" yarn build-storybook
+
 # ==================================================================================
 # Implementation
 # ==================================================================================

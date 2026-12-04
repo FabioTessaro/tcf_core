@@ -1,7 +1,19 @@
+@use "sass:map";
 @use "tokens";
 
-// Every theme defines every token (FE-STY-006).
-:root {
-  --color-surface: #{tokens.$surface-light};
-  --color-on-surface: #{tokens.$on-surface-light};
+// The light theme, the default: every colour role and shadow as a custom
+// property (FE-STY-006). Theme-independent scales are in _scales.scss.
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  @each $name, $value in tokens.$color-light {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$shadow-light {
+    --shadow-#{$name}: #{$value};
+  }
+
+  --icon-grade: #{map.get(tokens.$icon-grade, "light")};
 }

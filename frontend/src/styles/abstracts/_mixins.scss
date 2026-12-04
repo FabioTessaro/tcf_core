@@ -1,1 +1,180 @@
-// Mixins: none yet. Emits no CSS.
+@use "sass:list";
+@use "sass:map";
+@use "functions";
+@use "variables";
+
+// Mixins for component SCSS. Emits no CSS.
+
+// The role mixin of the typography system (FE-TYP-001).
+@forward "../typography/mixins";
+
+// --- Devices (01.04) --------------------------------------------------------------
+
+// Phone: below the tablet breakpoint.
+@mixin phone {
+  @media (width < map.get(variables.$breakpoint, "tablet")) {
+    @content;
+  }
+}
+
+// From a breakpoint up.
+@mixin from($name) {
+  @media (width >= map.get(variables.$breakpoint, $name)) {
+    @content;
+  }
+}
+
+// --- Interaction states (01.10) ------------------------------------------------------
+
+// Not disabled: disabled controls take no hover, press or ripple.
+$-enabled: ":not(:disabled, [aria-disabled='true'])";
+
+// Hover, only where a pointer can hover: nothing depends on it on touch.
+@mixin hover {
+  @media (hover: hover) {
+    &:hover#{$-enabled} {
+      @content;
+    }
+  }
+}
+
+// Pressed: while held (:active), and on touch for at least --delay-ripple-min
+// (data-pressed, set by v-ripple). Instant: no transition.
+@mixin pressed {
+  &:active#{$-enabled},
+  &[data-pressed]#{$-enabled} {
+    transition-duration: 0ms;
+
+    @content;
+  }
+}
+
+// The transition of colour state changes: --dur-fast, --ease-standard.
+@mixin state-transition($properties...) {
+  $list: $properties;
+
+  @if list.length($properties) == 0 {
+    $list: background-color, border-color, color, fill;
+  }
+
+  transition-property: $list;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+// Reduced motion: for keyframes and movement that durations alone do not
+// stop (durations are already 0 ms, _scales.scss).
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// --- Focus ring (01.11) ------------------------------------------------------------
+
+// The ring: 2 px accent, 2 px outside (inset in grids and lists), on
+// :focus-visible only, instant.
+@mixin focus-ring($inset: false) {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: if(
+      sass($inset): var(--focus-ring-offset-inset); else: var(--focus-ring-offset)
+    );
+  }
+}
+
+// --- The 10° cut (01.06) -------------------------------------------------------------
+
+// The cut on an element of HEIGHT (a length or custom property): the fill is
+// drawn by ::before with --cut-fill, so ::after can draw the focus ring
+// outside the shape (cut-focus-ring) and children are not clipped.
+// --cut-clip carries the shape to v-ripple.
+@mixin cut($height) {
+  --cut-clip: #{functions.cut-shape($height)};
+
+  position: relative;
+  isolation: isolate;
+  background: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cut-fill, transparent);
+    clip-path: var(--cut-clip);
+  }
+}
+
+// An outline of WIDTH along the cut shape, inside the element, in --cut-line
+// (outlined variants). Uses ::before: the fill of an outlined cut is
+// transparent.
+@mixin cut-outline($height, $width: var(--line-hair)) {
+  @include cut($height);
+
+  &::before {
+    background: var(--cut-line, currentcolor);
+    clip-path: functions.cut-frame($height, 0, calc(-1 * #{$width}));
+  }
+}
+
+// The focus ring following the cut (01.11): drawn by ::after in a box that
+// extends the ring's reach beyond the element, as a frame between the shape
+// grown by offset + width and by offset; the gap shows the page.
+@mixin cut-focus-ring($height) {
+  $reach: calc(var(--focus-ring-offset) + var(--focus-ring-width));
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * #{$reach}) calc(-2 * #{$reach}) calc(-1 * #{$reach}) calc(-1 * #{$reach});
+    background: var(--color-accent);
+    pointer-events: none;
+    clip-path: functions.cut-frame($height, $reach, var(--focus-ring-offset), $reach, $reach);
+  }
+}
+
+// --- Hit area and hiding ------------------------------------------------------------
+
+// Extend the hit area of a small control to the touch target on coarse
+// pointers (01.10), with an invisible pseudo-element (PSEUDO: before or
+// after, whichever the component leaves free).
+@mixin hit-area($pseudo: after) {
+  position: relative;
+
+  @media (pointer: coarse) {
+    &::#{$pseudo} {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--size-target-touch));
+      height: max(100%, var(--size-target-touch));
+      translate: -50% -50%;
+    }
+  }
+}
+
+// Hidden on screen, read by assistive technology. The 1 px box is the
+// technique itself, not a design value.
+/* stylelint-disable declaration-property-unit-allowed-list */
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* stylelint-enable declaration-property-unit-allowed-list */

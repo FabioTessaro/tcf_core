@@ -7,8 +7,8 @@
 //   format     ESLint --fix, Prettier --write
 //   typecheck  vue-tsc over the whole portal (every app: one program)
 //   test       Vitest with coverage
-//   generate   generated files (src/icon-names.d.ts, the apps' editor
-//              tsconfig.json)
+//   generate   generated files (src/icon-names.d.ts, the icon subset and its
+//              stylesheet, the apps' editor tsconfig.json)
 // APP limits lint, format and test to one app (the core app: its own frontend);
 // without it every app takes part. Every task first refreshes the generated
 // files.
@@ -20,7 +20,7 @@ import path from "node:path";
 import * as prettier from "prettier";
 
 import { appsDir, coreApp, coreFrontend, discoverApps, type PortalApp } from "../plugins/apps.ts";
-import { writeIconNames } from "../plugins/emit-shared-assets.ts";
+import { writeIconAssets } from "../plugins/emit-shared-assets.ts";
 
 const [task, only] = process.argv.slice(2);
 const apps = discoverApps();
@@ -72,14 +72,20 @@ async function writeEditorConfig(app: PortalApp): Promise<void> {
 }
 
 async function generate(): Promise<void> {
-  writeIconNames();
+  await writeIconAssets();
   for (const app of apps) await writeEditorConfig(app);
 }
 
 function typecheck(): void {
-  const core = ["src/**/*", "tests/**/*", "plugins/**/*", "scripts/**/*", "*.ts"].map((g) =>
-    path.join(coreFrontend, g),
-  );
+  const core = [
+    "src/**/*",
+    "tests/**/*",
+    "plugins/**/*",
+    "scripts/**/*",
+    "stories/**/*",
+    ".storybook/**/*",
+    "*.ts",
+  ].map((g) => path.join(coreFrontend, g));
   const others = apps.flatMap((app) => [
     path.join(app.frontend, "**/*.ts"),
     path.join(app.frontend, "**/*.vue"),
@@ -109,7 +115,7 @@ switch (task) {
         "--config",
         config("stylelint.config.js"),
         "--allow-empty-input",
-        ...["coverage", ".cache", "test-results", "playwright-report"].flatMap((d) => [
+        ...["coverage", ".cache", "test-results", "playwright-report", "generated"].flatMap((d) => [
           "--ignore-pattern",
           `**/${d}/**`,
         ]),
