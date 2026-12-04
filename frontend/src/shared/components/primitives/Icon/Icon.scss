@@ -11,6 +11,11 @@
   flex: none;
   vertical-align: middle;
 
+  &[data-size="xs"] {
+    --ms-size: var(--size-icon-xs);
+    --ms-weight: var(--icon-weight-dense);
+  }
+
   &[data-size="s"] {
     --ms-size: var(--size-icon-s);
     --ms-weight: var(--icon-weight-dense);

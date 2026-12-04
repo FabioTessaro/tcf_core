@@ -1,0 +1,58 @@
+@use "sass:map";
+@use "sass:math";
+@use "@/styles/abstracts" as *;
+
+// Container (02.03): margins 16, then 24 from 641, 32 from 1025, 64 from
+// 1441 px of the region; maximum widths 720 · 1080 · 1440; 24 on top, 16 on
+// phones. The breakpoints are the device breakpoints, as container widths.
+
+@function -region($name) {
+  @return math.div(map.get($breakpoint, $name), 1em) * 1rem;
+}
+
+.page-container {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.page-container-body {
+  --container-margin: var(--space-4);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--width-content-max) + 2 * var(--container-margin));
+  margin: 0 auto;
+  padding: var(--space-5) var(--container-margin) 0;
+
+  &[data-size="s"] {
+    max-width: calc(var(--width-container-s) + 2 * var(--container-margin));
+  }
+
+  &[data-size="m"] {
+    max-width: calc(var(--width-container-m) + 2 * var(--container-margin));
+  }
+
+  &[data-size="full"] {
+    max-width: none;
+  }
+
+  &[data-flush-top] {
+    padding-top: 0;
+  }
+
+  @container (width < #{-region("tablet")}) {
+    padding-top: var(--space-4);
+  }
+
+  @container (width >= #{-region("tablet")}) {
+    --container-margin: var(--space-5);
+  }
+
+  @container (width >= #{-region("desktop")}) {
+    --container-margin: var(--space-6);
+  }
+
+  @container (width >= #{-region("wide")}) {
+    --container-margin: var(--space-8);
+  }
+}

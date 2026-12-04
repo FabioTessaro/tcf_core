@@ -113,6 +113,45 @@ $roles: (
       )
     ),
   "tooltip": -role(),
+  // Small elements (03): chip values, tag and status-tag labels, badge
+  // counts, avatar initials by tile size.
+  "chip": -role(
+      (
+        "weight": 500,
+      )
+    ),
+  "label-s": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "badge": -role(
+      (
+        "face": "mono",
+        "weight": 600,
+        "numeric": tabular-nums,
+      )
+    ),
+  "avatar-s": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "avatar-m": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "avatar-l": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "avatar-xl": -role(
+      (
+        "weight": 600,
+      )
+    ),
   // Data
   "table-header": -role(
       (

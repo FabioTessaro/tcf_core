@@ -1,0 +1,84 @@
+@use "@/styles/abstracts" as *;
+
+// Spinner (03.15). Opacity 1 (lit), 0.55 (just lit), 0.22 (rest); each slash
+// is one third of the loop behind the one on its left.
+
+.spinner {
+  display: inline-flex;
+  flex: none;
+  width: var(--size-spinner-m);
+  height: var(--size-spinner-m);
+  color: var(--color-accent);
+  vertical-align: middle;
+  animation: spinner-appear 0ms linear var(--delay-spinner) both;
+
+  &[data-size="s"] {
+    width: var(--size-spinner-s);
+    height: var(--size-spinner-s);
+  }
+
+  &[data-size="l"] {
+    width: var(--size-spinner-l);
+    height: var(--size-spinner-l);
+  }
+
+  &[data-tone="current"] {
+    color: inherit;
+  }
+
+  &[data-immediate] {
+    animation: none;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: currentcolor;
+  }
+
+  polygon {
+    animation: spinner-slash var(--delay-spinner-loop) linear infinite;
+  }
+
+  [data-slash="1"] {
+    animation-delay: calc(var(--delay-spinner-loop) * -2 / 3);
+  }
+
+  [data-slash="2"] {
+    animation-delay: calc(var(--delay-spinner-loop) * -1 / 3);
+  }
+
+  @include reduced-motion {
+    polygon {
+      opacity: 0.55;
+      animation: none;
+    }
+  }
+}
+
+@keyframes spinner-appear {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes spinner-slash {
+  0%,
+  33.32% {
+    opacity: 1;
+  }
+
+  33.33%,
+  66.65% {
+    opacity: 0.55;
+  }
+
+  66.66%,
+  100% {
+    opacity: 0.22;
+  }
+}

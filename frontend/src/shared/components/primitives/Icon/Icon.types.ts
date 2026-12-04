@@ -1,7 +1,7 @@
 import type { IconName } from "@/icon-names";
 
-/** Icon boxes (01.09): 16 dense, 18, 20 default, 24 navigation, 32 tiles, 48 empty states. */
-export type IconSize = "s" | "m" | "l" | "xl" | "2xl" | "3xl";
+/** Icon boxes (01.09): 14 in tags, 16 dense, 18, 20 default, 24 navigation, 32 tiles, 48 empty states. */
+export type IconSize = "xs" | "s" | "m" | "l" | "xl" | "2xl" | "3xl";
 
 export interface IconProps {
   /** A name from the icon union (every app's icons.json). */

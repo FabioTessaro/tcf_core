@@ -31,6 +31,11 @@ export default [
       "vue/multiline-html-element-content-newline": "off",
       "vue/html-indent": "off",
       "vue/html-closing-bracket-newline": "off",
+      // vue-tsc checks names in single-file components, as tsc does in .ts
+      // files (where typescript-eslint already turns no-undef off); browser
+      // globals would otherwise need listing. Belongs in the platform's
+      // eslint.shared.js too.
+      "no-undef": "off",
     },
   },
   {

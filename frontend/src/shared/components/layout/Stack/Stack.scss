@@ -1,0 +1,43 @@
+@use "@/styles/abstracts" as *;
+
+// Stack (02.11): gaps 4 · 8 · 12 · 16 · 24 · 32; on phones 24 → 16 and
+// 32 → 24.
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @for $step from 1 through 6 {
+    &[data-gap="#{$step}"] {
+      --stack-gap: var(--space-#{$step});
+    }
+  }
+
+  @include phone {
+    &[data-gap="5"] {
+      --stack-gap: var(--space-4);
+    }
+
+    &[data-gap="6"] {
+      --stack-gap: var(--space-5);
+    }
+  }
+
+  &[data-align="start"] {
+    align-items: flex-start;
+  }
+
+  &[data-dividers] {
+    gap: 0;
+
+    > :deep(* + *) {
+      border-top: var(--line-hair) solid var(--color-line);
+    }
+  }
+}

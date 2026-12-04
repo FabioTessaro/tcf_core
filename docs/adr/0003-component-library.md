@@ -86,8 +86,22 @@ screens go.
   90.0625em); the preset repeats them because media queries cannot read custom
   properties, and the `tokens` contract test keeps the two equal.
 - The phone minimum type size is 11 px, set by the specification's tag role.
+  Where a component page asks for 10 px (badge counts, cut tags, small keys)
+  the minimum wins: 11 px.
+- Small elements have their own type roles (guide 106, "New role"): `chip`,
+  `label-s` (tags and status tags), `badge` (mono counts) and `avatar-s` to
+  `avatar-xl` (initials by tile size). Keys use `mono-s`, cut tags `tag`.
 - The type utilities are always generated (Tailwind safelist), so a role
-  chosen at runtime works.
+  chosen at runtime works. Tailwind's `.container` is turned off: page widths
+  are the `Container` component's.
+- Element tokens: sizes of avatars, badges, chips, keys, tags, status marks,
+  spinners, skeleton lines and bars; container, measure, tile and pane widths;
+  the safe-area insets (`--safe-*`); and the colour roles `contrast`,
+  `on-contrast`, `on-custom` (text on an app-chosen fill), `skeleton`,
+  `skeleton-shimmer` (and their on-dark pair), `wash`, `key-line`, `key-ink`.
+  Off-grid offsets (the chip's 6 px gap, the badge's corner offsets) are
+  tokens too. Container queries read `$container-breakpoint` (a split stacks
+  below 720 px of its container).
 - Stylelint allows lengths in component styles only through tokens: spacing,
   insets, borders and outlines take no units but percentages; sizes add
   viewport units. Raw values stay in the token and typography files.
@@ -140,6 +154,13 @@ screens go.
   …) name business entities, which `shared/` must not know (FE-STR-004). They
   are stories outside `src/`, with fixture data, used as integration targets.
 
+- Component classes are kebab-case (Stylelint's shared pattern), not BEM:
+  `.avatar-tile`, not `.avatar__tile`.
+- Shared behaviour without a look is a composable or a directive:
+  `useFocusTrap` (03.07), `useAnnouncer` (one polite and one assertive live
+  region, with per-source throttling), `usePlatform`, and `v-reveal`
+  (animate on scroll, 03.01).
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
@@ -153,6 +174,11 @@ screens go.
   5. panel and navigation;
   6. data and media;
   7. example screens, then `docs/conformance.md`.
+- A component is built only when it can be built whole: a component needing
+  one of a later phase moves to that phase. So: page shell to phase 5
+  (navigation, drawer); hotkeys help and scroll top to phase 3 (dialog,
+  button); inplace and fluid to phase 4 (form fields); meter group to phase 6
+  (its hover tooltip).
 - A component is done when its folder is complete (FE-STR-003), it implements
   the desktop, mobile, motion and accessibility parts of its specification, its
   tests cover keyboard, focus and an axe scan, its stories show every state in
@@ -166,8 +192,10 @@ screens go.
   plugin; foundations pages (colours, type roles, spacing and density, lines,
   elevation and the cut, the icon union) are stories in `frontend/stories/`.
 - eslint-plugin-vue's template layout rules are turned off in the core app's
-  ESLint configuration, since Prettier formats templates; the change belongs
-  in the platform's shared configuration.
+  ESLint configuration, since Prettier formats templates, and so is
+  `no-undef` in single-file components (vue-tsc checks names, as tsc does in
+  `.ts` files); both belong in the platform's shared configuration. Stylelint
+  accepts Vue's `:deep`, `:slotted` and `:global`.
 - Storybook and the two runtime libraries are new dependencies of the core
   frontend; Renovate keeps them current.
 - Storybook's port 6006 is published by the development container (the

@@ -1,6 +1,63 @@
 {
   "common": {
     "loading": "Loading…",
-    "brand": "TCF"
+    "brand": "TCF",
+    "avatar": {
+      "presence": {
+        "available": "Available",
+        "busy": "Busy",
+        "away": "Away",
+        "offline": "Offline"
+      }
+    },
+    "badge": {
+      "overflow": "{max}+"
+    },
+    "chip": {
+      "remove": "Remove {label}"
+    },
+    "keys": {
+      "short": {
+        "control": "Ctrl",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Esc",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "Space",
+        "backspace": "Backspace",
+        "delete": "Del",
+        "up": "↑",
+        "down": "↓",
+        "left": "←",
+        "right": "→",
+        "command": "⌘",
+        "option": "⌥",
+        "macShift": "⇧"
+      },
+      "name": {
+        "control": "Control",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Escape",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "Space",
+        "backspace": "Backspace",
+        "delete": "Delete",
+        "up": "Up arrow",
+        "down": "Down arrow",
+        "left": "Left arrow",
+        "right": "Right arrow",
+        "command": "Command",
+        "option": "Option"
+      }
+    },
+    "progress": {
+      "done": "{label}: done"
+    },
+    "skeleton": {
+      "slow": "This is taking longer than usual."
+    }
   }
 }

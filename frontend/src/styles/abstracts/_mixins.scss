@@ -24,6 +24,14 @@
   }
 }
 
+// Below a container width of NAME ($container-breakpoint): the nearest
+// ancestor with container-type answers.
+@mixin container-below($name) {
+  @container (width < #{map.get(variables.$container-breakpoint, $name)}) {
+    @content;
+  }
+}
+
 // --- Interaction states (01.10) ------------------------------------------------------
 
 // Not disabled: disabled controls take no hover, press or ripple.
@@ -139,6 +147,33 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
     background: var(--color-accent);
     pointer-events: none;
     clip-path: functions.cut-frame($height, $reach, var(--focus-ring-offset), $reach, $reach);
+  }
+}
+
+// A slanted square (03.02, 03.03, 03.16): a parallelogram leaning forward
+// at 10°, for dots and presence marks. HEIGHT as in cut().
+@mixin slanted($height) {
+  $k: calc(#{$height} * var(--cut-slope));
+
+  clip-path: polygon(#{$k} 0, 100% 0, calc(100% - #{$k}) 100%, 0 100%);
+}
+
+// --- Safe area (02.07) ------------------------------------------------------------
+
+// Pad an edge component by the safe-area insets of SIDES on top of its own
+// PADDING (a length or custom property, or none). Only the shell, bars, sheets and
+// toasts use it; content inside the page never reads the insets.
+@mixin safe-area($padding: null, $sides...) {
+  @if list.length($sides) == 0 {
+    $sides: top, right, bottom, left;
+  }
+
+  @each $side in $sides {
+    @if $padding {
+      padding-#{$side}: calc(#{$padding} + var(--safe-#{$side}));
+    } @else {
+      padding-#{$side}: var(--safe-#{$side});
+    }
   }
 }
 

@@ -5,3 +5,6 @@
 
 // Breakpoints in em (01.04): media queries cannot read custom properties.
 $breakpoint: tokens.$breakpoint;
+
+// Container widths at which components change layout (container queries).
+$container-breakpoint: tokens.$container-breakpoint;

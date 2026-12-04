@@ -1,0 +1,62 @@
+@use "@/styles/abstracts" as *;
+
+// Block UI (03.04): a wash (white 72 %, the surface in dark) over the region,
+// in after --delay-block (200 ms) over 160 ms, out in 120 ms; a raised card
+// with a spinner and the message, centred in the region, or in the view for
+// the page scope.
+
+.block-ui {
+  position: relative;
+}
+
+.block-ui-wash {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-sticky);
+  place-items: center;
+  background: var(--color-wash);
+  animation: block-ui-in var(--dur-base) var(--ease-enter) var(--delay-block) both;
+
+  [data-scope="page"] > & {
+    place-items: start center;
+  }
+}
+
+.block-ui-card {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  max-width: var(--width-popover-max);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-1);
+
+  [data-scope="page"] & {
+    position: sticky;
+    top: 40%;
+  }
+}
+
+.block-ui-message {
+  @include type-role("body");
+}
+
+.block-ui-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.block-ui-leave-to {
+  opacity: 0;
+}
+
+@keyframes block-ui-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

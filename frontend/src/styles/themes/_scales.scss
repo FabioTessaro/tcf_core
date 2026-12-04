@@ -2,8 +2,9 @@
 @use "tokens";
 
 // Theme-independent tokens as custom properties: spacing, sizes, density,
-// lines, motion and stacking. Density switches with data-density on the root
-// (the density store); phones and reduced motion switch by media query.
+// lines, motion, stacking and the safe area. Density switches with
+// data-density on the root (the density store); phones and reduced motion
+// switch by media query.
 
 @mixin -density($name) {
   @each $key, $value in map.get(tokens.$density, $name) {
@@ -26,6 +27,25 @@
 
   @each $name, $value in tokens.$icon-weight {
     --icon-weight-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$avatar-size {
+    --size-avatar-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$element-size {
+    --size-#{$name}: #{$value};
+  }
+
+  @each $name, $value in tokens.$element-offset {
+    --offset-#{$name}: #{$value};
+  }
+
+  // Safe area (02.07): the insets of notches, status bars and home
+  // indicators; 0 where the browser has none (desktop). Only edge components
+  // read them (the safe-area mixin).
+  @each $side in top, right, bottom, left {
+    --safe-#{$side}: env(safe-area-inset-#{$side}, 0px);
   }
 
   @each $name, $value in tokens.$target {

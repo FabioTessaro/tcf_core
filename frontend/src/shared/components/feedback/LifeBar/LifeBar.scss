@@ -1,0 +1,38 @@
+@use "@/styles/abstracts" as *;
+
+// Life bar (03.12): 4 px, no track, the 10° cut on its end.
+
+.life-bar {
+  display: block;
+  height: var(--line-track);
+  background: var(--color-info);
+  transform-origin: left center;
+  clip-path: cut-shape(var(--line-track));
+  animation: life-run var(--life) linear both;
+
+  &[data-tone="success"] {
+    background: var(--color-success);
+  }
+
+  &[data-tone="warning"] {
+    background: var(--color-warning);
+  }
+
+  &[data-tone="danger"] {
+    background: var(--color-danger);
+  }
+
+  &[data-paused] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes life-run {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0 1;
+  }
+}

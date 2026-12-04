@@ -1,0 +1,20 @@
+@use "@/styles/abstracts" as *;
+
+// Grid item (02.04): the span of the breakpoint; auto-fit grids ignore it.
+
+.grid-item {
+  grid-column: span var(--span-phone);
+  min-width: 0;
+
+  @include from("tablet") {
+    grid-column: span var(--span-tablet);
+  }
+
+  @include from("desktop") {
+    grid-column: span var(--span-desktop);
+  }
+
+  [data-auto-fit] > & {
+    grid-column: auto;
+  }
+}

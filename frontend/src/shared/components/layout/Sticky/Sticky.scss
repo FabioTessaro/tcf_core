@@ -1,0 +1,50 @@
+@use "@/styles/abstracts" as *;
+
+// Sticky (02.12): above content, below overlays; the 1 px line on the
+// scrolling edge fades in over 120 ms when stuck. Bottom action bars: 56
+// tall, actions on the right; 64 + the safe area on phones.
+
+.sticky-sentinel {
+  display: block;
+  height: 0;
+}
+
+.sticky {
+  position: sticky;
+  z-index: var(--layer-sticky);
+  background: var(--sticky-bg, var(--color-bg));
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+
+  &[data-edge="top"] {
+    top: var(--sticky-offset, 0);
+
+    &[data-stuck] {
+      box-shadow: 0 var(--line-hair) 0 0 var(--color-line);
+    }
+  }
+
+  &[data-edge="bottom"] {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-end;
+    bottom: var(--sticky-offset, 0);
+    min-height: var(--size-bar-bottom);
+    padding: 0 var(--space-4);
+
+    &[data-stuck] {
+      box-shadow: 0 calc(-1 * var(--line-hair)) 0 0 var(--color-line);
+    }
+
+    @include phone {
+      @include safe-area(null, bottom);
+
+      min-height: calc(var(--size-bar-bottom-phone) + var(--safe-bottom));
+
+      &[data-keyboard] {
+        display: none;
+      }
+    }
+  }
+}

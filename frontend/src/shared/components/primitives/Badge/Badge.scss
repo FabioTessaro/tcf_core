@@ -1,0 +1,121 @@
+@use "@/styles/abstracts" as *;
+
+// Badge (03.03). Count: 18 tall, at least 18 wide, mono; dot: 8, slanted.
+// Overlay: count 7 px past the corner, dot centred on it, both ringed by
+// 2 px of the surface (--badge-ring) they sit on.
+
+.badge {
+  --badge-ring: var(--color-surface);
+
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.badge-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--color-surface-3);
+  color: var(--color-ink);
+
+  &[data-kind="count"] {
+    @include type-role("badge");
+
+    min-width: var(--size-badge-count);
+    height: var(--size-badge-count);
+    padding: 0 var(--space-1);
+  }
+
+  &[data-kind="dot"] {
+    background: none;
+    color: var(--color-ink-muted);
+  }
+
+  &[data-tone="accent"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  &[data-tone="danger"] {
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+  }
+
+  &[data-tone="on-solid"] {
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+
+  // The dot's colour is the tone's fill.
+  &[data-kind="dot"][data-tone] {
+    background: none;
+  }
+
+  &[data-kind="dot"][data-tone="accent"] {
+    color: var(--color-accent);
+  }
+
+  &[data-kind="dot"][data-tone="danger"] {
+    color: var(--color-danger);
+  }
+
+  &[data-kind="dot"][data-tone="on-solid"] {
+    color: var(--color-on-accent);
+  }
+}
+
+.badge-dot {
+  @include slanted(var(--size-badge-dot));
+
+  display: block;
+  width: var(--size-badge-dot);
+  height: var(--size-badge-dot);
+  background: currentcolor;
+}
+
+// Overlay: on the slot's top-right corner, ringed by the surface.
+.badge[data-overlay] > .badge-mark {
+  position: absolute;
+
+  &[data-kind="count"] {
+    top: calc(-1 * var(--offset-badge-count));
+    right: calc(-1 * var(--offset-badge-count));
+    outline: var(--line-select) solid var(--badge-ring);
+  }
+
+  // The dot's ring: a larger slanted square of the surface behind it
+  // (a drop shadow or outline would not follow the slant).
+  &[data-kind="dot"] {
+    $ring-size: calc(var(--size-badge-dot) + 2 * var(--line-select));
+
+    @include slanted($ring-size);
+
+    top: calc(-1 * var(--offset-badge-dot) - var(--line-select));
+    right: calc(-1 * var(--offset-badge-dot) - var(--line-select));
+    padding: var(--line-select);
+    background: var(--badge-ring);
+  }
+}
+
+.badge-label {
+  @include visually-hidden;
+}
+
+// Count change: 160 ms fade; a dot appears in 120 ms.
+.badge-fade-enter-active,
+.badge-fade-leave-active {
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.badge-fade-enter-active[data-kind="dot"] {
+  transition-duration: var(--dur-fast);
+}
+
+.badge-fade-enter-from,
+.badge-fade-leave-to {
+  opacity: 0;
+}

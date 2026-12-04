@@ -14,6 +14,11 @@ export default {
       { ignoreAtRules: ["tailwind", "apply", "layer", "config", "screen"] },
     ],
     "at-rule-no-unknown": null,
+    // Vue's scoped-style selectors.
+    "selector-pseudo-class-no-unknown": [
+      true,
+      { ignorePseudoClasses: ["deep", "slotted", "global"] },
+    ],
     // Lengths only through tokens: var(--space-*), var(--size-*), var(--line-*)
     // …; a unitless 0 and calc() of tokens stay possible. Percentages and
     // viewport units for proportions; deg for angles.
