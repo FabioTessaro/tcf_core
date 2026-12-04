@@ -41,7 +41,7 @@ export default [
         typescript: { project: path.join(here, "tsconfig.json") },
       },
       // Generated declarations (src/icon-names.d.ts): types for every layer.
-      "boundaries/ignore": ["*/frontend/src/*.d.ts"],
+      "boundaries/ignore": ["**/frontend/src/*.d.ts"],
       "boundaries/elements": [
         { type: "shell", pattern: "*/frontend/src/app" },
         { type: "platform", pattern: "*/frontend/src/platform/*", capture: ["core", "feature"] },
