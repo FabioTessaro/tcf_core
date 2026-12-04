@@ -8,7 +8,7 @@ const meta = {
   tags: ["autodocs"],
   args: { name: "home", size: "l", filled: false },
   argTypes: {
-    size: { control: "inline-radio", options: ["s", "m", "l", "xl", "2xl", "3xl"] },
+    size: { control: "inline-radio", options: ["xs", "s", "m", "l", "xl", "2xl", "3xl"] },
   },
 } satisfies Meta<typeof Icon>;
 
@@ -22,11 +22,11 @@ export const Filled: Story = { args: { filled: true } };
 /** With a label the icon is an image with an accessible name; without, decorative. */
 export const Labelled: Story = { args: { name: "warning", label: "Near limit" } };
 
-/** The optical size and the weight follow the size: 400 at 16 px, 200 from 32 px. */
+/** The optical size and the weight follow the size: 400 up to 16 px, 200 from 32 px. */
 export const Sizes: Story = {
   render: (args) => ({
     components: { Icon },
-    setup: () => ({ args, sizes: ["s", "m", "l", "xl", "2xl", "3xl"] as const }),
+    setup: () => ({ args, sizes: ["xs", "s", "m", "l", "xl", "2xl", "3xl"] as const }),
     template: `
       <div style="display: flex; gap: var(--space-5); align-items: end">
         <figure v-for="size in sizes" :key="size" style="display: grid; gap: var(--space-2); justify-items: center">

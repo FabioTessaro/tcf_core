@@ -1,0 +1,44 @@
+@use "@/styles/abstracts" as *;
+
+// Chip group (03.05): 6 between chips, 8 on phones, across and down.
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--offset-chip-gap);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include phone {
+    gap: var(--space-2);
+  }
+}
+
+.chip-group-item {
+  display: inline-flex;
+  max-width: 100%;
+  overflow: hidden;
+  interpolate-size: allow-keywords;
+}
+
+// Add: 120 ms fade and width; remove: 80 ms fade.
+.chip-enter-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-enter),
+    width var(--dur-fast) var(--ease-enter);
+}
+
+.chip-leave-active {
+  transition: opacity var(--dur-quick) var(--ease-exit);
+}
+
+.chip-enter-from {
+  width: 0;
+  opacity: 0;
+}
+
+.chip-leave-to {
+  opacity: 0;
+}

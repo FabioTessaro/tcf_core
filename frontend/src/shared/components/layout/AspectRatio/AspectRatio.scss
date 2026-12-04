@@ -1,0 +1,46 @@
+@use "@/styles/abstracts" as *;
+
+// Aspect ratio (02.01): the image fades in over the skeleton in 160 ms;
+// contain letterboxes on surface-2.
+
+.aspect-ratio {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  &[data-fit="contain"] {
+    background: var(--color-surface-2);
+  }
+
+  > :deep(img),
+  > :deep(video),
+  > :deep(canvas),
+  > :deep(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  &[data-fit="contain"] > :deep(img),
+  &[data-fit="contain"] > :deep(video) {
+    object-fit: contain;
+  }
+}
+
+.aspect-ratio-skeleton {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.aspect-ratio-media {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+
+  &[data-loaded] {
+    opacity: 1;
+  }
+}

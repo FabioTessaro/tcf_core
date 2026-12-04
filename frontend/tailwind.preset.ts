@@ -31,6 +31,13 @@ export const typeRoles = [
   "menu-item",
   "tag",
   "tooltip",
+  "chip",
+  "label-s",
+  "badge",
+  "avatar-s",
+  "avatar-m",
+  "avatar-l",
+  "avatar-xl",
   "table-header",
   "cell",
   "numeric",
@@ -70,6 +77,16 @@ export const colorRoles = [
   "scrim",
   "ripple",
   "ripple-on-fill",
+  "contrast",
+  "on-contrast",
+  "on-custom",
+  "skeleton",
+  "skeleton-shimmer",
+  "skeleton-on-dark",
+  "skeleton-on-dark-shimmer",
+  "wash",
+  "key-line",
+  "key-ink",
 ] as const;
 
 /** Breakpoints in em, as $breakpoint in src/styles/themes/_tokens.scss (media queries cannot read custom properties). */
@@ -92,7 +109,7 @@ const sizes = {
     ["xs", "s", "m", "l", "xl"].map((k) => [`control-${k}`, token(`size-control-${k}`)]),
   ),
   ...Object.fromEntries(
-    ["s", "m", "l", "xl", "2xl", "3xl"].map((k) => [`icon-${k}`, token(`size-icon-${k}`)]),
+    ["xs", "s", "m", "l", "xl", "2xl", "3xl"].map((k) => [`icon-${k}`, token(`size-icon-${k}`)]),
   ),
   "target-touch": token("size-target-touch"),
   "target-pointer": token("size-target-pointer"),
@@ -116,6 +133,13 @@ const widths = scale(
     "rail",
     "field-min",
     "content-max",
+    "container-s",
+    "container-m",
+    "measure-text",
+    "measure-form",
+    "pane-s",
+    "pane-m",
+    "pane-l",
   ],
   "width",
 );
@@ -142,6 +166,9 @@ const typeUtilities = plugin(({ addUtilities }) => {
 });
 
 const preset: Partial<Config> = {
+  // Page widths and margins come from the Container component (02.03), not
+  // Tailwind's .container, whose breakpoint widths the design does not use.
+  corePlugins: { container: false },
   // The type utilities are the typography API: always generated, so a role
   // chosen at runtime (`type-${role}`) works too.
   safelist: typeRoles.map((role) => `type-${role}`),

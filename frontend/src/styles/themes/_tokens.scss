@@ -44,6 +44,22 @@ $color-light: (
   // danger fills.
   "ripple": rgb(22 23 24 / 8%),
   "ripple-on-fill": rgb(255 255 255 / 12%),
+  // Contrast fills (01.07): ink tiles and tags, white text on them.
+  "contrast": #2a2b2d,
+  "on-contrast": #fff,
+  // Text on a fill the app chooses (an avatar's division colour): white in
+  // both themes, so such fills are mid to dark tones.
+  "on-custom": #fff,
+  // Loading placeholders (03.14) and the wash of a blocked region (03.04).
+  "skeleton": #e6e7e8,
+  "skeleton-shimmer": #f1f2f2,
+  // On dark surfaces (viewers) whatever the theme.
+  "skeleton-on-dark": #3a3c3f,
+  "skeleton-on-dark-shimmer": #46484c,
+  "wash": rgb(255 255 255 / 72%),
+  // Keyboard keys (03.10): frame and text.
+  "key-line": #8e9195,
+  "key-ink": #2a2b2d,
 );
 $color-dark: (
   "bg": #161718,
@@ -77,6 +93,16 @@ $color-dark: (
   "scrim": rgb(22 23 24 / 45%),
   "ripple": rgb(255 255 255 / 12%),
   "ripple-on-fill": rgb(22 23 24 / 12%),
+  "contrast": #e0e1e2,
+  "on-contrast": #161718,
+  "on-custom": #fff,
+  "skeleton": #3a3c3f,
+  "skeleton-shimmer": #46484c,
+  "skeleton-on-dark": #3a3c3f,
+  "skeleton-on-dark-shimmer": #46484c,
+  "wash": rgb(31 32 34 / 72%),
+  "key-line": #3a3c3f,
+  "key-ink": #a7a9ac,
 );
 
 // --- Shadows (01.08): graphite in light, deeper in dark ----------------------
@@ -127,9 +153,10 @@ $control-height: (
   "xl": 3.5rem,
 );
 
-// Icon boxes (01.09): 16 dense, 18, 20 default, 24 navigation, 32 feature
+// Icon boxes (01.09): 14 in tags (03.17), 16 dense, 18, 20 default, 24 navigation, 32 feature
 // tiles, 48 empty states.
 $icon-size: (
+  "xs": 0.875rem,
   "s": 1rem,
   "m": 1.125rem,
   "l": 1.25rem,
@@ -138,7 +165,7 @@ $icon-size: (
   "3xl": 3rem,
 );
 
-// Icon weight by size (01.09): 400 at 16 px, 300 up to 24 px, 200 from 32 px;
+// Icon weight by size (01.09): 400 up to 16 px, 300 up to 24 px, 200 from 32 px;
 // grade per theme: −25 on dark backgrounds.
 $icon-weight: (
   "dense": 400,
@@ -172,6 +199,58 @@ $width: (
   "rail": 3.5rem,
   "field-min": 7.5rem,
   "content-max": 90rem,
+  // Containers (02.03): S and M; L is content-max.
+  "container-s": 45rem,
+  "container-m": 67.5rem,
+  // Reading measures (02.02): text and forms.
+  "measure-text": 40rem,
+  "measure-form": 30rem,
+  // Auto-fit grid tiles (02.04): desktop and phone minimum.
+  "tile-min": 15rem,
+  "tile-min-phone": 10rem,
+  // Split panes (02.10): the fixed pane, and the fluid pane's minimum.
+  "pane-s": 17.5rem,
+  "pane-m": 20rem,
+  "pane-l": 22.5rem,
+  "pane-fluid-min": 25rem,
+);
+
+// Sizes of the small elements (03): avatars, badges, chips, keys, tags,
+// status marks, spinners, progress heads, skeleton lines, bars.
+$avatar-size: (
+  "xs": 1.25rem,
+  "s": 1.5rem,
+  "m": 2rem,
+  "l": 2.5rem,
+  "xl": 3.5rem,
+);
+$element-size: (
+  "badge-dot": 0.5rem,
+  "badge-count": 1.125rem,
+  "chip": 1.5rem,
+  "chip-phone": 2rem,
+  "chip-remove": 1.25rem,
+  "key-s": 1.125rem,
+  "key-m": 1.375rem,
+  "tag": 1.25rem,
+  "status-bar-height": 0.6875rem,
+  "status-dot": 0.4375rem,
+  "spinner-s": 1rem,
+  "spinner-m": 1.5rem,
+  "spinner-l": 2.5rem,
+  "progress-head": 0.75rem,
+  "skeleton-line": 0.5rem,
+  "skeleton-title": 0.625rem,
+  "bar-bottom": 3.5rem,
+  "bar-bottom-phone": 4rem,
+);
+
+// Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
+// the overlay badge's offsets past the corner (03.03).
+$element-offset: (
+  "chip-gap": 0.375rem,
+  "badge-count": 7px,
+  "badge-dot": 4px,
 );
 
 // --- Density (01.03): default 36 / 40; compact and comfortable on opt-in ------
@@ -265,6 +344,8 @@ $delay: (
   "stagger": 30ms,
   "spinner-loop": 900ms,
   "shimmer-loop": 1200ms,
+  "progress-loop": 1400ms,
+  "block": 200ms,
   "reduced-fade": 100ms,
 );
 
@@ -293,4 +374,11 @@ $breakpoint: (
   "tablet": 40.0625em,
   "desktop": 64.0625em,
   "wide": 90.0625em,
+);
+
+// Container widths at which a component changes layout (container queries;
+// rem, since they cannot read custom properties either): a split stacks
+// below 720 px of its container (02.10).
+$container-breakpoint: (
+  "split-stack": 45rem,
 );

@@ -1,0 +1,61 @@
+@use "@/styles/abstracts" as *;
+
+// Status indicator (03.16): bar 4 × 11 at 10°, dot 7 slanted, icon 16, tag
+// 20; label 12 / 400, never wraps.
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.status-item {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.status-mark {
+  flex: none;
+  background: var(--status-color);
+  transition: background-color var(--dur-base) var(--ease-standard);
+
+  [data-template="bar"] > & {
+    @include slanted(var(--size-status-bar-height));
+
+    width: calc(var(--line-track) + var(--size-status-bar-height) * var(--cut-slope));
+    height: var(--size-status-bar-height);
+  }
+
+  [data-template="dot"] > & {
+    @include slanted(var(--size-status-dot));
+
+    width: var(--size-status-dot);
+    height: var(--size-status-dot);
+  }
+}
+
+.status-icon {
+  color: var(--status-color);
+}
+
+.status-label {
+  @include type-role("caption");
+
+  overflow: hidden;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-fade-enter-active,
+.status-fade-leave-active {
+  transition: opacity calc(var(--dur-base) / 2) var(--ease-standard);
+}
+
+.status-fade-enter-from,
+.status-fade-leave-to {
+  opacity: 0;
+}

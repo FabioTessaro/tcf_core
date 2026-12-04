@@ -1,0 +1,59 @@
+@use "@/styles/abstracts" as *;
+
+// Split (02.10): fixed pane 280 · 320 · 360, fluid pane at least 400; a 1 px
+// line or a 24 gap between; stacked below 720 px of its container. Stacking
+// never animates.
+
+.split {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.split-body {
+  --split-pane: var(--width-pane-m);
+
+  display: grid;
+  grid-template-columns: var(--split-pane) minmax(var(--width-pane-fluid-min), 1fr);
+  gap: var(--space-5);
+
+  &[data-pane="s"] {
+    --split-pane: var(--width-pane-s);
+  }
+
+  &[data-pane="l"] {
+    --split-pane: var(--width-pane-l);
+  }
+
+  &[data-fixed="end"] {
+    grid-template-columns: minmax(var(--width-pane-fluid-min), 1fr) var(--split-pane);
+  }
+
+  &[data-fixed="none"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &[data-divider] {
+    gap: 0;
+
+    > [data-pane-position="end"] {
+      border-left: var(--line-hair) solid var(--color-line);
+    }
+  }
+
+  @include container-below("split-stack") {
+    grid-template-columns: minmax(0, 1fr);
+
+    &[data-fixed] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &[data-divider] > [data-pane-position="end"] {
+      border-top: var(--line-hair) solid var(--color-line);
+      border-left: 0;
+    }
+  }
+}
+
+.split-pane {
+  min-width: 0;
+}

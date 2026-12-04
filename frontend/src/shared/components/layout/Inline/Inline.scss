@@ -1,0 +1,56 @@
+@use "@/styles/abstracts" as *;
+
+// Inline (02.05): gaps 4 · 8 · 12 · 16, the same across and down.
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--inline-gap);
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @for $step from 1 through 4 {
+    &[data-gap="#{$step}"] {
+      --inline-gap: var(--space-#{$step});
+    }
+  }
+
+  &[data-align="end"] {
+    justify-content: flex-end;
+  }
+
+  &[data-align="between"] {
+    justify-content: space-between;
+  }
+
+  &[data-align="center"] {
+    justify-content: center;
+  }
+
+  &[data-cross="baseline"] {
+    align-items: baseline;
+  }
+
+  &[data-cross="start"] {
+    align-items: flex-start;
+  }
+
+  &[data-cross="end"] {
+    align-items: flex-end;
+  }
+
+  &[data-nowrap] {
+    flex-wrap: nowrap;
+  }
+
+  @include phone {
+    &[data-stack-on-phone] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

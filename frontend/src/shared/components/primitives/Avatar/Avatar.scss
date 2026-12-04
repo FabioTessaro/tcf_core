@@ -1,0 +1,103 @@
+@use "@/styles/abstracts" as *;
+
+// Avatar (03.02): square tiles, initials 600 at about half the size, white on
+// ink by default. Presence: a slanted square a quarter of the size on the
+// bottom-right corner, ringed by the surface (--avatar-ring).
+
+.avatar {
+  --avatar-size: var(--size-avatar-m);
+  --avatar-ring: var(--color-surface);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  vertical-align: middle;
+
+  @each $size,
+    $role in (xs: "avatar-s", s: "avatar-s", m: "avatar-m", l: "avatar-l", xl: "avatar-xl")
+  {
+    &[data-size="#{$size}"] {
+      --avatar-size: var(--size-avatar-#{$size});
+
+      .avatar-initials {
+        @include type-role($role);
+      }
+    }
+  }
+}
+
+.avatar-tile {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  overflow: hidden;
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+
+  &[data-custom] {
+    background: var(--avatar-fill);
+    color: var(--avatar-ink, var(--color-on-custom));
+  }
+}
+
+.avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+
+  &[data-loaded] {
+    opacity: 1;
+  }
+}
+
+// The ring is a larger slanted square of the surface behind the mark.
+.avatar-presence {
+  $mark: calc(var(--avatar-size) / 4);
+  $ring: calc($mark + 2 * var(--line-select));
+
+  @include slanted($ring);
+
+  position: absolute;
+  right: calc(-1 * var(--line-select));
+  bottom: calc(-1 * var(--line-select));
+  width: $ring;
+  height: $ring;
+  background: var(--avatar-ring);
+
+  &::after {
+    @include slanted($mark);
+
+    content: "";
+    position: absolute;
+    inset: var(--line-select);
+    background: var(--avatar-presence);
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  &[data-presence="available"] {
+    --avatar-presence: var(--color-success);
+  }
+
+  &[data-presence="busy"] {
+    --avatar-presence: var(--color-danger);
+  }
+
+  &[data-presence="away"] {
+    --avatar-presence: var(--color-warning);
+  }
+
+  &[data-presence="offline"] {
+    --avatar-presence: var(--color-ink-disabled);
+  }
+}
+
+.avatar-presence-label {
+  @include visually-hidden;
+}
