@@ -4,8 +4,8 @@
 - Date: 2026-12-04
 - Guide version: 1.8.0
 - Rules concerned: FE-STR-003, FE-STR-004, FE-STY-001…006, FE-TYP-001…003,
-  FE-FONT-001…004, FE-ICON-001…005, FE-ASSET-001, TST-STR-001, DEL-TOOL-001,
-  DEL-TOOL-002
+  FE-FONT-001…004, FE-ICON-001…005, FE-ASSET-001, FE-CLI-003, SEC-BASE-009,
+  TST-STR-001, DEL-TOOL-001, DEL-TOOL-002
 
 ## Context
 
@@ -194,6 +194,69 @@ screens go.
 - `vue/no-reserved-component-names` flags `Dialog` registered in an options
   component; tests and stories register it as `PortalDialog`.
 
+### Form fields (phase 4)
+
+- **The forms layer** of FE-CLI-003 is `FormField` and `Form`. `FormField`
+  owns the label, helper, error, counter and required mark and provides them
+  to its control (`provideField`); every control reads them through one
+  composable, `useFieldControl` (id, invalid, disabled, read-only, size,
+  variant, `aria-describedby`, fluid). `Form` takes the server's field errors
+  (already mapped to translated messages by the feature), shows each under
+  the `FormField` with that `name`, and lists them in a focused summary whose
+  links move focus to the field; an error for no field shows on top.
+  Native validation is off (`novalidate`). A `FormField` with `group` is a
+  fieldset for checkbox and radio lists. `Fluid` (03.06) and `Form`'s `fluid`
+  make the fields fill their column; phones always do.
+- **Dates and times use Luxon** (`luxon`, a runtime library), wrapped in
+  `shared/utils/datetime.ts`: components and features use the wrapper, never
+  Luxon directly. Values are ISO strings: `IsoDate` (`2026-12-05`), `IsoTime`
+  (`14:30`) and, for a date with a time, `IsoInstant` in UTC
+  (`2026-12-05T13:30:00Z`, SEC-BASE-009). The date picker's `zone` prop names
+  the zone the user picks in (default the browser's) and can show its offset;
+  ranges are `{ start, end }` of dates. Typed dates follow the locale's order.
+  Numbers are formatted and read with `Intl` (`shared/utils/number.ts`),
+  accepting both decimal marks when typed. The guide names no date library:
+  **guide candidate**.
+- Field plumbing shared by several controls is in `forms/`: `FieldBox` (the
+  box, its label positions, adornments, clear button and status), `FieldPanel`
+  (a popover under the field, a bottom sheet on phones) and `OptionList` (the
+  option rows of select, list box and suggestions); `useListbox`,
+  `usePointerDrag` and `useHotkeys` are composables. An input group provides
+  its add-ons' ids, which describe the control, and a checkbox add-on turns
+  the control off.
+- "Don't ask again today" in the confirm dialog (08.02) is kept in local
+  storage on the device (`tcf.confirm.<key>`, the date it was ticked), not on
+  the server: it only spares a question, never a permission. Feature code
+  calls `askConfirm({ …, rememberKey })`; `forgetConfirms()` clears them at
+  sign-out. **Guide candidate.**
+- `HotkeysHelp` (03.08) is mounted once, next to the dialog host, and opens
+  with `?`; it lists every hotkey registered with `useHotkeys`.
+- Deviations from the specification: on phones the cascade select's
+  drill-down is a tall bottom sheet, not a full-screen page (the sheet
+  already gives the back step and the scroll); the specification's 10 px
+  field captions use the 11 px minimum.
+- New tokens: field heights for the float-inside and ifta labels, the side
+  label and input minimums, the check box, switch, OTP box, slider thumb,
+  halo and tick, day cell, swatch, colour area and hue bar, drop zone, file
+  row, preview and thumbnail, option rows, inplace row, select and cascade
+  widths, radio card minimum, confirm dialog widths; `$radius-round` (the
+  colour picker's handles) and `$colour-model` (black, white and the hue
+  stops the colour picker draws, which are not theme colours). New type
+  roles: `input-s`, `input-l`, `input-mono-s|-|l` (codes, masks, dates),
+  `field-label-s` and `otp`.
+- Moves: tree select to phase 6 (with the tree); the groups and toolbars
+  composites (05.29.4) and the steps flow of 05.29.6 to phase 5 (button
+  group, split button, steps). The other composite fields (05.29.1, .2, .3,
+  .5, .6) are recipes, not components: stories in
+  `frontend/stories/forms/` built from the library's controls.
+- Styles kept in a separate file (`<style scoped src>`) cannot use
+  `:slotted()`: Vue enables slotted scope ids only when it finds `:slotted` in
+  an inline style block, so the rules never match. A component styles its
+  slotted content with `:deep()` from its own root instead (`FieldBox`).
+- Test helpers: `renderInField` (a control inside a `FormField`, for its
+  errors and counter) and `renderTemplate` (a harness without declaring a
+  component in the test file) in `frontend/tests/utils/`.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
@@ -241,6 +304,8 @@ screens go.
   CSS (`frontend/tests/utils/styles.ts`), so a token or role missing from a
   theme, script or device fails CI, not a page.
 - Two guide candidates come from the foundations (density, the subsetting
-  tool), besides the runtime libraries and the media category above.
+  tool), besides the runtime libraries and the media category above; phase 4
+  adds two (the date library, the confirm memory in local storage).
+- Luxon is a third runtime library of the core frontend (phase 4).
 - Without the specification in the repository, a reviewer compares a component
   with its page in the local copy.

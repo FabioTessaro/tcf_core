@@ -90,6 +90,196 @@
       "showAll": "Show all",
       "showFewer": "Show fewer"
     },
-    "scrollTop": "Back to top"
+    "scrollTop": "Back to top",
+    "form": {
+      "optional": "(optional)",
+      "info": "About {label}",
+      "clear": "Clear {label}",
+      "clearAll": "Clear all",
+      "counter": "{count} / {max}",
+      "remaining": "{count} characters left",
+      "summary": "Check {count} field: | Check {count} fields:",
+      "readonly": "read-only",
+      "number": {
+        "increment": "Increase {label}",
+        "decrement": "Decrease {label}",
+        "min": "Must be at least {min}.",
+        "max": "Must be at most {max}.",
+        "invalid": "Enter a number."
+      },
+      "password": {
+        "show": "Show password",
+        "capsLock": "Caps Lock is on",
+        "strength": "Strength: {level}",
+        "levels": {
+          "weak": "Weak",
+          "fair": "Fair",
+          "good": "Good",
+          "strong": "Strong"
+        },
+        "met": "done",
+        "unmet": "to do",
+        "match": "Passwords match.",
+        "mismatch": "Passwords don't match."
+      },
+      "otp": {
+        "verifying": "Verifying code…",
+        "verified": "Code accepted"
+      },
+      "tags": {
+        "added": "{value} added",
+        "removed": "{value} removed",
+        "more": "+{count}",
+        "duplicate": "{value} is already there",
+        "list": "{label}: values"
+      },
+      "mask": {
+        "incomplete": "{label} is incomplete.",
+        "format": "Format {pattern}"
+      },
+      "keyFilter": {
+        "integer": "0–9 only",
+        "decimal": "Numbers only",
+        "alpha": "Letters only",
+        "alphanumeric": "Letters and digits only",
+        "hex": "0–9 and A–F only",
+        "custom": "Not allowed here",
+        "removed": "Removed {count} character that isn't allowed. | Removed {count} characters that aren't allowed."
+      },
+      "select": {
+        "placeholder": "Choose…",
+        "filter": "Filter",
+        "noMatches": "No matches",
+        "create": "Create “{value}”",
+        "more": "+{count}",
+        "loading": "Loading options…",
+        "done": "Done",
+        "selected": "{count} selected"
+      },
+      "cascade": {
+        "back": "Back",
+        "separator": "/"
+      },
+      "listbox": {
+        "selected": "{count} selected",
+        "clear": "Clear",
+        "noMatches": "No matches for “{query}”."
+      },
+      "date": {
+        "open": "Choose date",
+        "openTime": "Choose time",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "previousYear": "Previous years",
+        "nextYear": "Next years",
+        "chooseMonth": "Choose month and year",
+        "invalid": "Use the format {pattern}.",
+        "daysInMonth": "{month} has {days} days.",
+        "before": "Choose {date} or later.",
+        "after": "Choose {date} or earlier.",
+        "unavailable": "{date} can’t be chosen.",
+        "rangeOrder": "The end is before the start.",
+        "timeInvalid": "Enter a time such as {example}.",
+        "selected": "Selected",
+        "today": "Today",
+        "done": "Done",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "period": "AM or PM",
+        "start": "Start",
+        "end": "End",
+        "range": "{start} – {end}",
+        "time": "time"
+      },
+      "colour": {
+        "open": "Choose colour",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "format": "Format",
+        "area": "Saturation and brightness",
+        "hue": "Hue",
+        "value": "Saturation {saturation} %, brightness {brightness} %",
+        "invalid": "Use 6 hex digits.",
+        "contrastLow": "{ratio} : 1 on white — too light for text",
+        "contrastOk": "{ratio} : 1 on white",
+        "swatches": "Preset colours",
+        "custom": "Custom colour {hex}",
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue"
+      },
+      "slider": {
+        "minimum": "Minimum",
+        "maximum": "Maximum"
+      },
+      "rating": {
+        "star": "{count} star | {count} stars",
+        "clear": "Clear rating",
+        "words": {
+          "1": "Poor",
+          "2": "Fair",
+          "3": "Good",
+          "4": "Very good",
+          "5": "Excellent"
+        },
+        "average": "{value} out of 5 | {value} out of 5, {count} review | {value} out of 5, {count} reviews"
+      },
+      "file": {
+        "browse": "Browse",
+        "none": "No file chosen",
+        "drop": "Drop files here or",
+        "dropLink": "browse",
+        "release": "Release to upload",
+        "remove": "Remove {name}",
+        "retry": "Retry",
+        "retryFile": "Retry {name}",
+        "progress": "{name}, {percent} %",
+        "uploaded": "{name} uploaded",
+        "failed": "{name} failed: {reason}",
+        "tooLarge": "File is over {max}",
+        "wrongType": "This file type isn't accepted",
+        "tooMany": "Up to {max} files",
+        "sizeOf": "{done} of {total}",
+        "replace": "Replace",
+        "open": "Open",
+        "add": "Add",
+        "addFiles": "Add files",
+        "addFile": "Add a file",
+        "camera": "Take photo",
+        "library": "Photo library",
+        "files": "Browse files",
+        "photo": "Photo {index}: {name}",
+        "removePhoto": "Remove photo {index}",
+        "count": "{count} / {max}",
+        "pickedUp": "{name} picked up, position {position} of {total}. Arrow keys move it, Space drops it.",
+        "moved": "{name}, position {position} of {total}",
+        "dropped": "{name} dropped at position {position}"
+      },
+      "inplace": {
+        "edit": "Edit {label}, {value}",
+        "save": "Save",
+        "cancel": "Cancel",
+        "empty": "Empty",
+        "saving": "Saving…"
+      },
+      "switch": {
+        "saving": "Saving…"
+      }
+    },
+    "confirm": {
+      "typeToConfirm": "Type {text} to confirm.",
+      "dontAsk": "Don't ask again today"
+    },
+    "hotkeys": {
+      "title": "Keyboard shortcuts",
+      "filter": "Filter shortcuts",
+      "noMatches": "No shortcuts match “{query}”.",
+      "then": "then",
+      "row": "{label}, {keys}",
+      "groups": {
+        "global": "Global"
+      },
+      "open": "This list"
+    }
   }
 }

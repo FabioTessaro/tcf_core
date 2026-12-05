@@ -1,0 +1,31 @@
+@use "@/styles/abstracts" as *;
+
+// The key filter's hint (05.13): a chip inside the field, right-aligned,
+// 11 / 16 (12 on phones); fades in 120, out 80. Nothing else moves.
+
+.input-text-hint {
+  @include type-role("label-s");
+
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  height: var(--size-tag);
+  padding: 0 var(--space-1);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.input-text-hint-enter-active {
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+.input-text-hint-leave-active {
+  transition: opacity var(--dur-quick) var(--ease-exit);
+}
+
+.input-text-hint-enter-from,
+.input-text-hint-leave-to {
+  opacity: 0;
+}

@@ -2,7 +2,7 @@
 // and the core strings in English. Feature apps reuse it through @tests.
 import { mount, type ComponentMountingOptions } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
-import type { Component } from "vue";
+import { defineComponent, type Component } from "vue";
 import { createI18n } from "vue-i18n";
 
 import en from "@shared/i18n/locales/en.json";
@@ -52,4 +52,16 @@ export function fakeMatchMedia(matching: string[] = []) {
     },
     listeners: (query: string) => lists.get(query)?.listeners.size ?? 0,
   };
+}
+
+/**
+ * Mount TEMPLATE with COMPONENTS and the bindings SETUP returns: a test's
+ * own harness, without declaring a component in the test file.
+ */
+export function renderTemplate(
+  template: string,
+  components: Record<string, Component>,
+  setup: () => Record<string, unknown> = () => ({}),
+) {
+  return render(defineComponent({ components, setup, template }));
 }

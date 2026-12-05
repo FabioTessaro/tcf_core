@@ -1,0 +1,168 @@
+@use "@/styles/abstracts" as *;
+
+// Option list (05.19, 05.22): rows 32 (rich 44; phones 44, rich 56),
+// padding 12; group headings overline (caps 700); hover surface-2 (120),
+// selected accent-subtle with accent text and a 2 px accent edge, the
+// keyboard's option outlined inside; disabled muted. Check boxes 18.
+
+.option-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.option-list-group,
+.option-list-group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option-list-heading {
+  @include type-role("overline");
+
+  display: flex;
+  align-items: center;
+  min-height: var(--size-option);
+  padding: var(--space-2) var(--space-3) 0;
+  box-sizing: border-box;
+  color: var(--color-ink-muted);
+}
+
+.option-list-option {
+  @include type-role("menu-item");
+  @include state-transition(background-color, color);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-option);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-ink);
+  cursor: pointer;
+  user-select: none;
+
+  @include phone {
+    min-height: var(--size-control-l);
+  }
+
+  .option-list[data-rich] & {
+    min-height: var(--size-option-rich);
+
+    @include phone {
+      min-height: var(--size-option-rich-phone);
+    }
+  }
+
+  &[data-active] {
+    background: var(--color-surface-2);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &[aria-selected="true"][data-active] {
+    box-shadow: inset 0 0 0 var(--line-select) var(--color-accent);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+
+    @include hover {
+      background: none;
+    }
+  }
+}
+
+// Multiple with check boxes: the box carries the state, rows stay neutral.
+.option-list[aria-multiselectable="true"] .option-list-option:has(.option-list-check) {
+  &[aria-selected="true"] {
+    background: none;
+    color: var(--color-ink);
+
+    &::before {
+      display: none;
+    }
+
+    &[data-active] {
+      background: var(--color-surface-2);
+      box-shadow: none;
+    }
+  }
+}
+
+.option-list-check {
+  @include state-transition(background-color, border-color);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-on-accent);
+
+  &[data-checked] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+}
+
+.option-list-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.option-list-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  strong {
+    font-weight: var(--type-body-strong-weight);
+  }
+}
+
+.option-list-description {
+  @include type-role("caption");
+
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.option-list-meta {
+  @include type-role("mono-s");
+
+  flex: none;
+  color: var(--color-ink-muted);
+}

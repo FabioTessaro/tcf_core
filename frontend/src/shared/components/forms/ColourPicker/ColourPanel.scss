@@ -1,0 +1,229 @@
+@use "@/styles/abstracts" as *;
+
+// Colour picker content (05.24): swatches 24 × 20, 6 apart (36 × 32, 8 on
+// phones), leaning 10°; chosen: a 2 px gap and a 2 px accent ring with the
+// same slant (120). The area 210 × 110 (full width × 160 on phones), the
+// hue bar 12 high (20), their handles ringed in white and ink.
+
+.colour-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--space-3);
+
+  @include phone {
+    width: 100%;
+  }
+}
+
+.colour-panel-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--offset-chip-gap);
+  max-width: var(--size-colour-area-width);
+  padding: var(--space-1);
+
+  @include phone {
+    gap: var(--space-2);
+    max-width: none;
+  }
+
+  .colour-picker > .colour-panel & {
+    padding-inline: var(--space-1);
+  }
+}
+
+.colour-picker > .colour-panel {
+  padding: 0;
+}
+
+.colour-panel-swatch {
+  box-sizing: border-box;
+  width: var(--size-swatch-width);
+  height: var(--size-swatch-height);
+  padding: 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--swatch-colour);
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+
+  @include phone {
+    width: var(--size-swatch-width-phone);
+    height: var(--size-swatch-height-phone);
+  }
+
+  &[aria-checked="true"] {
+    box-shadow:
+      0 0 0 var(--line-select) var(--color-surface),
+      0 0 0 calc(2 * var(--line-select)) var(--color-accent);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: calc(2 * var(--line-select) + var(--line-hair));
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.colour-panel-area {
+  @include focus-ring;
+
+  position: relative;
+  width: var(--size-colour-area-width);
+  height: var(--size-colour-area-height);
+  background:
+    linear-gradient(to top, var(--colour-model-black), transparent),
+    linear-gradient(to right, var(--colour-model-white), var(--hue-colour));
+  cursor: crosshair;
+  touch-action: none;
+
+  @include phone {
+    width: 100%;
+    height: var(--size-colour-area-height-phone);
+  }
+}
+
+.colour-panel-handle {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--size-icon-s);
+  height: var(--size-icon-s);
+  border: var(--line-select) solid var(--color-surface);
+  background: var(--swatch-colour);
+  box-shadow: 0 0 0 var(--line-hair) var(--color-ink-strong);
+  transform: translate(-50%, -50%) skewX(-10deg);
+  pointer-events: none;
+}
+
+.colour-panel-hue {
+  @include focus-ring;
+
+  position: relative;
+  width: var(--size-colour-area-width);
+  height: var(--size-hue-bar);
+  background: linear-gradient(to right, var(--colour-model-hues));
+  cursor: pointer;
+  touch-action: none;
+
+  @include phone {
+    width: 100%;
+    height: var(--size-hue-bar-phone);
+  }
+}
+
+.colour-panel-hue-handle {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--size-slider-thumb-width);
+  height: calc(100% + 2 * var(--line-select));
+  border: var(--line-select) solid var(--color-surface);
+  box-shadow: 0 0 0 var(--line-hair) var(--color-ink-strong);
+  transform: translate(-50%, -50%) skewX(-10deg);
+  pointer-events: none;
+}
+
+.colour-panel-values {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  width: var(--size-colour-area-width);
+
+  @include phone {
+    width: 100%;
+  }
+}
+
+.colour-panel-format {
+  @include type-role("label-s");
+  @include focus-ring;
+
+  flex: none;
+  height: var(--size-control-s);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include phone {
+    height: var(--size-control-l);
+  }
+}
+
+.colour-panel-input {
+  @include type-role("input-mono-s");
+
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-control-s);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &:focus {
+    border-color: var(--color-accent);
+    outline: var(--line-hair) solid var(--color-accent);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  @include phone {
+    @include type-role("input-mono");
+
+    height: var(--size-control-l);
+  }
+}
+
+.colour-panel-preview {
+  flex: none;
+  width: var(--size-swatch-width);
+  height: var(--size-swatch-height);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--swatch-colour);
+  transform: skewX(-10deg);
+}
+
+.colour-panel-error {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.colour-panel-contrast {
+  @include type-role("caption");
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--color-ink-muted);
+
+  &[data-low] {
+    color: var(--color-warning);
+  }
+}
+
+.colour-panel-sample {
+  width: var(--size-icon-s);
+  height: var(--size-icon-s);
+  transform: skewX(-10deg);
+}

@@ -1,0 +1,30 @@
+@use "@/styles/abstracts" as *;
+
+// Text area (05.07): line height 20 (22 on phones), padding 12 × 8 (12 × 10
+// on phones), from 3 rows. Read-only: a 1 px rule on the left instead of the
+// dashed one beneath.
+
+.text-area {
+  @include phone {
+    padding-block: var(--space-2);
+  }
+
+  &[data-readonly] {
+    padding-left: var(--space-3);
+    border-bottom: 0;
+    border-left: var(--line-hair) solid var(--color-line-strong);
+  }
+}
+
+.text-area-input {
+  display: block;
+  resize: none;
+
+  .text-area[data-fixed] & {
+    resize: vertical;
+
+    @include phone {
+      resize: none;
+    }
+  }
+}

@@ -1,0 +1,143 @@
+@use "@/styles/abstracts" as *;
+
+// Checkbox (05.14): box 18 · 1.5 border, tick 16; 10 to the label (12 on
+// phones); rows 24 (44 on phones, the whole row the target). Off: surface
+// with the strong line, a halo on hover; on and mixed: accent fill. The tick
+// draws in after the fill (120 + 80); unchecking fades in 80.
+
+.checkbox {
+  @include type-role("body");
+
+  display: inline-flex;
+  gap: var(--offset-check-gap);
+  align-items: flex-start;
+  min-height: var(--size-control-xs);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include phone {
+    gap: var(--space-3);
+    align-items: center;
+    min-height: var(--size-control-l);
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+}
+
+.checkbox-box {
+  @include state-transition(background-color, border-color, box-shadow);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin-block: calc((var(--size-control-xs) - var(--size-check)) / 2);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-on-accent);
+
+  @include phone {
+    margin-block: 0;
+  }
+
+  .checkbox:hover:not([data-disabled], [data-readonly]) & {
+    @media (hover: hover) {
+      box-shadow: 0 0 0 var(--offset-slider-halo) var(--color-surface-2);
+    }
+  }
+
+  .checkbox[data-checked] &,
+  .checkbox[data-mixed] & {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    transition-duration: var(--dur-fast);
+  }
+
+  .checkbox[data-invalid] & {
+    border-color: var(--color-danger);
+  }
+
+  .checkbox[data-invalid]:is([data-checked], [data-mixed]) & {
+    background: var(--color-danger);
+  }
+
+  .checkbox[data-disabled] & {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+    color: var(--color-ink-disabled);
+  }
+
+  .checkbox[data-readonly] & {
+    border-style: dashed;
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  &:has(.checkbox-input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.checkbox-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.checkbox-mark {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    opacity var(--dur-quick) var(--ease-exit),
+    clip-path var(--dur-quick) var(--ease-exit);
+  pointer-events: none;
+
+  .checkbox:is([data-checked], [data-mixed]) & {
+    opacity: 1;
+    clip-path: inset(0);
+    transition:
+      opacity var(--dur-instant) linear var(--dur-fast),
+      clip-path var(--dur-quick) var(--ease-enter) var(--dur-fast);
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    .checkbox:is([data-checked], [data-mixed]) & {
+      transition: none;
+    }
+  }
+}
+
+.checkbox-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--size-control-xs);
+}
+
+.checkbox-description {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+
+  .checkbox[data-disabled] & {
+    color: var(--color-ink-disabled);
+  }
+}

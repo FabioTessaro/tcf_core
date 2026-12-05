@@ -1,0 +1,102 @@
+@use "@/styles/abstracts" as *;
+
+// Add-ons (05.06): text padding 12; icon and checkbox add-ons square to the
+// field (36; 44 on phones); surface-2 with the field's 1 px line. Read-only:
+// no box, the unit plain muted text after the value.
+
+.input-group-addon {
+  @include type-role("input");
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--density-control-height);
+  min-height: var(--density-control-height);
+  padding: 0 var(--space-3);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+
+  @include phone {
+    min-width: var(--size-control-l);
+    min-height: var(--size-control-l);
+  }
+
+  &[data-kind="icon"],
+  &[data-kind="checkbox"] {
+    padding: 0;
+  }
+
+  // Joined fields and buttons bring their own box.
+  &[data-kind="button"],
+  &[data-kind="control"] {
+    padding: 0;
+    border: 0;
+    background: none;
+
+    > :deep(*) {
+      height: 100%;
+    }
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+  }
+
+  &[data-readonly]:is([data-kind="text"], [data-kind="icon"]) {
+    padding-inline: var(--space-1) 0;
+    border-color: transparent;
+    background: none;
+  }
+}
+
+.input-group-addon-check {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-on-accent);
+
+  &:has(:checked) {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &:has(:disabled) {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+    color: var(--color-ink-disabled);
+  }
+}
+
+.input-group-addon-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input-group-addon-tick {
+  opacity: 0;
+  pointer-events: none;
+
+  .input-group-addon-check:has(:checked) & {
+    opacity: 1;
+  }
+}

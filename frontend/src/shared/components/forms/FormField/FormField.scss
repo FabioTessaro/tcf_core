@@ -1,0 +1,155 @@
+@use "@/styles/abstracts" as *;
+
+// Form field (05.01): label 12 / 16 · 600 (13 on phones), 6 above the
+// control; side labels at least 96 wide, right-aligned. Required: a danger *;
+// optional: muted. Info icon 16 (44 hit on touch). Helper and error 12 / 16
+// under the control, 4 below it; the error in danger with its icon. Counter
+// mono 11, right-aligned, danger at the limit. Error in 160, out 100.
+
+.form-field {
+  display: grid;
+  gap: var(--offset-label-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &[data-label-position="side"] {
+    grid-template-columns: minmax(var(--size-field-label-side), max-content) minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: start;
+
+    > .form-field-head {
+      justify-content: flex-end;
+      min-height: var(--density-control-height);
+    }
+
+    > .form-field-foot {
+      grid-column: 2;
+    }
+  }
+}
+
+.form-field-head {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+
+  &[data-hidden] {
+    @include visually-hidden;
+  }
+}
+
+.form-field-label {
+  @include type-role("field-label");
+  @include state-transition(color);
+
+  overflow: hidden;
+  color: var(--color-ink-strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  [data-disabled] > .form-field-head & {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.form-field-required {
+  color: var(--color-danger);
+}
+
+.form-field-optional {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}
+
+.form-field-info {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: help;
+}
+
+.form-field-info-text {
+  @include type-role("body");
+
+  margin: 0;
+}
+
+.form-field-action {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.form-field-counter {
+  @include type-role("mono-s");
+  @include state-transition(color);
+
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+
+  &[data-full] {
+    color: var(--color-danger);
+  }
+}
+
+.form-field-control {
+  display: flex;
+  min-width: 0;
+}
+
+.form-field-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.form-field-helper,
+.form-field-error {
+  @include type-role("help");
+
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.form-field-helper {
+  color: var(--color-ink-muted);
+}
+
+.form-field-error {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  color: var(--color-danger);
+}
+
+.form-field-message-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-standard),
+    translate var(--dur-base) var(--ease-standard);
+}
+
+.form-field-message-leave-active {
+  transition: opacity var(--dur-quick) var(--ease-exit);
+}
+
+.form-field-message-enter-from {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--space-1));
+}
+
+.form-field-message-leave-to {
+  opacity: 0;
+}

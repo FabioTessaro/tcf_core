@@ -1,0 +1,60 @@
+@use "@/styles/abstracts" as *;
+
+// Time columns (05.23): rows 32 (44 on phones), 8 rows tall; the chosen row
+// solid accent; on phones the columns snap like wheels.
+
+.time-columns {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-3);
+
+  @include phone {
+    justify-content: center;
+  }
+}
+
+.time-columns-column {
+  @include focus-ring;
+
+  box-sizing: border-box;
+  width: var(--size-control-l);
+  max-height: calc(8 * var(--size-option));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+
+  @include phone {
+    width: var(--size-control-xl);
+    max-height: calc(5 * var(--size-control-l));
+  }
+}
+
+.time-columns-option {
+  @include type-role("body");
+  @include state-transition(background-color, color);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-option);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  scroll-snap-align: center;
+
+  @include phone {
+    height: var(--size-control-l);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

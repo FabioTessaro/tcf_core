@@ -1,0 +1,478 @@
+@use "@/styles/abstracts" as *;
+
+// Field box (05.04.1): heights 28 · 36 (density) · 44, padding 8 · 12 · 16,
+// text 13 · 14 · 15; phones 44, 12, 16 (no zoom). Border 1, 2 on focus
+// (120). Minimum width 80. Icons 20 (18 small), 12 from the edge and 8 from
+// the text (05.05). Float labels (05.02): on the border with a 4 px notch,
+// inside a 48 box (52 on phones) or above; they float in 160 and return in
+// 120, and jump with reduced motion. Ifta labels (05.03): 52 (56), label
+// 11 / 13 over the value, padding 12 × 8.
+
+.field-box {
+  --field-height: var(--density-control-height);
+  --field-pad: var(--space-3);
+  --field-line: var(--color-line-strong);
+  --field-line-width: var(--line-hair);
+  --field-label-start: var(--field-pad);
+  --field-label-ink: var(--color-ink-muted);
+
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: var(--size-field-input-min);
+  max-width: 100%;
+  min-height: var(--field-height);
+  padding: 0 var(--field-pad);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: text;
+
+  &[data-size="s"] {
+    --field-height: var(--size-control-s);
+    --field-pad: var(--space-2);
+  }
+
+  &[data-size="l"] {
+    --field-height: var(--size-control-l);
+    --field-pad: var(--space-4);
+  }
+
+  @include phone {
+    --field-height: var(--size-control-l);
+    --field-pad: var(--space-3);
+
+    &[data-size] {
+      --field-height: var(--size-control-l);
+      --field-pad: var(--space-3);
+    }
+  }
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+
+  &:has(> .field-box-icon) {
+    --field-label-start: calc(var(--field-pad) + var(--size-icon-l) + var(--space-2));
+  }
+
+  // --- States ---------------------------------------------------------------
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled], [data-readonly]) {
+      --field-line: var(--color-ink);
+    }
+  }
+
+  &[data-invalid] {
+    --field-line: var(--color-danger);
+    --field-label-ink: var(--color-danger);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-readonly]) {
+        --field-line: var(--color-danger);
+      }
+    }
+  }
+
+  &:focus-within:not([data-readonly]) {
+    --field-line-width: var(--line-select);
+
+    &:not([data-invalid]) {
+      --field-line: var(--color-accent);
+      --field-label-ink: var(--color-accent);
+    }
+  }
+
+  &[data-disabled] {
+    --field-line: var(--color-line);
+    --field-label-ink: var(--color-ink-disabled);
+
+    background: var(--color-surface-2);
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  &[data-readonly] {
+    --field-pad: 0;
+
+    border-bottom: var(--line-hair) dashed var(--color-line-strong);
+    background: transparent;
+    cursor: auto;
+  }
+
+  &[data-multiline] {
+    align-items: flex-start;
+    padding-block: var(--space-2);
+
+    @include phone {
+      padding-block: var(--space-2);
+    }
+  }
+}
+
+// --- The border: a fieldset, so a float label can sit in its notch ---------------
+
+.field-box-outline {
+  @include state-transition(border-color);
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 calc(var(--field-pad) - var(--offset-field-notch));
+  border: var(--field-line-width) solid var(--field-line);
+  pointer-events: none;
+
+  [data-frame="float-border"] > & {
+    top: calc(var(--type-field-label-s-line) / -2);
+  }
+}
+
+.field-box-notch {
+  @include type-role("field-label-s");
+
+  display: block;
+  float: unset;
+  width: auto;
+  max-width: 0;
+  height: var(--type-field-label-s-line);
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  transition: max-width var(--dur-fast) var(--ease-exit);
+
+  > span {
+    display: inline-block;
+    padding: 0 var(--offset-field-notch);
+    opacity: 0;
+    visibility: visible;
+  }
+}
+
+// --- Subtle (05.04.1): a rule beneath, no box -------------------------------------
+
+.field-box[data-variant="subtle"] {
+  --field-pad: 0;
+
+  background: transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--field-line-width);
+    background: transparent;
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      height var(--dur-fast) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled], [data-readonly])::after {
+      background: var(--field-line);
+    }
+  }
+
+  &:focus-within:not([data-readonly])::after,
+  &[data-invalid]::after {
+    background: var(--field-line);
+  }
+
+  &[data-disabled] {
+    background: transparent;
+  }
+
+  &[data-readonly]::after {
+    display: none;
+  }
+}
+
+// --- The value ----------------------------------------------------------------------
+
+.field-box-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.field-box :deep(.field-box-input) {
+  @include type-role("input");
+
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  text-align: inherit;
+
+  &::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    -webkit-text-fill-color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.field-box[data-size="s"] :deep(.field-box-input) {
+  @include type-role("input-s");
+}
+
+.field-box[data-size="l"] :deep(.field-box-input) {
+  @include type-role("input-l");
+}
+
+.field-box[data-mono] :deep(.field-box-input) {
+  @include type-role("input-mono");
+}
+
+.field-box[data-mono][data-size="s"] :deep(.field-box-input) {
+  @include type-role("input-mono-s");
+}
+
+.field-box[data-mono][data-size="l"] :deep(.field-box-input) {
+  @include type-role("input-mono-l");
+}
+
+.field-box[data-align="end"] {
+  text-align: end;
+}
+
+.field-box[data-align="center"] {
+  text-align: center;
+}
+
+// --- Labels inside the box ----------------------------------------------------------
+
+.field-box-label {
+  @include type-role("input");
+
+  position: absolute;
+  top: 50%;
+  left: var(--field-label-start);
+  max-width: calc(100% - var(--field-label-start) - var(--field-pad));
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition-property: top, translate, font-size, line-height, font-weight, color;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-exit);
+}
+
+.field-box-required {
+  color: var(--color-danger);
+}
+
+// Floated: focused, filled, autofilled, or with a prefix in its place.
+.field-box:is(
+  :focus-within,
+  [data-filled],
+  :has(:autofill),
+  :has(> .field-box-affix[data-side="start"])
+) {
+  > .field-box-main > .field-box-label {
+    @include type-role("field-label-s");
+
+    color: var(--field-label-ink);
+    transition-duration: var(--dur-base);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  > .field-box-outline > .field-box-notch {
+    max-width: 100%;
+    transition-duration: var(--dur-base);
+    transition-timing-function: var(--ease-standard);
+  }
+}
+
+// Float labels are the placeholder (05.02.1): examples go in the helper.
+.field-box[data-frame^="float"] :deep(.field-box-input)::placeholder {
+  opacity: 0;
+}
+
+.field-box[data-frame="float-border"]:is(
+    :focus-within,
+    [data-filled],
+    :has(:autofill),
+    :has(> .field-box-affix[data-side="start"])
+  )
+  > .field-box-main
+  > .field-box-label {
+  top: 0;
+  translate: calc(var(--field-pad) - var(--field-label-start)) -50%;
+}
+
+// Above: the label rises over the box; the space is kept.
+.field-box[data-frame="float-above"] {
+  margin-top: calc(var(--type-field-label-s-line) + var(--offset-label-gap));
+
+  &:is(:focus-within, [data-filled], :has(:autofill)) > .field-box-main > .field-box-label {
+    top: 0;
+    translate: calc(-1 * var(--field-label-start))
+      calc(-100% - var(--offset-label-gap) - var(--line-hair));
+    color: var(--color-ink-strong);
+  }
+
+  &[data-invalid]:is(:focus-within, [data-filled]) > .field-box-main > .field-box-label {
+    color: var(--color-danger);
+  }
+}
+
+// Inside and ifta: a taller box, the value low, the label at the top.
+.field-box:is([data-frame="float-inside"], [data-frame="ifta"]) {
+  --field-height: var(--size-field-float);
+
+  align-items: stretch;
+
+  @include phone {
+    --field-height: var(--size-field-float-phone);
+  }
+
+  > .field-box-main {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding-bottom: var(--space-2);
+  }
+
+  > :not(.field-box-main, .field-box-outline) {
+    align-self: center;
+  }
+}
+
+.field-box[data-frame="float-inside"]:is(:focus-within, [data-filled], :has(:autofill))
+  > .field-box-main
+  > .field-box-label {
+  top: var(--space-2);
+  translate: 0 0;
+}
+
+.field-box[data-frame="ifta"] {
+  --field-height: var(--size-field-ifta);
+
+  @include phone {
+    --field-height: var(--size-field-ifta-phone);
+  }
+
+  > .field-box-main {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  > .field-box-main > .field-box-label {
+    @include type-role("field-label-s");
+
+    position: static;
+    max-width: 100%;
+    color: var(--field-label-ink);
+    translate: none;
+  }
+}
+
+.field-box[data-frame="ifta"][data-multiline] > .field-box-main {
+  justify-content: flex-start;
+}
+
+// --- Icons, affixes, actions ----------------------------------------------------------
+
+.field-box-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-ink-muted);
+
+  [data-disabled] > & {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.field-box-affix {
+  @include type-role("input");
+
+  flex: none;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+
+  [data-size="s"] > & {
+    @include type-role("input-s");
+  }
+}
+
+.field-box-clear {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  // Desktop: on hover or focus of the field; touch: whenever it has a value.
+  @media (hover: hover) and (pointer: fine) {
+    .field-box:not(:hover, :focus-within) > & {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @include hover {
+    color: var(--color-ink-strong);
+  }
+}
+
+.field-box-spinner {
+  flex: none;
+}
+
+.field-box-status {
+  display: inline-flex;
+  flex: none;
+
+  &[data-status="success"] {
+    color: var(--color-success);
+  }
+
+  &[data-status="danger"] {
+    color: var(--color-danger);
+  }
+}
+
+.field-box-fade-enter-active {
+  transition: opacity var(--dur-quick) var(--ease-enter);
+}
+
+.field-box-fade-leave-active {
+  transition: opacity var(--dur-quick) var(--ease-exit);
+}
+
+.field-box-fade-enter-from,
+.field-box-fade-leave-to {
+  opacity: 0;
+}

@@ -1,0 +1,35 @@
+import type { IconName } from "@/icon-names";
+import type { FieldControlProps } from "@shared/composables";
+
+import type { OptionValue, SelectOption } from "../OptionList";
+
+/**
+ * The filter (05.19): auto shows one in the menu from 10 options; panel
+ * always; field types in the field itself (search and async selects); none.
+ */
+export type SelectFilter = "auto" | "panel" | "field" | "none";
+
+export interface SelectProps extends FieldControlProps {
+  /** The chosen value, or values (multiple); null for none. */
+  modelValue?: OptionValue | readonly OptionValue[] | null;
+  options: readonly SelectOption[];
+  multiple?: boolean;
+  /** Shown while nothing is chosen ("Choose a material"). */
+  placeholder?: string;
+  filter?: SelectFilter;
+  /** Options come from the server: no local filtering; search is emitted after 300 ms. */
+  remote?: boolean;
+  /** Options are loading: a spinner in the field, "Loading options…" in the menu. */
+  loading?: boolean;
+  /** Offer "Create '…'" when nothing matches (emits create). */
+  creatable?: boolean;
+  /** A clear button while there is a value (not on required fields). */
+  clearable?: boolean;
+  /** A leading icon. */
+  icon?: IconName;
+  /** Rich rows: options with a second line (44, 56 on phones). */
+  rich?: boolean;
+  /** Width by expected length, in characters. */
+  chars?: number;
+  name?: string;
+}

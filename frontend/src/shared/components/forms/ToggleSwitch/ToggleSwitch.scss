@@ -1,0 +1,156 @@
+@use "@/styles/abstracts" as *;
+
+// Toggle switch (05.16): track 36 × 20 (44 × 24 on phones), thumb 16 (20)
+// inset 2, travel 16 (20); off surface-3, on accent, the colour moving with
+// the thumb (160; 200 on phones). Hit area 36 × 24 (44 × 44). Dragging
+// follows 1:1 and snaps in 120. Slanted: skewX −10°.
+
+.toggle-switch {
+  --switch-width: var(--size-switch-width);
+  --switch-height: var(--size-switch-height);
+  --switch-thumb: var(--size-switch-thumb);
+  --switch-travel: calc(var(--switch-width) - var(--switch-height));
+  --switch-time: var(--dur-base);
+
+  @include type-role("body");
+
+  display: inline-flex;
+  gap: var(--offset-check-gap);
+  align-items: flex-start;
+  color: var(--color-ink);
+
+  @include phone {
+    --switch-width: var(--size-switch-width-phone);
+    --switch-height: var(--size-switch-height-phone);
+    --switch-thumb: var(--size-switch-thumb-phone);
+    --switch-time: var(--dur-moderate);
+
+    gap: var(--space-3);
+    align-items: center;
+    min-height: var(--size-control-l);
+  }
+
+  &[data-placement="start"] {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.toggle-switch-track {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin-block: calc((var(--size-control-xs) - var(--switch-height)) / 2);
+  padding: 0;
+  border: 0;
+  background: var(--color-surface-3);
+  cursor: pointer;
+  transition: background-color var(--switch-time) var(--ease-standard);
+  touch-action: pan-y;
+
+  @include phone {
+    margin-block: 0;
+  }
+
+  .toggle-switch[data-on] & {
+    background: var(--color-accent);
+  }
+
+  .toggle-switch[data-invalid] & {
+    outline: var(--line-hair) solid var(--color-danger);
+    outline-offset: var(--line-hair);
+  }
+
+  .toggle-switch[data-slanted] & {
+    transform: skewX(-10deg);
+  }
+
+  .toggle-switch[data-disabled] & {
+    background: var(--color-surface-2);
+    cursor: not-allowed;
+  }
+
+  .toggle-switch[data-disabled][data-on] & {
+    background: var(--color-ink-disabled);
+  }
+
+  .toggle-switch[data-readonly] & {
+    outline: var(--line-hair) dashed var(--color-line-strong);
+    outline-offset: var(--line-hair);
+    cursor: default;
+  }
+
+  .toggle-switch[data-busy] & {
+    cursor: progress;
+  }
+}
+
+.toggle-switch-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  margin-inline-start: calc((var(--switch-height) - var(--switch-thumb)) / 2);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  translate: calc(var(--switch-drag, 0) * var(--switch-travel)) 0;
+  transition: translate var(--switch-time) var(--ease-standard);
+
+  .toggle-switch[data-on] & {
+    translate: calc(var(--switch-drag, 1) * var(--switch-travel)) 0;
+  }
+
+  .toggle-switch[data-dragging] & {
+    transition: none;
+  }
+
+  .toggle-switch[data-disabled] & {
+    color: var(--color-ink-disabled);
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.toggle-switch-tick {
+  opacity: 0;
+  transition: opacity var(--switch-time) var(--ease-standard);
+
+  .toggle-switch[data-on] & {
+    opacity: 1;
+  }
+}
+
+.toggle-switch-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--size-control-xs);
+}
+
+.toggle-switch-label {
+  cursor: pointer;
+
+  .toggle-switch[data-disabled] & {
+    cursor: not-allowed;
+  }
+}
+
+.toggle-switch-description,
+.toggle-switch-saving {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}
