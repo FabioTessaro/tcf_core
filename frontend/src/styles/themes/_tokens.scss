@@ -217,6 +217,15 @@ $width: (
   // Confirm popups (08.03): 200–320.
   "confirm-min": 12.5rem,
   "confirm-max": 20rem,
+  // Confirm dialogs (08.02): 320–400.
+  "confirm-dialog-min": 20rem,
+  "confirm-dialog-max": 25rem,
+  // Select menus (05.19): at most 360; cascade columns 140–200 (05.20).
+  "select-max": 22.5rem,
+  "cascade-column-min": 8.75rem,
+  "cascade-column-max": 12.5rem,
+  // Radio cards side by side (05.15): at least 200 each.
+  "radio-card-min": 12.5rem,
   "sidebar": 15rem,
   "rail": 3.5rem,
   "field-min": 7.5rem,
@@ -271,6 +280,68 @@ $element-size: (
   "button-min-s": 3.5rem,
   "button-min-m": 4rem,
   "button-min-l": 5rem,
+  // Form fields (05): float-inside and ifta heights (48 · 52, phones 52 · 56),
+  // the input's minimum width (80), a side label's minimum (96), the
+  // check box and radio circle (18).
+  "field-float": 3rem,
+  "field-float-phone": 3.25rem,
+  "field-ifta": 3.25rem,
+  "field-ifta-phone": 3.5rem,
+  "field-input-min": 5rem,
+  "field-label-side": 6rem,
+  "check": 1.125rem,
+  // Toggle switch (05.16): track 36 × 20, thumb 16 (phones 44 × 24, 20).
+  "switch-width": 2.25rem,
+  "switch-height": 1.25rem,
+  "switch-thumb": 1rem,
+  "switch-width-phone": 2.75rem,
+  "switch-height-phone": 1.5rem,
+  "switch-thumb-phone": 1.25rem,
+  // Input OTP (05.10): boxes 40 × 48 (phones 44 × 52), separator 10 (8).
+  "otp-width": 2.5rem,
+  "otp-height": 3rem,
+  "otp-width-phone": 2.75rem,
+  "otp-height-phone": 3.25rem,
+  "otp-separator": 0.625rem,
+  "otp-separator-phone": 0.5rem,
+  // Slider (05.25): the slanted thumb 10 × 20 (phones 12 × 24).
+  "slider-thumb-width": 0.625rem,
+  "slider-thumb-height": 1.25rem,
+  "slider-thumb-width-phone": 0.75rem,
+  "slider-thumb-height-phone": 1.5rem,
+  // Date picker (05.23): day cells 30 (phones 40) in 32 columns; the time
+  // columns' rows (32).
+  "day-cell": 1.875rem,
+  "day-cell-phone": 2.5rem,
+  "day-column": 2rem,
+  // Colour picker (05.24): swatches 24 × 20 (phones 36 × 32), the
+  // saturation area 210 × 110 (phones full width × 160), the hue bar 12 (20).
+  "swatch-width": 1.5rem,
+  "swatch-height": 1.25rem,
+  "swatch-width-phone": 2.25rem,
+  "swatch-height-phone": 2rem,
+  "colour-area-width": 13.125rem,
+  "colour-area-height": 6.875rem,
+  "colour-area-height-phone": 10rem,
+  "hue-bar": 0.75rem,
+  "hue-bar-phone": 1.25rem,
+  // File upload (05.27): the drop zone (128), file rows (44, phones 56),
+  // the row's progress bar (88), previews (88, phones 72), thumbnails (80),
+  // the thumbnail's remove square (22).
+  "drop-zone": 8rem,
+  "file-row": 2.75rem,
+  "file-row-phone": 3.5rem,
+  "file-progress": 5.5rem,
+  "preview": 5.5rem,
+  "preview-phone": 4.5rem,
+  "thumbnail": 5rem,
+  "thumbnail-remove": 1.375rem,
+  // Option rows in menus and lists (05.19, 05.22): 32, rich 44 (phones 44, 56).
+  "option": 2rem,
+  "option-rich": 2.75rem,
+  "option-rich-phone": 3.5rem,
+  // Inplace (03.09): the display row (32).
+  "inplace": 2rem,
 );
 
 // Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
@@ -284,6 +355,25 @@ $element-offset: (
   // Buttons (04.01.1): the small icon-to-label gap, the large padding.
   "button-gap-s": 0.375rem,
   "button-padding-l": 1.25rem,
+  // Fields (05.02, 05.05): the float label's notch (4 each side), the icon's
+  // gap to the text (8) and to the edge (12).
+  "field-notch": 4px,
+  // Slider (05.25): the thumb's halo (6, phones 10) and ticks (5, phones 6).
+  "slider-halo": 6px,
+  "slider-halo-phone": 10px,
+  "slider-tick": 5px,
+  "slider-tick-phone": 6px,
+  // Checkbox and radio (05.14, 05.15): box to label 10 (phones 12); the
+  // selected radio's 5 px ring; check groups 8 apart.
+  "check-gap": 0.625rem,
+  // A label to its control (05.01): 6.
+  "label-gap": 0.375rem,
+  "radio-selected": 5px,
+  // Radio cards: padding 12 × 14 (phones 14 × 16).
+  "radio-card-x": 0.875rem,
+  "radio-card-y-phone": 0.875rem,
+  // Rating (05.26): stars 2 apart (phones 4).
+  "rating-gap": 2px,
 );
 
 // --- Density (01.03): default 36 / 40; compact and comfortable on opt-in ------
@@ -331,10 +421,33 @@ $focus-ring: (
   "offset-inset": -2px,
 );
 
+// --- Colour model (05.24) -----------------------------------------------------------
+
+// Not theme colours: the colour space drawn by the colour picker's area (to
+// black downwards, from white to the hue across) and its hue bar. The same
+// in every theme.
+$colour-model: (
+  "black": #000,
+  "white": #fff,
+  "hues": (
+    #f00,
+    #ff0,
+    #0f0,
+    #0ff,
+    #00f,
+    #f0f,
+    #f00,
+  ),
+);
+
 // --- Corners and the 10° cut (01.06) --------------------------------------------
 
 // Square everywhere; the cut offset is height × tan 10°.
 $radius: 0;
+
+// The one round control: the radio button (05.15), so it is never taken
+// for a checkbox.
+$radius-round: 50%;
 $cut-slope: 0.1763;
 
 // --- Motion (01.13.1): ms ----------------------------------------------------------
@@ -385,6 +498,17 @@ $delay: (
   "tooltip-hold": 1500ms,
   // Hover-to-open of a speed dial in a desktop toolbar (04.02.2).
   "speed-dial-hover": 200ms,
+  // Fields (05): a held stepper repeats after 400 every 60 (phones 80); the
+  // key filter's hint shows 2 s and its paste notice 4 s; search fields
+  // wait 300 after typing; a verified code holds 800; "Copied" 1.5 s.
+  "stepper-repeat": 400ms,
+  "stepper-interval": 60ms,
+  "stepper-interval-phone": 80ms,
+  "key-filter-hint": 2000ms,
+  "paste-notice": 4000ms,
+  "search": 300ms,
+  "verified-hold": 800ms,
+  "copied": 1500ms,
 );
 
 // Travel distances: px.

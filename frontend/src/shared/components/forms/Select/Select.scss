@@ -1,0 +1,155 @@
+@use "@/styles/abstracts" as *;
+
+// Select (05.19): field 36 (44 on phones), the chevron 20 always shown and
+// turned while open (160); chips 24 · 12 text with their × (44 hit on
+// touch); "+N" muted. The filter heads the menu, 36 high with a search icon.
+
+.select {
+  display: inline-flex;
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.select-box {
+  cursor: pointer;
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  &[data-multiple] {
+    flex-wrap: wrap;
+    padding-block: var(--space-1);
+  }
+}
+
+.select-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: inherit;
+  user-select: none;
+
+  &[data-placeholder] {
+    color: var(--color-ink-muted);
+  }
+}
+
+.select-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: rotate var(--dur-base) var(--ease-standard);
+
+  [data-open] > & {
+    rotate: 180deg;
+  }
+
+  [data-disabled] > & {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.select-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+}
+
+.select-chip {
+  @include type-role("chip");
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size-chip);
+  padding: 0 var(--space-1) 0 var(--space-2);
+  background: var(--color-surface-2);
+  color: var(--color-ink-strong);
+  white-space: nowrap;
+}
+
+.select-chip-remove {
+  @include hit-area;
+
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-ink-strong);
+  }
+}
+
+.select-more {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}
+
+.select-filter {
+  display: flex;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size-control-m);
+  margin: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+    outline: var(--line-hair) solid var(--color-accent);
+  }
+
+  @include phone {
+    height: var(--size-control-l);
+    margin: 0 0 var(--space-2);
+  }
+}
+
+.select-filter-input {
+  @include type-role("input");
+
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.select-note {
+  @include type-role("body-s");
+
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.select-done {
+  @include type-role("button");
+  @include focus-ring;
+
+  width: 100%;
+  min-height: var(--size-control-l);
+  border: var(--line-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}

@@ -108,6 +108,37 @@ $roles: (
       )
     ),
   "input": -role(),
+  // Field sizes (05.04.1): small and large text; codes, masks and dates in
+  // the mono face (05.04.1, 05.12, 05.23); the floated and ifta label
+  // (05.02, 05.03); the one-time code's boxes (05.10).
+  "input-s": -role(),
+  "input-l": -role(),
+  "input-mono-s": -role(
+      (
+        "face": "mono",
+      )
+    ),
+  "input-mono": -role(
+      (
+        "face": "mono",
+      )
+    ),
+  "input-mono-l": -role(
+      (
+        "face": "mono",
+      )
+    ),
+  "field-label-s": -role(
+      (
+        "weight": 600,
+      )
+    ),
+  "otp": -role(
+      (
+        "face": "mono",
+        "numeric": tabular-nums,
+      )
+    ),
   "help": -role(),
   "navigation": -role(
       (

@@ -19,7 +19,7 @@ import {
 } from "../src/shared/stores";
 import { breakpoints } from "../tailwind.preset";
 import { ToastRegion } from "../src/shared/components/feedback";
-import { DialogHost, TooltipHost } from "../src/shared/components/overlays";
+import { DialogHost, HotkeysHelp, TooltipHost } from "../src/shared/components/overlays";
 
 const pinia = createPinia();
 const i18n = createI18n({ legacy: false, locale: "en", messages: { en } });
@@ -63,8 +63,8 @@ const preview: Preview = {
     },
     // The app's hosts for layers opened from code, as in App.vue.
     () => ({
-      components: { DialogHost, TooltipHost, ToastRegion },
-      template: `<story /><DialogHost /><TooltipHost /><ToastRegion />`,
+      components: { DialogHost, HotkeysHelp, TooltipHost, ToastRegion },
+      template: `<story /><DialogHost /><HotkeysHelp /><TooltipHost /><ToastRegion />`,
     }),
   ],
   parameters: {

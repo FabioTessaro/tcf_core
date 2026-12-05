@@ -1,0 +1,34 @@
+import type { FieldControlProps } from "@shared/composables";
+import type { IsoDate, IsoInstant, IsoTime } from "@shared/utils";
+
+/** A date, a range of dates, a time of day, or a moment (date and time in a zone). */
+export type DatePickerMode = "date" | "range" | "time" | "datetime";
+
+export interface DateRange {
+  start: IsoDate | null;
+  end: IsoDate | null;
+}
+
+export interface DatePickerProps extends FieldControlProps {
+  /**
+   * ISO 8601 in storage: "2026-11-28" (date), { start, end } (range),
+   * "14:30" (time), "2026-11-28T13:30:00Z" (datetime, a UTC instant).
+   */
+  modelValue?: IsoDate | IsoTime | IsoInstant | DateRange | null;
+  mode?: DatePickerMode;
+  /**
+   * Datetime: the zone whose clocks the user reads and types (the site's or
+   * the user's; default the device's). Shown after the time.
+   */
+  zone?: string;
+  /** Datetime: show the zone after the time (default when zone is set). */
+  showZone?: boolean;
+  /** The first and last days that can be chosen. */
+  min?: IsoDate;
+  max?: IsoDate;
+  /** Other days that cannot be chosen (holidays, closed days). */
+  isDisabled?: (date: IsoDate) => boolean;
+  /** Minutes between the offered times (typing accepts any minute). */
+  minuteStep?: number;
+  name?: string;
+}

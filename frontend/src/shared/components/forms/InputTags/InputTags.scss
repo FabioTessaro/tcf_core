@@ -1,0 +1,145 @@
+@use "@/styles/abstracts" as *;
+
+// Input tags (05.11): 36 high at least (44 on phones), growing to 3 lines
+// (2 on phones) and then scrolling; chips 24 · 12 text (28 · 13 on phones),
+// 4 apart (6 on phones), their × a 24 target (44 on touch). Chip in 120,
+// out 80; a duplicate flashes accent-subtle (160 + 160).
+
+.input-tags {
+  display: inline-flex;
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.input-tags-box {
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  height: auto;
+  min-height: var(--size-control-m);
+  max-height: calc(3 * var(--size-chip) + 4 * var(--space-1));
+  padding-block: var(--space-1);
+  overflow-y: auto;
+
+  @include phone {
+    min-height: var(--size-control-l);
+    max-height: calc(2 * var(--size-chip-phone) + 3 * var(--space-2));
+  }
+}
+
+.input-tags-chips {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.input-tags-chip {
+  @include type-role("chip");
+
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--size-chip);
+  margin-inline-end: var(--space-1);
+  padding-inline-start: var(--space-2);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  white-space: nowrap;
+  animation: input-tags-in var(--dur-fast) var(--ease-enter);
+
+  @include phone {
+    height: var(--size-chip-phone);
+    margin-inline-end: var(--space-2);
+  }
+
+  .field-box[data-mono] & {
+    @include type-role("mono-s");
+  }
+
+  &[data-invalid] {
+    outline: var(--line-hair) solid var(--color-danger);
+    outline-offset: calc(-1 * var(--line-hair));
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+
+    .input-tags-label {
+      cursor: text;
+    }
+  }
+
+  &[data-flash] {
+    animation: input-tags-flash calc(2 * var(--dur-base)) var(--ease-standard);
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.input-tags-error {
+  flex: none;
+}
+
+.input-tags-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.input-tags-remove {
+  @include state-transition;
+  @include focus-ring($inset: true);
+  @include hit-area(after);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--size-chip-remove);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-3);
+    color: var(--color-ink-strong);
+  }
+
+  &:disabled {
+    width: 0;
+    cursor: default;
+  }
+}
+
+.input-tags-more {
+  @include type-role("label-s");
+
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+@keyframes input-tags-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@keyframes input-tags-flash {
+  50% {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+}

@@ -1,0 +1,45 @@
+@use "@/styles/abstracts" as *;
+
+// Input group (05.06): one line, add-ons and the control sharing a 1 px
+// line (each overlaps the previous by 1); the focused or invalid control
+// draws over its neighbours. Add-ons grow to the field's height (ifta 52,
+// 56 on phones). On phones the control keeps about 120 px; a button add-on
+// that no longer fits wraps under it, full width.
+
+.input-group {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+
+  > :deep(*) {
+    position: relative;
+  }
+
+  > :deep(* + *) {
+    margin-inline-start: calc(-1 * var(--line-hair));
+  }
+
+  // The control.
+  > :deep(:not(.input-group-addon)) {
+    flex: 1000 1 var(--width-field-min);
+    min-width: var(--width-field-min);
+  }
+
+  > :deep(:focus-within),
+  > :deep([data-invalid]) {
+    z-index: 1;
+  }
+
+  @include phone {
+    flex-wrap: wrap;
+
+    > :deep(.input-group-addon[data-kind="button"]) {
+      flex: 1 0 auto;
+    }
+  }
+}

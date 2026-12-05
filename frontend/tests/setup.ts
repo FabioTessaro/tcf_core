@@ -11,3 +11,6 @@ expect.extend(axeMatchers);
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
+
+// jsdom does no layout: scrolling into view is a no-op (node tests have no DOM).
+if (typeof Element !== "undefined") Element.prototype.scrollIntoView ??= () => undefined;

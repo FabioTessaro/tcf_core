@@ -1,0 +1,122 @@
+@use "@/styles/abstracts" as *;
+
+// Inplace (03.09): at rest 13 / 400 text, 32 tall (44 on phones); hover
+// surface-2 with a 16 pencil; editing, the field and ✓ ✕ (28; 44 on
+// phones). Opening cross-fades (120); a saved value fades in (160).
+
+.inplace {
+  display: flex;
+  min-width: 0;
+}
+
+.inplace-display {
+  @include type-role("body");
+  @include focus-ring;
+  @include state-transition(background-color);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--size-inplace);
+  margin-inline-start: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: text;
+
+  @include phone {
+    min-height: var(--size-control-l);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-empty] .inplace-value,
+  &[data-readonly] {
+    color: var(--color-ink-muted);
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+
+  &[data-saved] .inplace-value {
+    animation: inplace-saved var(--dur-base) var(--ease-enter);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  @include reduced-motion {
+    &[data-saved] .inplace-value {
+      animation: none;
+    }
+  }
+}
+
+.inplace-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.inplace-pencil {
+  flex: none;
+  color: var(--color-ink-muted);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+
+  .inplace-display:hover &,
+  .inplace-display:focus-visible & {
+    opacity: 1;
+  }
+}
+
+.inplace-editor {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: flex-start;
+  min-width: 0;
+  animation: inplace-in var(--dur-fast) var(--ease-standard);
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.inplace-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inplace-actions {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
+.inplace-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@keyframes inplace-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes inplace-saved {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,161 @@
+@use "@/styles/abstracts" as *;
+
+// Input number (05.08): 36 high (44 on phones), tabular figures. Stacked
+// arrows: two halves at the end of the box, divided from the value by a
+// rule; in the subtle variant they show on hover and focus only. Side
+// buttons: squares as tall as the field, joined to it (− before, + after).
+// Vertical: + above and − below, the width of the field. Pressed: filled at
+// once, released in 120.
+
+.input-number {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+
+  &[data-stepper="vertical"] {
+    flex-direction: column;
+    width: var(--size-control-l);
+  }
+
+  &[data-stepper="side"] > [data-direction="down"] {
+    order: -1;
+  }
+}
+
+.input-number-input {
+  font-variant-numeric: tabular-nums;
+}
+
+.input-number-box {
+  .input-number[data-stepper="side"] > &,
+  .input-number[data-stepper="vertical"] > & {
+    min-width: 0;
+  }
+
+  .input-number[data-stepper="vertical"] > & {
+    width: 100%;
+  }
+}
+
+// Side and vertical buttons.
+.input-number-button {
+  @include state-transition(background-color, color, border-color);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--density-control-height);
+  min-height: var(--density-control-height);
+  padding: 0;
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-strong);
+  cursor: pointer;
+
+  @include phone {
+    width: var(--size-control-l);
+    min-height: var(--size-control-l);
+  }
+
+  [data-size="s"] > & {
+    width: var(--size-control-s);
+    min-height: var(--size-control-s);
+  }
+
+  [data-size="l"] > & {
+    width: var(--size-control-l);
+    min-height: var(--size-control-l);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--color-surface-3);
+    transition-duration: 0ms;
+  }
+
+  &:disabled {
+    border-color: var(--color-line);
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  .input-number[data-stepper="side"] > &[data-direction="down"] {
+    margin-right: calc(-1 * var(--line-hair));
+  }
+
+  .input-number[data-stepper="side"] > &[data-direction="up"] {
+    margin-left: calc(-1 * var(--line-hair));
+  }
+
+  .input-number[data-stepper="vertical"] > & {
+    width: 100%;
+  }
+
+  .input-number[data-stepper="vertical"] > &[data-direction="up"] {
+    margin-bottom: calc(-1 * var(--line-hair));
+  }
+
+  .input-number[data-stepper="vertical"] > &[data-direction="down"] {
+    margin-top: calc(-1 * var(--line-hair));
+  }
+}
+
+// Stacked arrows inside the box.
+.input-number-stack {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-self: stretch;
+  margin-right: calc(-1 * var(--space-2));
+  border-left: var(--line-hair) solid var(--color-line);
+
+  .input-number[data-variant="subtle"] & {
+    border-left: 0;
+  }
+
+  @media (hover: hover) {
+    .input-number[data-variant="subtle"]:not(:hover, :focus-within) & {
+      opacity: 0;
+    }
+  }
+}
+
+.input-number-arrow {
+  @include state-transition(background-color, color);
+
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-l);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-ink-strong);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--color-surface-3);
+    transition-duration: 0ms;
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}

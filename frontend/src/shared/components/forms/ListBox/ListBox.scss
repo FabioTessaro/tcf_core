@@ -1,0 +1,139 @@
+@use "@/styles/abstracts" as *;
+
+// List box (05.22): a 1 px strong line around it, rows 32 (rich 44; 44 and
+// 56 on phones), 5–8 rows tall then scrolling (5 on phones); full width on
+// phones. Focus: the accent line. Hover and selection in 120.
+
+.list-box {
+  --list-box-row: var(--size-option);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: var(--width-field-min);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+
+  &[data-rich] {
+    --list-box-row: var(--size-option-rich);
+  }
+
+  @include phone {
+    --list-box-row: var(--size-control-l);
+    --list-box-rows: 5;
+
+    width: 100%;
+
+    &[data-rich] {
+      --list-box-row: var(--size-option-rich-phone);
+    }
+  }
+
+  &:focus-within {
+    border-color: var(--color-accent);
+    outline: var(--line-hair) solid var(--color-accent);
+  }
+
+  &[data-invalid] {
+    border-color: var(--color-danger);
+  }
+
+  &[data-variant="subtle"] {
+    border-color: transparent;
+    border-bottom-color: var(--color-line);
+    background: none;
+
+    &:focus-within {
+      outline: none;
+      border-bottom-color: var(--color-accent);
+      box-shadow: inset 0 calc(-1 * var(--line-hair)) 0 var(--color-accent);
+    }
+  }
+
+  &[data-disabled] {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+    color: var(--color-ink-disabled);
+    pointer-events: none;
+  }
+
+  &[data-readonly] {
+    border-style: dashed;
+  }
+}
+
+.list-box-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.list-box-filter {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size-control-s);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  color: var(--color-ink-muted);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  @include phone {
+    height: var(--size-control-l);
+  }
+}
+
+.list-box-filter-input {
+  @include type-role("input-s");
+
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+
+  @include phone {
+    @include type-role("input");
+  }
+}
+
+.list-box-count {
+  @include type-role("label-s");
+
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ink-muted);
+}
+
+.list-box-clear {
+  @include type-role("label-s");
+  @include focus-ring;
+
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.list-box-list {
+  max-height: calc(var(--list-box-rows) * var(--list-box-row));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list-box-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-ink-muted);
+}

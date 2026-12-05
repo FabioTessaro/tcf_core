@@ -1,0 +1,133 @@
+@use "@/styles/abstracts" as *;
+
+// Confirm dialog (08.02): 320–400 wide, padding 16 · 20 (14 · 16 on
+// phones, 12 from the screen's edges); icon 22 in the tone; title 16 / 600;
+// message 13 / 19 (14 / 20); small buttons 8 apart, sharing the width on
+// phones and stacked, the action on top, when a label does not fit. Scrim
+// fades in 160; the dialog fades and scales 0.98 → 1 in 200, out in 160.
+
+.confirm-dialog-layer {
+  display: flex;
+  position: fixed;
+  z-index: var(--layer-dialog);
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+
+  @include phone {
+    padding: var(--space-3);
+  }
+}
+
+.confirm-dialog-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.confirm-dialog {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min(var(--width-confirm-dialog-min), 100%);
+  max-width: var(--width-confirm-dialog-max);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-3);
+  color: var(--color-ink);
+
+  &:focus {
+    outline: none;
+  }
+
+  @include phone {
+    max-width: none;
+    padding: var(--offset-radio-card-y-phone) var(--space-4);
+  }
+}
+
+.confirm-dialog-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.confirm-dialog-icon {
+  flex: none;
+  color: var(--color-accent);
+
+  .confirm-dialog[data-tone="danger"] & {
+    color: var(--color-danger);
+  }
+}
+
+.confirm-dialog-title {
+  @include type-role("panel-title");
+
+  margin: 0;
+}
+
+.confirm-dialog-message {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.confirm-dialog-hint {
+  @include type-role("caption");
+
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+
+  @include phone {
+    > :deep(*) {
+      flex: 1 1 calc(50% - var(--space-1));
+    }
+  }
+}
+
+.confirm-dialog-enter-active {
+  transition: opacity var(--dur-base) var(--ease-standard);
+
+  > .confirm-dialog {
+    transition:
+      opacity var(--dur-moderate) var(--ease-enter),
+      scale var(--dur-moderate) var(--ease-enter);
+  }
+}
+
+.confirm-dialog-leave-active {
+  transition: opacity var(--dur-base) var(--ease-exit);
+}
+
+.confirm-dialog-enter-from {
+  opacity: 0;
+
+  > .confirm-dialog {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+.confirm-dialog-leave-to {
+  opacity: 0;
+}
+
+@include reduced-motion {
+  .confirm-dialog-enter-from > .confirm-dialog {
+    scale: 1;
+  }
+}

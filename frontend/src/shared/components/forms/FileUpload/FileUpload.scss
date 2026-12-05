@@ -1,0 +1,477 @@
+@use "@/styles/abstracts" as *;
+
+// File upload (05.27). Field: 36 (44 on phones), Browse 13 / 600. Drop
+// zone: 128, a 1 px dashed line (subtle: surface-2); dragging over, a 2 px
+// accent line on accent-subtle (80). Rows 44 (56 on phones), progress 88 ×
+// 4. Single preview 88 square (72 on phones); thumbnails 80, 8 apart (two
+// columns on phones), their remove a 22 ink square shown on hover (always
+// on phones); the Add tile a 1 px accent line. Previews fade in (160).
+
+.file-upload {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 100%;
+
+  &[data-fluid],
+  &[data-display="dropzone"] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.file-upload-native {
+  @include visually-hidden;
+}
+
+// The native input carries the focus; its ring shows on what is seen.
+.file-upload:has(> .file-upload-native:focus-visible) {
+  .file-upload-field,
+  .file-upload-zone,
+  .file-upload-single .file-upload-preview,
+  .file-upload-add-button {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+// --- Field ----------------------------------------------------------------------------
+
+.file-upload-field {
+  cursor: pointer;
+
+  &[data-over] {
+    outline: var(--line-select) solid var(--color-accent);
+    background: var(--color-accent-subtle);
+  }
+}
+
+.file-upload-browse {
+  @include type-role("button-s");
+  @include state-transition(background-color);
+
+  flex: none;
+  align-self: stretch;
+  margin-inline: calc(-1 * var(--field-pad)) var(--space-2);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-inline-end: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-3);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.file-upload-name {
+  @include type-role("input");
+
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &[data-empty] {
+    color: var(--color-ink-muted);
+  }
+}
+
+.file-upload-percent {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.file-upload-done {
+  flex: none;
+  color: var(--color-success);
+  animation: file-upload-fade var(--dur-base) var(--ease-enter);
+}
+
+.file-upload-error {
+  flex: none;
+  color: var(--color-danger);
+}
+
+.file-upload-icon-button {
+  @include focus-ring;
+  @include hit-area;
+  @include state-transition(background-color, color);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-xs);
+  height: var(--size-control-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-ink-strong);
+  }
+}
+
+.file-upload-link {
+  @include type-role("body");
+  @include focus-ring;
+
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+// --- Drop zone and list -----------------------------------------------------------
+
+.file-upload-zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--size-drop-zone);
+  padding: var(--space-4);
+  border: var(--line-hair) dashed var(--color-line-strong);
+  color: var(--color-ink-muted);
+  text-align: center;
+  transition:
+    border-color var(--dur-quick) var(--ease-standard),
+    background-color var(--dur-quick) var(--ease-standard);
+
+  .file-upload[data-variant="subtle"] & {
+    border-color: transparent;
+    background: var(--color-surface-2);
+  }
+
+  .file-upload[data-invalid] & {
+    border-color: var(--color-danger);
+  }
+
+  &[data-over] {
+    border: var(--line-select) solid var(--color-accent);
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+
+  @include phone {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+.file-upload-zone-text {
+  @include type-role("body");
+}
+
+.file-upload-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-upload-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-file-row);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  @include phone {
+    min-height: var(--size-file-row-phone);
+  }
+
+  &[data-status="error"] {
+    background: var(--color-danger-bg);
+  }
+}
+
+.file-upload-type {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.file-upload-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.file-upload-row-name {
+  @include type-role("body");
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.file-upload-meta {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+
+  .file-upload-row[data-status="error"] &,
+  &[data-error] {
+    color: var(--color-danger);
+  }
+}
+
+.file-upload-progress {
+  display: block;
+  flex: none;
+  width: var(--size-file-progress);
+  height: var(--line-track);
+  background: var(--color-surface-3);
+}
+
+.file-upload-bar {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--dur-fast) linear;
+}
+
+.file-upload-row-enter-active {
+  animation: file-upload-fade var(--dur-base) var(--ease-enter);
+}
+
+.file-upload-row-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.file-upload-row-leave-to {
+  opacity: 0;
+}
+
+// --- Images -----------------------------------------------------------------------------
+
+.file-upload-single {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.file-upload-preview {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-preview);
+  height: var(--size-preview);
+  overflow: hidden;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--size-preview) * var(--cut-slope)),
+    calc(100% - var(--size-preview) * var(--cut-slope)) 100%,
+    0 100%
+  );
+
+  @include phone {
+    width: var(--size-preview-phone);
+    height: var(--size-preview-phone);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: file-upload-fade var(--dur-base) var(--ease-enter);
+  }
+}
+
+.file-upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.file-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--size-thumbnail));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include phone {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &[data-over] {
+    outline: var(--line-select) solid var(--color-accent);
+    outline-offset: var(--space-1);
+    background: var(--color-accent-subtle);
+  }
+}
+
+.file-upload-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--color-surface-2);
+  animation: file-upload-fade var(--dur-base) var(--ease-enter);
+
+  &[draggable="true"] {
+    cursor: grab;
+  }
+
+  &[data-picked] {
+    outline: var(--line-select) solid var(--color-accent);
+    outline-offset: var(--line-select);
+  }
+
+  &[data-status="error"] {
+    outline: var(--line-hair) solid var(--color-danger);
+  }
+}
+
+.file-upload-thumb-link {
+  @include focus-ring;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-ink-muted);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.file-upload-overlay {
+  @include type-role("mono-s");
+
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  color: var(--color-ink);
+
+  .file-upload-progress {
+    width: 60%;
+  }
+
+  &[data-error] {
+    color: var(--color-danger);
+  }
+}
+
+.file-upload-thumb-remove {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-thumbnail-remove);
+  height: var(--size-thumbnail-remove);
+  padding: 0;
+  border: 0;
+  background: var(--color-ink-strong);
+  color: var(--color-surface);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+
+  .file-upload-thumb:hover &,
+  &:focus-visible,
+  .file-upload-thumb:focus-within & {
+    opacity: 1;
+  }
+
+  @include phone {
+    opacity: 1;
+  }
+}
+
+.file-upload-add-button {
+  @include type-role("button-s");
+  @include focus-ring;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: var(--line-hair) solid var(--color-accent);
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  &:disabled {
+    border-color: var(--color-line);
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.file-upload-count {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.file-upload-sources {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes file-upload-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@include reduced-motion {
+  .file-upload-done,
+  .file-upload-thumb,
+  .file-upload-preview img,
+  .file-upload-row-enter-active {
+    animation: none;
+  }
+}

@@ -64,7 +64,11 @@
     --focus-ring-#{$name}: #{$value};
   }
 
+  --colour-model-black: #{map.get(tokens.$colour-model, "black")};
+  --colour-model-white: #{map.get(tokens.$colour-model, "white")};
+  --colour-model-hues: #{map.get(tokens.$colour-model, "hues")};
   --radius: #{tokens.$radius};
+  --radius-round: #{tokens.$radius-round};
   --cut-slope: #{tokens.$cut-slope};
 
   @each $name, $value in tokens.$duration-desktop {

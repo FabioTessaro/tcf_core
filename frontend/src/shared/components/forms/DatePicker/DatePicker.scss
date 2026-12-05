@@ -1,0 +1,97 @@
+@use "@/styles/abstracts" as *;
+
+// Date & time picker (05.23): the field 36 (44 on phones) with the typed
+// parts side by side and a calendar button at the end; the popover holds the
+// calendar and, for times, the columns beside it, with Done under them.
+
+.date-picker {
+  display: inline-flex;
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.date-picker-inputs {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.date-picker-input {
+  &[data-part="date"] {
+    flex: 1 1 10ch;
+  }
+
+  &[data-part="time"] {
+    flex: 1 1 7ch;
+  }
+}
+
+.date-picker-dash {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.date-picker-button {
+  @include focus-ring;
+  @include hit-area;
+  @include state-transition(background-color, color);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-xs);
+  height: var(--size-control-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.date-picker-panel {
+  display: flex;
+  align-items: flex-start;
+}
+
+.date-picker-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.date-picker-done {
+  @include type-role("button");
+  @include focus-ring;
+
+  height: var(--size-control-s);
+  padding: 0 var(--space-3);
+  border: var(--line-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+.date-picker-range {
+  @include type-role("body-strong");
+
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  text-align: center;
+}

@@ -30,7 +30,8 @@ function finish(value?: unknown): void {
 }
 
 function onUpdateOpen(open: boolean): void {
-  if (!open) finish(undefined);
+  // Closed without a result; a close(result) just before has already finished.
+  if (!open && visible.value) finish(undefined);
 }
 
 function advance(): void {
