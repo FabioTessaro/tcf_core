@@ -10,6 +10,8 @@ export {
   useDialogReturnFocus,
 } from "./useDialog";
 export type { DialogRequest, DialogRequestOptions } from "./useDialog";
+export { useBackClose } from "./useBackClose";
+export type { BackCloseOptions } from "./useBackClose";
 export { useDismiss } from "./useDismiss";
 export type { DismissOptions } from "./useDismiss";
 export { useFloating } from "./useFloating";
@@ -58,13 +60,32 @@ export type { Hotkey, HotkeyCombo } from "./useHotkeys";
 export { layerOf, provideLayer, useLayerTarget } from "./useLayer";
 export { useListbox } from "./useListbox";
 export type { Listbox, ListboxOptions } from "./useListbox";
+export { useLongPress } from "./useLongPress";
+export type { LongPress, LongPressOptions } from "./useLongPress";
 export { useMediaQuery } from "./useMediaQuery";
+export { useOverflow } from "./useOverflow";
+export type { Overflow, OverflowOptions } from "./useOverflow";
+export {
+  localPersistence,
+  persistedKey,
+  readPersisted,
+  registerPersistenceSource,
+  resetPersistence,
+  setPersistenceScope,
+  usePersistedState,
+  writePersisted,
+} from "./usePersistedState";
+export type { PersistedStateOptions, PersistenceSource } from "./usePersistedState";
 export { detectPlatform, usePlatform } from "./usePlatform";
 export type { Platform } from "./usePlatform";
 export { usePointerDrag } from "./usePointerDrag";
 export type { DragPoint, PointerDragOptions } from "./usePointerDrag";
 export { useReducedMotion } from "./useReducedMotion";
+export { useRovingFocus } from "./useRovingFocus";
+export type { RovingFocus, RovingFocusOptions, RovingOrientation } from "./useRovingFocus";
 export { useScrollable } from "./useScrollable";
+export { useScrollEdges } from "./useScrollEdges";
+export type { ScrollAxis, ScrollEdges } from "./useScrollEdges";
 export { useScrollLock } from "./useScrollLock";
 export { clearToasts, dismissToast, showToast, toastLife, useToast, useToasts } from "./useToast";
 export type { Toast, ToastAction, ToastOptions, ToastSeverity } from "./useToast";

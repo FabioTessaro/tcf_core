@@ -26,6 +26,7 @@ import { useI18n } from "vue-i18n";
 import { Button } from "@shared/components/primitives";
 import {
   provideLayer,
+  useBackClose,
   useDialogReturnFocus,
   useFocusTrap,
   useLayerTarget,
@@ -100,6 +101,11 @@ const trap = useFocusTrap(panel, {
   returnFocus: false,
 });
 const scroll = useScrollLock();
+// Phones: the back gesture closes the dialog (asking first when dirty).
+useBackClose(
+  computed(() => props.open),
+  () => requestClose(),
+);
 
 function firstField(): HTMLElement | undefined {
   return (

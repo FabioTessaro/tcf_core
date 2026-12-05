@@ -5,4 +5,10 @@ export const storageKeys = {
   theme: "portal:theme",
   /** Density preference: compact, default or comfortable (density store). */
   density: "portal:density",
+  /**
+   * Prefix of remembered layout state (usePersistedState): splitter sizes,
+   * side bar width and mode, open panels. Followed by the user scope, then
+   * the component's key.
+   */
+  layout: "portal:layout",
 } as const;

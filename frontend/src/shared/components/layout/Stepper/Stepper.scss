@@ -1,0 +1,346 @@
+@use "@/styles/abstracts" as *;
+
+// Stepper (06.08): markers 24 square (20 on phones), mono 11 / 700; labels
+// 12 / 500, 600 current; a 1 px connector, ink when done. Done: ink marker
+// with a tick; current: accent; upcoming: outlined; error: danger; disabled:
+// muted. Slanted markers shear 10°. Process bar: 28 high segments 3 apart
+// joined at 10° (phones: 6 high, 2 apart). Vertical: steps 14 apart. Step
+// change 200 (content slides 16 px); the tick draws in 160.
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.stepper-list {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .stepper[data-layout="vertical"] & {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+}
+
+.stepper-step {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+
+  &:last-child {
+    flex: 0 0 auto;
+  }
+
+  .stepper[data-layout="below"] & {
+    position: relative;
+    flex-direction: column;
+    flex-basis: 0;
+    align-items: center;
+  }
+
+  .stepper[data-layout="vertical"] & {
+    display: grid;
+    grid-template-columns: var(--size-control-xs) 1fr;
+    column-gap: var(--space-3);
+    align-items: start;
+    padding-bottom: calc(var(--space-3) + var(--space-1) / 2);
+  }
+}
+
+.stepper-head {
+  @include type-inherit;
+  @include focus-ring;
+
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  .stepper[data-layout="below"] & {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stepper[data-layout="vertical"] & {
+    display: contents;
+  }
+}
+
+.stepper-marker {
+  @include type-role("identifier");
+  @include state-transition(background-color, border-color, color);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-control-xs);
+  height: var(--size-control-xs);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-weight: var(--type-body-strong-weight);
+
+  .stepper[data-slanted] & {
+    transform: skewX(-10deg);
+  }
+
+  .stepper-step[data-state="current"] & {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .stepper-step[data-state="done"] & {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .stepper-step[data-state="error"] & {
+    border-color: var(--color-danger);
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+  }
+
+  .stepper-step[data-state="disabled"] & {
+    border-color: var(--color-line);
+    color: var(--color-ink-disabled);
+  }
+
+  .stepper-step[data-reachable] .stepper-head:hover & {
+    border-color: var(--color-accent);
+  }
+}
+
+.stepper-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stepper-label {
+  @include type-role("caption");
+
+  color: var(--color-ink);
+  font-weight: var(--type-button-weight);
+  white-space: nowrap;
+
+  .stepper-step[data-state="current"] & {
+    color: var(--color-ink-strong);
+    font-weight: var(--type-body-strong-weight);
+  }
+
+  .stepper-step[data-state="disabled"] &,
+  .stepper-step[data-state="upcoming"] & {
+    color: var(--color-ink-muted);
+  }
+}
+
+.stepper-note {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+
+  &[data-error] {
+    color: var(--color-danger);
+  }
+}
+
+.stepper-summary {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.stepper-edit {
+  @include type-role("caption");
+
+  grid-column: 2;
+  justify-self: start;
+  color: var(--color-accent);
+}
+
+.stepper-connector {
+  flex: 1 1 auto;
+  min-width: var(--space-4);
+  height: 0;
+  border-top: var(--line-hair) solid var(--color-line);
+
+  .stepper-step[data-state="done"] & {
+    border-color: var(--color-ink);
+  }
+
+  .stepper[data-layout="below"] & {
+    position: absolute;
+    top: calc(var(--size-control-xs) / 2);
+    left: calc(50% + var(--size-control-xs) / 2 + var(--space-2));
+    width: calc(100% - var(--size-control-xs) - 2 * var(--space-2));
+    min-width: 0;
+  }
+
+  .stepper[data-layout="vertical"] & {
+    grid-row: 2 / span 2;
+    grid-column: 1;
+    justify-self: center;
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    min-height: var(--space-4);
+    border-top: 0;
+    border-left: var(--line-hair) solid var(--color-line);
+  }
+
+  .stepper[data-layout="vertical"] .stepper-step[data-state="done"] & {
+    border-color: var(--color-ink);
+  }
+}
+
+.stepper-content {
+  outline: none;
+
+  .stepper[data-layout="vertical"] & {
+    grid-column: 2;
+    padding-top: var(--space-3);
+  }
+}
+
+.stepper-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+// Process bar: slanted segments joined at 10°.
+.stepper-process {
+  display: flex;
+  gap: calc(var(--line-select) + var(--line-hair));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper-process-step {
+  @include type-role("caption");
+  @include slanted(calc(var(--size-control-s)));
+
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-control-s);
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+  font-weight: var(--type-button-weight);
+  white-space: nowrap;
+
+  &[data-state="done"] {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  &[data-state="current"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  &[data-state="error"] {
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+  }
+}
+
+// Phones.
+.stepper-mobile-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stepper-counter {
+  @include type-role("body-strong");
+
+  margin: 0;
+}
+
+.stepper-segments {
+  display: flex;
+  gap: var(--line-select);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper-segment {
+  @include slanted(calc(var(--space-1) + var(--space-1) / 2));
+
+  flex: 1 1 0;
+  height: calc(var(--space-1) + var(--space-1) / 2);
+  background: var(--color-surface-3);
+
+  &[data-state="done"] {
+    background: var(--color-ink);
+  }
+
+  &[data-state="current"] {
+    background: var(--color-accent);
+  }
+
+  &[data-state="error"] {
+    background: var(--color-danger);
+  }
+}
+
+.stepper-bottom-bar {
+  @include safe-area(var(--space-2), bottom);
+
+  display: flex;
+  position: sticky;
+  bottom: 0;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-bar-bottom);
+  margin: 0 calc(-1 * var(--space-4));
+  padding-top: var(--space-2);
+  padding-right: var(--space-4);
+  padding-left: var(--space-4);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.stepper-sr {
+  @include visually-hidden;
+}
+
+.stepper-step-enter-active {
+  transition:
+    opacity var(--dur-moderate) var(--ease-standard),
+    translate var(--dur-moderate) var(--ease-standard);
+}
+
+.stepper-step-enter-from {
+  opacity: 0;
+  translate: var(--distance-l) 0;
+}

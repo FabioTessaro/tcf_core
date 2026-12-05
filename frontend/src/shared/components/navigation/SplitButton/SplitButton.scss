@@ -1,0 +1,62 @@
+@use "@/styles/abstracts" as *;
+
+// Split button (04.03.1): main and toggle joined edge to edge, the toggle
+// square (28 · 36 · 44), a divider between them inset 5 · 6 · 8. Outlined
+// halves share one border; solid halves divide with a line in the text
+// colour at low contrast. The chevron turns 180° while open (160).
+
+.split-button {
+  --split-inset: var(--space-2);
+
+  display: inline-flex;
+  position: relative;
+  align-items: stretch;
+  vertical-align: middle;
+
+  &[data-size="s"] {
+    --split-inset: var(--offset-button-gap-s);
+  }
+
+  &[data-size="l"] {
+    --split-inset: var(--space-2);
+  }
+}
+
+.split-button-divider {
+  align-self: stretch;
+  width: var(--line-hair);
+  margin: var(--split-inset) 0;
+  background: currentcolor;
+  opacity: 0.4;
+
+  .split-button[data-fill="outlined"] & {
+    display: none;
+  }
+
+  .split-button[data-fill="solid"] & {
+    margin: 0;
+    padding: var(--split-inset) 0;
+    background: var(--color-surface);
+    background-clip: content-box;
+  }
+}
+
+.split-button-main,
+.split-button-toggle {
+  flex: none;
+}
+
+// Outlined: the toggle's left border overlaps the main's right one.
+.split-button[data-fill="outlined"] .split-button-toggle {
+  margin-left: calc(-1 * var(--line-hair));
+}
+
+.split-button-toggle :deep(.icon) {
+  @include state-transition(rotate);
+
+  transition-duration: var(--dur-base);
+}
+
+.split-button-toggle[aria-expanded="true"] :deep(.icon) {
+  rotate: 180deg;
+}

@@ -257,6 +257,63 @@ screens go.
   errors and counter) and `renderTemplate` (a harness without declaring a
   component in the test file) in `frontend/tests/utils/`.
 
+### Panel and navigation (phase 5)
+
+- Components only: the shell's `AppShellLayout` is not yet fed from the
+  manifest navigation (phase 7). Navigation components take resolved links
+  (`NavLink`: label, icon, `to` or `href`, badge) and a `current` key, and
+  mark it with `aria-current="page"`; phase 7 maps the sdk's `NavItem` and
+  the current route onto them. Storybook's preview installs an in-memory
+  router so `to` links render.
+- Split button and button group live in `navigation/`, not `primitives/`,
+  because they open a `Menu`. `Button` gained `cut` to override its automatic
+  cut (the split button's halves).
+- Scroll areas use the platform's thin native scrollbars with edge fades on
+  desktop too, not the drawn overlay scrollbar of 06.06 (4, 8 on hover, a
+  track on hover, hiding 800 ms after scrolling): native scrolling keeps
+  momentum, keyboard and assistive-technology behaviour for free. Phones
+  were native already.
+- Remembered layout state (panel collapsed, splitter sizes, side bar
+  collapsed, width and open groups) goes through `usePersistedState`, keyed
+  `portal:layout:<user>:<key>`. Sources are pluggable
+  (`registerPersistenceSource`); for now only local storage is registered.
+  The intended order is a server-side user preference, then local storage,
+  then the default.
+- The context menu is built both ways: menus on targets (`ContextMenu`) and a
+  page-wide host (`PageMenuHost`, mounted in `App.vue` and the preview) that
+  stays off until an app calls `enablePageMenu`. Shift+right-click, text
+  fields and selected text keep the browser's menu.
+- Phone overlays close on the back gesture: `useBackClose` pushes a history
+  entry per open layer (dialogs, bottom sheets, the navigation drawer, the
+  command menu) and closes on `popstate`. How it combines with the router's
+  own navigation is verified in phase 7.
+- F6 moves between regions (`useF6Region`: side bars, main, the detail
+  panel), as 07.07.4 asks for multiple bars.
+- Specification conflicts, resolved by the more specific component page:
+  the side bar rail is 48 (07.07.2), not 56 (01.04, 02.06), so `--width-rail`
+  is now 3 rem; side bars resize 200–400 in steps of 8 (07.07.3; 07.07.1
+  says 200–320). The bottom bar shows four items (07.07.6); with more, the
+  fourth becomes More rather than refusing them.
+- The side bar's root is a plain element around its `nav`: an `aside` cannot
+  take the dialog role it needs as a modal overlay, and a navigation inside
+  a complementary landmark is announced twice.
+- The page shell's detail panel docks from 1280 px, which is not a layout
+  breakpoint, so `dockQuery` sits beside `phoneQuery` and `tabletQuery` in
+  `constants/breakpoints.ts` instead of `$breakpoint`.
+- New tokens: delays `menu-open`, `menu-close`, `mega-open`, `long-press`,
+  `deep-search`; widths `tier-min|max`, `tabs-vertical-min|max`,
+  `sidebar-min|max`, `command`, `command-inline`, `mega-category`; element
+  size `stat-card`. New icons: menu, more_horiz, unfold_more, unfold_less,
+  priority_high, arrow_downward, left_panel_close|open,
+  right_panel_close|open, apps, label, flag, view_list, public, draft,
+  table_view, location_on, redo, zoom_in, zoom_out, local_shipping, factory,
+  list_alt, dashboard, inventory_2, group, restart_alt, drive_file_move.
+- The groups and toolbars composites (05.29.4) and the step header of
+  05.29.6 are recipes in `frontend/stories/forms/CompositeFields.stories.ts`.
+- Guide candidates: the order of remembered-state sources (user preference,
+  local storage, default); the back gesture closing overlays; F6 regions;
+  the page-wide context menu being opt-in per app.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch

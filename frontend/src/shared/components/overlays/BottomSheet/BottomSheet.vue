@@ -16,6 +16,7 @@ import { useI18n } from "vue-i18n";
 import { Button } from "@shared/components/primitives";
 import {
   provideLayer,
+  useBackClose,
   useFocusTrap,
   useLayerTarget,
   useScrollable,
@@ -57,6 +58,12 @@ const scroll = useScrollLock();
 function close(): void {
   emit("update:open", false);
 }
+
+// Phones: the back gesture closes the sheet; a persistent sheet stays.
+useBackClose(
+  computed(() => props.open && !props.persistent),
+  close,
+);
 
 watch(
   () => props.open,

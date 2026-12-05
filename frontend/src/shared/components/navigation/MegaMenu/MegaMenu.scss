@@ -1,0 +1,282 @@
+@use "@/styles/abstracts" as *;
+
+// Mega menu (07.04): triggers like menu-bar triggers (the open one stays
+// highlighted: surface-2 with a 2 px ink underline); the panel under the
+// bar across the page (or content width under the trigger) on
+// surface-raised with the menu shadow, 14 padding, 2–4 columns 14 apart,
+// column heads 10 / 700 caps, links 6 · 8 at 12 / 600 with an optional icon
+// and line. The page never dims. Vertical: a category list 150 wide with
+// 34 rows, the panel to its right (12 padding). Phones: accordion heads 44,
+// links 36 indented 20. In 160 (fade + 4 px down, vertical 4 px right),
+// swaps cross-fade 120, out 120.
+
+.mega {
+  display: flex;
+  position: relative;
+  align-items: stretch;
+  min-width: 0;
+
+  &[data-orientation="vertical"] {
+    align-items: flex-start;
+  }
+}
+
+.mega-triggers {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .mega[data-orientation="vertical"] & {
+    flex-direction: column;
+    flex: none;
+    width: var(--width-mega-category);
+    padding: var(--space-1) 0;
+    border: var(--line-hair) solid var(--color-line);
+    background: var(--color-surface);
+  }
+}
+
+.mega-trigger {
+  @include type-role("body-strong");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--size-control-m) + var(--space-1));
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--color-surface-2);
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: var(--line-select);
+      background: var(--color-ink);
+    }
+  }
+
+  .mega[data-orientation="vertical"] & {
+    min-height: calc(var(--size-option) + var(--space-1) / 2);
+
+    &[aria-expanded="true"] {
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+
+      &::after {
+        top: 0;
+        right: auto;
+        width: var(--line-select);
+        height: auto;
+        background: var(--color-accent);
+      }
+    }
+
+    span {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.mega-chevron {
+  @include state-transition(rotate);
+
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .mega[data-orientation="horizontal"] .mega-trigger[aria-expanded="true"] & {
+    rotate: 180deg;
+  }
+}
+
+.mega-panel {
+  position: absolute;
+  z-index: var(--layer-menu);
+  top: 100%;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  padding: calc(var(--space-3) + var(--space-1) / 2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-1);
+
+  .mega[data-width="content"] & {
+    position: fixed;
+    right: auto;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--space-4));
+  }
+
+  .mega[data-orientation="vertical"] & {
+    position: static;
+    flex: 1 1 auto;
+    padding: var(--space-3);
+    min-width: 0;
+    border-left: 0;
+    box-shadow: none;
+  }
+}
+
+.mega-content {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.mega-columns {
+  display: grid;
+  flex: 1 1 auto;
+  grid-auto-columns: minmax(var(--width-tier-min), 1fr);
+  grid-auto-flow: column;
+  gap: calc(var(--space-3) + var(--space-1) / 2);
+}
+
+.mega-column {
+  min-width: 0;
+}
+
+.mega-heading {
+  @include type-role("overline");
+
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  color: var(--color-ink-muted);
+
+  .mega-mobile & {
+    padding: var(--space-3) var(--space-3) var(--space-1);
+  }
+}
+
+.mega-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega-link {
+  @include type-role("button-s");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: calc(var(--space-1) + var(--space-1) / 2) var(--space-2);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-accent);
+  }
+
+  .mega-mobile & {
+    @include type-role("menu-item");
+
+    align-items: center;
+    min-height: var(--size-control-m);
+    margin: 0;
+    padding: 0 var(--space-3) 0 calc(var(--space-4) + var(--space-1));
+  }
+}
+
+.mega-link-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mega-link-description {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.mega-featured {
+  flex: none;
+  width: var(--width-tier-max);
+  padding-left: var(--space-5);
+  border-left: var(--line-hair) solid var(--color-line);
+}
+
+.mega-drill {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega-drill-row {
+  @include type-role("menu-item");
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+
+  span {
+    flex: 1 1 auto;
+  }
+
+  &[data-back] {
+    color: var(--color-accent);
+  }
+}
+
+.mega-panel-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-enter),
+    translate var(--dur-base) var(--ease-enter);
+}
+
+.mega-panel-leave-active,
+.mega-swap-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.mega-swap-enter-active {
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+.mega-panel-enter-from {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--distance-s));
+
+  .mega[data-orientation="vertical"] & {
+    translate: calc(-1 * var(--distance-s)) 0;
+  }
+}
+
+.mega-panel-leave-to,
+.mega-swap-enter-from,
+.mega-swap-leave-to {
+  opacity: 0;
+}

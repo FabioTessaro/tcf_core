@@ -60,4 +60,11 @@ export interface ButtonProps {
   tooltip?: string;
   /** The shortcut shown in the tooltip. */
   shortcut?: readonly string[];
+  /**
+   * The 10° cut: by default on primary solid and outlined labelled buttons.
+   * False drops it (the main part of a split button, inner group items);
+   * true puts it on the far end of a joined control (the toggle of a
+   * slanted split button, the last item of a primary group).
+   */
+  cut?: boolean;
 }

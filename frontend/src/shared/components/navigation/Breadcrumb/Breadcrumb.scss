@@ -1,0 +1,128 @@
+@use "@/styles/abstracts" as *;
+
+// Breadcrumb (07.01): a 20 line, 13 (small 12); links accent, underlined on
+// hover (80); the current page ink 600; separators a 1.5 × 12 slash at 10°
+// or a chevron, 8 each side (4 on phones). Phones: 30 rows, 11; the parent
+// as a back link.
+
+.breadcrumb {
+  @include type-role("body-s");
+
+  min-width: 0;
+  color: var(--color-ink-muted);
+
+  &[data-small] {
+    @include type-role("caption");
+  }
+}
+
+.breadcrumb-scroller {
+  min-width: 0;
+
+  &[data-scroll] {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+
+  .breadcrumb-scroller[data-scroll] & {
+    width: max-content;
+    min-height: calc(var(--size-control-s) + var(--line-select));
+    overflow: visible;
+  }
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 var(--space-2);
+  color: var(--color-ink-disabled);
+
+  @include phone {
+    margin: 0 var(--space-1);
+  }
+
+  .breadcrumb[data-separator="slash"] &:empty::before {
+    content: "";
+    width: 0;
+    height: var(--space-3);
+    border-left: var(--line-mark) solid currentcolor;
+    transform: skewX(-10deg);
+  }
+}
+
+.breadcrumb-link,
+.breadcrumb-back {
+  @include focus-ring;
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: text-decoration-color var(--dur-quick) var(--ease-standard);
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+.breadcrumb-back {
+  @include type-role("caption");
+
+  min-height: calc(var(--size-control-s) + var(--line-select));
+}
+
+.breadcrumb-current {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-ink);
+  font-weight: var(--type-body-strong-weight);
+}
+
+.breadcrumb-more,
+.breadcrumb-siblings {
+  @include type-inherit;
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-target-pointer);
+  height: var(--size-target-pointer);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.breadcrumb-siblings {
+  min-width: 0;
+  margin-left: var(--space-1);
+  color: var(--color-ink-muted);
+}

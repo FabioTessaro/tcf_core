@@ -1,2 +1,2 @@
 export { storageKeys } from "./storage-keys";
-export { breakpoints, phoneQuery } from "./breakpoints";
+export { breakpoints, dockQuery, phoneQuery, tabletQuery } from "./breakpoints";

@@ -1,8 +1,7 @@
 // Forms · composite fields (05.29): recipes, not components. Each one is
 // built from the library's own controls, which keep their states and keys;
 // the recipe only adds the logic between them. Copy the pattern into the
-// feature that needs it. Groups & toolbars (05.29.4) and the steps flow of
-// 05.29.6 come with the navigation components.
+// feature that needs it.
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { computed, ref, watch } from "vue";
 
@@ -28,8 +27,11 @@ import {
   type UploadFunction,
   type UploadedFile,
 } from "@shared/components/forms";
+import { Stepper, Toolbar } from "@shared/components/layout";
+import { SplitButton } from "@shared/components/navigation";
+import { askConfirm, SpeedDial } from "@shared/components/overlays";
 import { Avatar, Button, Icon, Tag } from "@shared/components/primitives";
-import { useToast } from "@shared/composables";
+import { announce, usePhone, useToast } from "@shared/composables";
 
 const meta = { title: "Forms/Composite fields" } satisfies Meta;
 export default meta;
@@ -478,6 +480,233 @@ export const FilesAndFlows: Story = {
         <FormField label="Drawings" helper="PDF, DXF or STEP">
           <FileUpload v-model="files" display="dropzone" accept=".pdf,.dxf,.step" :upload="upload" />
         </FormField>
+      </div>`,
+  }),
+};
+
+/**
+ * 05.29.4 · Groups & toolbars: a scoped search, a list toolbar, a unit-aware
+ * field and a batch action bar — the patterns on top of lists and tables.
+ */
+export const GroupsAndToolbars: Story = {
+  render: () => ({
+    components: {
+      FormField,
+      InputGroup,
+      InputGroupAddon,
+      InputText,
+      InputNumber,
+      Select,
+      SelectButton,
+      Button,
+      SplitButton,
+      SpeedDial,
+      Toolbar,
+      Checkbox,
+    },
+    setup: () => {
+      const phone = usePhone();
+      const toast = useToast();
+
+      // Scoped search: the scope narrows the search and its placeholder.
+      const scopes = [
+        { value: "parts", label: "Parts" },
+        { value: "drawings", label: "Drawings" },
+        { value: "people", label: "People" },
+      ];
+      const scope = ref("parts");
+      const query = ref("plenum");
+      const placeholder = computed(() => `Search ${scope.value}`);
+      const search = () =>
+        toast.show({ severity: "info", summary: `Searching ${scope.value} for “${query.value}”` });
+
+      // List toolbar: filter left, view and create right; one primary.
+      const filter = ref("");
+      const activeFilters = ref(2);
+      const view = ref("list");
+      const views = [
+        { value: "list", label: "List", icon: "view_list" },
+        { value: "grid", label: "Grid", icon: "grid_view" },
+      ];
+      const createItems = [
+        { label: "New from template", icon: "draft" as const },
+        { label: "Import", icon: "download" as const },
+      ];
+
+      // Unit-aware field: the stored value stays in mm.
+      const drawing = 2.5;
+      const stored = ref(2.4);
+      const unit = ref<"mm" | "in">("mm");
+      const units = [
+        { value: "mm", label: "mm" },
+        { value: "in", label: "in" },
+      ];
+      const shown = computed({
+        get: () =>
+          unit.value === "mm" ? stored.value : Math.round((stored.value / 25.4) * 10000) / 10000,
+        set: (value: number | null) => {
+          if (value === null) return;
+          stored.value = unit.value === "mm" ? value : value * 25.4;
+        },
+      });
+      const differs = computed(() => Math.abs(stored.value - drawing) > 1e-9);
+
+      // Batch action bar: replaces the toolbar while rows are selected.
+      const rows = ["TCF-INL-0420", "TCF-INL-0431", "TCF-INL-0436", "TCF-INL-0440"];
+      const selected = ref<string[]>(["TCF-INL-0420", "TCF-INL-0431", "TCF-INL-0436"]);
+      const clear = () => {
+        selected.value = [];
+        announce("Selection cleared");
+      };
+      const remove = async () => {
+        const answer = await askConfirm({
+          title: `Delete ${selected.value.length} parts?`,
+          message: "They are removed for everyone. This can't be undone.",
+          confirmLabel: "Delete",
+          tone: "danger",
+        });
+        if (answer?.confirmed) clear();
+      };
+      const batch = computed(() => [
+        {
+          label: "Selection",
+          tools: [
+            { label: "Move", icon: "drive_file_move" as const, showLabel: true },
+            { label: "Copy", icon: "content_copy" as const, showLabel: true },
+            { label: "Export", icon: "download" as const, showLabel: true },
+          ],
+        },
+      ]);
+
+      return {
+        phone,
+        scopes,
+        scope,
+        query,
+        placeholder,
+        search,
+        filter,
+        activeFilters,
+        view,
+        views,
+        createItems,
+        drawing,
+        stored,
+        unit,
+        units,
+        shown,
+        differs,
+        rows,
+        selected,
+        clear,
+        remove,
+        batch,
+      };
+    },
+    template: `
+      <div style="display: grid; gap: var(--space-6); max-width: 40rem; padding-bottom: 20rem">
+        <form role="search" style="display: grid; gap: var(--space-2)" @submit.prevent="search">
+          <Select v-if="phone" v-model="scope" :options="scopes" aria-label="Search in" />
+          <div style="display: flex; gap: var(--space-2)">
+            <SelectButton v-if="!phone" v-model="scope" :options="scopes" aria-label="Search in" />
+            <InputGroup style="flex: 1">
+              <InputText v-model="query" type="search" icon="search" :placeholder="placeholder" :aria-label="placeholder" />
+              <InputGroupAddon kind="button"><Button label="Search" type="submit" /></InputGroupAddon>
+            </InputGroup>
+          </div>
+        </form>
+
+        <div style="display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap">
+          <InputText v-model="filter" icon="filter_list" placeholder="Filter" aria-label="Filter parts" style="flex: 1; min-width: 8rem" />
+          <Button label="Filters" icon="tune" :icon-only="phone" :badge="activeFilters" :badge-label="activeFilters + ' active'" />
+          <SelectButton v-model="view" :options="views" icon-only aria-label="View" />
+          <SplitButton v-if="!phone" label="New" icon="add" severity="primary" :items="createItems" />
+          <SpeedDial v-else label="New" icon="add" :items="createItems" />
+        </div>
+
+        <div style="display: grid; gap: var(--space-1)">
+          <label class="type-field-label" for="wall">Wall thickness</label>
+          <div style="display: flex; gap: var(--space-2); align-items: center">
+            <InputNumber id="wall" v-model="shown" :min-fraction-digits="2" :step="unit === 'mm' ? 0.01 : 0.001" aria-describedby="wall-help" />
+            <SelectButton v-model="unit" :options="units" aria-label="Unit" />
+            <Button v-if="differs" label="Reset to the drawing value" icon="restart_alt" icon-only fill="text" @click="stored = drawing" />
+          </div>
+          <p id="wall-help" class="type-caption" style="margin: 0; color: var(--color-ink-muted)">Drawing value {{ drawing.toFixed(2) }} mm</p>
+        </div>
+
+        <div>
+          <Toolbar label="Parts" :groups="[]" :selected="selected.length" :bottom-bar="phone">
+            <template #start><span class="type-body-strong">Parts</span></template>
+            <template #contextual>
+              <Button label="Clear selection" icon="close" icon-only fill="text" @click="clear" />
+              <Button label="Move" icon="drive_file_move" fill="text" />
+              <Button label="Copy" icon="content_copy" fill="text" />
+              <Button label="Export" icon="download" fill="text" />
+              <Button label="Delete" icon="delete" fill="text" severity="danger" @click="remove" />
+            </template>
+          </Toolbar>
+          <ul style="margin: 0; padding: 0; list-style: none">
+            <li v-for="row in rows" :key="row" style="padding: var(--space-2); border-bottom: var(--line-hair) solid var(--color-line)">
+              <Checkbox v-model="selected" :value="row" :label="row" />
+            </li>
+          </ul>
+        </div>
+      </div>`,
+  }),
+};
+
+/**
+ * 05.29.6 · Step header & actions: Next validates the current step only,
+ * Save draft never validates, done steps are clickable. Phones: “2 of 3 ·
+ * Dimensions” and a sticky action bar.
+ */
+export const StepFlow: Story = {
+  render: () => ({
+    components: { Stepper, FormField, InputText, InputNumber, Button },
+    setup: () => {
+      const toast = useToast();
+      const steps = [
+        { value: "part", label: "Part" },
+        { value: "dimensions", label: "Dimensions" },
+        { value: "approvals", label: "Approvals" },
+      ];
+      const step = ref("dimensions");
+      const name = ref("Plenum, upper");
+      const wall = ref<number | null>(2.4);
+      const approver = ref("");
+      const errors = computed<Record<string, string>>(() => ({
+        part: name.value.trim() ? "" : "Give the part a name.",
+        dimensions: wall.value && wall.value > 0 ? "" : "Enter the wall thickness.",
+        approvals: approver.value.trim() ? "" : "Name an approver.",
+      }));
+      const shown = ref<Record<string, boolean>>({});
+      const validate = (value: string | number) => {
+        shown.value = { ...shown.value, [value]: true };
+        return !errors.value[String(value)];
+      };
+      const saveDraft = () => toast.show({ severity: "success", summary: "Draft saved" });
+      const finish = () => toast.show({ severity: "success", summary: "Part sent for approval" });
+      return { steps, step, name, wall, approver, errors, shown, validate, saveDraft, finish };
+    },
+    template: `
+      <div style="max-width: 40rem; padding-bottom: 10rem">
+        <Stepper v-model="step" :steps="steps" label="New part" linear :completed="['part']" :validate="validate"
+          finish-label="Send for approval" @finish="finish">
+          <template #part>
+            <FormField label="Name" :error="shown.part ? errors.part : undefined"><InputText v-model="name" /></FormField>
+          </template>
+          <template #dimensions>
+            <FormField label="Wall thickness" helper="mm" :error="shown.dimensions ? errors.dimensions : undefined">
+              <InputNumber v-model="wall" :min-fraction-digits="2" :step="0.01" />
+            </FormField>
+          </template>
+          <template #approvals>
+            <FormField label="Approver" :error="shown.approvals ? errors.approvals : undefined"><InputText v-model="approver" /></FormField>
+          </template>
+        </Stepper>
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-3)">
+          <Button label="Save draft" fill="text" @click="saveDraft" />
+        </div>
       </div>`,
   }),
 };

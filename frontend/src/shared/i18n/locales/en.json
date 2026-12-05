@@ -280,6 +280,101 @@
         "global": "Global"
       },
       "open": "This list"
+    },
+    "menu": {
+      "back": "Back to {label}",
+      "filter": "Filter {label}",
+      "filterPlaceholder": "Filter",
+      "noMatches": "Nothing matches “{query}”.",
+      "more": "More",
+      "moreLabel": "More: {label}"
+    },
+    "contextMenu": {
+      "label": "Page menu",
+      "thisPage": "This page",
+      "anywhere": "Anywhere"
+    },
+    "scroll": {
+      "back": "Scroll back",
+      "forward": "Scroll forward"
+    },
+    "accordion": {
+      "errors": "{count} error | {count} errors"
+    },
+    "fieldSet": {
+      "fields": "{count} field | {count} fields",
+      "enable": "Enable {label}"
+    },
+    "tabs": {
+      "back": "Back to {label}",
+      "close": "Close {label}",
+      "more": "More tabs: {label}"
+    },
+    "selection": {
+      "count": "{count} selected | {count} selected",
+      "clear": "Clear selection",
+      "cleared": "Selection cleared"
+    },
+    "stepper": {
+      "announce": "Step {n} of {total}, {label}",
+      "counter": "Step {n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "finish": "Finish",
+      "edit": "Edit",
+      "completed": "completed",
+      "errors": "{count} error | {count} errors",
+      "optional": "optional",
+      "optionalNote": "Optional"
+    },
+    "splitter": {
+      "resize": "Resize {label}",
+      "size": "{label}: {percent} %",
+      "restore": "Show {label}"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "more": "Show hidden levels",
+      "siblings": "Other pages next to {label}"
+    },
+    "menuBar": {
+      "open": "Open menu",
+      "drawer": "Menu"
+    },
+    "titleBar": {
+      "back": "Back",
+      "done": "Done"
+    },
+    "sideBar": {
+      "collapse": "Collapse side bar",
+      "expand": "Expand side bar",
+      "toggle": "Toggle side bar",
+      "resize": "Resize side bar",
+      "group": "Navigation",
+      "nextRegion": "Next region",
+      "prevRegion": "Previous region",
+      "action": "{action}: {label}"
+    },
+    "command": {
+      "label": "Command menu",
+      "placeholder": "Type a command or search…",
+      "trigger": "Search or jump to…",
+      "recent": "Recent",
+      "actions": "Actions",
+      "matches": "Quick matches",
+      "more": "Deep search",
+      "deeper": "Search everywhere for “{query}”",
+      "searching": "Searching…",
+      "results": "{count} result | {count} results",
+      "empty": "Nothing matches “{query}”.",
+      "failed": "The search failed. Try again.",
+      "move": "Move",
+      "open": "Open"
+    },
+    "pageShell": {
+      "skip": "Skip to content",
+      "main": "Content",
+      "detail": "Details"
     }
   }
 }
