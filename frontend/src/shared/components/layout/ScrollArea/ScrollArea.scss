@@ -1,0 +1,136 @@
+@use "@/styles/abstracts" as *;
+
+// Scroll area (06.06): thin native scrollbars (thumb in --line-strong, the
+// ink on hover; no track), edge fades 12 at the start and 16 at the end in
+// the surface colour (120), a rule under the top once scrolled. Arrows 28
+// in a 48 fade on horizontal rows, hidden on phones.
+
+.scroll-area {
+  --scroll-area-bg: var(--color-surface);
+
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.scroll-area-viewport {
+  @include focus-ring(true);
+
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-line-strong) transparent;
+  scrollbar-width: thin;
+
+  @include hover {
+    scrollbar-color: var(--color-ink-muted) transparent;
+  }
+
+  .scroll-area[data-orientation="horizontal"] & {
+    overflow: auto hidden;
+  }
+
+  .scroll-area[data-orientation="vertical"] & {
+    overflow: hidden auto;
+  }
+
+  &[data-snap] {
+    scroll-snap-type: x mandatory;
+
+    > :deep(*) {
+      scroll-snap-align: start;
+    }
+
+    > :deep(* > *) {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.scroll-area-fade {
+  @include state-transition(opacity);
+
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+
+  .scroll-area[data-orientation="vertical"] & {
+    right: 0;
+    left: 0;
+
+    &[data-edge="start"] {
+      top: 0;
+      height: var(--space-3);
+      border-top: var(--line-hair) solid var(--color-line);
+      background: linear-gradient(to bottom, var(--scroll-area-bg), transparent);
+    }
+
+    &[data-edge="end"] {
+      bottom: 0;
+      height: var(--space-4);
+      background: linear-gradient(to top, var(--scroll-area-bg), transparent);
+    }
+  }
+
+  .scroll-area[data-orientation="horizontal"] & {
+    top: 0;
+    bottom: 0;
+
+    &[data-edge="start"] {
+      left: 0;
+      width: var(--space-7);
+      background: linear-gradient(to right, var(--scroll-area-bg), transparent);
+    }
+
+    &[data-edge="end"] {
+      right: 0;
+      width: var(--space-7);
+      background: linear-gradient(to left, var(--scroll-area-bg), transparent);
+    }
+  }
+
+  .scroll-area[data-scrolled] &[data-edge="start"],
+  .scroll-area[data-more] &[data-edge="end"] {
+    opacity: 1;
+  }
+}
+
+.scroll-area-arrow {
+  @include state-transition(background-color, color);
+
+  display: inline-flex;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-s);
+  height: var(--size-control-s);
+  padding: 0;
+  translate: 0 -50%;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  &[data-edge="start"] {
+    left: var(--space-1);
+  }
+
+  &[data-edge="end"] {
+    right: var(--space-1);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  @media (hover: none) {
+    display: none;
+  }
+}

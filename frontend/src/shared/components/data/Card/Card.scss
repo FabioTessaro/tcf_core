@@ -1,0 +1,357 @@
+@use "@/styles/abstracts" as *;
+
+// Card (06.02): padding 12 × 14 (14 × 16 on phones), 1 px --border, title
+// 14 / 600 (16), footer under a rule 10 × 14 (12 × 16). Clickable: the
+// border darkens on hover (120). Selected: accent border and a 1 + 3 accent
+// edge (120); the control 18 at the top left (20 with a 44 hit on phones);
+// media checkboxes on a white backing fade in on hover (120). The stat
+// card's right edge is cut at 10° over its full height.
+
+.card {
+  @include state-transition(border-color, background-color);
+
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &[data-variant="filled"] {
+    background: var(--color-bg);
+  }
+
+  &[data-variant="highlighted"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-subtle);
+  }
+
+  &[data-clickable] {
+    @include hover {
+      border-color: var(--color-line-strong);
+    }
+  }
+
+  &[data-selected] {
+    border-color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(-1 * var(--line-hair));
+      bottom: calc(-1 * var(--line-hair));
+      left: calc(-1 * var(--line-hair));
+      z-index: 1;
+      width: var(--line-severity);
+      background: var(--color-accent);
+    }
+  }
+
+  &[data-pressing] {
+    background: var(--color-ripple);
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.card-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) calc(var(--space-3) + var(--space-1) / 2);
+
+  @include phone {
+    padding: calc(var(--space-3) + var(--space-1) / 2) var(--space-4);
+  }
+
+  .card[data-selectable]:not([data-media]) & {
+    padding-left: calc(var(--space-3) + var(--space-1) / 2 + var(--size-check) + var(--space-3));
+  }
+}
+
+.card-media {
+  overflow: hidden;
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  :deep(img),
+  :deep(video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+}
+
+.card-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.card-titles {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.card-eyebrow {
+  @include type-role("identifier");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.card-title {
+  @include type-role("body-strong");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+
+  @include phone {
+    @include type-role("body-l");
+
+    font-weight: var(--type-body-strong-weight);
+  }
+}
+
+// One link, stretched over the whole card.
+.card-link {
+  @include focus-ring;
+
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: var(--focus-ring-width) solid var(--color-accent);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+}
+
+.card-menu,
+.card-actions :deep(*),
+.card-select {
+  position: relative;
+  z-index: 2;
+}
+
+.card-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.card-body {
+  @include type-role("body-s");
+
+  color: var(--color-ink);
+}
+
+.card-meta {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.card-footer {
+  @include type-role("caption");
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--space-2) + var(--space-1) / 2) calc(var(--space-3) + var(--space-1) / 2);
+  border-top: var(--line-hair) solid var(--color-line);
+  color: var(--color-ink-muted);
+
+  @include phone {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+// --- Selection control ---------------------------------------------------------
+
+.card-select {
+  @include hit-area(before);
+
+  display: inline-flex;
+  position: absolute;
+  top: var(--space-3);
+  left: calc(var(--space-3) + var(--space-1) / 2);
+  z-index: 2;
+  cursor: pointer;
+
+  @include phone {
+    top: calc(var(--space-3) + var(--space-1) / 2);
+    left: var(--space-4);
+  }
+
+  .card[data-media] & {
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-1);
+    background: var(--color-surface);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  .card[data-media]:hover &,
+  .card[data-media][data-mode] &,
+  .card[data-media][data-selected] &,
+  .card[data-media] &:focus-within {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .card[data-media] & {
+      opacity: 1;
+    }
+  }
+
+  &[data-kind="tab"] {
+    top: 0;
+    left: 0;
+  }
+}
+
+.card-select-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card-select-mark {
+  @include state-transition(background-color, border-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-on-accent);
+  pointer-events: none;
+
+  @include phone {
+    width: var(--size-icon-l);
+    height: var(--size-icon-l);
+  }
+
+  .card[data-selected] & {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .card-select-input:focus-visible + & {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .card-select[data-kind="radio"] & {
+    border-radius: var(--radius-round);
+  }
+
+  .card[data-selected] .card-select[data-kind="radio"] & {
+    border: var(--offset-radio-selected) solid var(--color-accent);
+    background: var(--color-surface);
+  }
+
+  // Tab: a 20 px flag in the corner, its edge cut at 10°.
+  .card-select[data-kind="tab"] & {
+    @include slanted(var(--size-icon-l));
+
+    width: calc(var(--size-icon-l) + var(--space-2));
+    height: var(--size-icon-l);
+    border: 0;
+    background: var(--color-surface-3);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      calc(100% - var(--size-icon-l) * var(--cut-slope)) 100%,
+      0 100%
+    );
+  }
+
+  .card[data-selected] .card-select[data-kind="tab"] & {
+    background: var(--color-accent);
+  }
+}
+
+// --- Stat card -------------------------------------------------------------------
+
+.card[data-variant="stat"] {
+  @include cut-outline(var(--size-stat-card));
+
+  --cut-line: var(--color-line);
+
+  height: var(--size-stat-card);
+  border: 0;
+  background: var(--color-surface);
+  clip-path: var(--cut-clip);
+
+  .card-main {
+    gap: var(--space-1);
+    padding-right: calc(var(--space-4) + var(--size-stat-card) * var(--cut-slope));
+  }
+}
+
+.card-stat-label {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.card-stat-value {
+  @include type-role("kpi");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.card-stat-change {
+  @include type-role("caption");
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  color: var(--color-ink-muted);
+
+  &[data-trend="up"] {
+    color: var(--color-success);
+  }
+
+  &[data-trend="down"] {
+    color: var(--color-danger);
+  }
+}

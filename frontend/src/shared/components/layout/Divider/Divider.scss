@@ -1,0 +1,136 @@
+@use "@/styles/abstracts" as *;
+
+// Divider (06.03): 1 px --border, strong 1.5 ink, dashed; margins 16 (12 on
+// phones), 24 between sections (20); the label 12 from the line; vertical
+// 20 centred (24 on phones); slanted 1 × 12 at 10° (1 × 10 on phones).
+
+.divider {
+  --divider-line: var(--line-hair) solid var(--color-line);
+  --divider-margin: var(--space-4);
+
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  margin: var(--divider-margin) 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--divider-line);
+
+  @include phone {
+    --divider-margin: var(--space-3);
+  }
+
+  &[data-variant="strong"] {
+    --divider-line: var(--line-mark) solid var(--color-ink);
+  }
+
+  &[data-variant="dashed"] {
+    --divider-line: var(--line-hair) dashed var(--color-line);
+  }
+
+  &[data-spacing="none"] {
+    --divider-margin: 0;
+  }
+
+  &[data-spacing="section"] {
+    --divider-margin: var(--space-5);
+
+    @include phone {
+      --divider-margin: calc(var(--space-5) - var(--space-1));
+    }
+  }
+
+  // Lists: from the text, after the icon (16 inset + 20 icon + 12 gap).
+  &[data-inset] {
+    margin-left: calc(var(--space-4) + var(--size-icon-l) + var(--space-3));
+
+    @include phone {
+      margin-left: var(--space-4);
+    }
+  }
+}
+
+// With a label: two lines and the text between (centred) or after it (start).
+.divider[data-label-position] {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  border-top: 0;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0;
+    border-top: var(--divider-line);
+  }
+
+  &[data-label-position="start"]::before {
+    display: none;
+  }
+}
+
+.divider-label {
+  @include type-role("caption");
+
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .divider[data-label-position="start"] & {
+    @include type-role("overline");
+
+    color: var(--color-ink);
+  }
+}
+
+.divider[data-orientation="vertical"] {
+  display: inline-block;
+  align-self: center;
+  width: 0;
+  height: var(--size-icon-l);
+  margin: 0 var(--space-2);
+  border-top: 0;
+  border-left: var(--divider-line);
+  vertical-align: middle;
+
+  @include phone {
+    height: var(--size-icon-xl);
+  }
+
+  &[data-stretch] {
+    align-self: stretch;
+    height: auto;
+  }
+
+  &[data-spacing="none"] {
+    margin: 0;
+  }
+
+  &[data-label-position] {
+    display: inline-flex;
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    border-left: 0;
+
+    &::before,
+    &::after {
+      align-self: center;
+      width: 0;
+      min-height: var(--space-4);
+      border-top: 0;
+      border-left: var(--divider-line);
+    }
+  }
+}
+
+// Slanted: a short stroke leaning 10° (the cut's angle).
+.divider[data-variant="slanted"] {
+  height: var(--space-3);
+  margin: 0 var(--space-2);
+  border-left: var(--line-hair) solid var(--color-line-strong);
+  transform: skewX(-10deg);
+
+  @include phone {
+    height: calc(var(--space-2) + var(--space-1) / 2);
+  }
+}

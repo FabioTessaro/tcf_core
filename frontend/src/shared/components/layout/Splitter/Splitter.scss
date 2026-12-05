@@ -1,0 +1,185 @@
+@use "@/styles/abstracts" as *;
+
+// Splitter (06.07): a 9 px gutter with a 1 px line (2 on hover and drag, in
+// 120), a grip of two 2 × 14 strokes at 10° in a 26 gap; the focus ring
+// visible. Snap preview: a hatch fades in over the pane (120). Collapse and
+// restore 200; the restore button 20 on the gutter.
+
+.splitter {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  &[data-mobile] {
+    flex-direction: column;
+    gap: var(--space-4);
+    height: auto;
+  }
+
+  &[data-dragging] {
+    user-select: none;
+  }
+}
+
+.splitter-pane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  transition: flex-grow var(--dur-moderate) var(--ease-standard);
+
+  .splitter[data-dragging] & {
+    transition: none;
+  }
+
+  &[data-collapsed] {
+    overflow: hidden;
+  }
+}
+
+.splitter-gutter {
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-2) + var(--line-hair));
+  cursor: col-resize;
+  touch-action: none;
+
+  .splitter[data-orientation="vertical"] & {
+    width: auto;
+    height: calc(var(--space-2) + var(--line-hair));
+    cursor: row-resize;
+  }
+}
+
+.splitter-line {
+  @include state-transition(background-color, width, height);
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--line-hair);
+  translate: -50% 0;
+  background: var(--color-line);
+
+  .splitter[data-orientation="vertical"] & {
+    inset: 50% 0 auto;
+    width: auto;
+    height: var(--line-hair);
+    translate: 0 -50%;
+  }
+
+  .splitter-gutter:hover &,
+  .splitter-gutter[data-active] &,
+  .splitter-gutter:focus-visible & {
+    width: var(--line-select);
+    background: var(--color-accent);
+  }
+
+  .splitter[data-orientation="vertical"] .splitter-gutter:hover &,
+  .splitter[data-orientation="vertical"] .splitter-gutter[data-active] &,
+  .splitter[data-orientation="vertical"] .splitter-gutter:focus-visible & {
+    width: auto;
+    height: var(--line-select);
+  }
+}
+
+// The grip: two short strokes leaning 10°.
+.splitter-grip {
+  position: relative;
+  width: calc(var(--space-2) - var(--line-hair));
+  height: calc(var(--space-6) - var(--space-1) - var(--line-select));
+  background: var(--color-surface);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: var(--line-select);
+    height: calc(var(--space-3) + var(--line-select));
+    translate: 0 -50%;
+    background: var(--color-line-strong);
+    transform: skewX(-10deg);
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+
+  .splitter[data-orientation="vertical"] & {
+    rotate: 90deg;
+  }
+}
+
+.splitter-tip {
+  @include type-role("tooltip");
+
+  position: absolute;
+  top: var(--space-2);
+  left: calc(100% + var(--space-1));
+  z-index: var(--layer-tooltip);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  white-space: nowrap;
+  pointer-events: none;
+
+  .splitter[data-orientation="vertical"] & {
+    top: calc(100% + var(--space-1));
+    left: var(--space-2);
+  }
+}
+
+.splitter-gutter[data-snap] + .splitter-pane,
+.splitter-pane:has(+ .splitter-gutter[data-snap]) {
+  background-image: repeating-linear-gradient(
+    -80deg,
+    transparent 0,
+    transparent var(--space-2),
+    var(--color-surface-3) var(--space-2),
+    var(--color-surface-3) calc(var(--space-2) + var(--line-hair))
+  );
+}
+
+.splitter-restore {
+  display: inline-flex;
+  position: absolute;
+  top: var(--space-2);
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-l);
+  height: var(--size-icon-l);
+  padding: 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.splitter-sheet-trigger {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

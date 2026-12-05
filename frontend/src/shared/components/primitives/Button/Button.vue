@@ -49,6 +49,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   fullWidth: false,
   tooltip: undefined,
   shortcut: undefined,
+  cut: undefined,
 });
 
 const emit = defineEmits<{
@@ -163,13 +164,14 @@ const tooltipValue = computed<TooltipValue>(() => {
   return text ? { text, shortcut: props.shortcut } : null;
 });
 
-// The cut: primary solid and outlined, square labelled buttons only.
+// The cut: primary solid and outlined, square labelled buttons only, unless
+// a joined control decides (cut).
 const cut = computed(
   () =>
     props.severity === "primary" &&
     (props.fill === "solid" || props.fill === "outlined") &&
     props.shape === "square" &&
-    !props.iconOnly,
+    (props.cut ?? !props.iconOnly),
 );
 
 function onClick(event: MouseEvent): void {

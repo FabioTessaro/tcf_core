@@ -1,0 +1,298 @@
+@use "@/styles/abstracts" as *;
+
+// Tabs (06.09): 40 high (48 on phones), padding 14 (16), label 13 / 600
+// (14), icon and count 6 apart; a 2 px accent indicator with a slash end on
+// a 1 px --border base rule, sliding in 200. Contained tabs: boxes on the
+// rule, the active one open to its panel. Scroll arrows 28 in a 48 fade.
+// Vertical: 36 high, 140–220 wide, a 2 px accent edge.
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  &[data-orientation="vertical"] {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
+}
+
+.tabs-bar {
+  display: flex;
+  position: relative;
+  align-items: stretch;
+  min-width: 0;
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  .tabs[data-orientation="vertical"] & {
+    flex: none;
+    flex-direction: column;
+    width: max-content;
+    min-width: var(--width-tabs-vertical-min);
+    max-width: var(--width-tabs-vertical-max);
+    border-bottom: 0;
+    border-left: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.tabs-scroller {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+
+  .tabs[data-orientation="vertical"] & {
+    overflow: visible;
+  }
+
+  @include phone {
+    margin: 0 calc(-1 * var(--space-4));
+    padding: 0 var(--space-4);
+  }
+}
+
+.tabs-tablist {
+  display: flex;
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+
+  .tabs[data-orientation="vertical"] & {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .tabs[data-equal] & {
+    width: 100%;
+  }
+}
+
+.tabs-tab {
+  @include type-role("button");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  gap: calc(var(--space-1) + var(--space-1) / 2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(var(--size-control-m) + var(--space-1));
+  padding: 0 calc(var(--space-3) + var(--space-1) / 2);
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+
+  @include phone {
+    @include type-role("button-l");
+
+    min-height: var(--size-option-rich-phone);
+    padding: 0 var(--space-4);
+  }
+
+  @include hover {
+    color: var(--color-ink);
+    background: var(--color-surface-2);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--color-ink-strong);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+
+    @include hover {
+      background: none;
+    }
+  }
+
+  &[data-folded] {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .tabs[data-equal] & {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .tabs[data-orientation="vertical"] & {
+    justify-content: flex-start;
+    min-height: var(--size-control-m);
+    padding: 0 var(--space-3);
+  }
+
+  .tabs[data-orientation="vertical"] &[aria-selected="true"] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+}
+
+.tabs-icon {
+  flex: none;
+}
+
+.tabs-count {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.tabs-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-l);
+  height: var(--size-icon-l);
+  margin-right: calc(-1 * var(--space-1));
+  color: var(--color-ink-muted);
+
+  @include hover {
+    background: var(--color-surface-3);
+    color: var(--color-ink);
+  }
+}
+
+// The indicator: on the rule, the end cut at 10°.
+.tabs-indicator {
+  position: absolute;
+  bottom: calc(-1 * var(--line-hair));
+  height: var(--line-select);
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--line-select) * var(--cut-slope)) 100%, 0 100%);
+  pointer-events: none;
+  transition:
+    left var(--dur-moderate) var(--ease-standard),
+    width var(--dur-moderate) var(--ease-standard),
+    top var(--dur-moderate) var(--ease-standard),
+    height var(--dur-moderate) var(--ease-standard);
+
+  .tabs[data-orientation="vertical"] & {
+    bottom: auto;
+    left: calc(-1 * var(--line-hair));
+    width: var(--line-select);
+    clip-path: none;
+  }
+
+  .tabs[data-variant="contained"] & {
+    display: none;
+  }
+}
+
+// Contained: document tabs, the active one joined to its panel.
+.tabs[data-variant="contained"] {
+  .tabs-tablist {
+    gap: var(--line-hair);
+  }
+
+  .tabs-tab {
+    border: var(--line-hair) solid var(--color-line);
+    border-bottom: 0;
+    background: var(--color-surface-2);
+  }
+
+  .tabs-tab[aria-selected="true"] {
+    margin-bottom: calc(-1 * var(--line-hair));
+    padding-bottom: var(--line-hair);
+    background: var(--color-surface);
+    box-shadow: inset 0 var(--line-select) 0 var(--color-accent);
+  }
+}
+
+.tabs-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: var(--size-control-s);
+  height: var(--size-control-s);
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.tabs-more {
+  flex: none;
+}
+
+.tabs-panels {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tabs-panel {
+  @include focus-ring(true);
+
+  padding-top: var(--space-4);
+  animation: tabs-panel-in var(--dur-fast) var(--ease-standard);
+
+  .tabs[data-orientation="vertical"] & {
+    padding-top: 0;
+  }
+}
+
+@keyframes tabs-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Phones, vertical: a list of sections.
+.tabs-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.tabs-list-item,
+.tabs-back {
+  @include type-role("body-l");
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-option-rich-phone);
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+
+  .tabs-label {
+    flex: 1 1 auto;
+  }
+}
+
+.tabs-list-chevron {
+  color: var(--color-ink-muted);
+}
+
+.tabs-back {
+  color: var(--color-accent);
+}
+
+.tabs-section {
+  width: 100%;
+}

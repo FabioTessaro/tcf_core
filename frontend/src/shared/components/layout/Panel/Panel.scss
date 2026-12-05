@@ -1,0 +1,183 @@
+@use "@/styles/abstracts" as *;
+
+// Panel (06.05): 1 px --border (phones: top and bottom only), header 44
+// (48) with padding 14 and 4 on the right (16 · 8), body 14 (16), footer
+// 8 × 14 (12 × 16) under a rule. Collapse 200 (height), the chevron turns
+// in 200, the header hover 120.
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  @include phone {
+    border-right: 0;
+    border-left: 0;
+  }
+
+  &[data-subtle] {
+    border: 0;
+    background: none;
+  }
+}
+
+.panel-header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-1) 0 calc(var(--space-3) + var(--space-1) / 2);
+
+  @include phone {
+    position: sticky;
+    top: var(--sticky-offset, 0);
+    z-index: 1;
+    min-height: var(--size-option-rich-phone);
+    padding: 0 var(--space-2) 0 var(--space-4);
+    background: var(--color-surface);
+  }
+
+  .panel[data-subtle] & {
+    padding-left: 0;
+    border-bottom: var(--line-hair) solid var(--color-line);
+  }
+
+  .panel:not([data-subtle], [data-collapsed]) & {
+    border-bottom: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.panel-heading {
+  @include type-role("panel-title");
+
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.panel-toggle {
+  @include type-inherit;
+  @include state-transition(background-color);
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-control-m);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-strong);
+  text-align: start;
+
+  &:not([data-static]) {
+    margin-left: calc(-1 * var(--space-2));
+    padding: 0 var(--space-2);
+    cursor: pointer;
+
+    @include hover {
+      background: var(--color-surface-2);
+    }
+  }
+}
+
+.panel-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  .panel[data-collapsed] & {
+    rotate: -90deg;
+  }
+}
+
+.panel-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.panel-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.panel-count {
+  @include type-role("caption");
+
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.panel-summary {
+  @include type-role("caption");
+
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.panel-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.panel-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--dur-moderate) var(--ease-standard),
+    visibility 0s;
+
+  .panel[data-collapsed] & {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--dur-moderate) var(--ease-standard),
+      visibility 0s linear var(--dur-moderate);
+  }
+}
+
+.panel-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-body {
+  @include type-role("body-s");
+
+  padding: calc(var(--space-3) + var(--space-1) / 2);
+
+  @include phone {
+    padding: var(--space-4);
+  }
+
+  .panel[data-subtle] & {
+    padding: var(--space-3) 0;
+  }
+}
+
+.panel-footer {
+  @include type-role("body-s");
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) calc(var(--space-3) + var(--space-1) / 2);
+  border-top: var(--line-hair) solid var(--color-line);
+
+  @include phone {
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+}

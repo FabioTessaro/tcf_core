@@ -7,6 +7,7 @@ export * from "./ColourPicker";
 export * from "./DatePicker";
 export * from "./FieldBox";
 export * from "./FieldPanel";
+export * from "./FieldSet";
 export * from "./FileUpload";
 export * from "./Fluid";
 export * from "./Form";

@@ -1,0 +1,81 @@
+@use "@/styles/abstracts" as *;
+
+// Page shell (02.06): the header on top, then the navigation, the main
+// content (scrolling on its own) and the docked detail panel (400 with a
+// hairline on its inner edge, sliding in 200 as the content narrows); on
+// phones the bottom navigation below and the detail as the whole screen.
+// The skip link sits off-screen until it is focused.
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.page-shell-skip {
+  @include type-role("button");
+  @include focus-ring;
+
+  position: absolute;
+  z-index: var(--layer-toast);
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  text-decoration: none;
+  translate: 0 calc(-100% - var(--space-4));
+
+  &:focus {
+    translate: 0 0;
+  }
+}
+
+.page-shell-header,
+.page-shell-bottom {
+  flex: none;
+}
+
+.page-shell-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.page-shell-nav {
+  display: flex;
+  flex: none;
+  min-height: 0;
+}
+
+.page-shell-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  outline: none;
+}
+
+.page-shell-detail {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--width-drawer-m);
+  overflow: auto;
+  border-left: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  animation: page-shell-detail var(--dur-moderate) var(--ease-enter);
+
+  &[data-screen] {
+    flex: 1 1 auto;
+    width: auto;
+    border-left: 0;
+  }
+}
+
+@keyframes page-shell-detail {
+  from {
+    width: 0;
+  }
+}

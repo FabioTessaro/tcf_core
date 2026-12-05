@@ -196,6 +196,12 @@ $target: (
 $width: (
   "menu-min": 11.25rem,
   "menu-max": 17.5rem,
+  // Submenu tiers (07.08): 160–240.
+  "tier-min": 10rem,
+  "tier-max": 15rem,
+  // Vertical tabs (06.09.2): 140–220 wide.
+  "tabs-vertical-min": 8.75rem,
+  "tabs-vertical-max": 13.75rem,
   "popover-min": 15rem,
   "popover-max": 22.5rem,
   "dialog-s": 25rem,
@@ -207,6 +213,14 @@ $width: (
   "drawer-s": 20rem,
   "drawer-m": 25rem,
   "drawer-l": 35rem,
+  // Side bars (07.07.3): resizable 200–400.
+  "sidebar-min": 12.5rem,
+  "sidebar-max": 25rem,
+  // Command menu (07.02): 420 inline, 560 as a dialog.
+  "command-inline": 26.25rem,
+  "command": 35rem,
+  // Mega menu (07.04.2): the vertical category list, 150 wide.
+  "mega-category": 9.375rem,
   // Toasts (09.02): 320, between 280 and 400.
   "toast": 20rem,
   "toast-min": 17.5rem,
@@ -226,8 +240,10 @@ $width: (
   "cascade-column-max": 12.5rem,
   // Radio cards side by side (05.15): at least 200 each.
   "radio-card-min": 12.5rem,
+  // Side bar 240 and its rail (07.07.2: 48; 01.04 and 02.06 list 56, the
+  // component page is the later, more specific value).
   "sidebar": 15rem,
-  "rail": 3.5rem,
+  "rail": 3rem,
   "field-min": 7.5rem,
   "content-max": 90rem,
   // Containers (02.03): S and M; L is content-max.
@@ -342,6 +358,8 @@ $element-size: (
   "option-rich-phone": 3.5rem,
   // Inplace (03.09): the display row (32).
   "inplace": 2rem,
+  // The stat card (06.02.1): one height, so its right edge can take the cut.
+  "stat-card": 7.5rem,
 );
 
 // Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
@@ -509,6 +527,15 @@ $delay: (
   "search": 300ms,
   "verified-hold": 800ms,
   "copied": 1500ms,
+  // Menus (07.03, 07.08): a submenu opens after 200 on its row and closes
+  // 300 after leaving it (hover intent); a long-press on touch is 500.
+  "menu-open": 200ms,
+  "menu-close": 300ms,
+  // Mega menu hover open (07.04.1, optional): 150 in; out as menu-close.
+  "mega-open": 150ms,
+  "long-press": 500ms,
+  // Command menu (07.02): the deep search runs after a 600 ms pause.
+  "deep-search": 600ms,
 );
 
 // Travel distances: px.

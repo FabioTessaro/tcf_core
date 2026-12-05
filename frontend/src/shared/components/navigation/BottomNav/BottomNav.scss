@@ -1,0 +1,105 @@
+@use "@/styles/abstracts" as *;
+
+// Bottom navigation (07.07.6): 56 high plus the safe area, a hairline above,
+// items share the width; 24 icons over 10 / 600 labels in ink-muted; the
+// current item in accent with a 2 px bar on top. Hides by sliding down 200.
+
+.bottom-nav {
+  @include state-transition(translate);
+
+  position: sticky;
+  z-index: var(--layer-sticky);
+  bottom: 0;
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+
+  &[data-hidden] {
+    translate: 0 100%;
+    visibility: hidden;
+    transition:
+      translate var(--dur-moderate) var(--ease-exit),
+      visibility 0s var(--dur-moderate);
+  }
+}
+
+.bottom-nav-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom-nav-entry {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+
+  > :deep(*) {
+    flex: 1 1 auto;
+  }
+}
+
+.bottom-nav-item {
+  @include type-role("overline");
+  @include state-transition(color);
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: calc(var(--size-control-l) + var(--space-3));
+  padding: var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+
+  &[aria-current="page"],
+  &[data-current] {
+    color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 25%;
+      left: 25%;
+      height: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.bottom-nav-icon {
+  display: inline-flex;
+  position: relative;
+}
+
+.bottom-nav-badge {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  left: 60%;
+}
+
+.bottom-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
