@@ -5,7 +5,7 @@ import { Button } from "@shared/components/primitives";
 import TieredMenu from "./TieredMenu.vue";
 
 const meta = {
-  title: "Navigation/TieredMenu",
+  title: "Overlays/TieredMenu",
   component: TieredMenu,
   tags: ["autodocs"],
   args: {

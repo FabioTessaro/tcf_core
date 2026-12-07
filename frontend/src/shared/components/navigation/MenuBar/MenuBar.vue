@@ -22,8 +22,8 @@ import { tokenPx } from "@shared/utils";
 import { Button } from "../../primitives/Button";
 import Accordion from "../../layout/Accordion/Accordion.vue";
 import AccordionItem from "../../layout/AccordionItem/AccordionItem.vue";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 import NavDrawer from "../NavDrawer/NavDrawer.vue";
 
 import type { MenuBarMenu, MenuBarProps } from "./MenuBar.types";

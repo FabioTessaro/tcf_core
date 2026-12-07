@@ -5,7 +5,7 @@ import ContextMenu from "./ContextMenu.vue";
 import { enablePageMenu, usePageMenu } from "./page-menu";
 
 const meta = {
-  title: "Navigation/ContextMenu",
+  title: "Overlays/ContextMenu",
   component: ContextMenu,
   tags: ["autodocs"],
   args: {

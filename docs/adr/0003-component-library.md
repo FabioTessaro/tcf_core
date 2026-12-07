@@ -398,6 +398,86 @@ list, the pick list, the data view and the organisation chart.
   - pointer-based drag and drop, instead of HTML drag and drop;
   - pull to refresh always paired with a button.
 
+### The data table (phase 6b)
+
+6b builds the data table (10.01): `DataTable` in `data/`, with internal
+parts for its rows, cells, header cells, editor, filter, column chooser,
+filter chips, cards and the phones' sort and filter sheet, and pure modules
+for the model (filter, sort, group, page), the column layout and the grid
+keys.
+
+- **The menus moved to `overlays/`.** `Menu`, `TieredMenu`, `ContextMenu`
+  and `PageMenuHost` were in `navigation/`, which `data/` may not import
+  (the category direction above). A menu is a floating layer, as the
+  popover is, so they now live in `overlays/`, which every middle category
+  may import. Their story titles moved to "Overlays/…". Navigation
+  components (menu bar, split button, side bar, …) import them from there.
+- **Table or grid, chosen by the table.** A table for reading is a plain
+  `table` (no role): its buttons, checkboxes and links are in the Tab
+  order, and the link column's cells are row headers (`th scope=row`). Once
+  cells are interactive (cell or row editing, or cell selection) it becomes
+  `role=grid`: one Tab stop, the arrow keys between cells (Home, End,
+  Ctrl+Home/End, PageUp/PageDown by 10), Enter or F2 edits, Space selects
+  the row, Shift + arrows extend a cell range and Ctrl+C copies it as
+  tab-separated text, Esc cancels. The owner does not choose the role.
+- **`aria-selected` only in a grid.** Rows carry `aria-selected` only when
+  the table is a grid; a plain table states the selection through each
+  row's checkbox or radio ("Select INL-0420"), as `aria-selected` is not
+  allowed on a plain table's rows.
+- **Cards, by phone or by width.** 10.01.9 switches to cards "below 600 px
+  wide". `cards` decides when: `auto` (the default) on a phone or when the
+  table itself is narrower than `cardsBelow` (600, measured with a
+  ResizeObserver, so a table in a narrow panel turns into cards too);
+  `phone` only on phones; `always`; `never`. Each column may give its card
+  role (`title`, `id`, `status`, `value`); without roles the first text
+  column titles the card. A card has one link, its title. Selection on
+  cards starts with a long-press or "Select" in the card's menu (the
+  keyboard way in); then an ink bar shows the count, and the selection
+  actions move to a bottom bar.
+- **Client and lazy**, as the data view (6a). In lazy mode the table emits
+  `query` with the filters as well; "All 240" emits `select-all` for the
+  owner to select across pages.
+- **Sort, filters and page follow their props but are the table's own**,
+  so a one-way `:filters` still clears with "Clear filters". The column
+  layout (order, widths, hidden) and the sort are remembered under
+  `persistKey`.
+- **The sticky header sticks inside the table's own scroll area.** A table
+  that scrolls sideways is its own scroll container, so its header cannot
+  stick to the page. Give `scrollHeight` for a header that stays while the
+  rows scroll; without it the header scrolls away with the page.
+- **The editor is 28 high**, the fields' S size, not the 26 of 10.01.7, so
+  the table reuses the form fields instead of a size of their own.
+- **The empty state's icon is 24** (`xl`), not 26: the nearest icon size.
+- **Frozen columns** are sticky cells: up to two at the start (after the
+  utility columns) and one at the end (before the actions). A frozen
+  column without a width is 160. The soft edge shows once the rest has
+  scrolled 4 px.
+- **Virtual rows** need `virtual`, a `scrollHeight` and `paging="none"`,
+  and do not group; the rows are drawn between two spacer rows, so the
+  table keeps its native semantics.
+- **Refresh.** `refreshable` adds a Refresh button to the toolbar and, on
+  cards, pull to refresh (touch only) from the top of the nearest scrolling
+  ancestor; both emit `refresh` with a `done` callback, and the button spins
+  until it is called. As for the activity feed, the pull is always paired
+  with the button.
+- **Row touch ripple.** Rows and cards take `v-ripple` (touch only). The
+  band is drawn in a layer positioned inside the row.
+- **The filter row's values columns take several values** (a multiple
+  select, "Any" when empty), the same filter as the header's checklist.
+- **New tokens:**
+  - element sizes `data-table-header`, `data-table-row-compact`,
+    `data-table-row`, `data-table-row-comfortable`, `data-table-cell-pad`,
+    `data-table-select`, `data-table-toggle`, `data-table-action`,
+    `data-table-bar`, `data-table-filter-row` and `data-table-edge`;
+  - widths `data-table-columns`, `data-table-auto-column` and
+    `data-table-cards`.
+- **New icons:** lock_open, view_column, segment, filter_alt_off,
+  table_rows, grid_on, select_all and check_box.
+- **Guide candidates:**
+  - the automatic table or grid role;
+  - card roles for tables on phones;
+  - the query of a lazy table (page, sort, filters, append).
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch

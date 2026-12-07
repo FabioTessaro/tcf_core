@@ -20,8 +20,8 @@ import { announce, useOverflow, usePhone, useRovingFocus } from "@shared/composa
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
-import Menu from "../../navigation/Menu/Menu.vue";
-import type { MenuItem } from "../../navigation/Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { ToolbarGroup, ToolbarProps, ToolbarTool } from "./Toolbar.types";
 

@@ -1,0 +1,85 @@
+@use "@/styles/abstracts" as *;
+
+// Sort & filter on phones (10.01.9): the sort choices, then the filters
+// (chips and one row per filterable column); Clear and Show at the foot.
+
+.data-table-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.data-table-sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.data-table-sheet-heading {
+  @include type-role("overline");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.data-table-sheet-sort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.data-table-sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.data-table-sheet-filter {
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-sheet-toggle {
+  @include type-role("body");
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-target-touch);
+  padding: 0;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.data-table-sheet-active {
+  color: var(--color-accent);
+}
+
+.data-table-chevron {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: 90deg;
+  }
+}
+
+.data-table-sheet-body {
+  padding-bottom: var(--space-3);
+}
+
+.data-table-sheet-foot {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}

@@ -3,6 +3,7 @@
 export * from "./ActivityFeed";
 export * from "./Card";
 export * from "./CardGrid";
+export * from "./DataTable";
 export * from "./DataView";
 export * from "./LoadMore";
 export * from "./MeterGroup";

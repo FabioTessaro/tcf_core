@@ -6,7 +6,7 @@ import { enablePageMenu, usePageMenu } from "../ContextMenu/page-menu";
 import PageMenuHost from "./PageMenuHost.vue";
 
 const meta = {
-  title: "Navigation/PageMenuHost",
+  title: "Overlays/PageMenuHost",
   component: PageMenuHost,
   tags: ["autodocs"],
 } satisfies Meta<typeof PageMenuHost>;

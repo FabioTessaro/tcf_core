@@ -15,8 +15,8 @@ import { RouterLink } from "vue-router";
 import { usePhone } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { BreadcrumbItem, BreadcrumbProps } from "./Breadcrumb.types";
 

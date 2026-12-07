@@ -1,6 +1,6 @@
 import type { RouteLocationRaw } from "vue-router";
 
-import type { MenuItem } from "../Menu/Menu.types";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { IconName } from "@/icon-names";
 

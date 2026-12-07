@@ -15,8 +15,8 @@ import { usePersistedState, usePhone } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
-import Menu from "../../navigation/Menu/Menu.vue";
-import type { MenuItem } from "../../navigation/Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { PanelAction, PanelProps } from "./Panel.types";
 

@@ -13,8 +13,8 @@ import { useHideOnScroll, useKeyboardOpen } from "@shared/composables";
 
 import { Badge } from "../../primitives/Badge";
 import { Icon } from "../../primitives/Icon";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 import { holdsCurrent, navKey, navTarget, type NavLink } from "../nav-link";
 
 import type { BottomNavProps } from "./BottomNav.types";

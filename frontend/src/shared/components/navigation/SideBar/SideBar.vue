@@ -42,8 +42,8 @@ import { vTooltip } from "@shared/directives";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 import { holdsCurrent, navKey } from "../nav-link";
 import NavDrawer from "../NavDrawer/NavDrawer.vue";
 import { useF6Region } from "../f6-regions";

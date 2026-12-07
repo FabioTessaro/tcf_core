@@ -28,7 +28,7 @@ const items: MenuItem[] = [
 ];
 
 const meta = {
-  title: "Navigation/Menu",
+  title: "Overlays/Menu",
   component: Menu,
   tags: ["autodocs"],
   args: { items, label: "Part actions", placement: "bottom-start", inline: false, filter: "auto" },

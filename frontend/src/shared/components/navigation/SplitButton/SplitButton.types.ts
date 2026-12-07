@@ -1,5 +1,5 @@
 import type { ButtonFill, ButtonSeverity, ButtonSize } from "../../primitives/Button";
-import type { MenuItem } from "../Menu/Menu.types";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { IconName } from "@/icon-names";
 
