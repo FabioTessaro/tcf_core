@@ -13,8 +13,8 @@ import { useOverflow, usePhone, useRovingFocus } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { ButtonGroupItem, ButtonGroupProps } from "./ButtonGroup.types";
 

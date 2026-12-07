@@ -1,0 +1,278 @@
+@use "@/styles/abstracts" as *;
+
+// A row (10.01.1, 10.01.3, 10.01.6, 10.01.7): 28 · 36 · 44 high, cells
+// padded 0 · 10, a 1 px rule under each (grid lines, none or stripes from
+// the table). Hover fills (80); selected: accent-subtle and a 2 px accent
+// edge; locked: muted on surface-2. Row actions fade in on hover or focus.
+
+.data-table-row > td,
+.data-table-row > th {
+  height: var(--data-table-row-height);
+  padding: 0 var(--size-data-table-cell-pad);
+  overflow: hidden;
+  font-weight: inherit;
+  text-align: start;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--color-surface);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  @include state-transition(background-color);
+
+  .data-table[data-lines="none"] & {
+    border-bottom-color: transparent;
+  }
+
+  .data-table[data-lines="grid"] &:not(:last-child) {
+    border-inline-end: var(--line-hair) solid var(--color-line);
+  }
+
+  .data-table[data-lines="stripes"] & {
+    border-bottom-color: transparent;
+  }
+}
+
+.data-table[data-lines="stripes"] .data-table-row:nth-child(even of .data-table-row) > * {
+  background: var(--color-wash);
+}
+
+.data-table-cell {
+  &[data-align="end"] {
+    text-align: end;
+  }
+
+  &[data-align="center"] {
+    text-align: center;
+  }
+
+  &[data-align="end"] > .data-table-value {
+    justify-content: flex-end;
+  }
+
+  &[data-align="center"] > .data-table-value {
+    justify-content: center;
+  }
+
+  &[data-active]:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset-inset);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-range] {
+    background: var(--color-accent-subtle);
+    box-shadow: inset 0 0 0 var(--line-hair) var(--color-accent);
+  }
+
+  &[data-editing] {
+    padding: 0 var(--space-1);
+    overflow: visible;
+  }
+}
+
+.data-table-row {
+  @include hover {
+    & > * {
+      background: var(--color-surface-2);
+    }
+  }
+
+  &[data-selected] > * {
+    background: var(--color-accent-subtle);
+  }
+
+  &[data-selected] > :first-child {
+    box-shadow: inset var(--line-select) 0 0 var(--color-accent);
+  }
+
+  &[data-locked] > * {
+    color: var(--color-ink-muted);
+    background: var(--color-surface-2);
+  }
+
+  &[data-pinned] > * {
+    position: sticky;
+    inset-block-start: var(--size-data-table-header);
+    z-index: 1;
+    font-weight: 600;
+    background: var(--color-surface-2);
+    border-bottom-color: var(--color-line-strong);
+  }
+
+  &[data-tone="danger"] > * {
+    background: var(--color-danger-bg);
+  }
+
+  &[data-tone="warning"] > * {
+    background: var(--color-warning-bg);
+  }
+
+  &[data-tone="success"] > * {
+    background: var(--color-success-bg);
+  }
+
+  &[data-tone="info"] > * {
+    background: var(--color-info-bg);
+  }
+}
+
+// Frozen columns stick while the rest scrolls.
+.data-table-row > [data-frozen],
+.data-table-table[data-freeze] .data-table-row > .data-table-utility {
+  position: sticky;
+  z-index: 1;
+}
+
+.data-table-table[data-freeze] .data-table-row > .data-table-select {
+  inset-inline-start: 0;
+}
+
+.data-table-table[data-freeze] .data-table-row > .data-table-actions {
+  inset-inline-end: 0;
+}
+
+.data-table-row > [data-edge]::after {
+  position: absolute;
+  inset-block: 0;
+  width: var(--size-data-table-edge);
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.data-table-row > [data-edge="start"]::after {
+  inset-inline-start: 100%;
+  background: linear-gradient(to right, var(--color-scrim), transparent);
+
+  .data-table[data-scrolled-start] & {
+    opacity: 1;
+  }
+}
+
+.data-table-row > [data-edge="end"]::after {
+  inset-inline-end: 100%;
+  background: linear-gradient(to left, var(--color-scrim), transparent);
+
+  .data-table[data-scrolled-end] & {
+    opacity: 1;
+  }
+}
+
+// --- Utility cells ---------------------------------------------------------------------------
+
+.data-table-utility {
+  padding: 0;
+  text-align: center;
+}
+
+.data-table-icon-button {
+  @include focus-ring(true);
+
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-data-table-action);
+  height: var(--size-data-table-action);
+  padding: 0;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  @include hover {
+    color: var(--color-ink);
+    background: var(--color-surface-3);
+  }
+
+  &[data-unlocked] {
+    color: var(--color-accent);
+  }
+}
+
+.data-table-lock-icon {
+  @include focus-ring(true);
+
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-ink-muted);
+}
+
+.data-table-chevron {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: 90deg;
+  }
+
+  &:dir(rtl):not([data-open]) {
+    rotate: 180deg;
+  }
+}
+
+// Row actions: two icons (26) and "more", shown on hover or focus (80).
+.data-table-actions {
+  padding: 0 var(--space-1);
+  text-align: end;
+}
+
+.data-table-actions-inner {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-standard);
+
+  .data-table-row:hover &,
+  .data-table-row:focus-within &,
+  &[data-shown] {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+// --- Detail and errors -------------------------------------------------------------------
+
+.data-table-detail > td {
+  padding: 0;
+  background: var(--color-surface-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+  box-shadow: inset var(--line-select) 0 0 var(--color-line-strong);
+}
+
+.data-table-detail-inner {
+  padding: var(--space-3) var(--space-4);
+  animation: data-table-detail var(--dur-moderate) var(--ease-enter);
+}
+
+@keyframes data-table-detail {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-1));
+  }
+}
+
+.data-table-errors > td {
+  padding: var(--space-1) var(--size-data-table-cell-pad);
+  background: var(--color-danger-bg);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-error {
+  @include type-role("caption");
+
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}

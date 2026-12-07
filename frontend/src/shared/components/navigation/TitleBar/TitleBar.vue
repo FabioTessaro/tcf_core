@@ -14,8 +14,8 @@ import { useI18n } from "vue-i18n";
 import { announce } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { TitleBarAction, TitleBarProps } from "./TitleBar.types";
 

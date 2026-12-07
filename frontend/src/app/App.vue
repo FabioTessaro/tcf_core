@@ -4,7 +4,7 @@
 // toasts (useToast); the hotkeys help, opened with "?"; and the global
 // context menu, off until an app turns it on (enablePageMenu).
 import { ToastRegion } from "@shared/components/feedback";
-import { PageMenuHost } from "@shared/components/navigation";
+import { PageMenuHost } from "@shared/components/overlays";
 import { DialogHost, HotkeysHelp, TooltipHost } from "@shared/components/overlays";
 </script>
 

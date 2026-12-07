@@ -1,4 +1,4 @@
-import type { MenuItem } from "../Menu/Menu.types";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 export interface MenuBarMenu {
   key?: string;

@@ -15,8 +15,8 @@ import { vTooltip } from "@shared/directives";
 import { Badge } from "../../primitives/Badge";
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 import { holdsCurrent, navKey, navTarget } from "../nav-link";
 
 import { sideBarKey } from "./side-bar-context";

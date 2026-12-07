@@ -1,0 +1,397 @@
+@use "@/styles/abstracts" as *;
+
+// The data table (10.01.1–8): the frame, the toolbar and selection bar, the
+// header row, group rows, the loading and empty states, the footer. Rows
+// and cells are styled by DataTableRow; the header cells' contents by
+// DataTableHeaderCell.
+
+.data-table {
+  --data-table-row-height: var(--size-data-table-row);
+  --data-table-actions-width: calc(3 * var(--size-data-table-action) + 2 * var(--space-2));
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: var(--line-hair) solid var(--color-line);
+
+  &[data-density="compact"] {
+    --data-table-row-height: var(--size-data-table-row-compact);
+  }
+
+  &[data-density="comfortable"] {
+    --data-table-row-height: var(--size-data-table-row-comfortable);
+  }
+
+  &[data-cards] {
+    background: none;
+    border: 0;
+  }
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}
+
+// --- Toolbar and selection bar (40) ---------------------------------------------------
+
+.data-table-toolbar,
+.data-table-selection {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-toolbar-slot {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.data-table-selection {
+  color: var(--color-on-contrast);
+  background: var(--color-contrast);
+  border-color: var(--color-contrast);
+}
+
+.data-table-selection-count {
+  @include type-role("body-s-strong");
+}
+
+.data-table-selection-all {
+  @include type-role("caption");
+  @include focus-ring;
+
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.data-table-selection-actions {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+// Buttons on the ink bar take its colours (Delete stays danger).
+.data-table-selection :deep(.button:not([data-severity="danger"])) {
+  --button-ink: var(--color-on-contrast);
+  --button-line: var(--color-on-contrast);
+  --button-tint: color-mix(in srgb, var(--color-on-contrast) 12%, transparent);
+  --button-tint-pressed: color-mix(in srgb, var(--color-on-contrast) 20%, transparent);
+}
+
+// Pull to refresh on cards: the spinner in the space the pull opens.
+.data-table-pull {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.data-table-bar-enter-active,
+.data-table-bar-leave-active {
+  transition:
+    opacity var(--dur-base) var(--ease-enter),
+    translate var(--dur-base) var(--ease-enter);
+}
+
+.data-table-bar-enter-from,
+.data-table-bar-leave-to {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--space-2));
+}
+
+// --- The scroll area and the table ---------------------------------------------------------
+
+.data-table-scroll {
+  position: relative;
+  overflow-x: auto;
+
+  &[data-scrolls] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.data-table-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+
+  @include type-role("cell");
+}
+
+.data-table-col-select {
+  inline-size: var(--size-data-table-select);
+}
+
+.data-table-col-toggle {
+  inline-size: var(--size-data-table-toggle);
+}
+
+.data-table-col-actions {
+  inline-size: var(--data-table-actions-width);
+}
+
+// The header: 34, 11 / 600 on surface-2, a strong rule under it; it sticks
+// inside a scrolling table.
+.data-table-header {
+  @include type-role("label-s");
+
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  height: var(--size-data-table-header);
+  padding: 0 var(--size-data-table-cell-pad);
+  color: var(--color-ink);
+  text-align: start;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--color-surface-2);
+  border-bottom: var(--line-hair) solid var(--color-line-strong);
+
+  &[data-align="end"] {
+    text-align: end;
+  }
+
+  &[data-align="center"] {
+    text-align: center;
+  }
+
+  &[data-frozen] {
+    z-index: 3;
+  }
+
+  .data-table[data-lines="grid"] &:not(:last-child) {
+    border-inline-end: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.data-table-utility {
+  padding: 0;
+  text-align: center;
+
+  &.data-table-select {
+    inset-inline-start: 0;
+  }
+}
+
+// Utility columns stay put while the data scrolls, when columns are frozen.
+.data-table-table[data-freeze] .data-table-header.data-table-utility {
+  z-index: 3;
+}
+
+.data-table-table[data-freeze] .data-table-header.data-table-actions {
+  inset-inline-end: 0;
+}
+
+// The frozen edge: 1 px and a 6 px shadow, once the rest has scrolled 4 px.
+.data-table-header[data-edge]::after {
+  position: absolute;
+  inset-block: 0;
+  width: var(--size-data-table-edge);
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.data-table-header[data-edge="start"]::after {
+  inset-inline-start: 100%;
+  background: linear-gradient(to right, var(--color-scrim), transparent);
+  border-inline-start: var(--line-hair) solid var(--color-line);
+
+  .data-table[data-scrolled-start] & {
+    opacity: 1;
+  }
+}
+
+.data-table-header[data-edge="end"]::after {
+  inset-inline-end: 100%;
+  background: linear-gradient(to left, var(--color-scrim), transparent);
+  border-inline-end: var(--line-hair) solid var(--color-line);
+
+  .data-table[data-scrolled-end] & {
+    opacity: 1;
+  }
+}
+
+// The filter row: 36, subtle inputs (28).
+.data-table-filter-row > td {
+  position: sticky;
+  inset-block-start: var(--size-data-table-header);
+  z-index: 2;
+  height: var(--size-data-table-filter-row);
+  padding: 0 var(--space-1);
+  vertical-align: middle;
+  background: var(--color-surface);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+// A values filter keeps the row one line: its chips do not wrap.
+.data-table-filter-cell :deep(.select-box[data-multiple]) {
+  flex-wrap: nowrap;
+  padding-block: 0;
+}
+
+.data-table-filter-cell :deep(.select-chips) {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.data-table-filter-cell :deep(.select-box[data-multiple] .select-value:empty) {
+  flex: 0 0 0;
+  min-width: 0;
+  padding: 0;
+}
+
+// The rows fade 0.6 → 1 after a re-sort (160).
+.data-table[data-sorting] tbody {
+  animation: data-table-sort var(--dur-base) var(--ease-standard);
+}
+
+@keyframes data-table-sort {
+  from {
+    opacity: 0.6;
+  }
+}
+
+// --- Group rows (30, a strong top rule) -------------------------------------------------
+
+.data-table-group > th,
+.data-table-group > td {
+  height: var(--size-control-m);
+  padding: 0 var(--size-data-table-cell-pad);
+  background: var(--color-surface);
+  border-top: var(--line-hair) solid var(--color-line-strong);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-group > th {
+  text-align: start;
+}
+
+.data-table-group-toggle {
+  @include type-role("body-s-strong");
+  @include focus-ring(true);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0;
+  color: var(--color-ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.data-table-group-count {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.data-table-group-total {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+  text-align: end;
+}
+
+.data-table-chevron {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: 90deg;
+  }
+
+  &:dir(rtl):not([data-open]) {
+    rotate: 180deg;
+  }
+}
+
+// --- Loading and empty (10.01.8) -------------------------------------------------------
+
+.data-table-skeleton > td {
+  height: var(--data-table-row-height);
+  padding: 0 var(--size-data-table-cell-pad);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  &[data-align="end"] {
+    text-align: end;
+  }
+}
+
+.data-table-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  animation: data-table-fade var(--dur-base) var(--ease-enter);
+}
+
+.data-table-overlay-card {
+  @include type-role("body-s");
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+@keyframes data-table-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.data-table-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.data-table-empty-icon {
+  color: var(--color-ink-muted);
+}
+
+.data-table-empty-title {
+  @include type-role("body-s-strong");
+
+  margin: 0;
+}
+
+// --- Footer ---------------------------------------------------------------------------------
+
+.data-table-footer {
+  display: flex;
+  justify-content: center;
+
+  > * {
+    flex: 1;
+  }
+
+  .data-table[data-cards] & {
+    padding: var(--space-3) 0;
+  }
+}

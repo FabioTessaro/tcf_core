@@ -1,0 +1,91 @@
+@use "@/styles/abstracts" as *;
+
+// Cell content (10.01.2): one line, cut with an ellipsis; ids and numbers
+// mono 11, numbers tabular; tones colour the text with an icon beside; the
+// in-cell bar is 6 high on the track colour, its value mono.
+
+.data-table-value {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: inherit;
+  min-width: 0;
+
+  &[data-type="id"],
+  &[data-type="number"] {
+    @include type-role("mono-s");
+
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[data-tone="danger"] {
+    color: var(--color-danger);
+  }
+
+  &[data-tone="warning"] {
+    color: var(--color-warning);
+  }
+
+  &[data-tone="success"] {
+    color: var(--color-success);
+  }
+
+  &[data-tone="info"] {
+    color: var(--color-info);
+  }
+}
+
+.data-table-value-icon {
+  flex: none;
+}
+
+.data-table-text,
+.data-table-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-table-link {
+  @include focus-ring;
+
+  color: inherit;
+  text-decoration: none;
+
+  @include hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}
+
+.data-table-bar {
+  flex: 1;
+  min-width: var(--size-meter);
+  height: var(--size-data-table-bar);
+  background: var(--color-surface-2);
+}
+
+.data-table-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+
+  .data-table-value[data-tone="warning"] & {
+    background: var(--color-warning);
+  }
+
+  .data-table-value[data-tone="danger"] & {
+    background: var(--color-danger);
+  }
+}
+
+.data-table-bar-value {
+  @include type-role("mono-s");
+
+  flex: none;
+  color: var(--color-ink);
+}

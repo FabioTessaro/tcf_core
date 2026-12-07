@@ -13,8 +13,8 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { Button } from "../../primitives/Button";
-import Menu from "../Menu/Menu.vue";
-import type { MenuItem } from "../Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { SplitButtonProps } from "./SplitButton.types";
 

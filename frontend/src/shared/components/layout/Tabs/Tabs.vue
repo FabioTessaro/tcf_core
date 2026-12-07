@@ -28,8 +28,8 @@ import {
 import { tokenPx } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
-import Menu from "../../navigation/Menu/Menu.vue";
-import type { MenuItem } from "../../navigation/Menu/Menu.types";
+import Menu from "../../overlays/Menu/Menu.vue";
+import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
 import type { TabItem, TabsProps, TabValue } from "./Tabs.types";
 

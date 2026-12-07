@@ -22,7 +22,7 @@ import {
 import { breakpoints } from "../tailwind.preset";
 import { ToastRegion } from "../src/shared/components/feedback";
 import { DialogHost, HotkeysHelp, TooltipHost } from "../src/shared/components/overlays";
-import { PageMenuHost } from "../src/shared/components/navigation";
+import { PageMenuHost } from "../src/shared/components/overlays";
 
 const pinia = createPinia();
 const i18n = createI18n({ legacy: false, locale: "en", messages: { en } });
