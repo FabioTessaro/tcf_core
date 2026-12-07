@@ -1,0 +1,198 @@
+@use "@/styles/abstracts" as *;
+
+// Paginator (10.05): 44 tall, 1 px line on top. Page buttons 28, mono 11;
+// the current one accent with both sides slanted 10°. The range and
+// counts mono. Touch press: ripple. Phones: compact, 44 hit areas.
+
+.paginator {
+  --paginator-button: var(--size-control-s);
+
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-3);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  @include type-role("body-s");
+
+  @include phone {
+    --paginator-button: var(--size-target-touch);
+
+    padding: 0 var(--space-1);
+  }
+}
+
+.paginator-start,
+.paginator-end {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.paginator-end {
+  margin-inline-start: auto;
+}
+
+.paginator-number {
+  @include type-role("mono-s");
+
+  font-variant-numeric: tabular-nums;
+}
+
+.paginator-range {
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.paginator-filter-icon {
+  color: var(--color-accent);
+}
+
+.paginator-selected {
+  @include type-role("body-s-strong");
+
+  white-space: nowrap;
+}
+
+.paginator-link {
+  @include type-role("body-s-strong");
+  @include focus-ring;
+  @include state-transition(color);
+
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+  }
+}
+
+// The selection box: mixed (a bar), pressing clears.
+.paginator-mixed {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-check);
+  height: var(--size-check);
+  padding: 0;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+.paginator-rows,
+.paginator-jump {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.paginator-pages {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paginator-gap {
+  @include type-role("mono-s");
+
+  display: inline-flex;
+  justify-content: center;
+  min-width: var(--paginator-button);
+  color: var(--color-ink-muted);
+}
+
+.paginator-step,
+.paginator-page {
+  @include focus-ring;
+  @include state-transition;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--paginator-button);
+  height: var(--paginator-button);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  @include pressed {
+    background: var(--color-surface-3);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: default;
+  }
+}
+
+.paginator-page {
+  @include type-role("mono-s");
+
+  &[aria-current="page"] {
+    @include slant(var(--paginator-button));
+    @include slant-focus-ring(var(--paginator-button));
+
+    --cut-fill: var(--color-accent);
+
+    padding: 0 var(--space-2);
+    color: var(--color-on-accent);
+    font-weight: 600;
+
+    @include hover {
+      --cut-fill: var(--color-accent-hover);
+
+      background: none;
+    }
+  }
+}
+
+.paginator-compact {
+  @include focus-ring;
+
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  white-space: nowrap;
+
+  @include type-role("body-s");
+
+  &:is(button) {
+    min-height: var(--size-target-touch);
+    cursor: pointer;
+  }
+}
+
+.paginator-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

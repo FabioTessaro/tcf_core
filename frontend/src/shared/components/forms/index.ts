@@ -32,3 +32,4 @@ export * from "./Slider";
 export * from "./TextArea";
 export * from "./ToggleButton";
 export * from "./ToggleSwitch";
+export * from "./TreeSelect";

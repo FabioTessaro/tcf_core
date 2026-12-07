@@ -12,6 +12,8 @@ export {
 export type { DialogRequest, DialogRequestOptions } from "./useDialog";
 export { useBackClose } from "./useBackClose";
 export type { BackCloseOptions } from "./useBackClose";
+export { useDragSort } from "./useDragSort";
+export type { DragSort, DragSortOptions, DropPosition, DropTarget } from "./useDragSort";
 export { useDismiss } from "./useDismiss";
 export type { DismissOptions } from "./useDismiss";
 export { useFloating } from "./useFloating";
@@ -80,6 +82,8 @@ export { detectPlatform, usePlatform } from "./usePlatform";
 export type { Platform } from "./usePlatform";
 export { usePointerDrag } from "./usePointerDrag";
 export type { DragPoint, PointerDragOptions } from "./usePointerDrag";
+export { usePullToRefresh } from "./usePullToRefresh";
+export type { PullToRefresh, PullToRefreshOptions } from "./usePullToRefresh";
 export { useReducedMotion } from "./useReducedMotion";
 export { useRovingFocus } from "./useRovingFocus";
 export type { RovingFocus, RovingFocusOptions, RovingOrientation } from "./useRovingFocus";

@@ -238,6 +238,13 @@ $width: (
   "select-max": 22.5rem,
   "cascade-column-min": 8.75rem,
   "cascade-column-max": 12.5rem,
+  // Tree select panel (05.21): the field's width, at most 400.
+  "tree-select-max": 25rem,
+  // Data view grid (10.02.1): cards at least 140, so 3–6 columns on desktop.
+  "data-card-min": 8.75rem,
+  // Organisation chart nodes (10.04.1): 110–160 wide.
+  "org-node-min": 6.875rem,
+  "org-node-max": 10rem,
   // Radio cards side by side (05.15): at least 200 each.
   "radio-card-min": 12.5rem,
   // Side bar 240 and its rail (07.07.2: 48; 01.04 and 02.06 list 56, the
@@ -360,6 +367,32 @@ $element-size: (
   "inplace": 2rem,
   // The stat card (06.02.1): one height, so its right edge can take the cut.
   "stat-card": 7.5rem,
+  // Trees (10.08, 05.21): rows 30, indent 18 per level (tree select 20).
+  "tree-row": 1.875rem,
+  "tree-indent": 1.125rem,
+  "tree-select-indent": 1.25rem,
+  // Meter group (03.11): the bar 8 (compact 4, --line-track).
+  "meter": 0.5rem,
+  // Timeline (10.07): the slanted marker 10 × 14.
+  "timeline-marker-width": 0.625rem,
+  "timeline-marker-height": 0.875rem,
+  // Data view (10.02.1): list items 60 with a 44 thumb; card media 64 (phones 44).
+  "list-item": 3.75rem,
+  "list-thumb": 2.75rem,
+  "card-media": 4rem,
+  "card-media-phone": 2.75rem,
+  "data-grid-gap": 0.625rem,
+  // Activity feed (10.07.3): a comment's side padding 10.
+  "feed-comment-pad": 0.625rem,
+  // Organisation chart (10.04): the collapse toggle 20; level gaps 40,
+  // and 62 where the toggle sits between the levels.
+  "org-toggle": 1.25rem,
+  "org-level-gap": 2.5rem,
+  "org-level-gap-toggle": 3.875rem,
+  // The chart's canvas: 480 tall unless the page gives a height; the
+  // stacked-children indent 24 (the spine sits in its middle).
+  "org-canvas": 30rem,
+  "org-stack-indent": 1.5rem,
 );
 
 // Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),

@@ -1056,6 +1056,18 @@
     vue-component-type-helpers "^3.2.9"
     vue-docgen-api "^4.75.1"
 
+"@tanstack/virtual-core@3.19.17":
+  version "3.19.17"
+  resolved "https://registry.yarnpkg.com/@tanstack/virtual-core/-/virtual-core-3.19.17.tgz#d5b413d177839b637200afdf033239fb41e0f6e6"
+  integrity sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==
+
+"@tanstack/vue-virtual@3.13.58":
+  version "3.13.58"
+  resolved "https://registry.yarnpkg.com/@tanstack/vue-virtual/-/vue-virtual-3.13.58.tgz#0da5c0c526174ff93bff39a4433f3da2522c709f"
+  integrity sha512-/dsSFmFXcNHI3+USmErugl8Ne/XrrqbGiq2aaJKercdKq+0XYiNTEhXoHeHNjKaS9lYUAR0V72upf/ZUQQ2Xyw==
+  dependencies:
+    "@tanstack/virtual-core" "3.19.17"
+
 "@tybys/wasm-util@^0.10.3":
   version "0.10.5"
   resolved "https://registry.yarnpkg.com/@tybys/wasm-util/-/wasm-util-0.10.5.tgz#b3404a492dfbd65ba1c41c6f0a21f5e2d19b9053"

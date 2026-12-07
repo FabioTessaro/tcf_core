@@ -264,6 +264,9 @@
       },
       "switch": {
         "saving": "Saving…"
+      },
+      "treeSelect": {
+        "apply": "Apply"
       }
     },
     "confirm": {
@@ -375,6 +378,129 @@
       "skip": "Skip to content",
       "main": "Content",
       "detail": "Details"
+    },
+    "paginator": {
+      "label": "Pagination",
+      "range": "{from}–{to} of {total}",
+      "matches": "{count} of {total} match",
+      "clearFilters": "Clear",
+      "selectAll": "Select all {total}",
+      "rows": "Rows",
+      "rowsLabel": "Rows per page",
+      "goTo": "Go to",
+      "goToLabel": "Go to page, 1 to {count}",
+      "goToTitle": "Go to page",
+      "goToAction": "Go",
+      "of": "of",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "previousText": "Previous",
+      "nextText": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}",
+      "pageOfGo": "Page {page} of {count}, go to page",
+      "loadMore": "Load more",
+      "loadMoreCount": "{shown} of {total}",
+      "loaded": "{count} more loaded"
+    },
+    "virtualScroller": {
+      "position": "{index} of {total}"
+    },
+    "tree": {
+      "filter": "Filter",
+      "clearFilter": "Clear filter",
+      "matches": "No matches | {count} match | {count} matches",
+      "noMatches": "Nothing matches “{query}”",
+      "failed": "Failed",
+      "retry": "Retry",
+      "loading": "Loading…",
+      "moved": "{node} moved",
+      "movedInto": "{node} moved under {parent}"
+    },
+    "meter": {
+      "other": "Other",
+      "ofMax": "{value} of {max}",
+      "tooltip": "{label}: {value} ({share}%)",
+      "share": "{share}%"
+    },
+    "timeline": {
+      "earlier": "Show {count} earlier | Show {count} earlier",
+      "state": {
+        "done": "done",
+        "current": "current",
+        "upcoming": "upcoming",
+        "failed": "failed"
+      }
+    },
+    "feed": {
+      "system": "System",
+      "new": "New activity: {entry}",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing…",
+      "earlier": "Earlier",
+      "empty": "No activity yet.",
+      "comment": "Comment",
+      "commentPlaceholder": "Add a comment…",
+      "send": "Send comment"
+    },
+    "orderList": {
+      "edit": "Edit",
+      "done": "Done",
+      "dragHint": "Hold and drag to reorder",
+      "filter": "Filter",
+      "filtered": "Clear the filter to reorder",
+      "help": "Arrow keys move through the list, Space selects, Ctrl and an arrow key moves the item.",
+      "move": "Move",
+      "top": "Move to top",
+      "up": "Move up",
+      "down": "Move down",
+      "bottom": "Move to bottom",
+      "moved": "{item} moved to position {position} of {count}",
+      "movedBlock": "{count} items moved to position {position} of {total}"
+    },
+    "pickList": {
+      "available": "Available",
+      "selected": "Selected",
+      "selectAll": "Select all in {list}",
+      "filter": "Filter {list}",
+      "moveSelected": "Move selected to {list}",
+      "moveAll": "Move all to {list}",
+      "moved": "{count} item moved to {list} | {count} items moved to {list}",
+      "items": "{count} items",
+      "tapAdd": "Tap an item to add it to {list}.",
+      "tapRemove": "Tap an item, or swipe it left, to move it back to {list}."
+    },
+    "dataView": {
+      "layout": "Layout",
+      "list": "List",
+      "grid": "Grid",
+      "showList": "Show as list",
+      "showGrid": "Show as grid",
+      "sort": "Sort",
+      "sortBy": "Sort by",
+      "order": "Order",
+      "ascending": "Ascending",
+      "descending": "Descending",
+      "sortLabel": "Sort: {field}, {order}",
+      "sorted": "Sorted by {field}, {order}",
+      "loadingPage": "Loading page {page}…",
+      "loading": "Loading…",
+      "loadingMore": "Loading more…",
+      "page": "Page {page} of {count}",
+      "empty": "Nothing to show"
+    },
+    "orgChart": {
+      "hidden": "{count} person hidden | {count} people hidden",
+      "more": "More levels",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit to view",
+      "zoomLevel": "{value} %",
+      "help": "Drag the canvas to pan, Ctrl + wheel or the buttons to zoom. Arrow keys move between nodes, Enter selects, Space opens or closes a level.",
+      "teamOf": "Team · {count}"
     }
   }
 }

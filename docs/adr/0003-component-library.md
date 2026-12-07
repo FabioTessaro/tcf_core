@@ -314,6 +314,90 @@ screens go.
   local storage, default); the back gesture closing overlays; F6 regions;
   the page-wide context menu being opt-in per app.
 
+### Lists, trees and views (phase 6a)
+
+Phase 6 is four pull requests: 6a lists and trees (this section), 6b the
+data table, 6c the tree table, 6d media (carousel, compare, gallery).
+6a builds the paginator and Load more, the virtual scroller, the tree and
+tree select, the meter group, the timeline and activity feed, the order
+list, the pick list, the data view and the organisation chart.
+
+- **Client and lazy modes.** Components that page or sort records (the data
+  view now, the data and tree tables in 6b and 6c) work both ways. In client
+  mode (the default) they are given every record and sort and page it
+  themselves. In `lazy` mode they emit a `query` (page, rows, first row, sort,
+  and whether to append) on mount and on every change, and show the items,
+  `total` and `loading` the owner gives back. Loading keeps the layout:
+  skeletons when there is nothing to show yet, otherwise the rows dim under
+  a spinner (a page or sort change) or the Load more button spins.
+- **`@tanstack/vue-virtual`** (listed above) is now in use, through
+  `VirtualScroller` only. The scroller's fast-scroll position label stands in
+  for 10.10's thumb tooltip: native scrollbars do not report a thumb drag.
+  The data view draws every loaded item and does not virtualise them.
+- **Two composables.** `useDragSort` drags with pointer events, so mouse,
+  pen and touch behave alike (HTML drag and drop has no touch). The tree,
+  order list and pick list use it now, and the table columns and rows will
+  use it in 6b and 6c. `usePullToRefresh` serves the activity feed. Pull to
+  refresh works on touch only, and a Refresh button is always shown as well,
+  so the feed can be refreshed with a mouse or keyboard.
+- **The tree is flat.** It draws its visible rows as one list of treeitems,
+  with `aria-level`, `aria-setsize` and `aria-posinset`, and keyboard focus
+  is held with `aria-activedescendant`. This is what lets it switch to the
+  virtual scroller above 200 rows, and lets the tree select keep focus in
+  its search field. Tree select drives the tree with `controlled` (it owns
+  the keys) and `openOnTap` off (a tap selects rather than opens). On phones
+  the tree select is a tall sheet, not full screen, as the cascade select is
+  (phase 4).
+- **The pick list draws its own tabs on phones**: two tabs over one list.
+  `data/` cannot import `layout/Tabs` (the category direction above), so the
+  pick list has its own small roving tab list.
+- **The organisation chart's `stack` option.** 10.04.1 allows a very wide
+  level to "wrap into a column under the parent" but does not draw it. A
+  node with `stack: true` lists its children one under the other below it,
+  indented 24. The parent's line drops from its centre and runs left to a
+  spine in the middle of the indent, and the spine meets each child at the
+  middle of its node. The lines are elbows only, as 10.04.1 requires. The
+  option is set per node, so a chart stacks only its widest levels. The
+  keyboard does not change: ← → still move between the stacked children,
+  and ↑ goes to the parent. Phones ignore `stack` (the chart is an indented
+  list there). `OrgNode.stack` documents this, and the `Stacked` story
+  shows it.
+- **Organisation chart counts.** A collapsed node shows how many people are
+  under it: its own `count`, or else the people among its loaded
+  descendants. A child with a `count` (a team of 6) counts as that many; a
+  person child counts as one plus the people under it; teams and labels add
+  none of their own.
+- **Avatar sizes.** The specification asks for avatars of 26 and 28 (the
+  organisation chart on desktop and phones, the activity feed). These use
+  the nearest avatar tile, 24 (`s`), rather than a new tile size.
+- **The meter group (03.11) lives in `data/`.** It shows values, as the
+  other data components do, although its specification page is among the
+  elements.
+- **Accessibility deviations:**
+  - The activity feed's day headings are `aria-hidden`, and each article
+    reads its day as visually hidden text. Headings between the articles of
+    a `feed` break axe's `aria-required-children` rule.
+  - The meter group's bar is `aria-hidden`; its legend list carries the
+    numbers.
+- **Timeline detail animation.** The timeline's detail opens to its natural
+  height with `interpolate-size: allow-keywords`. Browsers without it show
+  the detail at once.
+- **New tokens:**
+  - element sizes `tree-row`, `tree-indent`, `tree-select-indent`, `meter`,
+    `timeline-marker-width|height`, `list-item`, `list-thumb`, `card-media`,
+    `card-media-phone`, `data-grid-gap`, `feed-comment-pad`, `org-toggle`,
+    `org-level-gap`, `org-level-gap-toggle`, `org-canvas` and
+    `org-stack-indent`;
+  - widths `tree-select-max`, `data-card-min` and `org-node-min|max`.
+- **New icons:** first_page, last_page, drag_indicator, filter_alt,
+  keyboard_arrow_up|down, keyboard_double_arrow_up|down|left|right,
+  fit_screen, sort, swap_vert, comment, vertical_align_top|bottom, and
+  add_circle and remove_circle.
+- **Guide candidates:**
+  - client and lazy modes, and the shape of the query;
+  - pointer-based drag and drop, instead of HTML drag and drop;
+  - pull to refresh always paired with a button.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
@@ -325,7 +409,8 @@ screens go.
   3. buttons, feedback and overlays;
   4. form fields;
   5. panel and navigation;
-  6. data and media;
+  6. data and media, as four pull requests: 6a lists and trees, 6b the data
+     table, 6c the tree table, 6d media;
   7. example screens, then `docs/conformance.md`.
 - A component is built only when it can be built whole: a component needing
   one of a later phase moves to that phase. So: page shell to phase 5

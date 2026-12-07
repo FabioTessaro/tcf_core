@@ -1,0 +1,121 @@
+@use "@/styles/abstracts" as *;
+
+// Tree select (05.21): the field shows the chosen node, or the highest
+// fully selected nodes and the count; the panel is the field's width, at
+// most 400, with the search on top and the tree below (rows 30, indent 20;
+// phones 44 and 16, as the tree).
+
+.tree-select {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: var(--width-field-min);
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.tree-select-value {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  cursor: inherit;
+  user-select: none;
+
+  &[data-placeholder] {
+    color: var(--color-ink-muted);
+  }
+}
+
+.tree-select-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tree-select-count {
+  @include type-role("label-s");
+
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.tree-select-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  [data-open] & {
+    rotate: 180deg;
+  }
+}
+
+.tree-select-panel {
+  max-width: var(--width-tree-select-max);
+
+  // Indent 20 per level in the panel (05.21), 16 on phones as the tree.
+  :deep(.tree-line) {
+    --tree-indent: var(--size-tree-select-indent);
+
+    @include phone {
+      --tree-indent: var(--space-4);
+    }
+  }
+
+  @include phone {
+    max-width: none;
+  }
+}
+
+.tree-select-search {
+  display: flex;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size-control-m);
+  margin: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+    outline: var(--line-hair) solid var(--color-accent);
+  }
+
+  @include phone {
+    height: var(--size-control-l);
+  }
+}
+
+.tree-select-search-input {
+  @include type-role("input");
+
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.tree-select-apply {
+  @include type-role("button");
+  @include focus-ring;
+
+  width: 100%;
+  min-height: var(--size-control-l);
+  border: var(--line-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}

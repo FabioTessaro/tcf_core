@@ -1,0 +1,232 @@
+@use "@/styles/abstracts" as *;
+
+// A tree row (10.08): 30 tall (44 on phones), indent 18 per level (16), the
+// chevron 18 turning 90° when open (200), the checkbox 18, the icon 18
+// muted (accent when selected). Selected: accent-subtle with a 2 px accent
+// edge. Guides: 1 px per level, centred under the parent's chevron. Drop
+// inside: 2 px accent outline; between rows: a 2 px accent line.
+
+.tree-line {
+  --tree-row: var(--size-tree-row);
+  --tree-indent: var(--size-tree-indent);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--tree-row);
+  padding-right: var(--space-2);
+  overflow: hidden;
+  color: var(--color-ink);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+
+  @include type-role("body-s");
+  @include state-transition(background-color, color, box-shadow);
+
+  @include phone {
+    --tree-row: var(--size-control-l);
+    --tree-indent: var(--space-4);
+
+    @include type-role("body");
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-active] {
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--tree-focus, transparent);
+  }
+
+  &[data-selected] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+    box-shadow: inset var(--line-select) 0 0 var(--color-accent);
+
+    .tree-icon {
+      color: var(--color-accent);
+    }
+  }
+
+  &[data-selected][data-active] {
+    box-shadow:
+      inset var(--line-select) 0 0 var(--color-accent),
+      inset 0 0 0 var(--focus-ring-width) var(--tree-focus, transparent);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+
+    .tree-icon {
+      color: var(--color-ink-disabled);
+    }
+  }
+
+  &[data-draggable] {
+    cursor: grab;
+  }
+
+  &[data-dragged] {
+    opacity: 0.45;
+  }
+
+  &[data-drop="inside"] {
+    background: var(--color-accent-subtle);
+    box-shadow: inset 0 0 0 var(--line-select) var(--color-accent);
+  }
+
+  &[data-drop="before"]::after,
+  &[data-drop="after"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: calc(var(--tree-level) * var(--tree-indent));
+    height: var(--line-select);
+    background: var(--color-accent);
+  }
+
+  &[data-drop="before"]::after {
+    top: 0;
+  }
+
+  &[data-drop="after"]::after {
+    bottom: 0;
+  }
+}
+
+.tree-guides {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  width: calc((var(--tree-level) - 1) * var(--tree-indent));
+  margin-left: var(--space-1);
+}
+
+.tree-guide {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--tree-indent);
+  height: 100%;
+
+  [data-guides] > .tree-guides > & {
+    background: linear-gradient(var(--color-line), var(--color-line)) no-repeat
+      calc(var(--size-icon-m) / 2) 0 / var(--line-hair) 100%;
+  }
+}
+
+.tree-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: 100%;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include phone {
+    width: var(--size-icon-xl);
+  }
+}
+
+.tree-chevron {
+  transition: rotate var(--dur-base) var(--ease-standard);
+
+  [aria-expanded="true"] > .tree-toggle > & {
+    rotate: -90deg;
+    transition-duration: var(--dur-moderate);
+  }
+}
+
+.tree-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  border: var(--line-mark) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-on-accent);
+  cursor: pointer;
+
+  @include state-transition;
+
+  &[data-state="checked"],
+  &[data-state="mixed"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  [aria-disabled="true"] > & {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+  }
+}
+
+.tree-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.tree-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-match {
+  background: var(--color-warning-bg);
+  color: inherit;
+}
+
+.tree-status {
+  cursor: default;
+
+  @include hover {
+    background: none;
+  }
+}
+
+.tree-failed {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-danger);
+
+  @include type-role("caption");
+}
+
+.tree-retry {
+  @include type-role("body-s-strong");
+  @include focus-ring;
+
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+// Opening 200, closing 160: the row's height and opacity.
+.tree-row-enter-active {
+  transition:
+    height var(--dur-moderate) var(--ease-standard),
+    opacity var(--dur-moderate) var(--ease-standard);
+}
+
+.tree-row-leave-active {
+  transition:
+    height var(--dur-base) var(--ease-standard),
+    opacity var(--dur-base) var(--ease-standard);
+}
+
+.tree-row-enter-from,
+.tree-row-leave-to {
+  height: 0;
+  opacity: 0;
+}

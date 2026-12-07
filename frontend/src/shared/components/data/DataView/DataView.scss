@@ -1,0 +1,206 @@
+@use "@/styles/abstracts" as *;
+
+// Data view (10.02): a 1 px frame; the header 44 (40 on phones) with the
+// title 14 / 600 and its mono count, the tools on the right; list items
+// under hairlines, or a grid of 3–6 card columns (2 on phones) with gap 10
+// and padding 12; the paging under a line. Loading: the items dim to 35 %
+// under a spinner chip on surface-raised; skeletons keep the items' shape.
+
+.data-view {
+  display: flex;
+  flex-direction: column;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.data-view-header {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  @include phone {
+    min-height: var(--size-control-m);
+    padding-inline-end: 0;
+  }
+}
+
+.data-view-title {
+  @include type-role("body-strong");
+
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+  margin: 0;
+}
+
+.data-view-count {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.data-view-tools {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+
+  @include phone {
+    gap: 0;
+  }
+}
+
+.data-view-body {
+  position: relative;
+}
+
+.data-view-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .data-view[data-layout="grid"] & {
+    display: grid;
+
+    // At least 140 wide, at most six columns.
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(var(--width-data-card-min), calc((100% - 5 * var(--size-data-grid-gap)) / 6)), 1fr)
+    );
+    gap: var(--size-data-grid-gap);
+    padding: var(--space-3);
+
+    @include phone {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      padding: var(--space-2);
+    }
+  }
+}
+
+.data-view-entry {
+  animation: data-view-in var(--dur-base) var(--ease-enter);
+
+  &:focus {
+    outline: none;
+  }
+
+  .data-view[data-layout="list"] & + & {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+}
+
+@keyframes data-view-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Layout switch: the items cross-fade (100 out, 100 in).
+.data-view-fade-enter-active,
+.data-view-fade-leave-active {
+  transition: opacity calc(var(--dur-moderate) / 2) var(--ease-standard);
+}
+
+.data-view-fade-enter-from,
+.data-view-fade-leave-to {
+  opacity: 0;
+}
+
+// Skeletons: the items' own shape.
+.data-view-skeleton {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-list-item);
+  padding: var(--space-2) var(--space-3);
+  animation: none;
+
+  .data-view[data-layout="grid"] & {
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: stretch;
+    padding: 0 0 var(--space-3);
+    border: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.data-view-skeleton-thumb {
+  flex: none;
+  width: var(--size-list-thumb);
+}
+
+.data-view-skeleton-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  .data-view[data-layout="grid"] & {
+    padding: 0 var(--space-3);
+  }
+}
+
+.data-view-skeleton-meta {
+  flex: none;
+}
+
+// A page or sort change: the old items dim under a spinner.
+.data-view-body[data-dimmed] .data-view-items {
+  opacity: 0.35;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.data-view-spinner {
+  @include type-role("body-s");
+
+  display: inline-flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  translate: -50% -50%;
+}
+
+.data-view-empty {
+  @include type-role("body-s");
+
+  padding: var(--space-6) var(--space-3);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.data-view-footer {
+  // The paginator draws its own line.
+  &:has(.data-view-more) {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.data-view-more {
+  @include type-role("body-s");
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-l);
+  padding: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.data-view-sentinel {
+  height: var(--line-hair);
+}
