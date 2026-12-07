@@ -1,0 +1,82 @@
+@use "@/styles/abstracts" as *;
+
+// Virtual scroller (10.10): one fixed item height (--virtual-item); a grid
+// draws rows of --virtual-columns cells. Rows are absolutely placed inside
+// a body as tall as every item, so the scrollbar is honest. Placeholders
+// are skeleton rows; the position label shows beside the scrollbar while
+// scrolling fast.
+
+.virtual-scroller {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.virtual-scroller-viewport {
+  @include focus-ring(true);
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.virtual-scroller-body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+
+  &[data-virtual] > .virtual-scroller-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+.virtual-scroller-row {
+  display: grid;
+  grid-template-columns: repeat(var(--virtual-columns), minmax(0, 1fr));
+  gap: var(--virtual-gap);
+  box-sizing: border-box;
+  padding-bottom: var(--virtual-gap);
+}
+
+.virtual-scroller-item {
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--virtual-item);
+
+  // A placeholder swapping to its item fades in 80.
+  &[data-fresh] {
+    animation: virtual-scroller-in var(--dur-quick) var(--ease-standard);
+  }
+}
+
+.virtual-scroller-placeholder {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-3);
+}
+
+.virtual-scroller-position {
+  @include type-role("mono-s");
+
+  position: absolute;
+  right: var(--space-4);
+  z-index: var(--layer-sticky);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+@keyframes virtual-scroller-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,109 @@
+@use "@/styles/abstracts" as *;
+
+// Tree (10.08): the filter on top (28, a search field with clear), the
+// rows below. The tree keeps focus; the active row shows the inset ring
+// while the tree has keyboard focus. The drag ghost follows the pointer.
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tree-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  margin: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  color: var(--color-ink-muted);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+}
+
+.tree-filter-input {
+  @include type-role("input-s");
+
+  flex: 1;
+  min-width: 0;
+  height: var(--size-control-s);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  @include phone {
+    height: var(--size-control-l);
+
+    @include type-role("input");
+  }
+}
+
+.tree-filter-clear {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.tree-filter-count {
+  @include visually-hidden;
+}
+
+.tree-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &:focus {
+    outline: none;
+  }
+
+  // The active row's ring, only while the keyboard is in the tree.
+  &:focus-visible {
+    --tree-focus: var(--color-accent);
+  }
+}
+
+.tree-rows {
+  position: relative;
+}
+
+.tree-empty {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-ink-muted);
+
+  @include type-role("body-s");
+}
+
+.tree-ghost {
+  display: inline-flex;
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+  pointer-events: none;
+  translate: var(--space-3) var(--space-3);
+
+  @include type-role("body-s");
+}

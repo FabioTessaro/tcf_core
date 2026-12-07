@@ -1,0 +1,218 @@
+@use "@/styles/abstracts" as *;
+
+// Activity feed (10.07.2): day headers 10 / 700 caps with a rule, sticky;
+// event rows 6 · 8 padding; markers avatar or icon on surface-2; times
+// mono on the right; comments surface-2, 8 · 10; the line joins the
+// markers. New entries fade in 8 px down (160).
+
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.activity-feed-title {
+  @include visually-hidden;
+}
+
+.activity-feed-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--space-1) var(--space-2);
+}
+
+.activity-feed-scroller {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &[data-pulling] > .activity-feed-list {
+    translate: 0 var(--feed-pull);
+  }
+}
+
+.activity-feed-pull {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.activity-feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-feed-day {
+  display: flex;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  gap: var(--space-3);
+  align-items: center;
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+
+  @include type-role("overline");
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: var(--line-hair);
+    background: var(--color-line);
+  }
+}
+
+.activity-feed-entry {
+  @include focus-ring(true);
+
+  &[data-fresh] {
+    animation: activity-feed-in var(--dur-base) var(--ease-enter);
+  }
+}
+
+.activity-feed-row {
+  display: grid;
+  position: relative;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-2);
+
+  // The line between markers.
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-2) + var(--size-avatar-s));
+    bottom: 0;
+    left: calc(var(--space-2) + var(--size-avatar-s) / 2);
+    width: var(--line-hair);
+    background: var(--color-line);
+
+    .activity-feed-entry:last-child > & {
+      display: none;
+    }
+  }
+}
+
+.activity-feed-marker {
+  display: inline-flex;
+}
+
+.activity-feed-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-s);
+  height: var(--size-avatar-s);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+}
+
+.activity-feed-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.activity-feed-text {
+  margin: 0;
+  padding-top: var(--space-1);
+  color: var(--color-ink);
+
+  @include type-role("body-s");
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.activity-feed-object {
+  @include type-role("mono-s");
+}
+
+.activity-feed-sr {
+  @include visually-hidden;
+}
+
+.activity-feed-comment {
+  margin: 0;
+  padding: var(--space-2) var(--size-feed-comment-pad);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+
+  @include type-role("body-s");
+}
+
+.activity-feed-time {
+  @include type-role("mono-s");
+
+  padding-top: var(--space-1);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.activity-feed-earlier {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.activity-feed-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-ink-muted);
+  text-align: center;
+
+  @include type-role("body-s");
+}
+
+.activity-feed-compose {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+
+  [data-phone] > & {
+    position: sticky;
+    bottom: 0;
+
+    @include safe-area(var(--space-2), bottom);
+  }
+}
+
+.activity-feed-input {
+  @include type-role("input-s");
+
+  flex: 1;
+  min-width: 0;
+  height: var(--size-control-m);
+  padding: 0 var(--space-3);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &:focus {
+    border-color: var(--color-accent);
+    outline: var(--line-hair) solid var(--color-accent);
+  }
+
+  @include phone {
+    height: var(--size-control-l);
+
+    @include type-role("input");
+  }
+}
+
+@keyframes activity-feed-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--distance-m));
+  }
+}

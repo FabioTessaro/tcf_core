@@ -1,0 +1,133 @@
+@use "@/styles/abstracts" as *;
+
+// Organisation chart (10.04.2). Desktop: a canvas (480 tall by default) on
+// surface-2 with a 16 dot grid, a 1 px line; the zoom buttons (28) stacked
+// top right on the surface, the zoom (mono) bottom left. Grab cursor on
+// empty canvas. Zoom and Fit animate 200. Phones: an indented list, rows
+// 44, indent 16, the chevron 18 (open: up), selected rows accent-subtle.
+
+.org-chart {
+  --org-canvas-height: var(--size-org-canvas);
+
+  color: var(--color-ink);
+}
+
+.org-chart-help {
+  @include visually-hidden;
+}
+
+.org-chart-canvas {
+  position: relative;
+  overflow: hidden;
+  height: var(--org-canvas-height);
+  border: var(--line-hair) solid var(--color-line);
+  background-color: var(--color-surface-2);
+  background-image: radial-gradient(
+    circle,
+    var(--color-line-strong) var(--line-hair),
+    transparent 0
+  );
+  background-size: var(--space-4) var(--space-4);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &[data-panning] {
+    cursor: grabbing;
+  }
+}
+
+.org-chart-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+
+  &[data-animate] {
+    transition: transform var(--dur-moderate) var(--ease-standard);
+  }
+}
+
+.org-chart-tree {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: default;
+}
+
+.org-chart-controls {
+  display: flex;
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  flex-direction: column;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  cursor: default;
+}
+
+.org-chart-zoom {
+  @include type-role("mono-s");
+
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+}
+
+// --- Phones: the indented list ---------------------------------------------------------
+
+.org-list {
+  margin: 0;
+  padding: 0;
+  border-block: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.org-row {
+  @include focus-ring(true);
+  @include state-transition(background-color);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-target-touch);
+  padding: var(--space-1) var(--space-3) var(--space-1)
+    calc(var(--space-1) + var(--org-level) * var(--space-4));
+  cursor: pointer;
+
+  & + & {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+
+  &[data-selected] {
+    background: var(--color-accent-subtle);
+  }
+}
+
+.org-row-chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-target-touch);
+  height: var(--size-target-touch);
+  margin-block: calc(-1 * var(--space-1));
+  color: var(--color-ink-muted);
+}
+
+.org-row-icon {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: -90deg;
+  }
+}
