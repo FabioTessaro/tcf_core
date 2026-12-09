@@ -1,0 +1,23 @@
+@use "@/styles/abstracts" as *;
+
+// The tree table (10.09) wears the data table's styles (DataTable.scss);
+// its own: the totals row (surface-2, 600) under the body.
+
+.tree-table-total > th,
+.tree-table-total > td {
+  @include type-role("body-s-strong");
+
+  height: var(--data-table-row-height);
+  padding: 0 var(--size-data-table-cell-pad);
+  text-align: start;
+  white-space: nowrap;
+  background: var(--color-surface-2);
+  border-top: var(--line-hair) solid var(--color-line-strong);
+
+  &[data-align="end"] {
+    @include type-role("mono-s");
+
+    font-weight: 600;
+    text-align: end;
+  }
+}

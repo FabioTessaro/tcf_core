@@ -48,6 +48,8 @@
   "folder",
   "folder_open",
   "format_bold",
+  "format_indent_decrease",
+  "format_indent_increase",
   "format_italic",
   "format_underlined",
   "grid_on",

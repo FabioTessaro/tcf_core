@@ -613,6 +613,26 @@
       "lockColumn": "Lock",
       "refresh": "Refresh",
       "refreshing": "Refreshing…"
+    },
+    "treeTable": {
+      "expand": "Expand {name}",
+      "collapse": "Collapse {name}",
+      "expandAll": "Expand",
+      "collapseAll": "Collapse",
+      "openToLevel": "Open to level",
+      "level": "Level {level}",
+      "show": "Show",
+      "withPath": "With path",
+      "matchesOnly": "Matches only",
+      "addChild": "Add child",
+      "indent": "Indent",
+      "outdent": "Outdent",
+      "delete": "Delete",
+      "total": "Total · {count} {label}",
+      "totalShort": "Total",
+      "items": "No items | {count} item | {count} items",
+      "path": "Path",
+      "back": "Back"
     }
   }
 }

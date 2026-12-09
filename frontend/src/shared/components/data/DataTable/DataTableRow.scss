@@ -212,6 +212,92 @@
   }
 }
 
+// --- The tree table's (10.09) ------------------------------------------------------------
+
+// The tree column: indent 18 per level, the toggle (chevron 16), the icon
+// (18, muted), the value; matches-only rows carry their path underneath.
+.data-table-tree {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline-start: calc((var(--tree-level) - 1) * var(--size-tree-table-indent));
+}
+
+.data-table-tree-toggle {
+  @include focus-ring(true);
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--size-icon-m);
+  block-size: var(--size-icon-m);
+  padding: 0;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+
+  @include hover {
+    color: var(--color-ink);
+    background: var(--color-surface-3);
+  }
+
+  &[aria-hidden="true"] {
+    cursor: default;
+    background: none;
+  }
+}
+
+.data-table-tree-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.data-table-tree-body {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.data-table-tree-path {
+  @include type-role("caption");
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink-muted);
+}
+
+// Filtering with path: the parents kept for their matches, muted (45 %).
+.data-table-row[data-path-only] > :not(.data-table-utility) {
+  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+// Drag to move: on a row (accent-subtle and a 2 px ring), between rows (a 3 px line).
+.data-table-row[data-draggable] {
+  cursor: grab;
+}
+
+.data-table-row[data-dragged] {
+  opacity: 0.45;
+}
+
+.data-table-row[data-drop="inside"] > * {
+  background: var(--color-accent-subtle);
+  box-shadow:
+    inset 0 var(--line-select) 0 var(--color-accent),
+    inset 0 calc(-1 * var(--line-select)) 0 var(--color-accent);
+}
+
+.data-table-row[data-drop="before"] > * {
+  box-shadow: inset 0 var(--line-severity) 0 var(--color-accent);
+}
+
+.data-table-row[data-drop="after"] > * {
+  box-shadow: inset 0 calc(-1 * var(--line-severity)) 0 var(--color-accent);
+}
+
 // Row actions: two icons (26) and "more", shown on hover or focus (80).
 .data-table-actions {
   padding: 0 var(--space-1);

@@ -478,6 +478,59 @@ keys.
   - card roles for tables on phones;
   - the query of a lazy table (page, sort, filters, append).
 
+### The tree table (phase 6c)
+
+6c builds the tree table (10.09): `TreeTable` in `data/`, with
+`TreeTableDrill` for phones and a pure model (`tree-table-model.ts`).
+
+- **One engine for both tables.** What the data table and the tree table
+  share moved out of `DataTable.vue` into `use-table.ts` (layout, sort,
+  filters, page, selection, locks, editing, grid keys, context menu, header
+  tools, frozen columns, loading, virtual rows, refresh) and five template
+  parts (`TableBars`, `TableHead`, `TableStatus`, `TableFooter`,
+  `TableLayers`), each with its own styles. A table brings its pipeline
+  (filtered and sorted rows into body entries), its role and its own keys;
+  the data table keeps grouping and cards. Rows and cells are shared
+  (`DataTableRow` draws the tree column when the context has a tree).
+  `TableBaseProps` holds the shared props.
+- **Always a treegrid** (10.09.1), on desktop: one Tab stop, cells by the
+  arrow keys; on the tree column → opens, ← closes or moves to the parent;
+  `*` opens the siblings. Unlike the data table's grid, a click on a row
+  still selects it, as 10.09.1 asks.
+- **Nesting:** children in `children` (or `childrenField`); `hasChildren:
+  true` without children is a lazy parent: opening it emits
+  `load-children(row, done)`, and `done` takes the children or nothing
+  (the owner added them to the rows).
+- **Parents sum their leaves** in every column with an `aggregate`; the
+  sum is the parent's value, so it also sorts and filters by it.
+  `totalRow` adds the totals under the body.
+- **Filtering keeps the hierarchy:** with path (default; the parents kept
+  for a match are muted at 45 % and open) or matches only (a flat list,
+  each match with its path below); the toolbar switches while a filter is
+  on (`v-model:filterMode`). Matches are counted out of every loaded row.
+- **Cascading selection** is off by default (`cascade`); it reuses the
+  tree's rules (10.08): a parent is checked when all its rows are, mixed
+  when some are.
+- **Structure changes are the owner's.** Add child, Indent, Outdent and
+  Delete join the row's actions (`structure`); Alt + ↑ ↓ moves among
+  siblings; Tab and Shift+Tab indent and outdent while editing the tree
+  column; drag to move (`draggable`, mouse). Moves are emitted as one `move`
+  (row, target, before · after · inside), with `add-child` and `delete`;
+  `applyTreeMove` applies a move to plain arrays. It is not named
+  `applyMove`, which the tree exports.
+- **The selection checkbox stays in its utility column**, not after the
+  toggle (10.09.2), so the header checkbox and the rows line up as in the
+  data table.
+- **Phones:** `mobile` is `drill` (default) or `inline`; `mobileWhen` and
+  `mobileBelow` decide when, as the data table's `cards`. The drill-down
+  shows the path as its own breadcrumb (the navigation breadcrumb is in a
+  category `data/` may not import).
+- **New tokens:** element sizes `tree-table-indent`,
+  `tree-table-indent-phone`, `tree-table-row-phone` and
+  `tree-table-crumbs`; the width `tree-table-column`.
+- **New icons:** format_indent_increase and format_indent_decrease.
+- **Guide candidate:** structure changes emitted for the owner to apply.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
