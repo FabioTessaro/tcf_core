@@ -94,22 +94,4 @@ defineExpose({ clear: () => commit([]) });
   </div>
 </template>
 
-<style scoped lang="scss">
-@use "@/styles/abstracts" as *;
-
-// 240 minimum, 16 apart; one column, 12 apart on phones.
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--width-tile-min), 100%), 1fr));
-  gap: var(--space-4);
-
-  @include phone {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  > :deep(*) {
-    min-width: 0;
-  }
-}
-</style>
+<style scoped lang="scss" src="./CardGrid.scss"></style>

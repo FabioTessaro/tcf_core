@@ -1,0 +1,233 @@
+@use "@/styles/abstracts" as *;
+
+// Accordion item (06.01): see Accordion.scss for the measures.
+
+.accordion-item {
+  display: flex;
+  flex-direction: column;
+
+  .accordion:not([data-radio]) & + & {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+
+  .accordion[data-variant="subtle"]:not([data-radio]) &:last-child {
+    border-bottom: var(--line-hair) solid var(--color-line);
+  }
+
+  .accordion[data-variant="subtle"]:not([data-radio]) &:first-child {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+
+  .accordion[data-radio] & {
+    position: relative;
+    border: var(--line-hair) solid var(--color-line);
+    background: var(--color-surface);
+
+    &[data-open] {
+      border-color: var(--color-accent);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: calc(-1 * var(--line-hair));
+        bottom: calc(-1 * var(--line-hair));
+        left: calc(-1 * var(--line-hair));
+        width: var(--line-severity);
+        background: var(--color-accent);
+      }
+    }
+  }
+}
+
+.accordion-heading {
+  margin: 0;
+}
+
+.accordion-header {
+  @include type-role("body");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-control-l);
+  padding: 0 calc(var(--space-3) + var(--space-1) / 2);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+
+  @include phone {
+    @include type-role("body-l");
+
+    min-height: var(--size-option-rich-phone);
+    padding: 0 var(--space-4);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  .accordion-item[data-open] & {
+    font-weight: var(--type-body-strong-weight);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  // Phones: the open header sticks under the app bar while its content scrolls.
+  @include phone {
+    .accordion-item[data-open] & {
+      position: sticky;
+      top: var(--sticky-offset, 0);
+      z-index: 1;
+      background: var(--color-surface);
+    }
+  }
+
+  .accordion[data-radio] & {
+    min-height: calc(var(--size-control-l) + var(--space-2));
+
+    @include phone {
+      min-height: var(--size-option-rich-phone);
+    }
+  }
+}
+
+.accordion-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.accordion-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.accordion-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .accordion-header:has(.accordion-meta, .accordion-errors) > & {
+    flex: 0 1 auto;
+  }
+}
+
+.accordion-meta {
+  @include type-role("caption");
+
+  flex: 1 1 auto;
+  color: var(--color-ink-muted);
+}
+
+.accordion-errors {
+  @include type-role("caption");
+
+  display: inline-flex;
+  flex: 1 1 auto;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-danger);
+}
+
+.accordion-sr {
+  @include visually-hidden;
+}
+
+.accordion-description {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.accordion-aside {
+  @include type-role("body-strong");
+
+  flex: none;
+}
+
+.accordion-indicator {
+  flex: none;
+  color: var(--color-ink-muted);
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  .accordion-item[data-open] & {
+    color: var(--color-ink);
+  }
+
+  .accordion-item[data-open] &[data-turn] {
+    rotate: 180deg;
+  }
+
+  .accordion-header[data-indicator="leading"] & {
+    margin-left: calc(-1 * var(--space-1));
+  }
+
+  .accordion-item[data-open] .accordion-header[data-indicator="leading"] &[data-turn] {
+    rotate: 90deg;
+  }
+}
+
+.accordion-radio {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin-right: var(--space-2);
+  border: var(--line-mark) solid var(--color-line-strong);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+
+  .accordion-item[data-open] & {
+    border: var(--offset-radio-selected) solid var(--color-accent);
+  }
+}
+
+// Height animation: a one-row grid from 0fr to 1fr; hidden once closed.
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-exit),
+    visibility 0s linear var(--dur-base);
+
+  .accordion-item[data-open] & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--dur-moderate) var(--ease-standard),
+      visibility 0s;
+  }
+}
+
+.accordion-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordion-content {
+  @include type-role("body-s");
+
+  padding: 0 calc(var(--space-3) + var(--space-1) / 2) calc(var(--space-3) + var(--space-1) / 2);
+
+  @include phone {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .accordion[data-radio] & {
+    padding-left: calc(var(--space-7) - var(--space-1) / 2);
+  }
+}
