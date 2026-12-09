@@ -56,6 +56,15 @@ $color-light: (
   // On dark surfaces (viewers) whatever the theme.
   "skeleton-on-dark": #3a3c3f,
   "skeleton-on-dark-shimmer": #46484c,
+  // Media (11): the image viewer's backdrop, ink at 92 % (phones 100 %),
+  // the text on it and the tint of its buttons; the compare divider and handle, white on any photo.
+  "viewer-backdrop": rgb(22 23 24 / 92%),
+  "viewer-backdrop-phone": #161718,
+  "viewer-ink": #f1f2f2,
+  "viewer-ink-muted": #a7a9ac,
+  "viewer-tint": rgb(255 255 255 / 12%),
+  "compare-handle": #fff,
+  "compare-handle-ink": #2a2b2d,
   "wash": rgb(255 255 255 / 72%),
   // Keyboard keys (03.10): frame and text.
   "key-line": #8e9195,
@@ -105,6 +114,15 @@ $color-dark: (
   "skeleton-shimmer": #46484c,
   "skeleton-on-dark": #3a3c3f,
   "skeleton-on-dark-shimmer": #46484c,
+  // Media (11): the image viewer's backdrop, ink at 92 % (phones 100 %),
+  // the text on it and the tint of its buttons; the compare divider and handle, white on any photo.
+  "viewer-backdrop": rgb(22 23 24 / 92%),
+  "viewer-backdrop-phone": #161718,
+  "viewer-ink": #f1f2f2,
+  "viewer-ink-muted": #a7a9ac,
+  "viewer-tint": rgb(255 255 255 / 12%),
+  "compare-handle": #fff,
+  "compare-handle-ink": #2a2b2d,
   "wash": rgb(31 32 34 / 72%),
   "key-line": #3a3c3f,
   "key-ink": #a7a9ac,
@@ -248,6 +266,8 @@ $width: (
   "tree-table-column": 8.75rem,
   // Data view grid (10.02.1): cards at least 140, so 3–6 columns on desktop.
   "data-card-min": 8.75rem,
+  // Gallery (11.03.1): tiles at least 140 wide, auto-filling the row.
+  "gallery-tile-min": 8.75rem,
   // Organisation chart nodes (10.04.1): 110–160 wide.
   "org-node-min": 6.875rem,
   "org-node-max": 10rem,
@@ -420,6 +440,20 @@ $element-size: (
   // stacked-children indent 24 (the spine sits in its middle).
   "org-canvas": 30rem,
   "org-stack-indent": 1.5rem,
+  // Carousel (11.01): slanted indicators 8 (hit 24, phones 44), thumbnails
+  // at least 40 wide; on phones the next slide peeks in by 16.
+  "carousel-indicator": 0.5rem,
+  "carousel-thumb": 2.5rem,
+  "carousel-peek": 1rem,
+  // Compare (11.02): the handle 32 (phones 44).
+  "compare-handle": 2rem,
+  "compare-handle-phone": 2.75rem,
+  // Gallery (11.03): mixed-ratio rows 140 tall; the viewer's top bar 44,
+  // its strip of 40 × 30 thumbnails.
+  "gallery-row": 8.75rem,
+  "viewer-bar": 2.75rem,
+  "viewer-thumb-width": 2.5rem,
+  "viewer-thumb-height": 1.875rem,
 );
 
 // Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
@@ -596,6 +630,10 @@ $delay: (
   "long-press": 500ms,
   // Command menu (07.02): the deep search runs after a 600 ms pause.
   "deep-search": 600ms,
+  // Carousel (11.01): autoplay moves every 5 s; with reduced motion slides
+  // cross-fade in 120.
+  "carousel-autoplay": 5000ms,
+  "reduced-crossfade": 120ms,
 );
 
 // Travel distances: px.

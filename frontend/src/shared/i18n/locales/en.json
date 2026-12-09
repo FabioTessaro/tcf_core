@@ -633,6 +633,52 @@
       "items": "No items | {count} item | {count} items",
       "path": "Path",
       "back": "Back"
+    },
+    "carousel": {
+      "name": "carousel",
+      "slide": "slide",
+      "slideOf": "{index} of {count}",
+      "position": "{index} / {count}",
+      "show": "Show slide {index}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause",
+      "play": "Play",
+      "open": "Open {title}",
+      "announce": "Slide {index} of {count}: {title}",
+      "announceUntitled": "Slide {index} of {count}"
+    },
+    "compare": {
+      "name": "Compare {before} and {after}",
+      "value": "{value} %",
+      "showFull": "Show {label} in full",
+      "blend": "Blend {before} and {after}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoom": "{value} %"
+    },
+    "gallery": {
+      "open": "Open {title}",
+      "select": "Select {title}",
+      "selected": "{count} selected",
+      "selectedCount": "No images selected | {count} image selected | {count} images selected",
+      "image": "Image {index}",
+      "failed": "The image could not be loaded",
+      "done": "Done"
+    },
+    "viewer": {
+      "count": "{index} / {count}",
+      "announce": "Image {index} of {count}: {title}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoom": "{value} %",
+      "download": "Download",
+      "close": "Close",
+      "show": "Show image {index}",
+      "swipe": "Swipe for the next",
+      "thumbnails": "Images"
     }
   }
 }

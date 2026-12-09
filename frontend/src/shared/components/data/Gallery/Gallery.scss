@@ -1,0 +1,208 @@
+@use "@/styles/abstracts" as *;
+
+// Gallery (11.03.1): auto-fill columns at least 140, gap 8 (phones three
+// columns, gap 4); tiles 1:1 or 4:3, cropped from the centre; mixed ratios
+// in rows 140 tall. Hover dims the tile (ink 45 %) and shows the zoom icon
+// in 120; tiles fade in as they load in 160; focus is the 2 px ring. The
+// checkbox 18 sits in the top-left corner; a selected tile is ringed 2 px
+// in accent. Captions 11 / 600 with a muted line, hidden on phones.
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gallery-bar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--density-control-height);
+}
+
+.gallery-count {
+  @include type-role("body-s-strong");
+
+  color: var(--color-ink-strong);
+}
+
+.gallery-actions {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.gallery-grid {
+  --gallery-row-height: var(--size-gallery-row);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--width-gallery-tile-min), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  [data-ratio="mixed"] > & {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  @include phone {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+}
+
+.gallery-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+
+  // Before the list is measured: the row height at the tile's ratio.
+  [data-ratio="mixed"] & {
+    flex: none;
+    width: calc(var(--gallery-tile-ratio, 1) * var(--gallery-row-height));
+  }
+}
+
+.gallery-tile-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--color-skeleton);
+
+  [data-ratio="4:3"] & {
+    aspect-ratio: 4 / 3;
+  }
+
+  [data-ratio="mixed"] & {
+    height: var(--gallery-tile-height, var(--gallery-row-height));
+    aspect-ratio: auto;
+  }
+
+  // Selected: ringed 2 px in accent, over the image.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 var(--line-select) var(--color-accent);
+    opacity: 0;
+    pointer-events: none;
+
+    [data-selected] > & {
+      opacity: 1;
+    }
+  }
+}
+
+.gallery-tile-open {
+  @include focus-ring(true);
+
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-standard);
+
+    [data-loaded] & {
+      opacity: 1;
+    }
+  }
+}
+
+// Hover: ink at 45 % and the zoom icon; in selection mode the icon stays,
+// small in the corner, and opens the image.
+.gallery-tile-zoom {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  background: var(--color-scrim);
+  color: var(--color-viewer-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+
+  @media (hover: hover) {
+    .gallery-tile-media:hover > & {
+      opacity: 1;
+    }
+  }
+
+  &:is(button) {
+    @include focus-ring;
+
+    inset: var(--space-1) var(--space-1) auto auto;
+    width: var(--size-target-pointer);
+    height: var(--size-target-pointer);
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    cursor: zoom-in;
+    pointer-events: auto;
+
+    @include hit-area;
+  }
+}
+
+.gallery-tile-check {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+
+  .gallery-tile-media:hover > &,
+  .gallery-tile-media:focus-within > &,
+  [data-selected] &,
+  [data-has-selection] &,
+  [data-selecting] & {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    [data-selectable]:not([data-selecting]) & {
+      display: none;
+    }
+  }
+}
+
+.gallery-tile-caption {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gallery-tile-title,
+.gallery-tile-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-tile-title {
+  @include type-role("label-s");
+
+  color: var(--color-ink-strong);
+}
+
+.gallery-tile-detail {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}

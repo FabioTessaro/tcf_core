@@ -22,6 +22,10 @@
     background: var(--color-danger);
   }
 
+  &[data-tone="accent"] {
+    background: var(--color-accent);
+  }
+
   &[data-paused] {
     animation-play-state: paused;
   }

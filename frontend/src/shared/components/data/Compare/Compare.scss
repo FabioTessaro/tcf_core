@@ -1,0 +1,258 @@
+@use "@/styles/abstracts" as *;
+
+// Compare (11.02): the divider 2 white; the handle 32 white with shadow-1
+// (phones 44), accent while dragging, the 2 px focus ring; labels as
+// contrast tags 20 tall in the top corners. The drag follows the pointer
+// with no easing; a label click moves the split in 200 (reduced motion:
+// jumps).
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.compare-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-skeleton);
+  user-select: none;
+
+  [data-mode="slider"] > & {
+    touch-action: pan-y;
+  }
+
+  [data-mode="slider"][data-orientation="vertical"] > & {
+    touch-action: pan-x;
+  }
+}
+
+.compare-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+
+  // The second image lies over the first, at the same size and crop.
+  & + & {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // A given ratio: both fill the frame.
+  [data-ratio] & {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// The first image shows up to the split.
+.compare-before {
+  clip-path: inset(0 calc(100% - var(--compare-value)) 0 0);
+
+  [data-orientation="vertical"] & {
+    clip-path: inset(0 0 calc(100% - var(--compare-value)) 0);
+  }
+}
+
+.compare-divider,
+.compare-handle {
+  position: absolute;
+}
+
+.compare-divider {
+  top: 0;
+  bottom: 0;
+  left: var(--compare-value);
+  width: var(--line-select);
+  background: var(--color-compare-handle);
+  cursor: ew-resize;
+  translate: -50% 0;
+
+  // A wider grip than the line it draws.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--space-2));
+  }
+
+  [data-orientation="vertical"] & {
+    top: var(--compare-value);
+    right: 0;
+    left: 0;
+    width: auto;
+    height: var(--line-select);
+    cursor: ns-resize;
+    translate: 0 -50%;
+
+    &::after {
+      inset: calc(-1 * var(--space-2)) 0;
+    }
+  }
+}
+
+.compare-handle {
+  @include focus-ring;
+
+  --compare-handle: var(--size-compare-handle);
+
+  display: grid;
+  top: 50%;
+  left: var(--compare-value);
+  place-items: center;
+  width: var(--compare-handle);
+  height: var(--compare-handle);
+  background: var(--color-compare-handle);
+  box-shadow: var(--shadow-1);
+  color: var(--color-compare-handle-ink);
+  cursor: ew-resize;
+  translate: -50% -50%;
+  touch-action: none;
+
+  [data-orientation="vertical"] & {
+    top: var(--compare-value);
+    left: 50%;
+    cursor: ns-resize;
+
+    > :deep(*) {
+      rotate: 90deg;
+    }
+  }
+
+  [data-dragging] & {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  @include phone {
+    --compare-handle: var(--size-compare-handle-phone);
+  }
+}
+
+// A label click glides; dragging follows the pointer.
+[data-animating] {
+  .compare-before {
+    transition: clip-path var(--dur-moderate) var(--ease-standard);
+  }
+
+  .compare-divider,
+  .compare-handle {
+    transition:
+      left var(--dur-moderate) var(--ease-standard),
+      top var(--dur-moderate) var(--ease-standard);
+  }
+}
+
+.compare-label,
+.compare-tag {
+  @include type-role("tag");
+
+  display: inline-flex;
+  position: absolute;
+  top: var(--space-2);
+  align-items: center;
+  height: var(--size-tag);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+
+  &[data-side="before"] {
+    left: var(--space-2);
+  }
+
+  &[data-side="after"] {
+    right: var(--space-2);
+  }
+}
+
+.compare-label {
+  @include focus-ring;
+
+  cursor: pointer;
+
+  [data-orientation="vertical"] &[data-side="after"] {
+    inset: auto auto var(--space-2) var(--space-2);
+  }
+}
+
+.compare-tag:not([data-side]) {
+  left: var(--space-2);
+}
+
+// Side by side: the panes share one zoom and pan.
+.compare-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.compare-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+.compare-pane {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-skeleton);
+  touch-action: none;
+  user-select: none;
+
+  &[data-zoomed] {
+    cursor: grab;
+  }
+
+  &[data-panning] {
+    cursor: grabbing;
+  }
+}
+
+.compare-pane-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  -webkit-user-drag: none;
+}
+
+.compare-zoom {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.compare-zoom-value {
+  @include type-role("mono-s");
+
+  min-width: var(--space-7);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+// Fade: the slider between the two labels.
+.compare-fade {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.compare-fade-label {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.compare-fade-slider {
+  flex: 1;
+}
