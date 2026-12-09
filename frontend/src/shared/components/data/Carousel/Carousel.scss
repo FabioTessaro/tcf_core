@@ -1,0 +1,340 @@
+@use "@/styles/abstracts" as *;
+
+// Carousel (11.01): slides at one ratio; arrows 36 in the contrast style,
+// 12 from the edge (several in view: outlined, under the row on the
+// right); slanted indicators 8, 8 apart, hit 24 (phones 44), the current
+// one in accent; thumbnails at least 40 wide, the current ringed 2 px in
+// accent; the caption 14 / 600 with a muted line, "2 / 6" in mono. Phones:
+// the next slide peeks in by 16. The life bar 4 in accent along the
+// bottom. Slides move in 280; a swipe follows the finger and settles in
+// 200; reduced motion cross-fades in 120.
+
+.carousel {
+  --carousel-gap: 0px;
+  --carousel-peek: 0px;
+
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+
+  &:not([data-per="1"]) {
+    --carousel-gap: var(--space-2);
+  }
+
+  &[data-peek] {
+    --carousel-gap: var(--space-2);
+    --carousel-peek: var(--size-carousel-peek);
+  }
+}
+
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+// Each slide: the viewport less the gaps and the peek, shared by those in view.
+.carousel-track {
+  --carousel-gaps: calc((var(--carousel-per) - 1) * var(--carousel-gap));
+  --carousel-slide: calc(
+    (100% - var(--carousel-gaps) - var(--carousel-peek)) / var(--carousel-per)
+  );
+  --carousel-offset: calc(
+    var(--carousel-index) * -1 * (var(--carousel-slide) + var(--carousel-gap))
+  );
+
+  display: flex;
+  gap: var(--carousel-gap);
+  transform: translateX(calc(var(--carousel-offset) + var(--carousel-drag)));
+  transition: transform var(--dur-slow) var(--ease-standard);
+
+  &[data-settling] {
+    transition-duration: var(--dur-moderate);
+  }
+
+  [data-swiping] > & {
+    transition: none;
+  }
+
+  @include reduced-motion {
+    &[data-fade="odd"] {
+      animation: carousel-fade-odd var(--delay-reduced-crossfade) linear;
+    }
+
+    &[data-fade="even"] {
+      animation: carousel-fade-even var(--delay-reduced-crossfade) linear;
+    }
+  }
+}
+
+// Two names for one fade: switching restarts it on every change.
+@keyframes carousel-fade-odd {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes carousel-fade-even {
+  from {
+    opacity: 0;
+  }
+}
+
+.carousel-slide {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: var(--carousel-slide);
+  min-width: 0;
+}
+
+.carousel-media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: var(--color-skeleton);
+  color: inherit;
+  text-align: start;
+
+  [data-ratio="4:3"] & {
+    aspect-ratio: 4 / 3;
+  }
+
+  [data-ratio="1:1"] & {
+    aspect-ratio: 1;
+  }
+
+  [data-ratio="auto"] & {
+    aspect-ratio: auto;
+  }
+
+  &:is(button) {
+    @include focus-ring(true);
+
+    cursor: zoom-in;
+  }
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+  }
+
+  &:not([data-loaded]) > img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+}
+
+.carousel-skeleton {
+  position: absolute;
+  inset: 0;
+}
+
+// The caption over the image: on a dark band at the bottom.
+.carousel-over {
+  display: flex;
+  position: absolute;
+  inset: auto 0 0;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+}
+
+.carousel-over-title {
+  @include type-role("body-strong");
+}
+
+.carousel-over-caption {
+  @include type-role("caption");
+
+  opacity: 0.8;
+}
+
+.carousel-slide-caption {
+  @include type-role("body-s-strong");
+
+  overflow: hidden;
+  color: var(--color-ink-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+
+  &[data-side="start"] {
+    left: var(--space-3);
+  }
+
+  &[data-side="end"] {
+    right: var(--space-3);
+  }
+}
+
+.carousel-autoplay {
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.carousel-pause {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+
+.carousel-life {
+  width: 100%;
+}
+
+.carousel-caption {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.carousel-caption-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.carousel-caption-title {
+  @include type-role("body-strong");
+
+  color: var(--color-ink-strong);
+}
+
+.carousel-caption-detail {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.carousel-position {
+  @include type-role("mono-s");
+
+  margin-inline-start: auto;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-target-pointer);
+
+  &:has(.carousel-step) {
+    justify-content: space-between;
+  }
+}
+
+.carousel-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  .carousel-controls:has(.carousel-step) > & {
+    justify-content: flex-start;
+  }
+}
+
+// 8 slanted, 8 apart: each button's 24 hit area holds the mark in its middle
+// (phones 44).
+.carousel-indicator {
+  @include focus-ring;
+
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-carousel-indicator) + var(--space-2));
+  height: var(--size-target-pointer);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    @include slanted(var(--size-carousel-indicator));
+
+    content: "";
+    width: var(--size-carousel-indicator);
+    height: var(--size-carousel-indicator);
+    background: var(--color-line-strong);
+    transition: background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  &[aria-current="true"]::before {
+    background: var(--color-accent);
+  }
+
+  @include hover {
+    &::before {
+      background: var(--color-ink-muted);
+    }
+  }
+
+  @include phone {
+    height: var(--size-target-touch);
+  }
+}
+
+.carousel-step {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.carousel-thumbs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.carousel-thumb {
+  @include focus-ring;
+
+  flex: 1 0 var(--size-carousel-thumb);
+  max-width: calc(var(--size-carousel-thumb) * 2);
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: var(--line-select) solid transparent;
+  background: var(--color-skeleton);
+  cursor: pointer;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &[aria-current="true"] {
+    border-color: var(--color-accent);
+  }
+}
+
+.carousel-live {
+  @include visually-hidden;
+}

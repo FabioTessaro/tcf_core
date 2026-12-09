@@ -531,6 +531,48 @@ keys.
 - **New icons:** format_indent_increase and format_indent_decrease.
 - **Guide candidate:** structure changes emitted for the owner to apply.
 
+### Media (phase 6d)
+
+6d builds the media components (11) in `data/`: `Carousel`, `Compare`,
+`Gallery` and `GalleryViewer`. They share `MediaItem` (source, alt text,
+title, caption, thumbnail, size, download URL).
+
+- **The viewer stands alone.** `GalleryViewer` is exported on its own, so
+  a carousel's slide (`openable`, `open`) or any image in a record opens
+  the same viewer the gallery uses. It opens growing from `origin` (the
+  tile) and returns focus to it.
+- **Two new composables.** `useSwipe` (touch only: follows the finger,
+  commits past a share of the size or on a flick, axis "lock" for the
+  viewer's sideways and down swipes) and `useZoomPan` (100–400 % in 50,
+  drag to pan within the edges, pinch). The side-by-side compare binds one
+  `useZoomPan` to both panes, which keeps their zoom and pan in sync. The
+  bottom sheet keeps its own drag code, which also snaps between heights.
+- **Mixed-ratio galleries** lay justified rows out from each item's
+  `width` and `height`; without them the image is measured once it loads
+  (the row reflows), and a development warning names the missing sizes.
+  Phones always show 1:1 tiles.
+- **Carousel slides** are images, or anything the `#slide` slot draws
+  (cards keep their own actions). Slides out of view are inert. Autoplay
+  reads its interval from `--delay-carousel-autoplay`, and is off on
+  phones and with reduced motion.
+- **Compare values:** in the slider the value is the share of the first
+  image shown (a label click goes to 0 or 100 %); in fade it is the
+  second image's weight.
+- **Deviations:** the gallery caption's muted line uses the 12 caption
+  role (no 10 role exists); the hover zoom icon is 24 (icon sizes have no
+  22). Story images are generated SVG placeholders
+  (`tests/mocks/fixtures/media.ts`).
+- **New tokens:** colours `viewer-backdrop`, `viewer-backdrop-phone`,
+  `viewer-ink`, `viewer-ink-muted`, `viewer-tint`, `compare-handle`,
+  `compare-handle-ink`; the width `gallery-tile-min`; element sizes
+  `carousel-indicator`, `carousel-thumb`, `carousel-peek`,
+  `compare-handle`, `compare-handle-phone`, `gallery-row`, `viewer-bar`,
+  `viewer-thumb-width`, `viewer-thumb-height`; delays `carousel-autoplay`
+  and `reduced-crossfade`. The life bar gains the accent tone.
+- **New icons:** pause, play_arrow, arrow_range, broken_image.
+- **Guide candidates:** the swipe and zoom composables; the viewer as the
+  one way to show an image large.
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
