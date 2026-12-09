@@ -29,4 +29,5 @@ export type {
   FilterType,
   Lines,
   SelectionMode,
+  TableBaseProps,
 } from "./DataTable.types";

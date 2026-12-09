@@ -4,6 +4,8 @@
 import type { ComputedRef, InjectionKey, Ref } from "vue";
 import type { RouteLocationRaw } from "vue-router";
 
+import type { IconName } from "@/icon-names";
+
 import type { MenuItem } from "../../overlays/Menu";
 
 import type {
@@ -70,6 +72,42 @@ export interface TableContext {
   frozenStyle: (column: Column) => Record<string, string> | undefined;
   /** The last frozen column on its side: draws the soft edge. */
   frozenEdge: (column: Column) => "start" | "end" | undefined;
+  /** The tree table's: levels, toggles, drag to move. */
+  tree?: TreeContext;
+}
+
+/** A tree table row's place in the tree (10.09). */
+export interface TreeRowInfo {
+  /** 1 for roots. */
+  level: number;
+  setsize: number;
+  posinset: number;
+  /** Has children, loaded or not (lazy). */
+  expandable: boolean;
+  expanded: boolean;
+  /** Its children are being loaded: a spinner on the toggle. */
+  loading: boolean;
+  /** Filtering with path: kept as the path to a match (muted, open). */
+  pathOnly: boolean;
+  /** Filtering, matches only: the ancestors' names, as a subtitle. */
+  path?: string;
+  icon?: IconName;
+}
+
+/** What a tree table adds for its rows: the first column carries the tree. */
+export interface TreeContext {
+  /** The tree column's key. */
+  column: ComputedRef<string | undefined>;
+  info: (row: Row) => TreeRowInfo | undefined;
+  toggle: (row: Row) => void;
+  /** Cascading selection: a parent with some children selected is mixed. */
+  mixed: (row: Row) => boolean;
+  /** Rows dragged to move (desktop, a mouse). */
+  draggable: (row: Row) => boolean;
+  dragStart: (event: PointerEvent, row: Row) => void;
+  /** The drop target while dragging: the row and where. */
+  drop: Readonly<Ref<{ key: string; position: "before" | "after" | "inside" } | undefined>>;
+  dragged: Readonly<Ref<string | undefined>>;
 }
 
 export const tableKey: InjectionKey<TableContext> = Symbol("data-table");

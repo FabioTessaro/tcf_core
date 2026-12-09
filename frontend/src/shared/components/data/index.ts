@@ -14,4 +14,5 @@ export * from "./PickList";
 export * from "./StatusIndicator";
 export * from "./Timeline";
 export * from "./Tree";
+export * from "./TreeTable";
 export * from "./VirtualScroller";

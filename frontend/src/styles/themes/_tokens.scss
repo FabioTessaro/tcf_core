@@ -244,6 +244,8 @@ $width: (
   "data-table-columns": 11.875rem,
   "data-table-auto-column": 7.5rem,
   "data-table-cards": 37.5rem,
+  // Tree table (10.09.3): the tree column at least 140 (two levels).
+  "tree-table-column": 8.75rem,
   // Data view grid (10.02.1): cards at least 140, so 3–6 columns on desktop.
   "data-card-min": 8.75rem,
   // Organisation chart nodes (10.04.1): 110–160 wide.
@@ -401,6 +403,12 @@ $element-size: (
   "data-table-bar": 0.375rem,
   "data-table-filter-row": 2.25rem,
   "data-table-edge": 0.375rem,
+  // Tree table (10.09): indent 18 per level (inline on phones 14); phone
+  // rows 48 (title and subtitle); the breadcrumb panel 26.
+  "tree-table-indent": 1.125rem,
+  "tree-table-indent-phone": 0.875rem,
+  "tree-table-row-phone": 3rem,
+  "tree-table-crumbs": 1.625rem,
   // Activity feed (10.07.3): a comment's side padding 10.
   "feed-comment-pad": 0.625rem,
   // Organisation chart (10.04): the collapse toggle 20; level gaps 40,

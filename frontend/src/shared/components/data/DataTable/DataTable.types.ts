@@ -156,7 +156,11 @@ export type Lines = "rows" | "grid" | "none" | "stripes";
 
 export type SelectionMode = "none" | "single" | "multiple";
 
-export interface DataTableProps<T extends DataTableRecord> {
+/**
+ * What the data table and the tree table share (the table engine): every
+ * option but grouping and cards (the data table's) or nesting (the tree's).
+ */
+export interface TableBaseProps<T extends DataTableRecord> {
   /** Client mode: every record. Lazy: the rows the owner loaded. */
   rows: readonly T[];
   columns: readonly DataTableColumn<T>[];
@@ -196,8 +200,6 @@ export interface DataTableProps<T extends DataTableRecord> {
   expanded?: readonly DataTableKey[];
   /** Conditional styling of whole rows (10.01.6): a tinted row. */
   rowTone?: (row: T) => CellTone | undefined;
-  /** v-model:groupBy: a column key. */
-  groupBy?: string;
   /** Rows kept on top while the rest scrolls (a totals row). */
   pinnedRows?: readonly T[];
   /** Edit in place: one cell, or a whole row (makes it a grid). */
@@ -223,13 +225,18 @@ export interface DataTableProps<T extends DataTableRecord> {
   scrollHeight?: string;
   /** Draw only the rows on screen (with scrollHeight, without paging). */
   virtual?: boolean;
-  /** Cards: on phones or when the table is narrow (auto), phones only, always, never. */
-  cards?: CardsMode;
-  /** auto: cards below this width in px (default 600). */
-  cardsBelow?: number;
   /** The empty state's title (default "No parts", or "No matches" while filtered). */
   emptyTitle?: string;
   emptyIcon?: IconName;
   /** A Refresh button in the toolbar, and pull to refresh on cards (touch): emits `refresh`. */
   refreshable?: boolean;
+}
+
+export interface DataTableProps<T extends DataTableRecord> extends TableBaseProps<T> {
+  /** v-model:groupBy: a column key. */
+  groupBy?: string;
+  /** Cards: on phones or when the table is narrow (auto), phones only, always, never. */
+  cards?: CardsMode;
+  /** auto: cards below this width in px (default 600). */
+  cardsBelow?: number;
 }

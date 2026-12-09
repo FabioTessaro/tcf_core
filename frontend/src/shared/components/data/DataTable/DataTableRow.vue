@@ -4,8 +4,10 @@
 // actions (two icons and "more", shown on hover or focus; ✓ ✕ while the row
 // is edited), and under it the detail row (opened by the chevron) and the
 // edit errors. Selected rows: accent-subtle with a 2 px accent edge; locked
-// rows: muted on surface-2, read-only, the lock saying why. Internal to
-// DataTable, which owns the state (the table context).
+// rows: muted on surface-2, read-only, the lock saying why. In a tree
+// table (10.09) the row also carries its level, and the tree column its
+// indent (18 per level), toggle (chevron 16, a spinner while loading) and
+// icon. Internal to the tables, which own the state (the table context).
 import { computed, inject, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
@@ -17,6 +19,7 @@ import { ConfirmPopup } from "../../overlays/ConfirmPopup";
 import { Menu, type MenuItem } from "../../overlays/Menu";
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
+import { Spinner } from "../../primitives/Spinner";
 
 import DataTableCell from "./DataTableCell.vue";
 import DataTableEditor from "./DataTableEditor.vue";
@@ -78,7 +81,8 @@ function run(item: MenuItem): void {
 }
 
 function onClick(event: MouseEvent): void {
-  if (props.pinned || table?.grid.value || table?.selectionMode() === "none") return;
+  // A grid's click focuses a cell; a treegrid's also selects (10.09.1).
+  if (props.pinned || (table?.grid.value && !tree) || table?.selectionMode() === "none") return;
   if ((event.target as HTMLElement).closest("a, button, input, label, [role=button]")) return;
   table?.selectRow(props.row, { toggle: event.ctrlKey || event.metaKey, range: event.shiftKey });
 }
@@ -90,6 +94,25 @@ function onDblclick(event: MouseEvent): void {
 }
 
 const colOf = (column: Column) => table.columns.value.indexOf(column);
+
+// --- The tree table's --------------------------------------------------------------------
+
+const tree = table.tree;
+const info = computed(() => (props.pinned ? undefined : tree?.info(props.row)));
+const isTreeCell = (column: Column) => !!info.value && column.key === tree?.column.value;
+const dragKey = computed(() =>
+  !props.pinned && tree?.draggable(props.row) ? String(key.value) : undefined,
+);
+const drop = computed(() =>
+  tree?.drop.value?.key === String(key.value) ? tree.drop.value.position : undefined,
+);
+
+function onPointerdown(event: PointerEvent): void {
+  if (!dragKey.value || event.pointerType !== "mouse" || event.button > 0) return;
+  const target = event.target as HTMLElement;
+  if (target.closest("a, button, input, label, [role=button], .data-table-editor")) return;
+  tree?.dragStart(event, props.row);
+}
 </script>
 
 <template>
@@ -106,6 +129,16 @@ const colOf = (column: Column) => table.columns.value.indexOf(column);
     :data-tone="table.rowTone(props.row)"
     :aria-selected="table.grid.value && table.selectionMode() !== 'none' ? selected : undefined"
     :aria-readonly="(table.grid.value && lockReason && !unlocked) || undefined"
+    :aria-level="info?.level"
+    :aria-setsize="info?.setsize"
+    :aria-posinset="info?.posinset"
+    :aria-expanded="info?.expandable ? info.expanded : undefined"
+    :data-path-only="info?.pathOnly || undefined"
+    :data-drag-key="dragKey"
+    :data-draggable="dragKey !== undefined || undefined"
+    :data-dragged="(dragKey && tree?.dragged.value === dragKey) || undefined"
+    :data-drop="drop"
+    @pointerdown="onPointerdown"
     @click="onClick"
     @dblclick="onDblclick"
   >
@@ -118,6 +151,7 @@ const colOf = (column: Column) => table.columns.value.indexOf(column);
         <Checkbox
           v-if="table.selectionMode() === 'multiple'"
           :model-value="selected"
+          :indeterminate="!selected && !!tree?.mixed(props.row)"
           :aria-label="t('common.dataTable.selectRow', { name })"
           @update:model-value="table.selectRow(props.row, { toggle: true })"
           @click.stop
@@ -237,12 +271,60 @@ const colOf = (column: Column) => table.columns.value.indexOf(column);
       :data-active="table.isActiveCell(props.index, colOf(column)) || undefined"
       :data-range="table.inCellRange(props.index, colOf(column)) || undefined"
       :data-editing="editingCell(column) || undefined"
+      :data-tree="isTreeCell(column) || undefined"
       :style="table.frozenStyle(column)"
       @pointerdown="table.cellPointerdown($event, props.index, colOf(column))"
       @pointerenter="table.cellPointerenter(props.index, colOf(column))"
     >
+      <span
+        v-if="isTreeCell(column) && info"
+        class="data-table-tree"
+        :style="{ '--tree-level': info.level }"
+      >
+        <button
+          v-if="info.expandable"
+          type="button"
+          class="data-table-tree-toggle"
+          tabindex="-1"
+          :aria-label="
+            t(info.expanded ? 'common.treeTable.collapse' : 'common.treeTable.expand', { name })
+          "
+          @click.stop="tree?.toggle(props.row)"
+        >
+          <Spinner v-if="info.loading" size="s" decorative immediate />
+          <Icon
+            v-else
+            class="data-table-chevron"
+            name="chevron_right"
+            size="s"
+            :data-open="info.expanded || undefined"
+          />
+        </button>
+        <span v-else class="data-table-tree-toggle" aria-hidden="true" />
+        <Icon v-if="info.icon" class="data-table-tree-icon" :name="info.icon" size="m" />
+        <span class="data-table-tree-body">
+          <DataTableEditor
+            v-if="editingCell(column)"
+            :column="column"
+            :value="
+              column.key in table.draft.value
+                ? table.draft.value[column.key]
+                : cellValue(props.row, column)
+            "
+            :error="table.errors.value[column.key]"
+            :autofocus="table.editMode() === 'cell' || column.key === firstEditable"
+            @update="table.setDraft(column.key, $event)"
+          />
+          <DataTableCell v-else :row="props.row" :column="column">
+            <template v-if="$slots[`cell-${column.key}`]" #default="scope">
+              <slot :name="`cell-${column.key}`" v-bind="scope" />
+            </template>
+          </DataTableCell>
+          <span v-if="info.path" class="data-table-tree-path">{{ info.path }}</span>
+        </span>
+      </span>
       <DataTableEditor
-        v-if="editingCell(column)"
+        v-else-if="editingCell(column)"
         :column="column"
         :value="
           column.key in table.draft.value

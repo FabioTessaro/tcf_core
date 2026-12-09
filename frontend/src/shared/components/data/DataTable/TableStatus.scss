@@ -1,0 +1,33 @@
+@use "@/styles/abstracts" as *;
+
+// Loading and empty (10.01.8): skeleton rows, and the empty state with
+// its icon, title and one action.
+
+.data-table-skeleton > td {
+  height: var(--data-table-row-height);
+  padding: 0 var(--size-data-table-cell-pad);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  &[data-align="end"] {
+    text-align: end;
+  }
+}
+
+.data-table-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.data-table-empty-icon {
+  color: var(--color-ink-muted);
+}
+
+.data-table-empty-title {
+  @include type-role("body-s-strong");
+
+  margin: 0;
+}

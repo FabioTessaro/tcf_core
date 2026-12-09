@@ -1,0 +1,135 @@
+@use "@/styles/abstracts" as *;
+
+// A table's head (10.01.1, 10.01.4, 10.01.5): the column widths, the 34
+// header (sticky in a scrolling table, frozen columns with their edge) and
+// the filter row. The header cells' contents are DataTableHeaderCell's.
+
+.data-table-col-select {
+  inline-size: var(--size-data-table-select);
+}
+
+.data-table-col-toggle {
+  inline-size: var(--size-data-table-toggle);
+}
+
+.data-table-col-actions {
+  inline-size: var(--data-table-actions-width);
+}
+
+// The header: 34, 11 / 600 on surface-2, a strong rule under it; it sticks
+// inside a scrolling table.
+.data-table-header {
+  @include type-role("label-s");
+
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  height: var(--size-data-table-header);
+  padding: 0 var(--size-data-table-cell-pad);
+  color: var(--color-ink);
+  text-align: start;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--color-surface-2);
+  border-bottom: var(--line-hair) solid var(--color-line-strong);
+
+  &[data-align="end"] {
+    text-align: end;
+  }
+
+  &[data-align="center"] {
+    text-align: center;
+  }
+
+  &[data-frozen] {
+    z-index: 3;
+  }
+
+  .data-table[data-lines="grid"] &:not(:last-child) {
+    border-inline-end: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.data-table-utility {
+  padding: 0;
+  text-align: center;
+
+  &.data-table-select {
+    inset-inline-start: 0;
+  }
+}
+
+// Utility columns stay put while the data scrolls, when columns are frozen.
+.data-table-table[data-freeze] .data-table-header.data-table-utility {
+  z-index: 3;
+}
+
+.data-table-table[data-freeze] .data-table-header.data-table-actions {
+  inset-inline-end: 0;
+}
+
+// The frozen edge: 1 px and a 6 px shadow, once the rest has scrolled 4 px.
+.data-table-header[data-edge]::after {
+  position: absolute;
+  inset-block: 0;
+  width: var(--size-data-table-edge);
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.data-table-header[data-edge="start"]::after {
+  inset-inline-start: 100%;
+  background: linear-gradient(to right, var(--color-scrim), transparent);
+  border-inline-start: var(--line-hair) solid var(--color-line);
+
+  .data-table[data-scrolled-start] & {
+    opacity: 1;
+  }
+}
+
+.data-table-header[data-edge="end"]::after {
+  inset-inline-end: 100%;
+  background: linear-gradient(to left, var(--color-scrim), transparent);
+  border-inline-end: var(--line-hair) solid var(--color-line);
+
+  .data-table[data-scrolled-end] & {
+    opacity: 1;
+  }
+}
+
+// The filter row: 36, subtle inputs (28).
+.data-table-filter-row > td {
+  position: sticky;
+  inset-block-start: var(--size-data-table-header);
+  z-index: 2;
+  height: var(--size-data-table-filter-row);
+  padding: 0 var(--space-1);
+  vertical-align: middle;
+  background: var(--color-surface);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+// A values filter keeps the row one line: its chips do not wrap.
+.data-table-filter-cell :deep(.select-box[data-multiple]) {
+  flex-wrap: nowrap;
+  padding-block: 0;
+}
+
+.data-table-filter-cell :deep(.select-chips) {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.data-table-filter-cell :deep(.select-box[data-multiple] .select-value:empty) {
+  flex: 0 0 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}
