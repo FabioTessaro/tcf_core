@@ -26,7 +26,7 @@ describe("loginWall (FE-SHELL-002)", () => {
     expect(r.currentRoute.value.name).toBe("login");
     expect(r.currentRoute.value.query.redirect).toBe("/hr?tab=1");
   });
-  it("lets guests open public routes", async () => {
+  it("lets guests open public routes (FE-SHELL-001)", async () => {
     const r = router(false);
     await r.push("/login");
     expect(r.currentRoute.value.name).toBe("login");

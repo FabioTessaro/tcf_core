@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { FieldControlProps } from "@shared/composables";
 import type { KeyFilter } from "@shared/utils";
@@ -36,4 +37,6 @@ export interface InputTextProps extends FieldControlProps {
   keyFilter?: KeyFilter;
   align?: "start" | "end" | "center";
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }

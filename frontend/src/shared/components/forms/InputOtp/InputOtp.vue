@@ -9,9 +9,8 @@
 // 800). Errors turn the boxes danger, without a shake. Boxes 40 × 48 (44 ×
 // 52), 8 apart (6), mono 20 (22), grouped by 3 from 6 characters.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl } from "@shared/composables";
+import { useFieldControl, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 
@@ -42,7 +41,7 @@ const emit = defineEmits<{
   complete: [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "otp");
 const input = ref<HTMLInputElement>();
 const focused = ref(false);

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { ButtonSize } from "../../primitives/Button";
 
 import type { IconName } from "@/icon-names";
@@ -31,4 +32,6 @@ export interface ButtonGroupProps {
   max?: number;
   /** Phones: split the full width evenly. */
   fullWidth?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "menu">;
 }

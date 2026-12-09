@@ -6,8 +6,8 @@
 // can be swiped sideways to dismiss: it follows the finger and settles in
 // 200 ms. The region announces it; the toast itself is not a live region.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { Button, Icon } from "@shared/components/primitives";
 
 import { LifeBar } from "../LifeBar";
@@ -20,7 +20,7 @@ const emit = defineEmits<{
   dismiss: [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 
 const icons = {
   success: "check_circle",

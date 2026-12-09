@@ -4,8 +4,8 @@
 // skeleton line under a loading parent, or "Failed · Retry" under one whose
 // children failed. Internal to Tree.
 import type { IconName } from "@/icon-names";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 import type { DropPosition } from "@shared/composables";
 
@@ -53,7 +53,7 @@ const emit = defineEmits<{
 
 defineSlots<{ node?(props: { node: TreeNode; level: number }): unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 
 const ariaChecked = () =>
   props.selectionMode === "checkbox"

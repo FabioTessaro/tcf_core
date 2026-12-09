@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { isChunkLoadError, reloadOnce } from "./error-handler";
 
-describe("isChunkLoadError", () => {
+describe("isChunkLoadError (FE-SHELL-004)", () => {
   it("recognises failed lazy chunk loads", () => {
     expect(
       isChunkLoadError(new TypeError("Failed to fetch dynamically imported module: /x.js")),
@@ -12,7 +12,7 @@ describe("isChunkLoadError", () => {
   });
 });
 
-describe("reloadOnce (FE-CACHE-003)", () => {
+describe("reloadOnce (FE-CACHE-003, FE-SHELL-004)", () => {
   it("reloads only the first time", () => {
     const reload = vi.fn();
     sessionStorage.clear();

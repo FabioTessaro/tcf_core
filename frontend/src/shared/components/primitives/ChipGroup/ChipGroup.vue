@@ -4,6 +4,7 @@
 // (120 ms) as they are added and fade out (80 ms) as they are removed.
 import { Chip, type ChipProps } from "../Chip";
 
+import { useTexts } from "@shared/composables";
 import type { ChipGroupProps, ChipItem } from "./ChipGroup.types";
 
 /** A chip item without its key: the Chip's props. */
@@ -14,6 +15,8 @@ function chipProps(item: ChipItem): ChipProps {
 }
 
 const props = withDefaults(defineProps<ChipGroupProps>(), { label: undefined });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{
   /** The × of a value chip was pressed. */

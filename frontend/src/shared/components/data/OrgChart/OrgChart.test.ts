@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { hiddenCount, locate, openable, stepZoom, visibleRows } from "./org-model";
 import type { OrgNode } from "./OrgChart.types";
@@ -74,7 +75,7 @@ describe("OrgChart (10.04)", () => {
     const bianchi = item(wrapper, "bianchi");
     expect(bianchi.attributes("aria-expanded")).toBe("false");
     expect(bianchi.attributes("aria-label")).toBe(
-      "L. Bianchi, Head of production, 5 people hidden",
+      `L. Bianchi, Head of production, ${tk("common.orgChart.hidden", { count: 5 }, 5)}`,
     );
     expect(bianchi.get(".org-toggle").text()).toBe("5");
     expect(await axe(wrapper.element)).toHaveNoViolations();
@@ -118,7 +119,9 @@ describe("OrgChart (10.04)", () => {
         load,
       },
     });
-    expect(item(wrapper, "root").attributes("aria-label")).toBe("A. Conti, 4 people hidden");
+    expect(item(wrapper, "root").attributes("aria-label")).toBe(
+      `A. Conti, ${tk("common.orgChart.hidden", { count: 4 }, 4)}`,
+    );
     await item(wrapper, "root").get(".org-toggle").trigger("click");
     await flushPromises();
     expect(load).toHaveBeenCalledOnce();
@@ -127,7 +130,9 @@ describe("OrgChart (10.04)", () => {
 
   it("zoom buttons step 25 % and show the level", async () => {
     const wrapper = render(OrgChart, { props: { nodes, ariaLabel: "Organisation" } });
-    await wrapper.get("[aria-label='Zoom in']").trigger("click");
-    expect(wrapper.get(".org-chart-zoom").text()).toBe("125 %");
+    await wrapper.get(`[aria-label='${tk("common.orgChart.zoomIn")}']`).trigger("click");
+    expect(wrapper.get(".org-chart-zoom").text()).toBe(
+      tk("common.orgChart.zoomLevel", { value: 125 }),
+    );
   });
 });

@@ -6,6 +6,7 @@ import { nextTick } from "vue";
 import { phoneQuery } from "@shared/constants";
 import { resetPersistence } from "@shared/composables";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Splitter from "./Splitter.vue";
 
@@ -101,7 +102,9 @@ describe("Splitter (06.07)", () => {
     pointer("pointermove", 500);
     await nextTick();
     expect(gutter.attributes("aria-valuenow")).toBe("50");
-    expect(wrapper.find(".splitter-tip").text()).toBe("Parts: 50 %");
+    expect(wrapper.find(".splitter-tip").text()).toBe(
+      tk("common.splitter.size", { label: "Parts", percent: 50 }),
+    );
     pointer("pointermove", 100);
     await nextTick();
     expect(gutter.attributes("data-snap")).toBeDefined();

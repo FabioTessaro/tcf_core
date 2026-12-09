@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField, typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import TextArea from "./TextArea.vue";
 
@@ -44,10 +45,10 @@ describe("TextArea (05.07)", () => {
     wrapper.value = "abcdefgh";
     await nextTick();
     await nextTick();
-    expect(wrapper.text()).toContain("8 / 10");
+    expect(wrapper.text()).toContain(tk("common.form.counter", { count: 8, max: 10 }));
     wrapper.value = "abcdefghij";
     await nextTick();
     await nextTick();
-    expect(wrapper.text()).toContain("10 / 10");
+    expect(wrapper.text()).toContain(tk("common.form.counter", { count: 10, max: 10 }));
   });
 });

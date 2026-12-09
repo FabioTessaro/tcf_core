@@ -9,8 +9,8 @@
 // indent (18 per level), toggle (chevron 16, a spinner while loading) and
 // icon. Internal to the tables, which own the state (the table context).
 import { computed, inject, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { vRipple, vTooltip } from "@shared/directives";
 
 import { Checkbox } from "../../forms/Checkbox";
@@ -39,7 +39,7 @@ defineSlots<Record<string, (scope: Record<string, unknown>) => unknown>>();
 const table = inject(tableKey);
 if (!table) throw new Error("DataTableRow is internal to DataTable");
 
-const { t } = useI18n();
+const { t } = useTexts();
 
 const key = computed(() => props.row.key);
 const name = computed(() => table.rowName(props.row));

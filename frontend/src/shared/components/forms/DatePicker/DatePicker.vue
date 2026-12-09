@@ -9,9 +9,8 @@
 // phones a full-screen picker with large cells and Done in the header.
 // Typed mistakes say what is wrong ("November has 30 days.").
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, usePhone } from "@shared/composables";
+import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 import {
   datePattern,
   formatDate,
@@ -69,7 +68,7 @@ const emit = defineEmits<{
   change: [value: Value];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const control = useFieldControl(props, "date");
 const phone = usePhone();
 

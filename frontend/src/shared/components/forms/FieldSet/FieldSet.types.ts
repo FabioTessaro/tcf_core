@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface FieldSetProps {
   /** Names the group; announced before each field. */
   legend: string;
@@ -14,4 +16,6 @@ export interface FieldSetProps {
   /** A message for the group as a whole ("Select at least one approver."). */
   error?: string;
   disabled?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "fieldSet…": "…" }. */
+  texts?: TextOverrides<"fieldSet" | "form" | "loading">;
 }

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import InputText from "./InputText.vue";
 
@@ -58,7 +59,7 @@ describe("InputText (05.04, 05.13)", () => {
     await typeInto(input, "1b");
     expect(wrapper.find(".input-text-hint").exists()).toBe(false);
     await typeInto(input, "1c");
-    expect(wrapper.get(".input-text-hint").text()).toContain("0–9 only");
+    expect(wrapper.get(".input-text-hint").text()).toContain(tk("common.form.keyFilter.integer"));
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["1"]);
     vi.advanceTimersByTime(2500);
     await nextTick();

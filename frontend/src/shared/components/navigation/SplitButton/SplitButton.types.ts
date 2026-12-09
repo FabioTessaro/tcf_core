@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { ButtonFill, ButtonSeverity, ButtonSize } from "../../primitives/Button";
 import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
@@ -27,4 +28,6 @@ export interface SplitButtonProps {
   disabledReason?: string;
   /** Both halves blocked; the toggle stays visible but inert. */
   loading?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "menu">;
 }

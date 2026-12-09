@@ -6,7 +6,6 @@
 // and a swipe back towards the edge close it (the panel follows the finger
 // and settles in 200). Slides in in 280.
 import { computed, getCurrentInstance, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   provideLayer,
@@ -14,6 +13,7 @@ import {
   useFocusTrap,
   useLayerTarget,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
@@ -34,7 +34,7 @@ defineSlots<{
   footer?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `nav-drawer-${getCurrentInstance()?.uid ?? 0}`;
 const teleportTo = useLayerTarget();
 const layer = ref<HTMLElement>();

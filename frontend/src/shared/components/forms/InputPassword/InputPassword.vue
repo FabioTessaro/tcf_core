@@ -8,9 +8,8 @@
 // text, never colour alone. A confirmation field shows a check and "Passwords
 // match." when it matches, an error on blur when it does not.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldControl, usePhone } from "@shared/composables";
+import { announce, useFieldControl, usePhone, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 import { FieldBox } from "../FieldBox";
@@ -42,7 +41,7 @@ const emit = defineEmits<{
   change: [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "password");
 const phone = usePhone();
 const input = ref<HTMLInputElement>();

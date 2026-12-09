@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface PageShellProps {
   /** Names the main region (the page's title is better). */
   mainLabel?: string;
@@ -5,6 +7,8 @@ export interface PageShellProps {
   detail?: boolean;
   /** Names the detail panel: the record it shows. */
   detailLabel?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading" | "pageShell">;
 }
 
 /** What the slots get, to adapt their content. */

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 export interface ToggleSwitchProps extends Omit<FieldControlProps, "variant" | "size" | "fluid"> {
@@ -17,4 +18,6 @@ export interface ToggleSwitchProps extends Omit<FieldControlProps, "variant" | "
   /** Track and thumb lean 10° (brand-forward surfaces; one style per screen). */
   slanted?: boolean;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import MeterGroup from "./MeterGroup.vue";
 
@@ -23,7 +24,9 @@ describe("MeterGroup (03.11)", () => {
     const wrapper = render(MeterGroup, {
       props: { label: "Intake system · mass", parts: mass, max: 3, unit: "kg", decimals: 2 },
     });
-    expect(wrapper.get(".meter-group-total").text()).toBe("2.56 of 3.00 kg");
+    expect(wrapper.get(".meter-group-total").text()).toBe(
+      tk("common.meter.ofMax", { value: "2.56", max: "3.00 kg" }),
+    );
     expect(wrapper.findAll(".meter-group-segment")).toHaveLength(4);
     expect(wrapper.find(".meter-group-rest").exists()).toBe(true);
     expect(wrapper.get(".meter-group-bar").attributes("aria-hidden")).toBe("true");
@@ -41,7 +44,7 @@ describe("MeterGroup (03.11)", () => {
     }));
     const wrapper = render(MeterGroup, { props: { parts } });
     const labels = wrapper.findAll(".meter-group-entry-label").map((entry) => entry.text());
-    expect(labels).toEqual(["P0", "P1", "P2", "P3", "P4", "Other"]);
+    expect(labels).toEqual(["P0", "P1", "P2", "P3", "P4", tk("common.meter.other")]);
     expect(wrapper.findAll(".meter-group-value").at(-1)?.text()).toBe("6");
   });
 

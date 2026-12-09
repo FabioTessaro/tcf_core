@@ -13,14 +13,14 @@
 // control. Groups of checkboxes or radios use a fieldset with a legend. Errors
 // and notices are announced politely as they appear.
 import { computed, onBeforeUnmount, ref, toRef, useSlots, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   injectForm,
   provideField,
+  type FieldCounter,
   useFieldId,
   usePhone,
-  type FieldCounter,
+  useTexts,
 } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
 
@@ -52,7 +52,7 @@ defineSlots<{
   action?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const slots = useSlots();
 const phone = usePhone();
 const form = injectForm();

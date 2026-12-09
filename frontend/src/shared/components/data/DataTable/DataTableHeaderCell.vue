@@ -7,10 +7,10 @@
 // and the accent line where a dragged header would land. Keys: Ctrl + ← →
 // moves the column, Alt + ← → resizes it. Internal to DataTable.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Icon } from "../../primitives/Icon";
 
+import { useTexts } from "@shared/composables";
 import type { DataTableSort } from "./DataTable.types";
 import type { Column } from "./table-context";
 import { alignOf } from "./table-format";
@@ -46,7 +46,7 @@ const emit = defineEmits<{
   "drag-start": [event: PointerEvent];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const cell = ref<HTMLElement>();
 
 const ariaSort = computed(() =>

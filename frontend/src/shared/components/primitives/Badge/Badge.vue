@@ -4,9 +4,8 @@
 // slot's top-right corner (overlay badge) with a ring in the surface colour.
 // Counts cap at 99+; the dot is a slanted square, never a circle.
 import { computed, getCurrentInstance, useSlots, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce as speak } from "@shared/composables";
+import { announce as speak, useTexts } from "@shared/composables";
 
 import type { BadgeProps } from "./Badge.types";
 
@@ -20,7 +19,7 @@ const props = withDefaults(defineProps<BadgeProps>(), {
 });
 
 const slots = useSlots();
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `badge-${getCurrentInstance()?.uid ?? 0}`;
 
 const overlay = computed(() => Boolean(slots.default));

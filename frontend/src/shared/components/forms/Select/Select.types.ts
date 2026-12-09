@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { FieldControlProps } from "@shared/composables";
 
@@ -32,4 +33,6 @@ export interface SelectProps extends FieldControlProps {
   /** Width by expected length, in characters. */
   chars?: number;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "chip" | "close" | "form" | "loading">;
 }

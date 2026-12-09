@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Rating from "./Rating.vue";
 
@@ -20,11 +21,13 @@ describe("Rating (05.26)", () => {
     expect(wrapper.find("[role=radiogroup]").exists()).toBe(true);
     const radios = wrapper.findAll("input[type=radio]");
     expect(radios).toHaveLength(5);
-    expect(radios.at(3)?.attributes("aria-label")).toBe("4 stars");
+    expect(radios.at(3)?.attributes("aria-label")).toBe(
+      tk("common.form.rating.star", { count: 4 }, 4),
+    );
     await radios.at(3)?.setValue(true);
     expect(wrapper.emitted("update:modelValue")).toEqual([[4]]);
     await wrapper.setProps({ modelValue: 4 });
-    expect(wrapper.get(".rating-word").text()).toBe("Very good");
+    expect(wrapper.get(".rating-word").text()).toBe(tk("common.form.rating.words.4"));
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 
@@ -50,7 +53,9 @@ describe("Rating (05.26)", () => {
     expect(wrapper.findAll(".rating-star[data-fill='full']")).toHaveLength(1);
     await wrapper.setProps({ readonly: true, modelValue: 3.5, count: 12 });
     const image = wrapper.get("[role=img]");
-    expect(image.attributes("aria-label")).toBe("3.5 out of 5, 12 reviews");
+    expect(image.attributes("aria-label")).toBe(
+      tk("common.form.rating.average", { value: "3.5", count: 12 }, 12),
+    );
     expect(wrapper.findAll(".rating-star[data-fill='half']")).toHaveLength(1);
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });

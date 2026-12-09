@@ -17,11 +17,10 @@
 // The handle is a slider named "Compare Rev B and Rev C", its value in %:
 // ← → 1 %, Shift 10 %, Home End to either side.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Slider } from "@shared/components/forms";
 import { Button, Icon } from "@shared/components/primitives";
-import { usePhone, usePointerDrag, useZoomPan } from "@shared/composables";
+import { usePhone, usePointerDrag, useTexts, useZoomPan } from "@shared/composables";
 
 import type { CompareProps } from "./Compare.types";
 
@@ -36,7 +35,7 @@ const emit = defineEmits<{
   "update:modelValue": [value: number];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));

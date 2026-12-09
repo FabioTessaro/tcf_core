@@ -12,9 +12,15 @@
 // Two multiselectable listboxes; the buttons say which way they move;
 // "2 items moved" is announced.
 import { computed, ref, shallowRef, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useDragSort, useFieldId, usePhone, useRovingFocus } from "@shared/composables";
+import {
+  announce,
+  useDragSort,
+  useFieldId,
+  usePhone,
+  useRovingFocus,
+  useTexts,
+} from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import { dropItems, moveItems } from "../OrderList/order-moves";
@@ -36,7 +42,7 @@ const emit = defineEmits<{
   "update:target": [items: T[]];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("pick-list");
 

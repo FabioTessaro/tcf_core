@@ -6,6 +6,7 @@ import { nextTick } from "vue";
 import { resetHotkeys, resetPersistence } from "@shared/composables";
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, render, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import SideBar from "./SideBar.vue";
 import type { SideBarSection } from "./SideBar.types";
@@ -124,13 +125,13 @@ describe("SideBar (07.07)", () => {
   it("the header button collapses it; hover actions are named with their item", async () => {
     const wrapper = mount();
     const toggle = wrapper.get(".side-bar-toggle");
-    expect(toggle.attributes("aria-label")).toBe("Collapse side bar");
+    expect(toggle.attributes("aria-label")).toBe(tk("common.sideBar.collapse"));
     expect(toggle.attributes("aria-expanded")).toBe("true");
     await wrapper.get('[aria-label="Add: Orders"]').trigger("click");
     expect(add).toHaveBeenCalledWith(expect.objectContaining({ label: "Orders" }));
     await toggle.trigger("click");
     expect(wrapper.emitted("update:collapsed")?.[0]).toEqual([true]);
-    expect(toggle.attributes("aria-label")).toBe("Expand side bar");
+    expect(toggle.attributes("aria-label")).toBe(tk("common.sideBar.expand"));
   });
 
   it("overlay with a backdrop is modal: focus moves in, Escape closes and returns it", async () => {

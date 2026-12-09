@@ -3,8 +3,8 @@
 // in turn, left to right, 300 ms each; nothing shows for the first 300 ms, so
 // fast answers do not flicker. With reduced motion the slashes stand still.
 import { computed } from "vue";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import type { SpinnerProps } from "./Spinner.types";
 
 const props = withDefaults(defineProps<SpinnerProps>(), {
@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<SpinnerProps>(), {
   immediate: false,
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const name = computed(() => props.label ?? t("common.loading"));
 
 // The slashes on a 36-unit box: each size/9 wide and 0.8 × size tall,

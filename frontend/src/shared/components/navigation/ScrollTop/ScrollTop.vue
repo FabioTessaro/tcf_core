@@ -8,10 +8,9 @@
 // reduced motion) focus goes to the main heading. On phones it hides while
 // the keyboard is open. Appears in 160 (fade, rise 8), hides in 120.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "@shared/components/primitives";
-import { useKeyboardOpen, usePhone, useReducedMotion } from "@shared/composables";
+import { useKeyboardOpen, usePhone, useReducedMotion, useTexts } from "@shared/composables";
 
 import type { ScrollTopProps } from "./ScrollTop.types";
 
@@ -20,7 +19,7 @@ const props = withDefaults(defineProps<ScrollTopProps>(), {
   clearance: "none",
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const keyboard = useKeyboardOpen();
 const reduced = useReducedMotion();

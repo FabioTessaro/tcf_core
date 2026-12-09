@@ -12,9 +12,8 @@
 // recycled while it has focus.
 import { useVirtualizer, defaultRangeExtractor, type Range } from "@tanstack/vue-virtual";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone, useScrollable } from "@shared/composables";
+import { usePhone, useScrollable, useTexts } from "@shared/composables";
 import { formatNumber, tokenPx } from "@shared/utils";
 
 import { SkeletonShape } from "../../feedback/SkeletonShape";
@@ -47,7 +46,7 @@ defineSlots<{
   placeholder?(props: { index: number }): unknown;
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const phone = usePhone();
 const scroller = ref<HTMLElement>();
 const { scrollable } = useScrollable(scroller);

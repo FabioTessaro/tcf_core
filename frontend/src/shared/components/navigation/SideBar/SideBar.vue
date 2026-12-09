@@ -27,7 +27,6 @@ import {
   ref,
   watch,
 } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   registerHotkey,
@@ -37,6 +36,7 @@ import {
   useLongPress,
   usePersistedState,
   usePhone,
+  useTexts,
 } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
 import { tokenPx } from "@shared/utils";
@@ -83,7 +83,7 @@ defineSlots<{
   footer?: (scope: { rail: boolean }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `side-bar-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const root = ref<HTMLElement>();

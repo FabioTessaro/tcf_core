@@ -23,7 +23,6 @@ import {
   shallowRef,
   watch,
 } from "vue";
-import { useI18n } from "vue-i18n";
 import type { Router } from "vue-router";
 
 import {
@@ -35,6 +34,7 @@ import {
   useLayerTarget,
   usePhone,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
@@ -62,7 +62,7 @@ const emit = defineEmits<{
   select: [item: CommandItem];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const instance = getCurrentInstance();
 const uid = `command-${instance?.uid ?? 0}`;
 const phone = usePhone();

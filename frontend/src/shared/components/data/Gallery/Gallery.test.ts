@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Gallery from "./Gallery.vue";
 
@@ -60,7 +61,9 @@ describe("Gallery (11.03.1)", () => {
     expect(wrapper.emitted("open")?.[0]?.[0]).toBe(1);
     const dialog = document.querySelector("[role='dialog']");
     expect(dialog?.getAttribute("aria-label")).toBe("Runner");
-    expect(dialog?.querySelector(".gallery-viewer-count")?.textContent?.trim()).toBe("2 / 3");
+    expect(dialog?.querySelector(".gallery-viewer-count")?.textContent?.trim()).toBe(
+      tk("common.viewer.count", { index: 2, count: 3 }),
+    );
   });
 
   it("selection: the checkbox selects, the click still opens; the count is shown", async () => {
@@ -74,10 +77,10 @@ describe("Gallery (11.03.1)", () => {
       },
     });
     const check = wrapper.findAll(".gallery-tile-check input")[0];
-    expect(check?.attributes("aria-label")).toBe("Select Plenum");
+    expect(check?.attributes("aria-label")).toBe(tk("common.gallery.select", { title: "Plenum" }));
     await check?.setValue(true);
     expect(wrapper.emitted("update:selection")?.at(-1)).toEqual([["a"]]);
-    expect(wrapper.get(".gallery-count").text()).toBe("1 selected");
+    expect(wrapper.get(".gallery-count").text()).toBe(tk("common.gallery.selected", { count: 1 }));
     expect(wrapper.get(".gallery-tile").attributes("data-selected")).toBeDefined();
     await wrapper.findAll(".gallery-tile-open")[1]?.trigger("click");
     expect(wrapper.emitted("open")?.[0]?.[0]).toBe(1);
@@ -101,7 +104,7 @@ describe("Gallery (11.03.1)", () => {
     expect(wrapper.emitted("update:selection")?.at(-1)).toEqual([[]]);
     expect(wrapper.emitted("open")).toBeUndefined();
     const zoom = wrapper.findAll("button.gallery-tile-zoom")[2];
-    expect(zoom?.attributes("aria-label")).toBe("Open Flange");
+    expect(zoom?.attributes("aria-label")).toBe(tk("common.gallery.open", { title: "Flange" }));
     await zoom?.trigger("click");
     expect(wrapper.emitted("open")?.[0]?.[0]).toBe(2);
     await wrapper.get(".gallery-bar .button").trigger("click");

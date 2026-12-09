@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** The shape of each slide (11.01.1); auto takes the slide's own height (cards). */
 export type CarouselRatio = "16:9" | "4:3" | "1:1" | "auto";
 
@@ -35,4 +37,6 @@ export interface CarouselProps<T = unknown> {
   openable?: boolean;
   /** A slide's key (default its key or src, else its index). */
   itemKey?: (item: T, index: number) => string | number;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "carousel" | "loading">;
 }

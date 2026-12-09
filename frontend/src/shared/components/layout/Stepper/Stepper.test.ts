@@ -6,6 +6,7 @@ import { nextTick, ref } from "vue";
 import { phoneQuery } from "@shared/constants";
 import { resetAnnouncer } from "@shared/composables";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { StepItem } from "./Stepper.types";
 import Stepper from "./Stepper.vue";
@@ -48,15 +49,16 @@ describe("Stepper (06.08)", () => {
     expect(list.attributes("aria-label")).toBe("New supplier");
     const items = wrapper.findAll("li");
     expect(items[0]?.attributes("aria-current")).toBe("step");
-    expect(items[1]?.text()).toContain("1 error");
-    expect(items[2]?.text()).toContain("optional");
+    expect(items[1]?.text()).toContain(tk("common.stepper.errors", { count: 1 }, 1));
+    expect(items[2]?.text()).toContain(tk("common.stepper.optional"));
     expect(await axe(wrapper.element as HTMLElement)).toHaveNoViolations();
   });
 
   it("linear: Next moves on (after validate); only reached steps open", async () => {
     let ok = false;
     const { wrapper, step } = mount("", () => ok);
-    const nextButton = () => wrapper.findAll("button").find((b) => b.text() === "Next");
+    const nextButton = () =>
+      wrapper.findAll("button").find((b) => b.text() === tk("common.stepper.next"));
     await nextButton()?.trigger("click");
     await tick();
     expect(step.value).toBe("supplier");
@@ -97,17 +99,19 @@ describe("Stepper (06.08)", () => {
       .spyOn(history, "back")
       .mockImplementation(() => window.dispatchEvent(new PopStateEvent("popstate")));
     const { wrapper, step } = mount();
-    expect(wrapper.text()).toContain("Step 1 of 4");
+    expect(wrapper.text()).toContain(tk("common.stepper.counter", { n: 1, total: 4 }));
     await wrapper
       .findAll("button")
-      .find((b) => b.text() === "Next")
+      .find((b) => b.text() === tk("common.stepper.next"))
       ?.trigger("click");
     await tick();
     expect(step.value).toBe("contacts");
-    expect(wrapper.text()).toContain("Step 2 of 4 · Contacts");
+    expect(wrapper.text()).toContain(
+      `${tk("common.stepper.counter", { n: 2, total: 4 })} · Contacts`,
+    );
     await wrapper
       .findAll("button")
-      .find((b) => b.text() === "Back")
+      .find((b) => b.text() === tk("common.stepper.back"))
       ?.trigger("click");
     await tick();
     expect(back).toHaveBeenCalled();

@@ -6,9 +6,8 @@
 // and a hue bar, each a slider for the keyboard and taking drags, and the
 // value as HEX or, toggled, RGB. With contrast, the ratio on white.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldId, usePointerDrag } from "@shared/composables";
+import { useFieldId, usePointerDrag, useTexts } from "@shared/composables";
 import {
   contrastRatio,
   hexToRgb,
@@ -51,7 +50,7 @@ const emit = defineEmits<{
   pick: [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const id = useFieldId("colour");
 const swatchButtons = ref<HTMLButtonElement[]>([]);
 const area = ref<HTMLElement>();

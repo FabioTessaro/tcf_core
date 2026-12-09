@@ -5,9 +5,8 @@
 // never move backwards (a new task starts again from 0). Without a value a
 // slanted segment slides (indeterminate). Completion is announced politely.
 import { computed, ref, useId, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 
 import type { ProgressBarProps } from "./ProgressBar.types";
 
@@ -19,7 +18,7 @@ const props = withDefaults(defineProps<ProgressBarProps>(), {
   timeLeft: undefined,
 });
 
-const { t, n } = useI18n();
+const { t, n } = useTexts(() => props.texts);
 const id = useId();
 
 const shown = ref(props.value ?? 0);

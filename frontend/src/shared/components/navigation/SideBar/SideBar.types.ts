@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 import type { NavLink } from "../nav-link";
@@ -54,4 +55,6 @@ export interface SideBarProps {
   drawer?: boolean;
   /** Phones: an 85 % drawer or the full screen. */
   mobile?: "drawer" | "fullscreen";
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading" | "sideBar">;
 }

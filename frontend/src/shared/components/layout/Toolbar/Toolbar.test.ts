@@ -5,6 +5,7 @@ import { nextTick, ref } from "vue";
 
 import { resetAnnouncer } from "@shared/composables";
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { ToolbarGroup } from "./Toolbar.types";
 import Toolbar from "./Toolbar.vue";
@@ -90,9 +91,9 @@ describe("Toolbar (06.10)", () => {
     selected.value = 2;
     await nextTick();
     await nextTick();
-    expect(wrapper.text()).toContain("2 selected");
+    expect(wrapper.text()).toContain(tk("common.selection.count", { count: 2 }, 2));
     expect(wrapper.text()).toContain("Download");
-    await wrapper.get('[aria-label="Clear selection"]').trigger("click");
+    await wrapper.get(`[aria-label="${tk("common.selection.clear")}"]`).trigger("click");
     expect(onClear).toHaveBeenCalled();
   });
 });

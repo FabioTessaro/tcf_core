@@ -16,7 +16,6 @@
 // edge to edge with the active tab centred, 2–3 tabs share the width, and
 // swiping the panel changes tab.
 import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   useOverflow,
@@ -24,6 +23,7 @@ import {
   useReducedMotion,
   useRovingFocus,
   useScrollEdges,
+  useTexts,
 } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
@@ -53,7 +53,7 @@ const slots = defineSlots<
   }
 >();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `tabs-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const reduced = useReducedMotion();

@@ -18,9 +18,8 @@ import {
   watch,
   type ComponentPublicInstance,
 } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, usePhone } from "@shared/composables";
+import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
 
 import { Icon } from "../../primitives/Icon";
@@ -52,7 +51,7 @@ const emit = defineEmits<{
   change: [value: OptionValue | null];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "cascade");
 const phone = usePhone();
 

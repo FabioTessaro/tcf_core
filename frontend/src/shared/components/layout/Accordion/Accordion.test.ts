@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick, ref } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import AccordionItem from "../AccordionItem/AccordionItem.vue";
 
@@ -76,7 +77,9 @@ describe("Accordion (06.01)", () => {
     errors.value = 2;
     await nextTick();
     expect(open.value).toEqual(["general", "material"]);
-    expect(wrapper.get(".accordion-errors").text()).toContain("2 errors");
+    expect(wrapper.get(".accordion-errors").text()).toContain(
+      tk("common.accordion.errors", { count: 2 }, 2),
+    );
   });
 
   it("indicators: plus / minus swaps icons", () => {

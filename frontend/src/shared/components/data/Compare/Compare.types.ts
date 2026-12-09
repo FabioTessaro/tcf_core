@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** One side of a comparison. */
 export interface CompareImage {
   src: string;
@@ -25,4 +27,6 @@ export interface CompareProps {
   orientation?: "horizontal" | "vertical";
   /** The frame's ratio ("16 / 9"); default the after image's own. */
   ratio?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "compare" | "form" | "loading">;
 }

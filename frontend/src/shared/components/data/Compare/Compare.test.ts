@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Compare from "./Compare.vue";
 
@@ -26,9 +27,11 @@ describe("Compare (11.02)", () => {
   it("the handle is a slider named after both images, starting at 50 %", async () => {
     const wrapper = render(Compare, { props: { before, after } });
     const handle = wrapper.get("[role='slider']");
-    expect(handle.attributes("aria-label")).toBe("Compare Rev B and Rev C");
+    expect(handle.attributes("aria-label")).toBe(
+      tk("common.compare.name", { before: "Rev B", after: "Rev C" }),
+    );
     expect(handle.attributes("aria-valuenow")).toBe("50");
-    expect(handle.attributes("aria-valuetext")).toBe("50 %");
+    expect(handle.attributes("aria-valuetext")).toBe(tk("common.compare.value", { value: 50 }));
     expect(wrapper.get(".compare-frame").attributes("style")).toContain("--compare-value: 50%");
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
@@ -49,7 +52,7 @@ describe("Compare (11.02)", () => {
   it("a label shows its side in full, gliding there", async () => {
     const wrapper = render(Compare, { props: { before, after } });
     const [first, second] = wrapper.findAll(".compare-label");
-    expect(first?.attributes("aria-label")).toBe("Show Rev B in full");
+    expect(first?.attributes("aria-label")).toBe(tk("common.compare.showFull", { label: "Rev B" }));
     await first?.trigger("click");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([100]);
     expect(wrapper.get("figure").attributes("data-animating")).toBeDefined();
@@ -93,14 +96,18 @@ describe("Compare (11.02)", () => {
       .map((image) => image.attributes("style"));
     expect(transforms).toHaveLength(2);
     expect(transforms.every((style) => style?.includes("scale(1.5)"))).toBe(true);
-    expect(wrapper.get(".compare-zoom-value").text()).toBe("150 %");
+    expect(wrapper.get(".compare-zoom-value").text()).toBe(
+      tk("common.compare.zoom", { value: 150 }),
+    );
     expect(wrapper.findAll(".compare-tag").map((tag) => tag.text())).toEqual(["Rev B", "Rev C"]);
   });
 
   it("fade: a slider blends the after image over the before", async () => {
     const wrapper = render(Compare, { props: { before, after, mode: "fade", modelValue: 30 } });
     expect(wrapper.get(".compare-blend").attributes("style")).toContain("opacity: 0.3");
-    expect(wrapper.get("[role='slider']").attributes("aria-label")).toBe("Blend Rev B and Rev C");
+    expect(wrapper.get("[role='slider']").attributes("aria-label")).toBe(
+      tk("common.compare.blend", { before: "Rev B", after: "Rev C" }),
+    );
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 });

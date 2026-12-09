@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick, ref } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { Form } from "../Form";
 import { InputText } from "../InputText";
@@ -54,8 +55,10 @@ describe("FormField (05.01, FE-CLI-003)", () => {
           </div>`,
       { FormField, InputText },
     );
-    expect(wrapper.text()).toContain("(optional)");
-    expect(wrapper.get(".form-field-info").attributes("aria-label")).toBe("About Notes");
+    expect(wrapper.text()).toContain(tk("common.form.optional"));
+    expect(wrapper.get(".form-field-info").attributes("aria-label")).toBe(
+      tk("common.form.info", { label: "Notes" }),
+    );
     expect(wrapper.find("[data-hidden]").exists()).toBe(true);
     expect(wrapper.get(".field-box-label").text()).toBe("Mass");
     expect(await axe(wrapper.element)).toHaveNoViolations();
@@ -102,7 +105,7 @@ describe("FormField (05.01, FE-CLI-003)", () => {
     await nextTick();
     expect(wrapper.get(".form-field-error").text()).toContain("Enter at least 1.");
     const summary = wrapper.get(".form-summary");
-    expect(summary.text()).toContain("Check 1 field:");
+    expect(summary.text()).toContain(tk("common.form.summary", { count: 1 }, 1));
     expect(summary.text()).toContain("Quantity");
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
@@ -122,7 +125,7 @@ describe("FormField (05.01, FE-CLI-003)", () => {
     input.element.dispatchEvent(new InputEvent("input", { inputType: "insertFromPaste" }));
     await nextTick();
     expect(wrapper.get(".form-field-helper").text()).toBe(
-      "Removed 2 characters that aren't allowed.",
+      tk("common.form.keyFilter.removed", { count: 2 }, 2),
     );
     vi.advanceTimersByTime(5000);
     await nextTick();

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 import type { AccordionValue } from "../Accordion/Accordion.types";
@@ -16,4 +17,6 @@ export interface AccordionItemProps {
   /** Radio: on the right (a price). */
   aside?: string;
   disabled?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "accordion…": "…" }. */
+  texts?: TextOverrides<"accordion">;
 }

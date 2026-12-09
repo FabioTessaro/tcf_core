@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { MenuItem } from "../Menu/Menu.types";
 
 export interface ContextMenuProps {
@@ -11,4 +12,6 @@ export interface ContextMenuProps {
   /** Append the global menu's groups (This page, Anywhere) after the target's rows. */
   pageGroup?: boolean;
   disabled?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "contextMenu" | "keys" | "loading" | "menu">;
 }

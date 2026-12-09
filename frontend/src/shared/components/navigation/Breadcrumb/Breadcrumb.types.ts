@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { RouteLocationRaw } from "vue-router";
 
 import type { MenuItem } from "../../overlays/Menu/Menu.types";
@@ -27,4 +28,6 @@ export interface BreadcrumbProps {
   small?: boolean;
   /** Phones: only the parent as a back link (default), or the whole trail scrolling. */
   mobile?: "parent" | "scroll";
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "breadcrumb…": "…" }. */
+  texts?: TextOverrides<"breadcrumb">;
 }

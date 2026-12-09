@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** Badge forms (03.03): a dot, or a count. */
 export type BadgeKind = "dot" | "count";
 
@@ -22,4 +24,6 @@ export interface BadgeProps {
   label?: string;
   /** Announce changes of the label politely, at most once a minute. */
   announce?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge">;
 }

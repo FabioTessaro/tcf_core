@@ -27,11 +27,10 @@
 // polite live region names the slide, off while playing. Slides move in
 // 280; reduced motion cross-fades in 120.
 import { computed, onMounted, ref, useSlots, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { LifeBar, SkeletonShape } from "@shared/components/feedback";
 import { Button } from "@shared/components/primitives";
-import { usePhone, useReducedMotion, useSwipe } from "@shared/composables";
+import { usePhone, useReducedMotion, useSwipe, useTexts } from "@shared/composables";
 
 import type { MediaItem } from "../Gallery/Gallery.types";
 import { mediaName } from "../Gallery/media";
@@ -64,7 +63,7 @@ defineSlots<{
 }>();
 
 const slots = useSlots();
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const reduced = useReducedMotion();
 

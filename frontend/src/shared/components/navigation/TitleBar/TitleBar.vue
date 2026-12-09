@@ -9,9 +9,8 @@
 // the title's place and focus). Icon buttons are 36 visible, 44 to touch.
 // Padding 4, or 12 without a leading button. Sticky at the top.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import Menu from "../../overlays/Menu/Menu.vue";
@@ -48,7 +47,7 @@ defineSlots<{
   end?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const search = ref<HTMLInputElement>();
 
 const leading = computed(() => {

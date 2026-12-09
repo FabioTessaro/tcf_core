@@ -4,9 +4,8 @@
 // rows carry a checkbox (desktop) or an add / remove button (phones).
 // Internal to PickList.
 import { computed, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useListbox, usePhone, type DropPosition } from "@shared/composables";
+import { type DropPosition, useListbox, usePhone, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
 import { Icon } from "../../primitives/Icon";
@@ -40,7 +39,7 @@ const emit = defineEmits<{
   "drag-start": [event: PointerEvent, item: PickItem];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const phone = usePhone();
 const group = ref<ComponentPublicInstance>();
 const list = computed(() => group.value?.$el as HTMLElement | undefined);

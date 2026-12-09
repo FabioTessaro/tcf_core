@@ -10,9 +10,8 @@
 // field, chips past a few collapse to "+n". Suggestions drop in a list under
 // the field (phones too: never a sheet). Changes are announced politely.
 import { computed, nextTick, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldControl, useListbox, usePhone } from "@shared/composables";
+import { announce, useFieldControl, useListbox, usePhone, useTexts } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
@@ -49,7 +48,7 @@ const emit = defineEmits<{
   remove: [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "tags");
 const phone = usePhone();
 

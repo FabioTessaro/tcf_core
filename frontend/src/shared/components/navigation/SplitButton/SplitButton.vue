@@ -10,12 +10,12 @@
 // aria-haspopup="menu" and aria-expanded; Enter, Space or ↓ open the menu
 // on its first row, Escape closes it back to the toggle.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "../../primitives/Button";
 import Menu from "../../overlays/Menu/Menu.vue";
 import type { MenuItem } from "../../overlays/Menu/Menu.types";
 
+import { useTexts } from "@shared/composables";
 import type { SplitButtonProps } from "./SplitButton.types";
 
 const props = withDefaults(defineProps<SplitButtonProps>(), {
@@ -40,7 +40,7 @@ const emit = defineEmits<{
   select: [item: MenuItem];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const root = ref<HTMLElement>();
 const open = ref(false);
 

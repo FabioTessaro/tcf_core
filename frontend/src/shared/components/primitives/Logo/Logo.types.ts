@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** Brand marks in assets/brand/: the lockup (symbol and wordmark), the wordmark alone, the symbol alone. */
 export type LogoVariant = "lockup" | "wordmark" | "symbol";
 
@@ -9,4 +11,6 @@ export interface LogoProps {
   on?: LogoBackground;
   /** Decorative when the brand name is already written next to it: no accessible name. */
   decorative?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "brand…": "…" }. */
+  texts?: TextOverrides<"brand">;
 }

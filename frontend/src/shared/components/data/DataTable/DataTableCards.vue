@@ -9,10 +9,9 @@
 // "All" and close, and the selection actions sit in a bottom bar (44+).
 // Groups become sections. Internal to DataTable.
 import { computed, inject, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 import { RouterLink } from "vue-router";
 
-import { announce, useLongPress } from "@shared/composables";
+import { announce, useLongPress, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
 import { SkeletonShape } from "../../feedback/SkeletonShape";
@@ -54,7 +53,7 @@ defineSlots<{ "selection-actions"?(): unknown; "empty-action"?(): unknown }>();
 const table = inject(tableKey);
 if (!table) throw new Error("DataTableCards is internal to DataTable");
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts();
 
 const role = (name: Column["card"]) => props.columns.find((column) => column.card === name);
 /** Without roles: the first text or id column titles the card. */

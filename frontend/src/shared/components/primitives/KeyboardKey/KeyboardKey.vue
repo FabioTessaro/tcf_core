@@ -4,16 +4,15 @@
 // them in another <kbd>. Follows the user's platform, never both; read as
 // full names ("Control E"). Hidden on touch-only devices.
 import { computed } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePlatform } from "@shared/composables";
+import { usePlatform, useTexts } from "@shared/composables";
 
 import { keyLabel } from "./key-labels";
 import type { KeyboardKeyProps } from "./KeyboardKey.types";
 
 const props = withDefaults(defineProps<KeyboardKeyProps>(), { size: "m" });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const { platform } = usePlatform();
 
 const keys = computed(() =>

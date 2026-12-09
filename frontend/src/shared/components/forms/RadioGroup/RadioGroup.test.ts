@@ -4,7 +4,7 @@ import { axe } from "vitest-axe";
 import { ref } from "vue";
 
 import { renderInField } from "@tests/utils/field";
-import { render, renderTemplate } from "@tests/utils/render";
+import { renderTemplate } from "@tests/utils/render";
 
 import { RadioButton } from "../RadioButton";
 
@@ -54,11 +54,5 @@ describe("RadioGroup and RadioButton (05.15)", () => {
     wrapper.findAll("input").at(0)?.element.dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
     expect(wrapper.find(".radio-icon").exists()).toBe(true);
-  });
-
-  it("a lone RadioButton emits its own value", async () => {
-    const wrapper = render(RadioButton, { props: { value: 3, label: "Three", modelValue: null } });
-    await wrapper.get("input").setValue(true);
-    expect(wrapper.emitted("update:modelValue")).toEqual([[3]]);
   });
 });

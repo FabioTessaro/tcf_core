@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { clearToasts, resetAnnouncer, showToast } from "@shared/composables";
 import { fakeMatchMedia, render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ToastRegionComponent from "./ToastRegion.vue";
 
@@ -27,12 +28,14 @@ describe("ToastRegion (09.02.2)", () => {
     render(ToastRegion, real);
     for (const summary of ["One", "Two", "Three", "Four", "Five"]) showToast({ summary });
     await nextTick();
-    expect(region()?.getAttribute("aria-label")).toBe("Notifications");
+    expect(region()?.getAttribute("aria-label")).toBe(tk("common.toast.region"));
     expect(region()?.dataset.position).toBe("top-left");
     const summaries = () =>
       [...document.querySelectorAll(".toast-summary")].map((node) => node.textContent);
     expect(summaries()).toEqual(["Five", "Four", "Three"]);
-    expect(document.querySelector(".toast-more")?.textContent).toContain("+2 more");
+    expect(document.querySelector(".toast-more")?.textContent).toContain(
+      tk("common.toast.more", { count: 2 }),
+    );
     document.querySelector<HTMLElement>(".toast-more button")?.click();
     await nextTick();
     expect(summaries()).toHaveLength(5);

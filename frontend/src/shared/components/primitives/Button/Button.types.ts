@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { RouteLocationRaw } from "vue-router";
 
 import type { IconName } from "@/icon-names";
@@ -67,4 +68,6 @@ export interface ButtonProps {
    * slanted split button, the last item of a primary group).
    */
   cut?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading">;
 }

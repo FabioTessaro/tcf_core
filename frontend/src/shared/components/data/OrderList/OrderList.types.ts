@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface OrderItem {
   key: string | number;
   label: string;
@@ -15,4 +17,6 @@ export interface OrderListProps<T extends OrderItem = OrderItem> {
   /** Position numbers before the labels (default true). */
   numbered?: boolean;
   disabled?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "orderList" | "tree">;
 }

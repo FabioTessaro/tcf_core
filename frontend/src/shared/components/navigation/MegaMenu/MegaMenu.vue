@@ -17,10 +17,9 @@
 // (one open at a time) or as drill-down levels with a back row; column heads
 // become group labels and featured content is dropped.
 import { computed, getCurrentInstance, nextTick, onScopeDispose, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 import { RouterLink } from "vue-router";
 
-import { useDismiss, useFloating, useHoverPointer, usePhone } from "@shared/composables";
+import { useDismiss, useFloating, useHoverPointer, usePhone, useTexts } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -43,7 +42,7 @@ defineSlots<{
   featured?: (scope: { section: MegaMenuSection }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `mega-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const hover = useHoverPointer();

@@ -21,6 +21,7 @@ import {
   useLayerTarget,
   usePhone,
   useScrollable,
+  useTexts,
 } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
@@ -37,6 +38,8 @@ const props = withDefaults(defineProps<PopoverProps>(), {
   initialFocus: undefined,
   anchor: undefined,
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{
   "update:open": [open: boolean];

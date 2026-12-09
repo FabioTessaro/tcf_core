@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface SplitterPane {
   /** The pane's slot name. */
   key: string;
@@ -24,4 +26,6 @@ export interface SplitterProps {
    * open the others as a sheet from a button.
    */
   mobile?: "stack" | "sheet";
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading" | "splitter">;
 }

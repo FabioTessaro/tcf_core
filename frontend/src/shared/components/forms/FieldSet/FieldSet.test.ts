@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick, ref } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import FieldSet from "./FieldSet.vue";
 
@@ -37,7 +38,7 @@ describe("FieldSet (06.04)", () => {
     await nextTick();
     const toggle = wrapper.get("legend button");
     expect(toggle.attributes("aria-expanded")).toBe("false");
-    expect(toggle.text()).toContain("2 fields");
+    expect(toggle.text()).toContain(tk("common.fieldSet.fields", { count: 2 }, 2));
     await toggle.trigger("click");
     expect(collapsed.value).toBe(false);
     collapsed.value = true;
@@ -58,7 +59,9 @@ describe("FieldSet (06.04)", () => {
     );
     expect(wrapper.attributes("disabled")).toBeDefined();
     const toggle = wrapper.get('legend [role="switch"], legend input[type="checkbox"]');
-    expect(toggle.attributes("aria-label")).toBe("Enable Override lead time");
+    expect(toggle.attributes("aria-label")).toBe(
+      tk("common.fieldSet.enable", { label: "Override lead time" }),
+    );
     await toggle.trigger("click");
     await nextTick();
     expect(enabled.value).toBe(true);

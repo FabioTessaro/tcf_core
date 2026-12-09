@@ -8,8 +8,8 @@
 // hover and focus; on phones a long-press opens them in a sheet. In the
 // rail only icons show (labels as tooltips) and children open in a flyout.
 import { computed, inject } from "vue";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
 
 import { Badge } from "../../primitives/Badge";
@@ -28,7 +28,7 @@ const props = defineProps<{ links: readonly SideBarLink[]; level: number; id?: s
 
 const context = inject(sideBarKey);
 if (!context) throw new Error("SideBarTree is used inside SideBar.");
-const { t } = useI18n();
+const { t } = useTexts();
 
 const rail = computed(() => context.rail.value && props.level === 1);
 const current = computed(() => context.current.value);

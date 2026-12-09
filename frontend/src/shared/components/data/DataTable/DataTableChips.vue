@@ -4,10 +4,11 @@
 // review"), Clear all, and the match count on the right (mono, "136 of
 // 240"). Chips fade in and out (120). On phones the chips scroll sideways.
 // Internal to DataTable.
-import { useI18n } from "vue-i18n";
 
 import { Chip } from "../../primitives/Chip";
 import { Icon } from "../../primitives/Icon";
+
+import { useTexts } from "@shared/composables";
 
 const props = defineProps<{
   chips: readonly { key: string; label: string }[];
@@ -18,7 +19,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ remove: [key: string]; clear: [] }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 </script>
 
 <template>

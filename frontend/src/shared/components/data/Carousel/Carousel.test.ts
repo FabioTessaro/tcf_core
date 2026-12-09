@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Carousel from "./Carousel.vue";
 
@@ -26,14 +27,20 @@ describe("Carousel (11.01)", () => {
       props: { items: photos, label: "Part photos", position: true },
     });
     const root = wrapper.get("section");
-    expect(root.attributes("aria-roledescription")).toBe("carousel");
+    expect(root.attributes("aria-roledescription")).toBe(tk("common.carousel.name"));
     expect(root.attributes("aria-label")).toBe("Part photos");
-    expect(slides(wrapper)[1]?.attributes("aria-label")).toBe("2 of 6");
-    expect(slides(wrapper)[1]?.attributes("aria-roledescription")).toBe("slide");
+    expect(slides(wrapper)[1]?.attributes("aria-label")).toBe(
+      tk("common.carousel.slideOf", { index: 2, count: 6 }),
+    );
+    expect(slides(wrapper)[1]?.attributes("aria-roledescription")).toBe(
+      tk("common.carousel.slide"),
+    );
     expect(slides(wrapper)[0]?.attributes("inert")).toBeUndefined();
     expect(slides(wrapper)[1]?.attributes("inert")).toBeDefined();
     expect(wrapper.get(".carousel-caption-title").text()).toBe("Part 1");
-    expect(wrapper.get(".carousel-position").text()).toBe("1 / 6");
+    expect(wrapper.get(".carousel-position").text()).toBe(
+      tk("common.carousel.position", { index: 1, count: 6 }),
+    );
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 
@@ -44,10 +51,12 @@ describe("Carousel (11.01)", () => {
     await next?.trigger("click");
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([1]);
     expect(wrapper.get(".carousel-indicator[aria-current='true']").attributes("aria-label")).toBe(
-      "Show slide 2",
+      tk("common.carousel.show", { index: 2 }),
     );
     expect(wrapper.get(".carousel-live").attributes("aria-live")).toBe("polite");
-    expect(wrapper.get(".carousel-live").text()).toBe("Slide 2 of 6: Part 2");
+    expect(wrapper.get(".carousel-live").text()).toBe(
+      tk("common.carousel.announce", { index: 2, count: 6, title: "Part 2" }),
+    );
   });
 
   it("← → move a slide, Home End jump to the ends; loop wraps", async () => {
@@ -122,7 +131,9 @@ describe("Carousel (11.01)", () => {
     await wrapper.vm.$nextTick();
     await wrapper.get(".carousel-pause").trigger("click");
     expect(wrapper.find(".life-bar").exists()).toBe(false);
-    expect(wrapper.get(".carousel-pause").attributes("aria-label")).toBe("Play");
+    expect(wrapper.get(".carousel-pause").attributes("aria-label")).toBe(
+      tk("common.carousel.play"),
+    );
     await wrapper.get(".carousel-pause").trigger("click");
     expect(wrapper.find(".life-bar").exists()).toBe(true);
   });
@@ -144,7 +155,7 @@ describe("Carousel (11.01)", () => {
       props: { items: photos, label: "Part photos", openable: true },
     });
     const media = wrapper.get("button.carousel-media");
-    expect(media.attributes("aria-label")).toBe("Open Part 1");
+    expect(media.attributes("aria-label")).toBe(tk("common.carousel.open", { title: "Part 1" }));
     await media.trigger("click");
     expect(wrapper.emitted("open")?.[0]?.[0]).toBe(0);
   });

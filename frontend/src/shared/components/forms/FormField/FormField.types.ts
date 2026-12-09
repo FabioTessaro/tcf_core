@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldSize, FieldVariant, FloatPlacement, LabelPosition } from "@shared/composables";
 
 export interface FormFieldProps {
@@ -28,4 +29,6 @@ export interface FormFieldProps {
   group?: boolean;
   /** The control's id (default generated). */
   id?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading">;
 }

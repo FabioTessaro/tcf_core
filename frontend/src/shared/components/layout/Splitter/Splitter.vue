@@ -16,9 +16,8 @@
 // Phones: no splitter. The panes stack, or the first is the screen and the
 // others open as a sheet from a button.
 import { computed, getCurrentInstance, onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePersistedState, usePhone } from "@shared/composables";
+import { usePersistedState, usePhone, useTexts } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -40,7 +39,7 @@ const emit = defineEmits<{
 
 defineSlots<Record<string, () => unknown>>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `splitter-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const root = ref<HTMLElement>();

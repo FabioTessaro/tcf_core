@@ -14,8 +14,8 @@
 // in 120 (fade) while its height closes in 160, then emits close.
 import { computed, onMounted, ref } from "vue";
 import type { IconName } from "@/icon-names";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { Button, Icon } from "@shared/components/primitives";
 
 import { LifeBar, type LifeTone } from "../LifeBar";
@@ -41,7 +41,7 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const root = ref<HTMLElement>();
 const visible = ref(true);
 const paused = ref(false);

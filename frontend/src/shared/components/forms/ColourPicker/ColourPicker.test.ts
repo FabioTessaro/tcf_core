@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField, typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ColourPicker from "./ColourPicker.vue";
 
@@ -58,7 +59,7 @@ describe("ColourPicker (05.24)", () => {
     const hex = wrapper.get(".colour-panel-input");
     await typeInto(hex.element as HTMLInputElement, "zz");
     await hex.trigger("blur");
-    expect(wrapper.text()).toContain("Use 6 hex digits.");
+    expect(wrapper.text()).toContain(tk("common.form.colour.invalid"));
     await typeInto(hex.element as HTMLInputElement, "00ff00");
     await hex.trigger("keydown", { key: "Enter" });
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["#00FF00"]);
@@ -89,7 +90,7 @@ describe("ColourPicker (05.24)", () => {
     await typeInto(input.element, "nope");
     await input.trigger("keydown", { key: "Enter" });
     await flush();
-    expect(wrapper.get(".form-field-error").text()).toContain("Use 6 hex digits.");
+    expect(wrapper.get(".form-field-error").text()).toContain(tk("common.form.colour.invalid"));
     const open = wrapper.get(".colour-picker-open");
     await open.trigger("click");
     await flush();

@@ -9,9 +9,8 @@
 // bleed with rules top and bottom; the header sticks while the body
 // scrolls, and extra actions move into "more".
 import { computed, getCurrentInstance, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePersistedState, usePhone } from "@shared/composables";
+import { usePersistedState, usePhone, useTexts } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -44,7 +43,7 @@ defineSlots<{
   tools?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `panel-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 

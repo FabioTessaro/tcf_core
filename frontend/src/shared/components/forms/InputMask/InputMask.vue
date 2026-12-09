@@ -7,9 +7,8 @@
 // mask. Mono face so slots and characters line up; digit-only masks open
 // the numeric keypad. Left incomplete, the field says so on blur.
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl } from "@shared/composables";
+import { useFieldControl, useTexts } from "@shared/composables";
 import {
   applyMask,
   caretAfter,
@@ -50,7 +49,7 @@ const emit = defineEmits<{
   complete: [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "mask");
 const input = ref<HTMLInputElement>();
 const focused = ref(false);

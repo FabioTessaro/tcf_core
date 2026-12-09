@@ -3,8 +3,8 @@
 // a × button "Remove <label>"; a filter chip is a toggle button (aria-pressed)
 // that shows a check when on. Read-only labels are tags. On touch the chip
 // is 32 tall and the × keeps a 44 px target.
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
 import { Icon } from "../Icon";
@@ -25,7 +25,7 @@ const emit = defineEmits<{
   "update:selected": [selected: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 
 function toggle(): void {
   if (!props.disabled) emit("update:selected", !props.selected);

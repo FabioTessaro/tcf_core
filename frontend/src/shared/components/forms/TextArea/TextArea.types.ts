@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 export interface TextAreaProps extends FieldControlProps {
@@ -16,4 +17,6 @@ export interface TextAreaProps extends FieldControlProps {
   submitOnModEnter?: boolean;
   name?: string;
   autocomplete?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }

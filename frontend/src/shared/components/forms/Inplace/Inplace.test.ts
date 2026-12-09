@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick, ref } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { InputText } from "../InputText";
 
@@ -39,7 +40,9 @@ describe("Inplace (03.09)", () => {
   it("opens on its value, edits a copy, saves with Enter", async () => {
     const wrapper = mountInplace();
     const display = wrapper.get(".inplace-display");
-    expect(display.attributes("aria-label")).toContain("Edit Name, Inlet");
+    expect(display.attributes("aria-label")).toContain(
+      tk("common.form.inplace.edit", { label: "Name", value: "Inlet" }),
+    );
     await display.trigger("click");
     await nextTick();
     const input = wrapper.get(".inplace-editor input").element as HTMLInputElement;

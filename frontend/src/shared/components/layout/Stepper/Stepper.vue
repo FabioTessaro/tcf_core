@@ -16,9 +16,8 @@
 // Quality", a slim slanted bar, one step per screen, Back and Next in a
 // bottom bar; the system back button goes to the previous step.
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, usePhone } from "@shared/composables";
+import { announce, usePhone, useTexts } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -48,7 +47,7 @@ const slots = defineSlots<
   }
 >();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `stepper-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const content = ref<HTMLElement>();

@@ -7,9 +7,8 @@
 // When the row outgrows its space the last items fold into More (a menu;
 // a bottom sheet on phones, where about three stay visible).
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useOverflow, usePhone, useRovingFocus } from "@shared/composables";
+import { useOverflow, usePhone, useRovingFocus, useTexts } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -27,7 +26,7 @@ const props = withDefaults(defineProps<ButtonGroupProps>(), {
 
 const emit = defineEmits<{ run: [item: ButtonGroupItem] }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const root = ref<HTMLElement>();
 const moreOpen = ref(false);

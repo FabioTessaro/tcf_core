@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Select from "./Select.vue";
 
@@ -103,7 +104,7 @@ describe("Select (05.19)", () => {
     await typeInto(filter, "07");
     expect(options()).toHaveLength(1);
     await typeInto(filter, "zzz");
-    expect(document.body.textContent).toContain("No matches");
+    expect(document.body.textContent).toContain(tk("common.form.select.noMatches"));
   });
 
   it("creatable offers to create what was typed; remote searches after a pause", async () => {
@@ -123,7 +124,9 @@ describe("Select (05.19)", () => {
     await flush();
     vi.advanceTimersByTime(300);
     expect(wrapper.emitted("search")?.at(-1)).toEqual(["Bypass"]);
-    expect(options().at(-1)?.textContent).toContain("Create “Bypass”");
+    expect(options().at(-1)?.textContent).toContain(
+      tk("common.form.select.create", { value: "Bypass" }),
+    );
     await input.trigger("keydown", { key: "End" });
     await input.trigger("keydown", { key: "Enter" });
     expect(wrapper.emitted("create")).toEqual([["Bypass"]]);

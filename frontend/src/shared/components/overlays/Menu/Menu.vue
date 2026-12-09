@@ -13,9 +13,15 @@
 // 44 high; submenus are levels of the sheet with a back row and the path
 // (the tiered menu's drill-down). Over ten rows a filter field sits on top.
 import { computed, getCurrentInstance, nextTick, ref, shallowRef, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { tabbables, useDismiss, useFloating, useLayerTarget, usePhone } from "@shared/composables";
+import {
+  tabbables,
+  useDismiss,
+  useFloating,
+  useLayerTarget,
+  usePhone,
+  useTexts,
+} from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { BottomSheet } from "../../overlays/BottomSheet";
@@ -61,7 +67,7 @@ defineSlots<{
   item?: (scope: { item: MenuItem; close: () => void }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `menu-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const teleportTo = useLayerTarget();

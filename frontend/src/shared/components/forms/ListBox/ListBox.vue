@@ -7,9 +7,8 @@
 // for dense lists, with the count on top; Shift-click chooses a range. An
 // optional filter sits on top and keeps the focus; nothing found says so.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, useListbox } from "@shared/composables";
+import { useFieldControl, useListbox, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 import { OptionList, optionId, type OptionValue, type SelectOption } from "../OptionList";
@@ -37,7 +36,7 @@ const emit = defineEmits<{
   change: [value: OptionValue | OptionValue[] | null];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "listbox");
 const listId = computed(() => `${control.id.value}-list`);
 const query = ref("");

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 import type { OptionValue, SelectOption } from "../OptionList";
@@ -14,4 +15,6 @@ export interface ListBoxProps extends Omit<FieldControlProps, "size" | "fluid"> 
   rich?: boolean;
   /** Rows shown before it scrolls (5–8; 5 on phones). */
   rows?: number;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form">;
 }

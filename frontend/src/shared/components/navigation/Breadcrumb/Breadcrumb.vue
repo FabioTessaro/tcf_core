@@ -9,10 +9,9 @@
 // separators are hidden. On phones only the parent shows, as a back link,
 // or the whole trail scrolls sideways ending at the current page.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 import { RouterLink } from "vue-router";
 
-import { usePhone } from "@shared/composables";
+import { usePhone, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 import Menu from "../../overlays/Menu/Menu.vue";
@@ -28,7 +27,7 @@ const props = withDefaults(defineProps<BreadcrumbProps>(), {
   mobile: "parent",
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const list = ref<HTMLElement>();
 const noRoom = ref(false);

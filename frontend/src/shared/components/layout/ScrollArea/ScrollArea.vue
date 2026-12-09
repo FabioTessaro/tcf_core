@@ -11,9 +11,8 @@
 // nothing inside can take focus, the region itself is focusable and
 // labelled, so the arrow keys, Page Up / Down, Home and End scroll it.
 import { computed, onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { tabbables, useScrollEdges } from "@shared/composables";
+import { tabbables, useScrollEdges, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 
@@ -29,7 +28,7 @@ const props = withDefaults(defineProps<ScrollAreaProps>(), {
 
 defineSlots<{ default?: () => unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const viewport = ref<HTMLElement>();
 const edges = useScrollEdges(viewport, () => props.orientation);
 const hasFocusable = ref(true);

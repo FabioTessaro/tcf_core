@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 export interface InputOtpProps extends FieldControlProps {
@@ -13,4 +14,6 @@ export interface InputOtpProps extends FieldControlProps {
   /** Accepted: the boxes turn success. */
   verified?: boolean;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form">;
 }

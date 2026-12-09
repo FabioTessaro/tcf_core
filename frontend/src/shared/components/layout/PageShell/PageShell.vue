@@ -15,9 +15,8 @@
 // place of the content (`detailScreen`: the title bar shows back), never as
 // a drawer. Main and the panel are F6 regions.
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useMediaQuery, usePhone } from "@shared/composables";
+import { useMediaQuery, usePhone, useTexts } from "@shared/composables";
 import { dockQuery, tabletQuery } from "@shared/constants";
 
 import { useF6Region } from "../../navigation/f6-regions";
@@ -44,7 +43,7 @@ const slots = defineSlots<{
   bottom?: (scope: PageShellScope) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const tablet = useMediaQuery(tabletQuery);
 const wide = useMediaQuery(dockQuery);

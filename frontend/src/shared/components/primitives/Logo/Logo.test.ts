@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { useThemeStore } from "@shared/stores";
 import { fakeMatchMedia, render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Logo from "./Logo.vue";
 
@@ -18,7 +19,7 @@ describe("Logo (FE-ICON-004)", () => {
     const wrapper = render(Logo);
     const img = wrapper.get("img");
     expect(img.attributes("src")).toContain("lockup-light");
-    expect(img.attributes("alt")).toBe("TCF");
+    expect(img.attributes("alt")).toBe(tk("common.brand"));
     useThemeStore().setPreference("dark");
     await nextTick();
     expect(img.attributes("src")).toContain("lockup-dark");

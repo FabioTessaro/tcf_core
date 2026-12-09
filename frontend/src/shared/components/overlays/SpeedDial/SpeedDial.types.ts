@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** The line the actions open along, away from the nearest edge; auto picks it. */
@@ -27,4 +28,6 @@ export interface SpeedDialProps {
   floating?: boolean;
   /** Open on hover after 200 ms (desktop toolbars only). */
   hoverOpen?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading">;
 }

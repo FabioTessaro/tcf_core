@@ -11,9 +11,8 @@
 // multiple mode, Apply (the cascade select's deviation: not full screen).
 // A combobox whose popup is a tree; the field announces "3 selected".
 import { computed, nextTick, ref, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, usePhone } from "@shared/composables";
+import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 
 import { Tree, findNode, topChecked, type TreeKey, type TreeNode } from "../../data/Tree";
 import { Icon } from "../../primitives/Icon";
@@ -47,7 +46,7 @@ const emit = defineEmits<{
   change: [value: TreeKey | TreeKey[] | null];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "tree-select");
 const phone = usePhone();
 

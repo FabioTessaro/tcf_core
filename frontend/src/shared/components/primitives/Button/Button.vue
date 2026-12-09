@@ -12,10 +12,9 @@
 // buttons are named by their label, as aria-label and tooltip. A badge is
 // part of the name ("Reviews, 3 pending").
 import { computed, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 import { RouterLink } from "vue-router";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 import { vRipple, vTooltip, type TooltipValue } from "@shared/directives";
 import { tokenMs } from "@shared/utils";
 
@@ -58,7 +57,7 @@ const emit = defineEmits<{
   "update:success": [value: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 
 const root = ref<HTMLElement | ComponentPublicInstance>();
 const element = (): HTMLElement | undefined => {

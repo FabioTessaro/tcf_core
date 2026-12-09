@@ -1,0 +1,76 @@
+/* eslint-disable vue/one-component-per-file -- the harness: a component with texts, its private part and a host */
+import { enableAutoUnmount } from "@vue/test-utils";
+import { afterEach, describe, expect, it } from "vitest";
+import { defineComponent, h, type PropType } from "vue";
+
+import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
+
+import { formatText, useTexts } from "./useTexts";
+
+enableAutoUnmount(afterEach);
+afterEach(() => {
+  document.body.innerHTML = "";
+});
+
+type Texts = Record<string, string | undefined>;
+
+/** A shared component's private part: it only inherits. */
+const Part = defineComponent({
+  setup() {
+    const { t } = useTexts();
+    return () => h("span", { class: "part" }, t("common.close"));
+  },
+});
+
+/** A shared component with its own `texts`, drawing a part and a slot. */
+const Owner = defineComponent({
+  props: { texts: { type: Object as PropType<Texts>, default: undefined } },
+  setup(props, { slots }) {
+    const { t } = useTexts(() => props.texts);
+    return () =>
+      h("div", [
+        h("span", { class: "own" }, t("common.carousel.show", { index: 3 })),
+        h(Part),
+        slots.default?.(),
+      ]);
+  },
+});
+
+describe("useTexts (FE-I18N-005)", () => {
+  it("defaults come from the core common strings", () => {
+    const wrapper = render(Owner);
+    expect(wrapper.get(".own").text()).toBe(tk("common.carousel.show", { index: 3 }));
+    expect(wrapper.get(".part").text()).toBe(tk("common.close"));
+  });
+
+  it("the texts prop replaces them, placeholders kept; private parts follow", () => {
+    const wrapper = render(Owner, {
+      props: { texts: { "carousel.show": "Show photo {index}", close: "Done" } },
+    });
+    expect(wrapper.get(".own").text()).toBe("Show photo 3");
+    expect(wrapper.get(".part").text()).toBe("Done");
+  });
+
+  it("shared components inside inherit; their own texts win", () => {
+    const wrapper = render(
+      defineComponent({
+        setup: () => () =>
+          h(Owner, { texts: { close: "Done" } }, () => [
+            h(Owner, { class: "inner", texts: { "carousel.show": "Photo {index}" } }),
+          ]),
+      }),
+    );
+    const inner = wrapper.get(".inner");
+    expect(inner.get(".own").text()).toBe("Photo 3");
+    expect(inner.get(".part").text()).toBe("Done");
+  });
+
+  it("an override chooses plural forms as vue-i18n does", () => {
+    expect(formatText("No images | {count} image | {count} images", {}, 0)).toBe("No images");
+    expect(formatText("No images | {count} image | {count} images", {}, 1)).toBe("1 image");
+    expect(formatText("{n} image | {n} images", {}, 4)).toBe("4 images");
+    expect(formatText("{name} left", { name: "Plenum" })).toBe("Plenum left");
+    expect(formatText("{missing} stays")).toBe("{missing} stays");
+  });
+});

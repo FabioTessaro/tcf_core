@@ -8,6 +8,7 @@ export * from "./Compare";
 export * from "./DataTable";
 export * from "./DataView";
 export * from "./Gallery";
+export * from "./GalleryViewer";
 export * from "./LoadMore";
 export * from "./MeterGroup";
 export * from "./OrderList";

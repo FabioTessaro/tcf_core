@@ -11,9 +11,8 @@
 // Every action here must also be reachable another way (a more menu on the
 // row or the title bar): long-press is not discoverable.
 import { computed, ref, shallowRef } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useLongPress } from "@shared/composables";
+import { useLongPress, useTexts } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import Menu from "../Menu/Menu.vue";
@@ -37,7 +36,7 @@ const emit = defineEmits<{
 
 defineSlots<{ default?: (scope: { open: boolean }) => unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const root = ref<HTMLElement>();
 const open = ref(false);
 const point = shallowRef<{ x: number; y: number } | null>(null);

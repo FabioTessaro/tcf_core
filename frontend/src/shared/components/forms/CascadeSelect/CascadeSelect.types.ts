@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { FieldControlProps } from "@shared/composables";
 
@@ -21,4 +22,6 @@ export interface CascadeSelectProps extends FieldControlProps {
   clearable?: boolean;
   icon?: IconName;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading">;
 }

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import SplitButton from "./SplitButton.vue";
 
@@ -33,7 +34,9 @@ describe("SplitButton (04.03)", () => {
     await main?.trigger("click");
     expect(wrapper.emitted("click")).toHaveLength(1);
     expect(toggle?.attributes("aria-haspopup")).toBe("menu");
-    expect(toggle?.attributes("aria-label")).toBe("More: Release");
+    expect(toggle?.attributes("aria-label")).toBe(
+      tk("common.menu.moreLabel", { label: "Release" }),
+    );
     expect(toggle?.attributes("aria-expanded")).toBe("false");
     toggle?.element.dispatchEvent(
       new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),

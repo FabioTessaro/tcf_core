@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { resetPersistence } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Panel from "./Panel.vue";
 
@@ -44,7 +45,7 @@ describe("Panel (06.05)", () => {
       "Filter",
       "Add",
       "History",
-      "More: Parts",
+      tk("common.menu.moreLabel", { label: "Parts" }),
     ]);
     await buttons[0]?.trigger("click");
     expect(run).toHaveBeenCalled();

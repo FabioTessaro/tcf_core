@@ -8,9 +8,16 @@
 import { computed, ref } from "vue";
 
 import { KeyboardKey } from "@shared/components/primitives";
-import { layerOf, useFloating } from "@shared/composables";
+import { layerOf, useFloating, useTexts } from "@shared/composables";
 import { tooltipState } from "@shared/directives";
 import { tokenPx } from "@shared/utils";
+
+import type { TooltipHostProps } from "./TooltipHost.types";
+
+const props = defineProps<TooltipHostProps>();
+
+// The shortcut keys' names (FE-I18N-005).
+useTexts(() => props.texts);
 
 const bubble = ref<HTMLElement>();
 const tip = ref<HTMLElement>();

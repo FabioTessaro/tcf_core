@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** A header action: an icon button with a tooltip. */
@@ -30,4 +31,6 @@ export interface PanelProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Remember the collapsed state under this key (per user). */
   persist?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "menu">;
 }

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 /** A rule a new password must meet, ticked live (05.09). */
@@ -18,6 +19,8 @@ export interface InputPasswordProps extends FieldControlProps {
   matches?: string;
   placeholder?: string;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }
 
 export type PasswordStrength = "weak" | "fair" | "good" | "strong";

@@ -11,6 +11,8 @@
 import Menu from "../Menu/Menu.vue";
 import type { MenuItem, MenuProps, MenuTriggerProps } from "../Menu/Menu.types";
 
+import { useTexts } from "@shared/composables";
+
 const props = withDefaults(defineProps<MenuProps>(), {
   subtitle: undefined,
   inline: false,
@@ -25,6 +27,8 @@ const props = withDefaults(defineProps<MenuProps>(), {
   multipleExpand: false,
   noSheet: false,
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{
   "update:open": [open: boolean];

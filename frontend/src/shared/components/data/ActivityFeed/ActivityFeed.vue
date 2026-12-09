@@ -9,9 +9,8 @@
 // and a Refresh button in the header (with the header slot's filters).
 // role feed with one article per entry.
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldId, usePhone, usePullToRefresh } from "@shared/composables";
+import { announce, useFieldId, usePhone, usePullToRefresh, useTexts } from "@shared/composables";
 
 import { Avatar } from "../../primitives/Avatar";
 import { Button } from "../../primitives/Button";
@@ -43,7 +42,7 @@ defineSlots<{
   entry?(props: { entry: FeedEntry }): unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("feed");
 const scroller = ref<HTMLElement>();

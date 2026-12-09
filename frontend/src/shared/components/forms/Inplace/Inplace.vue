@@ -9,9 +9,8 @@
 // first. Focus moves to the field, and back to the value after saving. On
 // phones, long values and pickers can edit in a bottom sheet.
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { injectField, useDismiss, usePhone } from "@shared/composables";
+import { injectField, useDismiss, usePhone, useTexts } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import { BottomSheet } from "../../overlays/BottomSheet";
@@ -43,7 +42,7 @@ defineSlots<{
   default: (scope: { draft: { value: unknown }; save: () => void; cancel: () => void }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const field = injectField();
 const phone = usePhone();
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Avatar from "./Avatar.vue";
 
@@ -50,7 +51,7 @@ describe("Avatar (03.02)", () => {
   it("announces presence as a word, not by colour alone", async () => {
     const wrapper = render(Avatar, { props: { name: "Anna Weber", presence: "busy" } });
     expect(wrapper.get(".avatar-presence").attributes("data-presence")).toBe("busy");
-    expect(wrapper.get(".avatar-presence-label").text()).toBe("Busy");
+    expect(wrapper.get(".avatar-presence-label").text()).toBe(tk("common.avatar.presence.busy"));
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 

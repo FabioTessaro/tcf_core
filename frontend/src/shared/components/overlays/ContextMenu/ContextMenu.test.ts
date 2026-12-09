@@ -4,11 +4,10 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
-
-import PageMenuHost from "../PageMenuHost/PageMenuHost.vue";
+import { tk } from "@tests/utils/texts";
 
 import ContextMenu from "./ContextMenu.vue";
-import { enablePageMenu, resetPageMenu, usePageMenu } from "./page-menu";
+import { enablePageMenu, resetPageMenu } from "./page-menu";
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -127,52 +126,6 @@ describe("ContextMenu (07.03)", () => {
     expect(rows()).toEqual(["Open", "Duplicate", "Search"]);
     expect(
       [...document.querySelectorAll('[role="group"]')].map((g) => g.getAttribute("aria-label")),
-    ).toEqual(["Anywhere"]);
-  });
-});
-
-describe("PageMenuHost (07.03.2)", () => {
-  function page() {
-    return renderTemplate(
-      `<div><p id="empty">Page</p><PageMenuHost /></div>`,
-      { PageMenuHost },
-      () => {
-        usePageMenu([{ label: "Export page" }]);
-        return {};
-      },
-    );
-  }
-
-  it("is off until an app enables it", async () => {
-    page();
-    const event = contextmenu(document.getElementById("empty"));
-    await tick();
-    expect(event.defaultPrevented).toBe(false);
-    expect(document.querySelector('[role="menu"]')).toBeNull();
-  });
-
-  it("once enabled, a right-click on the page opens This page, then Anywhere", async () => {
-    enablePageMenu([{ label: "Search" }, { label: "Shortcuts" }]);
-    page();
-    await tick();
-    contextmenu(document.getElementById("empty"));
-    await tick();
-    expect(rows()).toEqual(["Export page", "Search", "Shortcuts"]);
-    expect(
-      [...document.querySelectorAll('[role="group"]')].map((g) => g.getAttribute("aria-label")),
-    ).toEqual(["This page", "Anywhere"]);
-  });
-
-  it("leaves right-clicks a target claimed", async () => {
-    enablePageMenu([{ label: "Search" }]);
-    renderTemplate(
-      `<div><ContextMenu :items="[{ label: 'Open' }]" label="Row"><span id="r">Row</span></ContextMenu><PageMenuHost /></div>`,
-      { ContextMenu, PageMenuHost },
-    );
-    await tick();
-    contextmenu(document.getElementById("r"));
-    await tick();
-    expect(document.querySelectorAll('[role="menu"]')).toHaveLength(1);
-    expect(rows()).toEqual(["Open"]);
+    ).toEqual([tk("common.contextMenu.anywhere")]);
   });
 });

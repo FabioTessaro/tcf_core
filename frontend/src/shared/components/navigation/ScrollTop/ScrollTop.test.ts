@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ScrollTop from "./ScrollTop.vue";
 
@@ -26,7 +27,7 @@ describe("ScrollTop (03.13)", () => {
     scrollWindow(1700);
     await nextTick();
     const button = wrapper.get("button");
-    expect(button.attributes("aria-label")).toBe("Back to top");
+    expect(button.attributes("aria-label")).toBe(tk("common.scrollTop"));
     expect(button.attributes("data-severity")).toBe("contrast");
     expect(await axe(wrapper.element)).toHaveNoViolations();
     scrollWindow(1000);

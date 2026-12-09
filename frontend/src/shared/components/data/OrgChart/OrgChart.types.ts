@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /**
@@ -69,4 +70,6 @@ export interface OrgChartProps {
   load?: (node: OrgNode) => Promise<OrgNode[]>;
   /** The canvas height (CSS length; default 480). */
   height?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "avatar…": "…" }. */
+  texts?: TextOverrides<"avatar" | "badge" | "button" | "loading" | "orgChart" | "tree">;
 }

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 export type TabValue = string | number;
@@ -31,4 +32,6 @@ export interface TabsProps {
   lazy?: boolean;
   /** Phones: swiping the panel changes tab (default true). */
   swipe?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "menu…": "…" }. */
+  texts?: TextOverrides<"menu" | "scroll" | "tabs">;
 }

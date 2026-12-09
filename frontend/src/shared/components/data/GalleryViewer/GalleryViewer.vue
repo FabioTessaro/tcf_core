@@ -17,7 +17,6 @@
 // It opens growing from ORIGIN in 200 and closes with a 160 fade; the next
 // image cross-fades in 200; reduced motion fades only.
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { SkeletonShape } from "@shared/components/feedback";
 import { Button, Icon } from "@shared/components/primitives";
@@ -31,11 +30,14 @@ import {
   useReducedMotion,
   useScrollLock,
   useSwipe,
+  useTexts,
   useZoomPan,
 } from "@shared/composables";
 
-import type { GalleryViewerProps, MediaItem } from "./Gallery.types";
-import { mediaKey, mediaName, mediaRatio } from "./media";
+import type { MediaItem } from "../Gallery/Gallery.types";
+import { mediaKey, mediaName, mediaRatio } from "../Gallery/media";
+
+import type { GalleryViewerProps } from "./GalleryViewer.types";
 
 const props = withDefaults(defineProps<GalleryViewerProps>(), {
   index: 0,
@@ -48,7 +50,7 @@ const emit = defineEmits<{
   "update:index": [index: number];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const reduced = useReducedMotion();
 const teleportTo = useLayerTarget();

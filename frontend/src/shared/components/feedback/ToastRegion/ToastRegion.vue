@@ -9,16 +9,16 @@
 // the others move in 160, leave 160; reduced motion: fade only. The region
 // stays usable while a dialog is open.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "@shared/components/primitives";
 import {
   announce,
   dismissToast,
   tabbables,
-  usePhone,
-  useToasts,
   type Toast as ToastItem,
+  usePhone,
+  useTexts,
+  useToasts,
 } from "@shared/composables";
 
 import { Toast, type ToastCut } from "../Toast";
@@ -30,7 +30,7 @@ const props = withDefaults(defineProps<ToastRegionProps>(), {
   cut: false,
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const toasts = useToasts();
 const region = ref<HTMLElement>();

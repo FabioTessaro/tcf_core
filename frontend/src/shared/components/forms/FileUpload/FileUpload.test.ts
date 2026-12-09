@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import FileUpload from "./FileUpload.vue";
 import type { UploadContext, UploadedFile } from "./FileUpload.types";
@@ -47,7 +48,7 @@ describe("FileUpload (05.27)", () => {
   it("field: one file, its progress, then the stored value", async () => {
     const { upload, calls } = pending();
     const wrapper = render(FileUpload, { props: { ariaLabel: "Report", upload, modelValue: [] } });
-    expect(wrapper.text()).toContain("No file chosen");
+    expect(wrapper.text()).toContain(tk("common.form.file.none"));
     choose(wrapper.get("input[type=file]").element as HTMLInputElement, [pdf()]);
     await nextTick();
     calls.at(0)?.context.onProgress(0.5);
@@ -73,7 +74,7 @@ describe("FileUpload (05.27)", () => {
       dropEffect: "none",
     };
     await root.trigger("dragenter", { dataTransfer });
-    expect(wrapper.text()).toContain("Release to upload");
+    expect(wrapper.text()).toContain(tk("common.form.file.release"));
     await root.trigger("dragover", { dataTransfer });
     await root.trigger("drop", { dataTransfer });
     expect(wrapper.findAll(".file-upload-row")).toHaveLength(2);
@@ -84,12 +85,16 @@ describe("FileUpload (05.27)", () => {
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([
       [expect.objectContaining({ id: "b.pdf" })],
     ]);
-    await wrapper.get("button[aria-label='Retry a.pdf']").trigger("click");
+    await wrapper
+      .get(`button[aria-label='${tk("common.form.file.retryFile", { name: "a.pdf" })}']`)
+      .trigger("click");
     calls.at(2)?.finish();
     await flushPromises();
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toHaveLength(1);
     expect(wrapper.emitted("update:modelValue")?.at(-1)?.at(0)).toHaveLength(2);
-    await wrapper.get("button[aria-label='Remove a.pdf']").trigger("click");
+    await wrapper
+      .get(`button[aria-label='${tk("common.form.file.remove", { name: "a.pdf" })}']`)
+      .trigger("click");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([
       [expect.objectContaining({ id: "b.pdf" })],
     ]);
@@ -111,9 +116,11 @@ describe("FileUpload (05.27)", () => {
       pdf("c.pdf", 10),
     ]);
     await nextTick();
-    expect(wrapper.text()).toContain("This file type isn't accepted");
+    expect(wrapper.text()).toContain(tk("common.form.file.wrongType"));
     expect(wrapper.text()).toMatch(/File is over/);
-    expect(wrapper.get(".form-field-error").text()).toContain("Up to 2 files");
+    expect(wrapper.get(".form-field-error").text()).toContain(
+      tk("common.form.file.tooMany", { max: 2 }),
+    );
     expect(calls).toHaveLength(0);
   });
 

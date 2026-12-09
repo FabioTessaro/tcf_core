@@ -7,11 +7,11 @@
 // In a radio accordion the header is a radio (52 high, the content inset
 // 42; chosen: a 1 + 3 accent edge).
 import { computed, getCurrentInstance, inject, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Icon } from "../../primitives/Icon";
 import { accordionKey } from "../Accordion/Accordion.types";
 
+import { useTexts } from "@shared/composables";
 import type { AccordionItemProps } from "./AccordionItem.types";
 
 const props = withDefaults(defineProps<AccordionItemProps>(), {
@@ -32,7 +32,7 @@ defineSlots<{
 const accordion = inject(accordionKey);
 if (!accordion) throw new Error("AccordionItem must be inside an Accordion");
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `accordion-${getCurrentInstance()?.uid ?? 0}`;
 const open = computed(() => accordion.isOpen(props.value));
 const radio = accordion.radio;

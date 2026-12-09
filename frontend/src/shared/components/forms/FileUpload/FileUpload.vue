@@ -11,9 +11,8 @@
 // files in a sheet. A native file input labelled by the field; each row is
 // a status, its progress announced politely.
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldControl, usePhone } from "@shared/composables";
+import { announce, useFieldControl, usePhone, useTexts } from "@shared/composables";
 import { acceptsFile, formatBytes, isPreviewableImage } from "@shared/utils";
 
 import { BottomSheet } from "../../overlays/BottomSheet";
@@ -46,7 +45,7 @@ const emit = defineEmits<{
   change: [value: UploadedFile[]];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const control = useFieldControl(props, "file");
 const phone = usePhone();
 

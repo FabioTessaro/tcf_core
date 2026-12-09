@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { keyLabel } from "./key-labels";
 import KeyboardKey from "./KeyboardKey.vue";
@@ -16,8 +17,16 @@ describe("KeyboardKey (03.10)", () => {
     const wrapper = render(KeyboardKey, { props: { keys: ["mod", "shift", "k"] } });
     const outer = wrapper.get("kbd.key-combo");
     const keys = outer.findAll("kbd.key");
-    expect(keys.map((k) => k.find("[aria-hidden]").text())).toEqual(["Ctrl", "Shift", "K"]);
-    expect(keys.map((k) => k.get(".key-name").text())).toEqual(["Control", "Shift", "K"]);
+    expect(keys.map((k) => k.find("[aria-hidden]").text())).toEqual([
+      tk("common.keys.short.control"),
+      tk("common.keys.short.shift"),
+      "K",
+    ]);
+    expect(keys.map((k) => k.get(".key-name").text())).toEqual([
+      tk("common.keys.name.control"),
+      tk("common.keys.name.shift"),
+      "K",
+    ]);
     expect(outer.findAll(".key-combo-joiner")).toHaveLength(2);
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
@@ -26,15 +35,15 @@ describe("KeyboardKey (03.10)", () => {
     vi.stubGlobal("navigator", { platform: "MacIntel" });
     const wrapper = render(KeyboardKey, { props: { keys: ["mod", "alt", "shift", "s"] } });
     expect(wrapper.findAll("kbd.key").map((k) => k.find("[aria-hidden]").text())).toEqual([
-      "⌘",
-      "⌥",
-      "⇧",
+      tk("common.keys.short.command"),
+      tk("common.keys.short.option"),
+      tk("common.keys.short.macShift"),
       "S",
     ]);
     expect(wrapper.findAll(".key-name").map((k) => k.text())).toEqual([
-      "Command",
-      "Option",
-      "Shift",
+      tk("common.keys.name.command"),
+      tk("common.keys.name.option"),
+      tk("common.keys.name.shift"),
       "S",
     ]);
   });
@@ -43,7 +52,7 @@ describe("KeyboardKey (03.10)", () => {
     const wrapper = render(KeyboardKey, { props: { keys: "escape", size: "s" } });
     expect(wrapper.find(".key-combo").exists()).toBe(false);
     expect(wrapper.get("kbd").attributes("data-size")).toBe("s");
-    expect(wrapper.get(".key-name").text()).toBe("Escape");
+    expect(wrapper.get(".key-name").text()).toBe(tk("common.keys.name.escape"));
   });
 });
 

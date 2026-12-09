@@ -92,6 +92,7 @@ export { useScrollEdges } from "./useScrollEdges";
 export type { ScrollAxis, ScrollEdges } from "./useScrollEdges";
 export { useScrollLock } from "./useScrollLock";
 export { useSwipe } from "./useSwipe";
+export { formatText, useTexts } from "./useTexts";
 export type { SwipeAxis, SwipeEnd, SwipeOptions } from "./useSwipe";
 export { clearToasts, dismissToast, showToast, toastLife, useToast, useToasts } from "./useToast";
 export type { Toast, ToastAction, ToastOptions, ToastSeverity } from "./useToast";

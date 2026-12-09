@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ListBox from "./ListBox.vue";
 
@@ -46,7 +47,9 @@ describe("ListBox (05.22)", () => {
     await rows.at(3)?.trigger("click", { shiftKey: true });
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([["a", "b", "d"]]);
     await wrapper.setProps({ modelValue: ["a", "b", "d"] });
-    expect(wrapper.get(".list-box-count").text()).toContain("3 selected");
+    expect(wrapper.get(".list-box-count").text()).toContain(
+      tk("common.form.select.selected", { count: 3 }),
+    );
     await wrapper.get(".list-box-clear").trigger("click");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([[]]);
   });
