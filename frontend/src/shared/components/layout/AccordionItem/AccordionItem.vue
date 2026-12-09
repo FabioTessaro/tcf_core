@@ -147,4 +147,4 @@ function onClick(): void {
   </div>
 </template>
 
-<style scoped lang="scss" src="../Accordion/Accordion.scss"></style>
+<style scoped lang="scss" src="./AccordionItem.scss"></style>

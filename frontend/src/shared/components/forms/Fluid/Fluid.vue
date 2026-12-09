@@ -21,9 +21,4 @@ provideFluid(toRef(props, "fluid"));
   <div class="fluid" :data-fluid="props.fluid || undefined"><slot /></div>
 </template>
 
-<style scoped lang="scss">
-.fluid[data-fluid] {
-  width: 100%;
-  min-width: 0;
-}
-</style>
+<style scoped lang="scss" src="./Fluid.scss"></style>

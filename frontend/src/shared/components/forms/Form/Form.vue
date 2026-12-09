@@ -75,10 +75,4 @@ function onSubmit(event: SubmitEvent): void {
   </form>
 </template>
 
-<style scoped lang="scss">
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--density-form-gap);
-}
-</style>
+<style scoped lang="scss" src="./Form.scss"></style>

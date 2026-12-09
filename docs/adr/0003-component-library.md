@@ -590,7 +590,9 @@ decisions came out of it.
   contract test: every `.vue` file is in its own folder or in its
   component's, and every component folder has its test and `index.ts`.
   `<Name>.scss` is left out when a component has no styles of its own
-  (`TieredMenu`, `PageMenuHost`), as `<Name>.types.ts` is when trivial.
+  (`TieredMenu`, `PageMenuHost`, `DialogHost`), as `<Name>.types.ts` is when
+  trivial; styles are never inline in the `.vue` file. `TreeTable` also
+  reads `DataTable.scss`, since it draws the data table's rows and bars.
   Components that were tested inside another component's test file
   (`CardGrid`, `PageMenuHost`, `RadioButton`, `InputGroupAddon`) now have
   their own; `FieldBox`, `FieldPanel`, `OptionList`, `AccordionItem` and

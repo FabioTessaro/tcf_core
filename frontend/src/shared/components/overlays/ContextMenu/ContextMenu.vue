@@ -131,9 +131,4 @@ const longPress = useLongPress(
   />
 </template>
 
-<style scoped lang="scss">
-.context-menu-target[data-pressing] {
-  background-color: var(--color-ripple);
-  transition: background-color var(--dur-fast) var(--ease-standard);
-}
-</style>
+<style scoped lang="scss" src="./ContextMenu.scss"></style>
