@@ -6,9 +6,8 @@
 // while loading; the content fades in. Only slow loads announce completion.
 // For a refresh of content already shown, use BlockUI instead.
 import { onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 
 import type { SkeletonProps } from "./Skeleton.types";
 
@@ -17,7 +16,7 @@ const props = withDefaults(defineProps<SkeletonProps>(), {
   doneMessage: undefined,
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const slow = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ActivityFeed from "./ActivityFeed.vue";
 import type { FeedEntry } from "./ActivityFeed.types";
@@ -75,7 +76,7 @@ describe("ActivityFeed (10.07.2)", () => {
     });
     await new Promise((resolve) => requestAnimationFrame(resolve));
     expect(document.querySelector("[data-announcer=polite]")?.textContent).toBe(
-      "New activity: G. Verdi approved Rev C",
+      tk("common.feed.new", { entry: "G. Verdi approved Rev C" }),
     );
     expect(wrapper.find("[data-fresh]").exists()).toBe(true);
   });

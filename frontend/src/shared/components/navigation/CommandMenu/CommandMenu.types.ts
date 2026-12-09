@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { RouteLocationRaw } from "vue-router";
 
 import type { IconName } from "@/icon-names";
@@ -51,4 +52,6 @@ export interface CommandMenuProps {
   hotkey?: boolean;
   /** Render a trigger button with the shortcut hint. */
   trigger?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "cancel" | "command" | "keys" | "loading" | "sideBar">;
 }

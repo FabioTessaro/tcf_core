@@ -22,9 +22,8 @@
 // ↓ first child, ← → siblings; phone list: ↑ ↓ rows, → open or first
 // child, ← close or parent. Enter selects, Space toggles, Home / End.
 import { computed, nextTick, onMounted, provide, ref, shallowRef, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldId, usePhone } from "@shared/composables";
+import { announce, useFieldId, usePhone, useTexts } from "@shared/composables";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -64,7 +63,7 @@ const emit = defineEmits<{
 
 defineSlots<{ node?(props: { node: OrgNode; level: number }): unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("org-chart");
 

@@ -8,9 +8,8 @@
 // says what is allowed (2 s); a paste that lost characters says so under the
 // field (4 s). Both are announced politely.
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldControl } from "@shared/composables";
+import { announce, useFieldControl, useTexts } from "@shared/composables";
 import { filterText, keyFilterInputMode, tokenMs } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
@@ -64,7 +63,7 @@ defineSlots<{
   leading?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "input");
 const input = ref<HTMLInputElement>();
 

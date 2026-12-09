@@ -14,6 +14,7 @@ import {
   useFloating,
   useLayerTarget,
   usePhone,
+  useTexts,
 } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
@@ -30,6 +31,8 @@ const props = withDefaults(defineProps<FieldPanelProps>(), {
   role: undefined,
   label: undefined,
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{
   "update:open": [open: boolean];

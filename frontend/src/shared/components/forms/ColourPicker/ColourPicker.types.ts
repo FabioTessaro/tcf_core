@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 /** A preset colour: brand and division colours, named for screen readers ("Accent blue"). */
@@ -20,4 +21,6 @@ export interface ColourPickerProps extends FieldControlProps {
   /** The colour is used for text or tags: show its contrast on white. */
   contrast?: boolean;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading">;
 }

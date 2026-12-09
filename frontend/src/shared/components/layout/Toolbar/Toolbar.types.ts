@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 export interface ToolbarTool {
@@ -34,4 +35,6 @@ export interface ToolbarProps {
   selected?: number;
   /** Phones: the end slot (primary, filter) moves to a bottom action bar. */
   bottomBar?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "menu" | "selection">;
 }

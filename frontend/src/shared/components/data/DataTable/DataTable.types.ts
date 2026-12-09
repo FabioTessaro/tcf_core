@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { RouteLocationRaw } from "vue-router";
 
@@ -230,6 +231,27 @@ export interface TableBaseProps<T extends DataTableRecord> {
   emptyIcon?: IconName;
   /** A Refresh button in the toolbar, and pull to refresh on cards (touch): emits `refresh`. */
   refreshable?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "avatar…": "…" }. */
+  texts?: TextOverrides<
+    | "avatar"
+    | "badge"
+    | "button"
+    | "cancel"
+    | "chip"
+    | "close"
+    | "dataTable"
+    | "dialog"
+    | "form"
+    | "keys"
+    | "loading"
+    | "menu"
+    | "paginator"
+    | "selection"
+    | "severity"
+    | "tree"
+    | "treeTable"
+    | "virtualScroller"
+  >;
 }
 
 export interface DataTableProps<T extends DataTableRecord> extends TableBaseProps<T> {

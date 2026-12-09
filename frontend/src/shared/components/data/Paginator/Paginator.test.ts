@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { pageKeepingRow, pageWindow } from "./page-window";
 import Paginator from "./Paginator.vue";
@@ -33,30 +34,38 @@ describe("pageWindow (10.05.1)", () => {
 describe("Paginator (10.05)", () => {
   it("full: range, window, current page and the step buttons", async () => {
     const wrapper = render(Paginator, { props: { page: 6, rows: 10, total: 240 } });
-    expect(wrapper.get("nav").attributes("aria-label")).toBe("Pagination");
-    expect(wrapper.text()).toContain("51–60 of 240");
+    expect(wrapper.get("nav").attributes("aria-label")).toBe(tk("common.paginator.label"));
+    expect(wrapper.text()).toContain(
+      tk("common.paginator.range", { from: 51, to: 60, total: 240 }),
+    );
     const current = wrapper.get("[aria-current=page]");
     expect(current.text()).toBe("6");
-    expect(current.attributes("aria-label")).toBe("Page 6");
-    await wrapper.get("[aria-label='Next page']").trigger("click");
+    expect(current.attributes("aria-label")).toBe(tk("common.paginator.page", { page: 6 }));
+    await wrapper.get(`[aria-label='${tk("common.paginator.next")}']`).trigger("click");
     expect(wrapper.emitted("update:page")?.at(-1)).toEqual([7]);
-    await wrapper.get("[aria-label='Last page']").trigger("click");
+    await wrapper.get(`[aria-label='${tk("common.paginator.last")}']`).trigger("click");
     expect(wrapper.emitted("change")?.at(-1)).toEqual([{ page: 24, rows: 10 }]);
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 
   it("disables first and previous on the first page", () => {
     const wrapper = render(Paginator, { props: { page: 1, rows: 10, total: 30 } });
-    expect(wrapper.get("[aria-label='First page']").attributes("disabled")).toBeDefined();
-    expect(wrapper.get("[aria-label='Previous page']").attributes("disabled")).toBeDefined();
-    expect(wrapper.get("[aria-label='Next page']").attributes("disabled")).toBeUndefined();
+    expect(
+      wrapper.get(`[aria-label='${tk("common.paginator.first")}']`).attributes("disabled"),
+    ).toBeDefined();
+    expect(
+      wrapper.get(`[aria-label='${tk("common.paginator.previous")}']`).attributes("disabled"),
+    ).toBeDefined();
+    expect(
+      wrapper.get(`[aria-label='${tk("common.paginator.next")}']`).attributes("disabled"),
+    ).toBeUndefined();
   });
 
   it("filtering: matches of total and Clear", async () => {
     const wrapper = render(Paginator, {
       props: { page: 1, rows: 20, total: 36, totalAll: 240 },
     });
-    expect(wrapper.text()).toContain("36 of 240 match");
+    expect(wrapper.text()).toContain(tk("common.paginator.matches", { count: 36, total: 240 }));
     await wrapper.get(".paginator-link").trigger("click");
     expect(wrapper.emitted("clear-filters")).toHaveLength(1);
   });
@@ -65,10 +74,10 @@ describe("Paginator (10.05)", () => {
     const wrapper = render(Paginator, {
       props: { page: 1, rows: 20, total: 240, selected: 20 },
     });
-    expect(wrapper.text()).toContain("20 selected");
+    expect(wrapper.text()).toContain(tk("common.selection.count", { count: 20 }, 20));
     await wrapper.get(".paginator-link").trigger("click");
     expect(wrapper.emitted("select-all")).toHaveLength(1);
-    await wrapper.get("[aria-label='Clear selection']").trigger("click");
+    await wrapper.get(`[aria-label='${tk("common.selection.clear")}']`).trigger("click");
     expect(wrapper.emitted("clear-selection")).toHaveLength(1);
   });
 
@@ -76,14 +85,34 @@ describe("Paginator (10.05)", () => {
     const simple = render(Paginator, {
       props: { page: 3, rows: 20, total: 240, variant: "simple" },
     });
-    expect(simple.text()).toContain("41–60 of 240");
-    expect(simple.text()).toContain("Previous");
+    expect(simple.text()).toContain(tk("common.paginator.range", { from: 41, to: 60, total: 240 }));
+    expect(simple.text()).toContain(tk("common.paginator.previousText"));
     const compact = render(Paginator, {
       props: { page: 3, rows: 20, total: 240, variant: "compact" },
     });
-    expect(compact.get(".paginator-compact").text()).toBe("Page 3 of 12");
+    expect(compact.get(".paginator-compact").text()).toBe(
+      tk("common.paginator.pageOf", { page: 3, count: 12 }),
+    );
     expect(compact.find(".paginator-pages").exists()).toBe(false);
     expect(await axe(compact.element)).toHaveNoViolations();
+  });
+
+  it("takes its texts as overrides, placeholders and slots kept (FE-I18N-005)", () => {
+    const compact = render(Paginator, {
+      props: {
+        page: 3,
+        rows: 20,
+        total: 240,
+        variant: "compact",
+        texts: { "paginator.pageOf": "{page} / {count}", "paginator.label": "Pages" },
+      },
+    });
+    expect(compact.get(".paginator-compact").text()).toBe("3 / 12");
+    expect(compact.get("nav").attributes("aria-label")).toBe("Pages");
+    expect(compact.findAll(".paginator-compact .paginator-number").map((n) => n.text())).toEqual([
+      "3",
+      "12",
+    ]);
   });
 
   it("jump to page replaces the page list", () => {
@@ -91,6 +120,10 @@ describe("Paginator (10.05)", () => {
       props: { page: 1, rows: 20, total: 2400, jump: true },
     });
     expect(wrapper.find(".paginator-pages").exists()).toBe(false);
-    expect(wrapper.find("input[aria-label='Go to page, 1 to 120']").exists()).toBe(true);
+    expect(
+      wrapper
+        .find(`input[aria-label='${tk("common.paginator.goToLabel", { count: 120 })}']`)
+        .exists(),
+    ).toBe(true);
   });
 });

@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface FieldPanelProps {
   /** Shown (v-model:open). */
   open: boolean;
@@ -17,4 +19,6 @@ export interface FieldPanelProps {
   role?: "dialog";
   /** The dialog's name (with role). */
   label?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading">;
 }

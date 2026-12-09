@@ -3,6 +3,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ProgressBar from "./ProgressBar.vue";
 
@@ -53,6 +54,8 @@ describe("ProgressBar (03.12)", () => {
     expect(wrapper.get(".progress").attributes("data-tone")).toBe("success");
     await wrapper.setProps({ value: 100 });
     vi.runAllTimers();
-    expect(document.querySelector('[data-announcer="polite"]')?.textContent).toBe("Upload: done");
+    expect(document.querySelector('[data-announcer="polite"]')?.textContent).toBe(
+      tk("common.progress.done", { label: "Upload" }),
+    );
   });
 });

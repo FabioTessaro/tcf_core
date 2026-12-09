@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { InjectionKey, Ref } from "vue";
 import type { IconName } from "@/icon-names";
 import type { RouteLocationRaw } from "vue-router";
@@ -86,6 +87,18 @@ export interface DataViewProps<T extends DataViewRecord> {
   rows?: number;
   /** v-model:page (1-based). With Load more and infinite scroll: the pages loaded. */
   page?: number;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<
+    | "badge"
+    | "button"
+    | "chip"
+    | "close"
+    | "dataView"
+    | "form"
+    | "loading"
+    | "paginator"
+    | "selection"
+  >;
 }
 
 /** What DataViewItem reads from the view around it. */

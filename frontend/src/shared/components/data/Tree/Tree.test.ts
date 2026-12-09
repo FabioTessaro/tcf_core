@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Tree from "./Tree.vue";
 import type { TreeNode } from "./Tree.types";
@@ -126,7 +127,7 @@ describe("Tree (10.08)", () => {
     const wrapper = render(Tree, { props: { nodes, ariaLabel: "Parts", load } });
     await items(wrapper).at(2)?.get(".tree-toggle").trigger("click");
     await flushPromises();
-    expect(wrapper.text()).toContain("Failed");
+    expect(wrapper.text()).toContain(tk("common.tree.failed"));
     fail = false;
     await wrapper.get(".tree-retry").trigger("click");
     await flushPromises();
@@ -149,6 +150,6 @@ describe("Tree (10.08)", () => {
     ]);
     expect(wrapper.findAll("mark").at(0)?.text()).toBe("04");
     await typeInto(wrapper.get("input").element as HTMLInputElement, "zzz");
-    expect(wrapper.text()).toContain("Nothing matches");
+    expect(wrapper.text()).toContain(tk("common.tree.noMatches", { query: "zzz" }));
   });
 });

@@ -11,9 +11,8 @@
 // sheet to go to a page, and rows per page are fixed by the list.
 // nav "Pagination"; the current page has aria-current="page".
 import { computed, ref, watch } from "vue";
-import { I18nT, useI18n } from "vue-i18n";
 
-import { usePhone } from "@shared/composables";
+import { usePhone, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 import { formatNumber } from "@shared/utils";
 
@@ -46,7 +45,20 @@ const emit = defineEmits<{
   "clear-selection": [];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
+
+/**
+ * A message whose placeholders the template draws in their own style (the
+ * numbers): its text parts and placeholder names, overrides included.
+ */
+function segments(key: string, names: readonly string[]): { text?: string; slot?: string }[] {
+  const mark = "\u0000";
+  const marked = Object.fromEntries(names.map((name) => [name, `${mark}${name}${mark}`]));
+  return t(key, marked)
+    .split(mark)
+    .map((part, index) => (index % 2 ? { slot: part } : { text: part }))
+    .filter((part) => part.slot !== undefined || part.text);
+}
 const phone = usePhone();
 
 const count = computed(() => Math.max(1, Math.ceil(props.total / Math.max(1, props.rows))));
@@ -131,14 +143,17 @@ const navLabel = computed(() =>
       </template>
       <template v-else-if="filtered">
         <Icon class="paginator-filter-icon" name="filter_alt" size="s" filled />
-        <I18nT keypath="common.paginator.matches" tag="span" class="paginator-range" scope="global">
-          <template #count
-            ><span class="paginator-number">{{ number(props.total) }}</span></template
+        <span class="paginator-range">
+          <template
+            v-for="(part, index) in segments('common.paginator.matches', ['count', 'total'])"
+            :key="index"
           >
-          <template #total
-            ><span class="paginator-number">{{ number(props.totalAll ?? 0) }}</span></template
-          >
-        </I18nT>
+            <span v-if="part.slot" class="paginator-number">{{
+              part.slot === "count" ? number(props.total) : number(props.totalAll ?? 0)
+            }}</span>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </span>
         <button type="button" class="paginator-link" @click="emit('clear-filters')">
           {{ t("common.paginator.clearFilters") }}
         </button>
@@ -261,14 +276,16 @@ const navLabel = computed(() =>
           "
           @click="phone ? (sheetOpen = true) : undefined"
         >
-          <I18nT keypath="common.paginator.pageOf" scope="global">
-            <template #page
-              ><strong class="paginator-number">{{ number(current) }}</strong></template
-            >
-            <template #count
-              ><span class="paginator-number">{{ number(count) }}</span></template
-            >
-          </I18nT>
+          <template
+            v-for="(part, index) in segments('common.paginator.pageOf', ['page', 'count'])"
+            :key="index"
+          >
+            <strong v-if="part.slot === 'page'" class="paginator-number">{{
+              number(current)
+            }}</strong>
+            <span v-else-if="part.slot" class="paginator-number">{{ number(count) }}</span>
+            <template v-else>{{ part.text }}</template>
+          </template>
         </component>
 
         <button

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 /** A file stored on the server: what the form submits (its reference). */
@@ -38,4 +39,6 @@ export interface FileUploadProps extends Omit<FieldControlProps, "size"> {
   /** Most files (1 for a single file; the field display is always 1). */
   maxFiles?: number;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading">;
 }

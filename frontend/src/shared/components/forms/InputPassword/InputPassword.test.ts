@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField, typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import InputPassword from "./InputPassword.vue";
 
@@ -35,9 +36,9 @@ describe("InputPassword (05.09)", () => {
     const event = new KeyboardEvent("keydown", { key: "A", modifierCapsLock: true });
     input.element.dispatchEvent(event);
     await nextTick();
-    expect(wrapper.text()).toContain("Caps Lock is on");
+    expect(wrapper.text()).toContain(tk("common.form.password.capsLock"));
     await input.trigger("blur");
-    expect(wrapper.text()).not.toContain("Caps Lock is on");
+    expect(wrapper.text()).not.toContain(tk("common.form.password.capsLock"));
   });
 
   it("rules tick live and the meter reads its level", async () => {
@@ -61,7 +62,7 @@ describe("InputPassword (05.09)", () => {
     const wrapper = renderInField(InputPassword, "abc", 'matches="abcd"');
     await wrapper.get("input").trigger("blur");
     await nextTick();
-    expect(wrapper.get(".form-field-error").text()).toContain("don't match");
+    expect(wrapper.get(".form-field-error").text()).toBe(tk("common.form.password.mismatch"));
     wrapper.value = "abcd";
     await nextTick();
     await nextTick();

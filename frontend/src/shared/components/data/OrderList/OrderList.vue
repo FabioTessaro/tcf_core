@@ -11,9 +11,15 @@
 // A listbox (one tab stop, aria-activedescendant) described by the
 // keyboard help; every move is announced ("… moved to position 2 of 6").
 import { computed, ref, shallowRef, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useDragSort, useFieldId, useListbox, usePhone } from "@shared/composables";
+import {
+  announce,
+  useDragSort,
+  useFieldId,
+  useListbox,
+  usePhone,
+  useTexts,
+} from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
 import { Button } from "../../primitives/Button";
@@ -33,7 +39,7 @@ const emit = defineEmits<{ "update:modelValue": [items: T[]] }>();
 
 defineSlots<{ item?(props: { item: T; index: number }): unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("order-list");
 const group = ref<ComponentPublicInstance>();

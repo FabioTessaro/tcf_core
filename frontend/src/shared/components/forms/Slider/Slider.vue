@@ -9,9 +9,8 @@
 // Each thumb is a slider (aria-valuetext with the unit); a range has two,
 // "Minimum" and "Maximum".
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, usePointerDrag } from "@shared/composables";
+import { useFieldControl, usePointerDrag, useTexts } from "@shared/composables";
 import { decimalsOf, roundTo } from "@shared/utils";
 
 import type { SliderProps } from "./Slider.types";
@@ -39,7 +38,7 @@ const emit = defineEmits<{
   change: [value: number | [number, number]];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "slider");
 const track = ref<HTMLElement>();
 const thumbs = ref<HTMLElement[]>([]);

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick, ref } from "vue";
 
 import { renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { FormField } from "../FormField";
 import { InputText } from "../InputText";
@@ -50,7 +51,7 @@ describe("Form (FE-CLI-003)", () => {
     await nextTick();
     await nextTick();
     const summary = wrapper.get(".form-summary");
-    expect(summary.text()).toContain("Check 2 fields:");
+    expect(summary.text()).toContain(tk("common.form.summary", { count: 2 }, 2));
     expect(summary.findAll("a, button").length).toBeGreaterThanOrEqual(2);
     expect(wrapper.findAll(".form-field-error").map((error) => error.text())).toEqual([
       expect.stringContaining("Already used."),

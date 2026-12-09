@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { FieldControlProps } from "@shared/composables";
 
@@ -19,4 +20,6 @@ export interface InputMaskProps extends FieldControlProps {
   icon?: IconName;
   chars?: number;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }

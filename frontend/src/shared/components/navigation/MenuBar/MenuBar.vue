@@ -14,9 +14,8 @@
 // is an accordion section; search goes on top (drawer-top slot), the
 // primary action at the foot (drawer-foot slot).
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useOverflow, usePhone, useRovingFocus } from "@shared/composables";
+import { useOverflow, usePhone, useRovingFocus, useTexts } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -40,7 +39,7 @@ defineSlots<{
   "drawer-foot"?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const bar = ref<HTMLElement>();
 const triggers = ref<HTMLElement>();

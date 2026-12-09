@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { RouteLocationRaw } from "vue-router";
 
 import type { Placement } from "@shared/composables";
@@ -81,6 +82,8 @@ export interface MenuProps {
   multipleExpand?: boolean;
   /** Phones: no bottom sheet (a menu already inside a sheet or drawer). */
   noSheet?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "keys" | "loading" | "menu">;
 }
 
 /** What the trigger slot binds on its button. */

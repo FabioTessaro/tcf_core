@@ -12,9 +12,8 @@
 // The bar is drawing only (aria-hidden); the legend is a list with the
 // same numbers, always visible.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone } from "@shared/composables";
+import { usePhone, useTexts } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
 import { formatNumber } from "@shared/utils";
 
@@ -30,7 +29,7 @@ const props = withDefaults(defineProps<MeterGroupProps>(), {
   columns: undefined,
 });
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const phone = usePhone();
 
 const palette = [

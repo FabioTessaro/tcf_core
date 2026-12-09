@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { DataTableColumn, DataTableQuery } from "./DataTable.types";
 import DataTable from "./DataTable.vue";
@@ -63,14 +64,14 @@ describe("DataTable (10.01)", () => {
     const wrapper = render(PartTable, { props: base });
     const header = () => wrapper.get("th[data-column='mass']");
     await header().get("button.data-table-sort").trigger("click");
-    expect(header().attributes("aria-sort")).toBe("ascending");
+    expect(header().attributes("aria-sort")).toBe(tk("common.dataTable.ascending"));
     const masses = wrapper
       .findAll("[data-column='mass']")
       .slice(1)
       .map((cell) => Number(cell.text()));
     expect([...masses].sort((a, b) => a - b)).toEqual(masses);
     await header().get("button.data-table-sort").trigger("click");
-    expect(header().attributes("aria-sort")).toBe("descending");
+    expect(header().attributes("aria-sort")).toBe(tk("common.dataTable.descending"));
     await header().get("button.data-table-sort").trigger("click");
     expect(header().attributes("aria-sort")).toBeUndefined();
     expect(wrapper.emitted("update:sort")).toHaveLength(3);
@@ -84,7 +85,9 @@ describe("DataTable (10.01)", () => {
     await flushPromises();
     // Part 1 and 10–19.
     expect(codes(wrapper)).toHaveLength(11);
-    expect(wrapper.get(".data-table-chips").text()).toContain("Name: Contains Part 1");
+    expect(wrapper.get(".data-table-chips").text()).toContain(
+      tk("common.dataTable.chip", { column: "Name", value: "Contains Part 1" }),
+    );
     expect(wrapper.get(".data-table-chips-count").text()).toContain("11");
     await wrapper.get(".data-table-chips-clear").trigger("click");
     expect(codes(wrapper)).toHaveLength(20);
@@ -97,7 +100,9 @@ describe("DataTable (10.01)", () => {
     await rows()[0]?.get("td[data-column='name']").trigger("click");
     await rows()[3]?.get("td[data-column='name']").trigger("click", { shiftKey: true });
     expect(wrapper.emitted("update:selection")?.at(-1)?.[0]).toEqual([1, 2, 3, 4]);
-    expect(wrapper.get(".data-table-selection").text()).toContain("4 selected");
+    expect(wrapper.get(".data-table-selection").text()).toContain(
+      tk("common.dataTable.selected", { count: 4 }),
+    );
     expect(rows()[2]?.attributes("data-selected")).toBe("true");
     // The header checkbox is mixed, then selects the page; "All 30" selects the rest.
     expect(
@@ -207,7 +212,7 @@ describe("DataTable (10.01)", () => {
         filters: { name: { conditions: [{ operator: "contains", value: "zzz" }] } },
       },
     });
-    expect(empty.get(".data-table-empty-title").text()).toBe("No matches");
+    expect(empty.get(".data-table-empty-title").text()).toBe(tk("common.dataTable.emptyFiltered"));
     await empty.get(".data-table-empty button").trigger("click");
     expect(codes(empty)).toHaveLength(20);
   });
@@ -246,7 +251,7 @@ describe("DataTable (10.01)", () => {
 
   it("refreshes from the toolbar button, spinning until the owner calls done", async () => {
     const wrapper = render(PartTable, { props: { ...base, refreshable: true } });
-    const button = wrapper.get("button[aria-label='Refresh']");
+    const button = wrapper.get(`button[aria-label='${tk("common.dataTable.refresh")}']`);
     await button.trigger("click");
     const done = wrapper.emitted("refresh")?.[0]?.[0] as () => void;
     expect(typeof done).toBe("function");
@@ -254,6 +259,18 @@ describe("DataTable (10.01)", () => {
     done();
     await flushPromises();
     expect(wrapper.find(".data-table-toolbar [aria-busy='true']").exists()).toBe(false);
+  });
+
+  it("takes its texts as overrides, down to its parts and the paginator (FE-I18N-005)", () => {
+    const wrapper = render(PartTable, {
+      props: {
+        ...base,
+        refreshable: true,
+        texts: { "dataTable.refresh": "Reload", "paginator.label": "Part pages" },
+      },
+    });
+    expect(wrapper.find("button[aria-label='Reload']").exists()).toBe(true);
+    expect(wrapper.get("nav.paginator").attributes("aria-label")).toBe("Part pages");
   });
 
   it("cards: a pull from the top refreshes on touch", async () => {
@@ -281,6 +298,8 @@ describe("DataTable (10.01)", () => {
       props: { ...base, filterRow: true, filters: { status: { values: ["released", "draft"] } } },
     });
     expect(codes(wrapper)).toHaveLength(20);
-    expect(wrapper.get(".data-table-chips").text()).toContain("Status: released, draft");
+    expect(wrapper.get(".data-table-chips").text()).toContain(
+      tk("common.dataTable.chip", { column: "Status", value: "released, draft" }),
+    );
   });
 });

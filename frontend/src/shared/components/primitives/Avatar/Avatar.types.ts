@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** Avatar tiles (03.02): 20, 24, 32, 40, 56. */
@@ -23,4 +24,6 @@ export interface AvatarProps {
   color?: string;
   /** Next to a visible name: the tile has no accessible name (presence still reads). */
   decorative?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "avatar…": "…" }. */
+  texts?: TextOverrides<"avatar">;
 }

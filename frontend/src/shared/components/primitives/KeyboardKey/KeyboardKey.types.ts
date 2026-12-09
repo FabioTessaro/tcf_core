@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /**
  * Named keys (03.10). "mod" is the platform's command key: Ctrl on Windows
  * and Linux, ⌘ on macOS. Any other string is a character key ("K", "/").
@@ -27,4 +29,6 @@ export interface KeyboardKeyProps {
   /** One key, or a combination in order ("mod", "shift", "K"). */
   keys: KeyName | readonly KeyName[];
   size?: KeyboardKeySize;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "keys…": "…" }. */
+  texts?: TextOverrides<"keys">;
 }

@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface MeterPart {
   label: string;
   value: number;
@@ -32,4 +34,6 @@ export interface MeterGroupProps {
   showTotal?: boolean;
   /** Vertical: one column per item (parts name the segments; their values are unused). */
   columns?: readonly MeterColumn[];
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "meter…": "…" }. */
+  texts?: TextOverrides<"meter">;
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Spinner from "./Spinner.vue";
 
@@ -9,7 +10,7 @@ describe("Spinner (03.15)", () => {
   it("is a status named 'Loading…' by default, with three slashes", async () => {
     const wrapper = render(Spinner);
     const status = wrapper.get("[role='status']");
-    expect(status.attributes("aria-label")).toBe("Loading…");
+    expect(status.attributes("aria-label")).toBe(tk("common.loading"));
     expect(wrapper.findAll("polygon")).toHaveLength(3);
     expect(status.attributes("data-size")).toBe("m");
     expect(await axe(wrapper.element)).toHaveNoViolations();

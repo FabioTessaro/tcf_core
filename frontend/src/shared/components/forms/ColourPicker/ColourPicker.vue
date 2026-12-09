@@ -7,9 +7,8 @@
 // the popover is a bottom sheet with larger swatches; area and hue take
 // touch drags.
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl } from "@shared/composables";
+import { useFieldControl, useTexts } from "@shared/composables";
 import { contrastRatio, hexToRgb, normaliseHex } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
@@ -42,7 +41,7 @@ const emit = defineEmits<{
   change: [value: string | null];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "colour");
 
 const box = ref<ComponentPublicInstance>();

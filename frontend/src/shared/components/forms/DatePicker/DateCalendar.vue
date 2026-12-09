@@ -8,7 +8,6 @@
 // accent-subtle middle. The header's month opens a month and year chooser.
 // A month change slides the days 16 px in the direction of travel (200).
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   addDays,
@@ -29,6 +28,8 @@ import {
 
 import { Icon } from "../../primitives/Icon";
 
+import { useTexts } from "@shared/composables";
+
 const props = withDefaults(
   defineProps<{
     /** The chosen day, or a range's start. */
@@ -48,7 +49,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{ pick: [date: IsoDate] }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts();
 
 const focusDate = ref<IsoDate>(props.start ?? props.today);
 const view = ref<"days" | "months">("days");

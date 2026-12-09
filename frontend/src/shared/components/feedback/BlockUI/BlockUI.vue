@@ -8,7 +8,7 @@
 // announced politely.
 import { onBeforeUnmount, watch } from "vue";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 
 import { Spinner } from "@shared/components/primitives";
 
@@ -19,6 +19,8 @@ const props = withDefaults(defineProps<BlockUIProps>(), {
   scope: "region",
   doneMessage: undefined,
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 // The card shows after --delay-block (200 ms); its text is read then, once.
 const showAfter = 200;

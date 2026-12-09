@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** The tone of the question: danger for destructive actions, the accent otherwise. */
@@ -21,6 +22,8 @@ export interface ConfirmDialogProps {
   typeToConfirm?: string;
   /** Offer "Don't ask again today". */
   dontAsk?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "cancel" | "confirm" | "form" | "loading">;
 }
 
 /** What the user answered: only given when they confirmed. */

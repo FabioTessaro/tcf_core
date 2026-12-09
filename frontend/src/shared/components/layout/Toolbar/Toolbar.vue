@@ -14,9 +14,8 @@
 // slot). On phones the end slot can move to a bottom action bar (56) where
 // the primary takes the rest of the width.
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useOverflow, usePhone, useRovingFocus } from "@shared/composables";
+import { announce, useOverflow, usePhone, useRovingFocus, useTexts } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -44,7 +43,7 @@ defineSlots<{
   contextual?: () => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const root = ref<HTMLElement>();
 const row = ref<HTMLElement>();

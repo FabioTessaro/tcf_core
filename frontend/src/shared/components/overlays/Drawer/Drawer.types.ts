@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** Right for filters and details, left only for navigation; phones use the bottom. */
 export type DrawerPosition = "right" | "left";
 
@@ -18,4 +20,6 @@ export interface DrawerProps {
   position?: DrawerPosition;
   size?: DrawerSize;
   mode?: DrawerMode;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading">;
 }

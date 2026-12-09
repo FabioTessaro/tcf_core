@@ -6,9 +6,8 @@
 // selection mode, then taps select. Cards go in as its children (Card with
 // a value); the grid is a labelled group.
 import { computed, getCurrentInstance, provide, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce } from "@shared/composables";
+import { announce, useTexts } from "@shared/composables";
 
 import { cardGridKey, type CardValue } from "../Card/Card.types";
 
@@ -25,7 +24,7 @@ const emit = defineEmits<{
 
 defineSlots<{ default?: () => unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `card-grid-${getCurrentInstance()?.uid ?? 0}`;
 
 const local = ref<CardValue[]>([]);

@@ -21,7 +21,6 @@
 //
 // Opened from code through DialogHost (useDialog): the same component.
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "@shared/components/primitives";
 import {
@@ -33,6 +32,7 @@ import {
   usePhone,
   useScrollable,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
@@ -67,7 +67,7 @@ const emit = defineEmits<{
   "after-leave": [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `dialog-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const teleportTo = useLayerTarget();

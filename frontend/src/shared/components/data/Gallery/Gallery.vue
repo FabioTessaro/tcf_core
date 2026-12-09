@@ -16,15 +16,15 @@
 // A list; each tile is a button named by its title or alt text; each
 // checkbox is labelled with the image's name.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Checkbox } from "@shared/components/forms";
 import { Button, Icon } from "@shared/components/primitives";
-import { announce, useLongPress, usePhone } from "@shared/composables";
+import { announce, useLongPress, usePhone, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
+import { GalleryViewer } from "../GalleryViewer";
+
 import type { GalleryProps, MediaItem, MediaKey } from "./Gallery.types";
-import GalleryViewer from "./GalleryViewer.vue";
 import { justifyRows, mediaKey, mediaName, mediaRatio } from "./media";
 
 const props = withDefaults(defineProps<GalleryProps>(), {
@@ -49,7 +49,7 @@ defineSlots<{
   actions?: (props: { selection: readonly MediaKey[]; items: MediaItem[] }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 
 const list = ref<HTMLElement>();

@@ -5,9 +5,8 @@
 // opening its filter. Nothing applies until "Show 36" (the matches the
 // draft would give); Clear empties the draft. Internal to DataTable.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldId } from "@shared/composables";
+import { useFieldId, useTexts } from "@shared/composables";
 
 import { RadioButton } from "../../forms/RadioButton";
 import { BottomSheet } from "../../overlays/BottomSheet";
@@ -37,7 +36,7 @@ const emit = defineEmits<{
   apply: [next: { sort: DataTableSort[]; filters: DataTableFilters }];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const id = useFieldId("data-table-sheet");
 
 const draftSort = ref<string>("");

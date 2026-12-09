@@ -10,7 +10,6 @@
 // out to the left at its full width; both move together. On phones every
 // drawer is a bottom sheet with a handle (50 %, dragged up to 90 %).
 import { computed, getCurrentInstance, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "@shared/components/primitives";
 import {
@@ -20,6 +19,7 @@ import {
   usePhone,
   useScrollable,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 
 import { BottomSheet } from "../BottomSheet";
@@ -36,7 +36,7 @@ const emit = defineEmits<{
   "update:open": [open: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `drawer-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const teleportTo = useLayerTarget();

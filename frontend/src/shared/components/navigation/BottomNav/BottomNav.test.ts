@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { NavLink } from "../nav-link";
 
@@ -41,7 +42,12 @@ describe("BottomNav (07.07.6)", () => {
   it("past four the fourth slot is More, lit when the current page is in it", async () => {
     const wrapper = render(BottomNav, { props: { items: links, label: "Main", current: "Teams" } });
     const items = wrapper.findAll(".bottom-nav-item");
-    expect(items.map((item) => item.text())).toEqual(["Home", "3Parts", "Orders", "More"]);
+    expect(items.map((item) => item.text())).toEqual([
+      "Home",
+      "3Parts",
+      "Orders",
+      tk("common.menu.more"),
+    ]);
     const more = items.at(3);
     expect(more?.attributes("data-current")).toBeDefined();
     more?.element.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));

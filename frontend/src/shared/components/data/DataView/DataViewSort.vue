@@ -7,9 +7,8 @@
 // pick (radio pattern); the popover stays open until dismissed. Internal to
 // DataView.
 import { computed, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone, useRovingFocus } from "@shared/composables";
+import { usePhone, useRovingFocus, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 
 import { Popover } from "../../overlays/Popover";
@@ -25,7 +24,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ change: [sort: DataViewSort] }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const phone = usePhone();
 const open = ref(false);
 

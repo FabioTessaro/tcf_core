@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Message from "./Message.vue";
 
@@ -19,7 +20,7 @@ describe("Message (09.01)", () => {
   it("errors and warnings are alerts, the rest status; severity is in words too", async () => {
     const error = render(Message, { props: { severity: "danger", text: "Upload failed." } });
     expect(error.get(".message").attributes("role")).toBe("alert");
-    expect(error.get(".message-severity").text()).toBe("Error:");
+    expect(error.get(".message-severity").text()).toBe(tk("common.severity.danger"));
     expect(error.find(".ms-error").exists()).toBe(true);
     expect(await axe(error.element)).toHaveNoViolations();
     const info = render(Message, { props: { text: "Drawings sync every night." } });

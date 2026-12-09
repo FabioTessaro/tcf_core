@@ -18,15 +18,15 @@
 // first child, ← closes or goes to the parent, Home End, * opens the
 // siblings, Enter and Space select, typing jumps.
 import { computed, nextTick, reactive, ref, shallowReactive, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   announce,
+  type DropTarget,
   useDragSort,
   useFieldId,
   useListbox,
   usePhone,
-  type DropTarget,
+  useTexts,
 } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
@@ -77,7 +77,7 @@ defineSlots<{
   node?(props: { node: N; level: number }): unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const treeId = props.id ?? useFieldId("tree");
 

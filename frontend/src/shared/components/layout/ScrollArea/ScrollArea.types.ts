@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface ScrollAreaProps {
   /** Vertical (lists in panels, menus) or horizontal (rows of chips or cards). */
   orientation?: "vertical" | "horizontal";
@@ -12,4 +14,6 @@ export interface ScrollAreaProps {
   snap?: boolean;
   /** Horizontal: arrow buttons at the edges (hidden on phones). */
   arrows?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "scroll…": "…" }. */
+  texts?: TextOverrides<"scroll">;
 }

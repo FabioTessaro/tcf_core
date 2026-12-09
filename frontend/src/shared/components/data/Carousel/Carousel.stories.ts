@@ -5,7 +5,7 @@ import { Button } from "@shared/components/primitives";
 import { partPhotos } from "@tests/mocks/fixtures/media";
 
 import { Card } from "../Card";
-import { GalleryViewer } from "../Gallery";
+import { GalleryViewer } from "../GalleryViewer";
 
 import Carousel from "./Carousel.vue";
 

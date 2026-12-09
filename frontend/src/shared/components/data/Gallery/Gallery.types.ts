@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** An image shown by the carousel, the gallery and its viewer (11). */
 export interface MediaItem {
   /** A stable key (selection, list keys); default the source. */
@@ -44,16 +46,6 @@ export interface GalleryProps {
   viewer?: boolean;
   /** The viewer offers Download (default true). */
   downloadable?: boolean;
-}
-
-export interface GalleryViewerProps {
-  items: readonly MediaItem[];
-  /** Shown (v-model:open). */
-  open: boolean;
-  /** The image shown (v-model:index). */
-  index?: number;
-  /** Offer Download (default true). */
-  downloadable?: boolean;
-  /** The element it grows from as it opens (the tile). */
-  origin?: HTMLElement | null;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "gallery" | "loading" | "viewer">;
 }

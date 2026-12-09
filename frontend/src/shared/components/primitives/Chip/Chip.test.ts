@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Chip from "./Chip.vue";
 
@@ -10,7 +11,7 @@ describe("Chip (03.05)", () => {
     const wrapper = render(Chip, { props: { label: "AlSi10Mg" } });
     const remove = wrapper.get("button");
     expect(wrapper.get(".chip").element.tagName).toBe("SPAN");
-    expect(remove.attributes("aria-label")).toBe("Remove AlSi10Mg");
+    expect(remove.attributes("aria-label")).toBe(tk("common.chip.remove", { label: "AlSi10Mg" }));
     expect(remove.attributes("data-dismiss")).toBeDefined();
     await remove.trigger("click");
     expect(wrapper.emitted("remove")).toHaveLength(1);

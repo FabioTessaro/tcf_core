@@ -7,9 +7,8 @@
 // too. Native validation is off: the fields and the server say what is
 // wrong. Submitting emits submit; the browser does not navigate.
 import { computed, reactive, ref, toRef, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { provideFluid, provideForm, type FormFieldEntry } from "@shared/composables";
+import { provideFluid, provideForm, type FormFieldEntry, useTexts } from "@shared/composables";
 
 import { Message, type MessageField } from "../../feedback/Message";
 
@@ -26,7 +25,7 @@ const emit = defineEmits<{ submit: [event: SubmitEvent] }>();
 
 defineSlots<{ default?: () => unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const fields = reactive(new Map<string, FormFieldEntry>());
 
 provideForm({

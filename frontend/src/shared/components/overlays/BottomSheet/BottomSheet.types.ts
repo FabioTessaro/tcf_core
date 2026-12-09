@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface BottomSheetProps {
   /** Shown (v-model:open). */
   open: boolean;
@@ -14,4 +16,6 @@ export interface BottomSheetProps {
   closable?: boolean;
   /** The current inner step: changing it slides the new step in from the right. */
   step?: string | number;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading">;
 }

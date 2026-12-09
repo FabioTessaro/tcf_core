@@ -13,9 +13,8 @@
 // "+N"; the menu stays open while picking. The chosen value shows in the
 // field before the menu closes (05.28.2).
 import { computed, nextTick, onBeforeUnmount, ref, watch, type ComponentPublicInstance } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, useListbox, usePhone } from "@shared/composables";
+import { useFieldControl, useListbox, usePhone, useTexts } from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
@@ -59,7 +58,7 @@ const emit = defineEmits<{
   "update:open": [open: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "select");
 const phone = usePhone();
 

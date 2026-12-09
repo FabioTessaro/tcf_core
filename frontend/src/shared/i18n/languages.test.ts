@@ -6,7 +6,7 @@ describe("languages", () => {
   it("registers the default language", () => {
     expect(languages.map((l) => l.code)).toContain(defaultLanguage);
   });
-  it("falls back to the default language", () => {
+  it("falls back to the default language (FE-I18N-003)", () => {
     expect(languageOf("xx").code).toBe(defaultLanguage);
     expect(languageOf(undefined).code).toBe(defaultLanguage);
     expect(languageOf(defaultLanguage).code).toBe(defaultLanguage);

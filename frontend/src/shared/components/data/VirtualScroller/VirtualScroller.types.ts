@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface VirtualRange {
   /** First index, inclusive. */
   start: number;
@@ -33,4 +35,6 @@ export interface VirtualScrollerProps<T = unknown> {
   ariaLabel?: string;
   /** Unique key per item (default the index). */
   itemKey?: (item: T | undefined, index: number) => string | number;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "virtualScroller…": "…" }. */
+  texts?: TextOverrides<"virtualScroller">;
 }

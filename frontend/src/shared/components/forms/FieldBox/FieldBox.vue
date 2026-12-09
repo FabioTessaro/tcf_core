@@ -18,6 +18,7 @@ import { computed } from "vue";
 import { Icon } from "../../primitives/Icon";
 import { Spinner } from "../../primitives/Spinner";
 
+import { useTexts } from "@shared/composables";
 import type { FieldBoxProps } from "./FieldBox.types";
 
 const props = withDefaults(defineProps<FieldBoxProps>(), {
@@ -44,6 +45,8 @@ const props = withDefaults(defineProps<FieldBoxProps>(), {
   mono: false,
   align: "start",
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{ clear: [] }>();
 

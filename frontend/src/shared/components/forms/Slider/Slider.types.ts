@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 export interface SliderProps extends Omit<FieldControlProps, "size" | "variant" | "readonly"> {
@@ -14,4 +15,6 @@ export interface SliderProps extends Omit<FieldControlProps, "size" | "variant" 
   format?: (value: number) => string;
   /** Vertical: only for levels and volumes. */
   orientation?: "horizontal" | "vertical";
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form">;
 }

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { ButtonSeverity } from "@shared/components/primitives";
 
 /** Widths 400 · 560 · 800 · 1040, or the viewport less 32 (editors). */
@@ -38,4 +39,6 @@ export interface DialogProps {
   cancelLabel?: string;
   /** Focus this on open instead of the first field or the primary. */
   initialFocus?: () => HTMLElement | null | undefined;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "dialog" | "loading" | "severity">;
 }

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { FieldSize, FieldVariant, FloatPlacement, LabelPosition } from "@shared/composables";
 
@@ -38,4 +39,6 @@ export interface FieldBoxProps {
   mono?: boolean;
   /** Text alignment of the value: end for numbers in tables, center between steppers. */
   align?: "start" | "end" | "center";
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "loading…": "…" }. */
+  texts?: TextOverrides<"loading">;
 }

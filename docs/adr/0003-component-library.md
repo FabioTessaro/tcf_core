@@ -3,9 +3,10 @@
 - Status: accepted
 - Date: 2026-12-04
 - Guide version: 1.8.0
-- Rules concerned: FE-STR-003, FE-STR-004, FE-STY-001…006, FE-TYP-001…003,
-  FE-FONT-001…004, FE-ICON-001…005, FE-ASSET-001, FE-CLI-003, SEC-BASE-009,
-  TST-STR-001, DEL-TOOL-001, DEL-TOOL-002
+- Rules concerned: FE-STR-003, FE-STR-004, FE-STR-005, FE-STY-001…006,
+  FE-TYP-001…003, FE-FONT-001…004, FE-ICON-001…005, FE-ASSET-001, FE-CLI-003,
+  FE-I18N-005, SEC-BASE-009, TST-STR-001, TST-STR-002, TST-STR-005,
+  DEL-TOOL-001, DEL-TOOL-002
 
 ## Context
 
@@ -573,6 +574,60 @@ title, caption, thumbnail, size, download URL).
 - **Guide candidates:** the swipe and zoom composables; the viewer as the
   one way to show an image large.
 
+### Library rules (conformance pass)
+
+After phase 6d the library was checked against the guide's rules; these
+decisions came out of it.
+
+- **Private parts live in their component's folder.** A part that only one
+  component uses (`DataTableRow`, `TableBars`, `DataViewItem`, …) is a
+  `.vue` file in that component's folder, not a folder of its own. A part
+  that is exported, or used by more than one component, is a component with
+  its own folder: so `GalleryViewer` moved from `Gallery/` to
+  `GalleryViewer/`. Guide 101 does not say where private parts go.
+  **Guide candidate.**
+- **The folder pattern (FE-STR-003)** is checked by the `component-folders`
+  contract test: every `.vue` file is in its own folder or in its
+  component's, and every component folder has its test and `index.ts`.
+  `<Name>.scss` is left out when a component has no styles of its own
+  (`TieredMenu`, `PageMenuHost`), as `<Name>.types.ts` is when trivial.
+  Components that were tested inside another component's test file
+  (`CardGrid`, `PageMenuHost`, `RadioButton`, `InputGroupAddon`) now have
+  their own; `FieldBox`, `FieldPanel`, `OptionList`, `AccordionItem` and
+  `TieredMenu` gained tests.
+- **Styling stays in the component's SCSS (FE-STY-003).** The rule puts
+  layout, spacing, sizing and simple colours in Tailwind utilities in the
+  template. The library keeps them in the component's SCSS file instead:
+  the specification gives every component its own measures (heights
+  28 · 36 · 44, paddings, edges, phone sizes) and its states change them,
+  so one file per component, read beside its specification page, is what a
+  review compares. Values still come only from tokens (FE-STY-002); views
+  that arrange components may still use Tailwind utilities.
+- **Built-in texts are overridable (FE-I18N-005).** Every shared component
+  with built-in texts has a typed `texts` prop: keys under `common`, limited
+  to the namespaces of the component and of the shared components inside it
+  (`TextOverrides<"paginator" | …>`), each value keeping the default's
+  placeholders and plural forms. `useTexts` (`shared/composables`) reads
+  them: a component merges its own `texts` over those of the shared
+  component around it and passes them on, so a data table's overrides reach
+  its paginator; private parts only inherit. Components without texts of
+  their own still take `texts` and pass them to the components inside. The
+  `texts` contract test checks that every folder using `common.*` strings
+  has the prop and calls `useTexts`, and that no locale file sits in
+  `shared/components`. `Paginator` no longer uses `<i18n-t>`, which reads
+  the locale directly: it splits the translated message around its
+  placeholders.
+- **Tests assert texts through keys (TST-STR-005).** `tk(key, named,
+  count)` (`tests/utils/texts.ts`) gives a `common.*` text in the default
+  language as the components resolve it, so a wording change in
+  `en.json` breaks no test. Test data (an item labelled "Delete") stays
+  literal. The `texts` contract test fails on a component test that
+  asserts one of the component's own texts as a literal: in a matcher's
+  arguments, an `aria-label` selector or a `=== "…"` comparison.
+- **Rule IDs in test names (TST-STR-002).** Tests name the specification
+  section they follow (`"Paginator (10.05)"`) and, when they verify a guide
+  rule, its ID as well (`"takes its texts as overrides (FE-I18N-005)"`).
+
 ### How the work is split
 
 - `feat/component-library` collects the work; each phase is a branch
@@ -624,5 +679,9 @@ title, caption, thumbnail, size, download URL).
   tool), besides the runtime libraries and the media category above; phase 4
   adds two (the date library, the confirm memory in local storage).
 - Luxon is a third runtime library of the core frontend (phase 4).
+- Vitest's file-system module cache keys a component by its own source, so
+  a change to a props interface in a `.types.ts` file can leave a stale
+  component in the cache (its prop missing at run time). After changing
+  types that components declare as props, run `npx vitest --clearCache`.
 - Without the specification in the repository, a reviewer compares a component
   with its page in the local copy.

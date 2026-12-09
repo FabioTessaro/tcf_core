@@ -7,15 +7,15 @@
 // left and its keys on the right, read as "Save, Control S". The filter
 // matches actions and keys. Mounted once, next to the dialog host.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   hotkeySequence,
+  type Hotkey,
   useFieldId,
   useHotkeyList,
   useHotkeys,
   usePlatform,
-  type Hotkey,
+  useTexts,
 } from "@shared/composables";
 import { KeyboardKey, keyLabel } from "@shared/components/primitives";
 
@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<HotkeysHelpProps>(), { open: undefined })
 
 const emit = defineEmits<{ "update:open": [open: boolean] }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const { platform } = usePlatform();
 const list = useHotkeyList();
 const uid = useFieldId("hotkeys");

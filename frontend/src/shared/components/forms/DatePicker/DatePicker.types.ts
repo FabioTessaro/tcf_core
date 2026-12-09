@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 import type { IsoDate, IsoInstant, IsoTime } from "@shared/utils";
 
@@ -31,4 +32,6 @@ export interface DatePickerProps extends FieldControlProps {
   /** Minutes between the offered times (typing accepts any minute). */
   minuteStep?: number;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "dialog" | "form" | "loading" | "severity">;
 }

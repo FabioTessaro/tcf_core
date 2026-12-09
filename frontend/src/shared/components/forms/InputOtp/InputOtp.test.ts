@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import InputOtp from "./InputOtp.vue";
 
@@ -43,6 +44,6 @@ describe("InputOtp (05.10)", () => {
     expect(wrapper.get("[role=status]").text()).toContain("Verifying code");
     expect(wrapper.find(".input-otp-progress").exists()).toBe(true);
     await wrapper.setProps({ verifying: false, verified: true });
-    expect(wrapper.get("[role=status]").text()).toContain("Code accepted");
+    expect(wrapper.get("[role=status]").text()).toContain(tk("common.form.otp.verified"));
   });
 });

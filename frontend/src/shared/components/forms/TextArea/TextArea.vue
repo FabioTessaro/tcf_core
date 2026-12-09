@@ -7,9 +7,8 @@
 // Enter adds a line; Ctrl / ⌘ + Enter submits when the area is the form's
 // main input. Read-only: a rule on the left, the text selectable.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldControl, usePhone, usePlatform } from "@shared/composables";
+import { announce, useFieldControl, usePhone, usePlatform, useTexts } from "@shared/composables";
 
 import { FieldBox } from "../FieldBox";
 
@@ -44,7 +43,7 @@ const emit = defineEmits<{
   submit: [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "textarea");
 const phone = usePhone();
 const { isMac } = usePlatform();

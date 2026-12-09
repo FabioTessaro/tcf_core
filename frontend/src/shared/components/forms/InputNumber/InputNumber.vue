@@ -10,9 +10,8 @@
 // repeat after 400 every 60 (80 on phones). Read-only: no box, no buttons.
 // role spinbutton with aria-valuetext including the unit.
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, usePhone } from "@shared/composables";
+import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 import {
   currencySymbol,
   decimalsOf,
@@ -60,7 +59,7 @@ const emit = defineEmits<{
   change: [value: number | null];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const control = useFieldControl(props, "number");
 const phone = usePhone();
 const input = ref<HTMLInputElement>();

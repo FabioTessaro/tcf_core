@@ -3,6 +3,7 @@ import { h } from "vue";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Skeleton from "./Skeleton.vue";
 
@@ -40,7 +41,7 @@ describe("Skeleton (03.14)", () => {
     vi.advanceTimersByTime(10_000);
     await wrapper.vm.$nextTick();
     expect(wrapper.find(".shape").exists()).toBe(false);
-    expect(wrapper.get("[role='status']").text()).toBe("This is taking longer than usual.");
+    expect(wrapper.get("[role='status']").text()).toBe(tk("common.skeleton.slow"));
     await wrapper.setProps({ loading: false });
     vi.runAllTimers();
     expect(document.querySelector('[data-announcer="polite"]')?.textContent).toBe("Results loaded");

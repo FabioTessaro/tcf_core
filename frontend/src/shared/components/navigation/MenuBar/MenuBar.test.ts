@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import MenuBar from "./MenuBar.vue";
 
@@ -78,11 +79,11 @@ describe("MenuBar (07.06)", () => {
   it("phones: a menu button opens a drawer with a section per menu", async () => {
     vi.stubGlobal("matchMedia", fakeMatchMedia([phoneQuery]).matchMedia);
     const wrapper = mount();
-    await wrapper.get('[aria-label="Open menu"]').trigger("click");
+    await wrapper.get(`[aria-label="${tk("common.menuBar.open")}"]`).trigger("click");
     await tick();
     const drawer = document.querySelector('[role="dialog"]');
-    expect(drawer?.getAttribute("aria-label")).toBe("Menu");
-    expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
+    expect(drawer?.getAttribute("aria-label")).toBe(tk("common.menuBar.drawer"));
+    expect(document.activeElement?.getAttribute("aria-label")).toBe(tk("common.close"));
     expect(
       [...(drawer?.querySelectorAll(".accordion-title") ?? [])].map((n) => n.textContent),
     ).toEqual(["File", "View", "Tools"]);

@@ -7,14 +7,17 @@
 // menu stays for Shift+right-click, text fields and selected text. Not on
 // phones: page actions live in the title bar's more menu there.
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone } from "@shared/composables";
+import { usePhone, useTexts } from "@shared/composables";
 
 import { pageGroups, pageMenuState, wantsBrowserMenu } from "../ContextMenu/page-menu";
 import Menu from "../Menu/Menu.vue";
 
-const { t } = useI18n();
+import type { PageMenuHostProps } from "./PageMenuHost.types";
+
+const props = defineProps<PageMenuHostProps>();
+
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const open = ref(false);
 const point = shallowRef<{ x: number; y: number } | null>(null);

@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { Placement } from "@shared/composables";
 
 export interface PopoverProps {
@@ -15,6 +16,8 @@ export interface PopoverProps {
   initialFocus?: () => HTMLElement | null | undefined;
   /** The trigger element, when there is no trigger slot. */
   anchor?: HTMLElement | null;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading">;
 }
 
 /** What the trigger slot binds on its control. */

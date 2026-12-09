@@ -5,9 +5,8 @@
 // jump; the chosen row stays centred. On phones the columns scroll and snap
 // like wheels.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldId } from "@shared/composables";
+import { useFieldId, useTexts } from "@shared/composables";
 import { meridiems, uses12Hours, type IsoTime } from "@shared/utils";
 
 const props = withDefaults(defineProps<{ modelValue?: IsoTime | null; step?: number }>(), {
@@ -17,7 +16,7 @@ const props = withDefaults(defineProps<{ modelValue?: IsoTime | null; step?: num
 
 const emit = defineEmits<{ "update:modelValue": [value: IsoTime] }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts();
 const id = useFieldId("time");
 const root = ref<HTMLElement>();
 

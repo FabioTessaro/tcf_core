@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** Chip kinds (03.05): a value the user added and can remove, or a filter they switch. */
@@ -13,4 +14,6 @@ export interface ChipProps {
   disabled?: boolean;
   /** A leading icon. */
   icon?: IconName;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "chip…": "…" }. */
+  texts?: TextOverrides<"chip">;
 }

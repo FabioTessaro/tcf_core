@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /**
  * Full (default): page numbers in a window around the current one, with
  * first, previous, next and last; simple: Previous and Next with labels;
@@ -31,4 +33,8 @@ export interface PaginatorProps {
   selected?: number;
   /** What the rows are, for the accessible range ("Assemblies 1–10 of 36"). */
   itemsLabel?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<
+    "badge" | "button" | "chip" | "close" | "form" | "loading" | "paginator" | "selection"
+  >;
 }

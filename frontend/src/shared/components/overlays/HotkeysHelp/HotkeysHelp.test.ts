@@ -6,6 +6,7 @@ import { nextTick } from "vue";
 import { registerHotkey, resetHotkeys } from "@shared/composables";
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import HotkeysHelp from "./HotkeysHelp.vue";
 
@@ -41,13 +42,15 @@ describe("HotkeysHelp (03.08)", () => {
     press("?", { shiftKey: true });
     await nextTick();
     await nextTick();
-    expect(document.querySelector(".dialog")?.textContent).toContain("Keyboard shortcuts");
+    expect(document.querySelector(".dialog")?.textContent).toContain(tk("common.hotkeys.title"));
     const rows = [...document.querySelectorAll(".hotkeys-help-row")].map((row) =>
       row.getAttribute("aria-label"),
     );
-    expect(rows).toContain("Go to parts, G then P");
+    expect(rows).toContain(tk("common.hotkeys.row", { label: "Go to parts", keys: "G then P" }));
     expect(rows.some((row) => row?.startsWith("Save, "))).toBe(true);
-    expect(rows).toContain("This list, ?");
+    expect(rows).toContain(
+      tk("common.hotkeys.row", { label: tk("common.hotkeys.open"), keys: "?" }),
+    );
     expect(await axe(document.body)).toHaveNoViolations();
     wrapper.unmount();
   });
@@ -69,7 +72,7 @@ describe("HotkeysHelp (03.08)", () => {
     expect(document.querySelectorAll(".hotkeys-help-row")).toHaveLength(1);
     await typeInto(filter, "zzz");
     expect(document.querySelector(".hotkeys-help-empty")?.textContent).toContain(
-      "No shortcuts match “zzz”.",
+      tk("common.hotkeys.noMatches", { query: "zzz" }),
     );
   });
 });

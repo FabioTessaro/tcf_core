@@ -6,9 +6,8 @@
 // Reset returns to the table's own layout, Done closes. A sheet on phones
 // (the popover's). Internal to DataTable.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useDragSort } from "@shared/composables";
+import { announce, useDragSort, useTexts } from "@shared/composables";
 
 import { Checkbox } from "../../forms/Checkbox";
 import { Popover } from "../../overlays/Popover";
@@ -29,7 +28,7 @@ const emit = defineEmits<{
   reset: [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 const open = ref(false);
 const list = ref<HTMLElement>();
 

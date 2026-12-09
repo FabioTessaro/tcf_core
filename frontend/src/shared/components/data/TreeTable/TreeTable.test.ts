@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { DataTableColumn } from "../DataTable";
 
@@ -99,7 +100,7 @@ describe("TreeTable (10.09)", () => {
     const wrapper = render(ItemTable, { props: { ...base, filters } });
     expect(shown(wrapper)).toEqual(["a", "a1", "a1y", "b", "b1"]);
     expect(wrapper.findAll("tr[data-path-only]")).toHaveLength(3);
-    expect(wrapper.get(".data-table-chips").text()).toContain("2 of 7");
+    expect(wrapper.get(".data-table-chips").text()).toContain(`2 ${tk("common.dataTable.of")} 7`);
 
     await wrapper.setProps({ filterMode: "matches" });
     expect(shown(wrapper)).toEqual(["a1y", "b1"]);
@@ -162,7 +163,7 @@ describe("TreeTable (10.09)", () => {
   it("a totals row sums every leaf", () => {
     const wrapper = render(ItemTable, { props: { ...base, totalRow: true } });
     const total = wrapper.get("tfoot .tree-table-total");
-    expect(total.text()).toContain("Total · 2 assemblies");
+    expect(total.text()).toContain(tk("common.treeTable.total", { count: 2, label: "assemblies" }));
     expect(total.text()).toContain("3.37");
   });
 

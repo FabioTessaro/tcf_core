@@ -8,7 +8,6 @@
 // in the header's popover and the phones' sort & filter sheet. Internal to
 // DataTable.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Checkbox } from "../../forms/Checkbox";
 import { DatePicker } from "../../forms/DatePicker";
@@ -18,6 +17,7 @@ import { RadioButton } from "../../forms/RadioButton";
 import { Select } from "../../forms/Select";
 import { Button } from "../../primitives/Button";
 
+import { useTexts } from "@shared/composables";
 import type { ColumnFilter, FilterCondition, FilterOperator, FilterType } from "./DataTable.types";
 import type { Column } from "./table-context";
 import type { ValueCount } from "./table-model";
@@ -39,7 +39,7 @@ const emit = defineEmits<{
   group: [on: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts();
 
 const operators: Record<Exclude<FilterType, "values">, FilterOperator[]> = {
   text: ["contains", "notContains", "startsWith", "endsWith", "equals", "empty", "notEmpty"],

@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export type StepValue = string | number;
 
 export interface StepItem {
@@ -37,4 +39,6 @@ export interface StepperProps {
   actions?: boolean;
   /** The last Next ("Submit"). */
   finishLabel?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "stepper">;
 }

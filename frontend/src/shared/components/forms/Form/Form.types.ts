@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface FormProps {
   /**
    * Translated errors by field name: the server's field errors, mapped by
@@ -11,4 +13,6 @@ export interface FormProps {
   summary?: boolean;
   /** Fields fill the form's width (Fluid). */
   fluid?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading" | "severity">;
 }

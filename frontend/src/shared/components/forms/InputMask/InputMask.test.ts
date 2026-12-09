@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField, typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import InputMask from "./InputMask.vue";
 
@@ -51,7 +52,9 @@ describe("InputMask (05.12)", () => {
     await typeInto(input.element, "0512");
     await input.trigger("blur");
     await nextTick();
-    expect(wrapper.get(".form-field-error").text()).toContain("Date is incomplete.");
+    expect(wrapper.get(".form-field-error").text()).toContain(
+      tk("common.form.mask.incomplete", { label: "Date" }),
+    );
     await typeInto(input.element, "05/12/2026");
     await nextTick();
     expect(wrapper.find(".form-field-error").exists()).toBe(false);

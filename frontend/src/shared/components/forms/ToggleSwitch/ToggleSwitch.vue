@@ -7,9 +7,8 @@
 // When the change goes to the server the thumb shows a spinner (aria-busy)
 // and moves back with the error if it fails.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone, usePointerDrag, useFieldControl } from "@shared/composables";
+import { useFieldControl, usePhone, usePointerDrag, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 import { Spinner } from "../../primitives/Spinner";
@@ -38,7 +37,7 @@ const emit = defineEmits<{
   change: [value: boolean];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "switch");
 const phone = usePhone();
 const track = ref<HTMLElement>();

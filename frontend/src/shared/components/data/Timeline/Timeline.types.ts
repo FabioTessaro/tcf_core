@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** Filled for done, ringed for the current step, outlined for what is to come; failed in danger. */
 export type TimelineState = "done" | "current" | "upcoming" | "failed";
 
@@ -33,4 +35,6 @@ export interface TimelineProps {
   earlier?: number;
   /** Names the list ("Release history"). */
   ariaLabel?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading" | "timeline">;
 }

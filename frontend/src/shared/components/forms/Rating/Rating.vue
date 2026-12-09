@@ -8,9 +8,8 @@
 // clears. A radio group of five radios "1 star" … "5 stars" (native: one
 // tab stop, arrows choose). Filling runs left to right, 30 ms apart.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldControl, useFieldId, usePhone } from "@shared/composables";
+import { useFieldControl, useFieldId, usePhone, useTexts } from "@shared/composables";
 
 import { Icon } from "../../primitives/Icon";
 
@@ -35,7 +34,7 @@ const emit = defineEmits<{
   change: [value: number | null];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const control = useFieldControl(props, "rating");
 const name = useFieldId("rating-name");
 const preview = ref<number>();

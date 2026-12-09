@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import GalleryViewer from "./GalleryViewer.vue";
 
@@ -37,20 +38,22 @@ describe("GalleryViewer (11.03.2)", () => {
     await wrapper.vm.$nextTick();
     expect(dialog()?.getAttribute("aria-modal")).toBe("true");
     expect(dialog()?.getAttribute("aria-label")).toBe("Manifold 4-1 · 3");
-    expect(dialog()?.querySelector(".gallery-viewer-count")?.textContent?.trim()).toBe("3 / 12");
+    expect(dialog()?.querySelector(".gallery-viewer-count")?.textContent?.trim()).toBe(
+      tk("common.viewer.count", { index: 3, count: 12 }),
+    );
     const tools = [...(dialog()?.querySelectorAll(".gallery-viewer-tools .button") ?? [])];
     expect(tools.map((tool) => tool.getAttribute("aria-label"))).toEqual([
-      "Zoom out",
-      "Zoom in",
-      "Download",
-      "Close",
+      tk("common.viewer.zoomOut"),
+      tk("common.viewer.zoomIn"),
+      tk("common.viewer.download"),
+      tk("common.viewer.close"),
     ]);
     expect(tools[2]?.getAttribute("download")).not.toBeNull();
     expect(
       dialog()
         ?.querySelector(".gallery-viewer-thumb[aria-current='true']")
         ?.getAttribute("aria-label"),
-    ).toBe("Show image 3");
+    ).toBe(tk("common.viewer.show", { index: 3 }));
     expect(await axe(dialog() as HTMLElement)).toHaveNoViolations();
   });
 
@@ -73,7 +76,9 @@ describe("GalleryViewer (11.03.2)", () => {
     expect(wrapper.emitted("update:index")?.at(-1)).toEqual([1]);
     key("+");
     await wrapper.vm.$nextTick();
-    expect(dialog()?.querySelector(".gallery-viewer-zoom")?.textContent?.trim()).toBe("150 %");
+    expect(dialog()?.querySelector(".gallery-viewer-zoom")?.textContent?.trim()).toBe(
+      tk("common.viewer.zoom", { value: 150 }),
+    );
     key("-");
     await wrapper.vm.$nextTick();
     expect(dialog()?.querySelector(".gallery-viewer-zoom")).toBeNull();
@@ -95,7 +100,9 @@ describe("GalleryViewer (11.03.2)", () => {
     const wrapper = mount();
     await wrapper.vm.$nextTick();
     const tools = [...(dialog()?.querySelectorAll(".gallery-viewer-tools .button") ?? [])];
-    expect(tools.map((tool) => tool.getAttribute("aria-label"))).toEqual(["Close"]);
+    expect(tools.map((tool) => tool.getAttribute("aria-label"))).toEqual([
+      tk("common.viewer.close"),
+    ]);
     expect(dialog()?.querySelector(".gallery-viewer-strip")).toBeNull();
     expect(dialog()?.querySelector(".gallery-viewer-info")?.textContent).toContain(
       "Rev B · Swipe for the next",

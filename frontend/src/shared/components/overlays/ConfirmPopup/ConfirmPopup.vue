@@ -9,8 +9,8 @@
 // trigger, which stays pressed while it is open. role alertdialog, named by
 // the message. On phones: a bottom sheet over a scrim, buttons full width.
 import { computed, getCurrentInstance, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
+import { useTexts } from "@shared/composables";
 import { Button, Icon } from "@shared/components/primitives";
 
 import { Popover, type PopoverTriggerProps } from "../Popover";
@@ -35,7 +35,7 @@ defineSlots<{
   trigger?: (scope: { props: PopoverTriggerProps; open: boolean }) => unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `confirm-${getCurrentInstance()?.uid ?? 0}`;
 const cancelButton = ref<{ $el: HTMLElement }>();
 

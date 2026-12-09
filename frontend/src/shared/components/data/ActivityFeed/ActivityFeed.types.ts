@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 export interface FeedEntry {
@@ -35,4 +36,6 @@ export interface ActivityFeedProps {
   user?: { name: string; avatar?: string };
   /** Scroll inside past this height (a CSS length). */
   maxHeight?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "avatar…": "…" }. */
+  texts?: TextOverrides<"avatar" | "badge" | "button" | "feed" | "loading">;
 }

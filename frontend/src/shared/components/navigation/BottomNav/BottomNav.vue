@@ -7,9 +7,8 @@
 // Tab goes through the items. It hides with the on-screen keyboard, and
 // optionally while scrolling down. Safe-area padding below.
 import { computed, ref } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useHideOnScroll, useKeyboardOpen } from "@shared/composables";
+import { useHideOnScroll, useKeyboardOpen, useTexts } from "@shared/composables";
 
 import { Badge } from "../../primitives/Badge";
 import { Icon } from "../../primitives/Icon";
@@ -23,7 +22,7 @@ const props = withDefaults(defineProps<BottomNavProps>(), { current: undefined }
 
 const emit = defineEmits<{ navigate: [link: NavLink] }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const max = 4;
 const keyboard = useKeyboardOpen();
 const scrolled = useHideOnScroll();

@@ -12,7 +12,6 @@
 // dialog host (askConfirm) or placed with v-model:open; never from another
 // dialog.
 import { computed, getCurrentInstance, nextTick, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   provideLayer,
@@ -20,6 +19,7 @@ import {
   useFocusTrap,
   useLayerTarget,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 import { Button, Icon } from "@shared/components/primitives";
 
@@ -46,7 +46,7 @@ const emit = defineEmits<{
   "after-leave": [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `confirm-${getCurrentInstance()?.uid ?? 0}`;
 const teleportTo = useLayerTarget();
 const hostReturnFocus = useDialogReturnFocus();

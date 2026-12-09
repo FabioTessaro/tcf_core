@@ -5,6 +5,7 @@ import { nextTick, ref } from "vue";
 
 import { dockQuery, phoneQuery, tabletQuery } from "@shared/constants";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import PageShell from "./PageShell.vue";
 
@@ -41,7 +42,7 @@ describe("PageShell (02.06)", () => {
     mount([dockQuery]);
     await tick();
     const skip = document.querySelector<HTMLAnchorElement>(".page-shell-skip");
-    expect(skip?.textContent).toBe("Skip to content");
+    expect(skip?.textContent).toBe(tk("common.pageShell.skip"));
     expect(document.body.querySelector("a")).toBe(skip);
     skip?.click();
     expect(document.activeElement?.tagName).toBe("MAIN");

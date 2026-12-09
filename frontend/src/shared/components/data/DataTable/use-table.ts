@@ -23,7 +23,6 @@ import {
   type InjectionKey,
   type Ref,
 } from "vue";
-import { useI18n } from "vue-i18n";
 
 import {
   announce,
@@ -32,6 +31,7 @@ import {
   usePersistedState,
   usePhone,
   usePullToRefresh,
+  useTexts,
 } from "@shared/composables";
 import { formatNumber, today, tokenPx } from "@shared/utils";
 
@@ -124,7 +124,7 @@ export const FROZEN_WIDTH = 160;
 
 export function useTable(options: TableEngineOptions) {
   const { props, emit } = options;
-  const { t, locale } = useI18n();
+  const { t, locale } = useTexts(() => options.props.texts);
   const phone = usePhone();
   const id = useFieldId(options.idPrefix);
   const number = (value: number) => formatNumber(value, locale.value);

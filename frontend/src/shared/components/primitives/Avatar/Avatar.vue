@@ -4,10 +4,10 @@
 // first and last names, one letter below 24 px; a photo fades in over them.
 // Presence is a slanted square on the corner and a word for screen readers.
 import { computed, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Icon, type IconSize } from "../Icon";
 
+import { useTexts } from "@shared/composables";
 import type { AvatarProps, AvatarSize } from "./Avatar.types";
 
 const props = withDefaults(defineProps<AvatarProps>(), {
@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<AvatarProps>(), {
   decorative: false,
 });
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 
 const iconSizes: Record<AvatarSize, IconSize> = {
   xs: "xs",

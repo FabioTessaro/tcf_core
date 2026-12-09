@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { fakeMatchMedia, render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Dialog from "./Dialog.vue";
 
@@ -86,8 +87,8 @@ describe("Dialog (08.04)", () => {
     await tick();
     const discard = document.querySelector<HTMLElement>(".dialog-discard .message");
     expect(discard?.getAttribute("role")).toBe("alert");
-    expect(discard?.textContent).toContain("Discard your changes?");
-    expect(document.activeElement?.textContent).toBe("Keep editing");
+    expect(discard?.textContent).toContain(tk("common.dialog.discard.title"));
+    expect(document.activeElement?.textContent).toBe(tk("common.dialog.discard.keep"));
     (document.activeElement as HTMLElement).click();
     await tick();
     expect(document.querySelector(".dialog-discard")).toBeNull();
@@ -95,7 +96,7 @@ describe("Dialog (08.04)", () => {
     escape();
     await tick();
     [...document.querySelectorAll<HTMLElement>(".dialog-discard button")]
-      .find((button) => button.textContent === "Discard")
+      .find((button) => button.textContent === tk("common.dialog.discard.confirm"))
       ?.click();
     expect(wrapper.emitted("update:open")).toEqual([[false]]);
   });
@@ -103,14 +104,18 @@ describe("Dialog (08.04)", () => {
   it("maximisable: a pressed Maximise / Restore button", async () => {
     open({ maximizable: true });
     await tick();
-    const button = document.querySelector<HTMLElement>("[aria-label='Maximise']");
+    const button = document.querySelector<HTMLElement>(
+      `[aria-label='${tk("common.dialog.maximise")}']`,
+    );
     expect(button?.getAttribute("aria-pressed")).toBe("false");
     button?.click();
     await tick();
     expect(document.querySelector(".dialog")?.hasAttribute("data-maximised")).toBe(true);
-    expect(document.querySelector("[aria-label='Restore']")?.getAttribute("aria-pressed")).toBe(
-      "true",
-    );
+    expect(
+      document
+        .querySelector(`[aria-label='${tk("common.dialog.restore")}']`)
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
   });
 
   it("draggable: by the header with the pointer and the keyboard, never off screen", async () => {
@@ -183,8 +188,8 @@ describe("Dialog (08.04)", () => {
     expect(document.querySelector(".dialog-layer")?.hasAttribute("data-full-screen")).toBe(true);
     expect(document.querySelector(".dialog")?.getAttribute("aria-modal")).toBe("true");
     const header = document.querySelector(".dialog-header");
-    expect(header?.firstElementChild?.getAttribute("aria-label")).toBe("Close");
-    expect(header?.querySelector("[aria-label='Maximise']")).toBeNull();
+    expect(header?.firstElementChild?.getAttribute("aria-label")).toBe(tk("common.close"));
+    expect(header?.querySelector(`[aria-label='${tk("common.dialog.maximise")}']`)).toBeNull();
     expect(header?.hasAttribute("tabindex")).toBe(false);
     expect(document.querySelector(".dialog-footer")).toBeNull();
     [...(header?.querySelectorAll<HTMLElement>("button") ?? [])]

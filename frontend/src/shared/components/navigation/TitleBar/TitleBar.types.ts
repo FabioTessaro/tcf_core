@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 export interface TitleBarAction {
@@ -37,4 +38,8 @@ export interface TitleBarProps {
   /** Search: the query (v-model:query) and the field's label. */
   query?: string;
   searchLabel?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<
+    "badge" | "button" | "close" | "loading" | "menu" | "menuBar" | "selection" | "titleBar"
+  >;
 }

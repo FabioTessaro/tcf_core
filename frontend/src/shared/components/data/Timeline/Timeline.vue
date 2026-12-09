@@ -14,9 +14,8 @@
 // longer detail can open in a sheet.
 // An ordered list; each event a list item with its state in words.
 import { computed, nextTick, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { useFieldId, usePhone } from "@shared/composables";
+import { useFieldId, usePhone, useTexts } from "@shared/composables";
 
 import { BottomSheet } from "../../overlays/BottomSheet";
 import { Icon } from "../../primitives/Icon";
@@ -41,7 +40,7 @@ defineSlots<{
   content?(props: { event: TimelineEvent }): unknown;
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("timeline");
 const list = ref<HTMLElement>();

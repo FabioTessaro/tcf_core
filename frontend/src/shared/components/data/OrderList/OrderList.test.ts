@@ -5,6 +5,7 @@ import { axe } from "vitest-axe";
 import { resetAnnouncer } from "@shared/composables";
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import OrderList from "./OrderList.vue";
 
@@ -31,7 +32,7 @@ describe("OrderList (10.03)", () => {
     expect(wrapper.get(".order-list-count").text()).toBe("4");
     await wrapper.findAll("[role=option]").at(2)?.trigger("click");
     expect(wrapper.findAll("[role=option]").at(2)?.attributes("aria-selected")).toBe("true");
-    await wrapper.get("[aria-label='Move up']").trigger("click");
+    await wrapper.get(`[aria-label='${tk("common.orderList.up")}']`).trigger("click");
     expect(labels(wrapper.emitted("update:modelValue")?.at(-1)?.[0])).toEqual([
       "Print build plate",
       "Heat treatment",
@@ -40,7 +41,7 @@ describe("OrderList (10.03)", () => {
     ]);
     await frame();
     expect(document.querySelector("[data-announcer=polite]")?.textContent).toBe(
-      "Heat treatment moved to position 2 of 4",
+      tk("common.orderList.moved", { item: "Heat treatment", position: 2, count: 4 }),
     );
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
@@ -61,7 +62,7 @@ describe("OrderList (10.03)", () => {
     const options = wrapper.findAll("[role=option]");
     await options.at(1)?.trigger("click");
     await options.at(3)?.trigger("click");
-    await wrapper.get("[aria-label='Move to top']").trigger("click");
+    await wrapper.get(`[aria-label='${tk("common.orderList.top")}']`).trigger("click");
     expect(labels(wrapper.emitted("update:modelValue")?.at(-1)?.[0])).toEqual([
       "Remove supports",
       "CNC finishing",
@@ -77,7 +78,9 @@ describe("OrderList (10.03)", () => {
     await typeInto(wrapper.get("input").element as HTMLInputElement, "in");
     expect(wrapper.findAll("[role=option]")).toHaveLength(2);
     expect(wrapper.find("mark").text()).toBe("in");
-    expect(wrapper.text()).toContain("Clear the filter to reorder");
-    expect(wrapper.get("[aria-label='Move up']").attributes("disabled")).toBeDefined();
+    expect(wrapper.text()).toContain(tk("common.orderList.filtered"));
+    expect(
+      wrapper.get(`[aria-label='${tk("common.orderList.up")}']`).attributes("disabled"),
+    ).toBeDefined();
   });
 });

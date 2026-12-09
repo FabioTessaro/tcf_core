@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 export interface InputTagsProps extends FieldControlProps {
@@ -14,4 +15,6 @@ export interface InputTagsProps extends FieldControlProps {
   /** Codes and part numbers: mono face, spellcheck off. */
   mono?: boolean;
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "chip" | "close" | "form" | "loading">;
 }

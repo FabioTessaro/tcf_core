@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import { compareValues, sortItems, visibleSlice } from "./data-view-model";
 import type { DataViewQuery } from "./DataView.types";
@@ -70,10 +71,12 @@ describe("DataView (10.02)", () => {
     expect(wrapper.get(".data-view-count").text()).toBe("30");
     expect(wrapper.findAll(".data-view-entry")).toHaveLength(5);
     expect(titles(wrapper)).toEqual(["Part 1", "Part 2", "Part 3", "Part 4", "Part 5"]);
-    expect(wrapper.find("[aria-label='Layout']").exists()).toBe(true);
+    expect(wrapper.find(`[aria-label='${tk("common.dataView.layout")}']`).exists()).toBe(true);
     expect(await axe(wrapper.element)).toHaveNoViolations();
 
-    await wrapper.get("[aria-label='Page 2']").trigger("click");
+    await wrapper
+      .get(`[aria-label='${tk("common.paginator.page", { page: 2 })}']`)
+      .trigger("click");
     expect(titles(wrapper)[0]).toBe("Part 6");
   });
 
@@ -85,7 +88,9 @@ describe("DataView (10.02)", () => {
       attachTo: document.body,
     });
     const trigger = wrapper.get(".data-view-sort-trigger");
-    expect(trigger.attributes("aria-label")).toBe("Sort: Name, Ascending");
+    expect(trigger.attributes("aria-label")).toBe(
+      tk("common.dataView.sortLabel", { field: "Name", order: tk("common.dataView.ascending") }),
+    );
     await trigger.trigger("click");
     const option = (label: string) =>
       [...document.querySelectorAll<HTMLElement>("[role=radio]")].find(
@@ -98,7 +103,9 @@ describe("DataView (10.02)", () => {
     expect(wrapper.emitted("update:sort")?.at(-1)?.[0]).toEqual({ field: "mass", order: "desc" });
     expect(titles(wrapper)[0]).toBe("Part 18"); // mass 29
     await frame();
-    expect(document.body.textContent).toContain("Sorted by Mass, Heaviest first");
+    expect(document.body.textContent).toContain(
+      tk("common.dataView.sorted", { field: "Mass", order: "Heaviest first" }),
+    );
   });
 
   it("switches and remembers the layout", async () => {
@@ -107,7 +114,10 @@ describe("DataView (10.02)", () => {
       slots,
       global,
     });
-    await first.findAll("[aria-label='Layout'] [role=radio]").at(1)?.trigger("click");
+    await first
+      .findAll(`[aria-label='${tk("common.dataView.layout")}'] [role=radio]`)
+      .at(1)
+      ?.trigger("click");
     expect(first.emitted("update:layout")?.[0]).toEqual(["grid"]);
     first.unmount();
     const second = render(DataView, {
@@ -125,7 +135,9 @@ describe("DataView (10.02)", () => {
       global,
       attachTo: document.body,
     });
-    expect(wrapper.text()).toContain("10 of 30");
+    expect(wrapper.text()).toContain(
+      tk("common.paginator.loadMoreCount", { shown: 10, total: 30 }),
+    );
     await wrapper.get(".load-more button").trigger("click");
     await wrapper.vm.$nextTick();
     await wrapper.vm.$nextTick();
@@ -153,18 +165,22 @@ describe("DataView (10.02)", () => {
 
     await wrapper.setProps({ items: parts.slice(0, 10), loading: false });
     expect(wrapper.find(".data-view-skeleton").exists()).toBe(false);
-    await wrapper.get("[aria-label='Page 2']").trigger("click");
+    await wrapper
+      .get(`[aria-label='${tk("common.paginator.page", { page: 2 })}']`)
+      .trigger("click");
     const query = wrapper.emitted("query")?.at(-1)?.[0] as DataViewQuery;
     expect(query).toMatchObject({ page: 2, first: 10, append: false });
     await wrapper.setProps({ loading: true });
     expect(wrapper.find(".data-view-body[data-dimmed]").exists()).toBe(true);
-    expect(wrapper.get(".data-view-spinner").text()).toBe("Loading page 2…");
+    expect(wrapper.get(".data-view-spinner").text()).toBe(
+      tk("common.dataView.loadingPage", { page: 2 }),
+    );
     await frame();
-    expect(document.body.textContent).toContain("Loading page 2…");
+    expect(document.body.textContent).toContain(tk("common.dataView.loadingPage", { page: 2 }));
   });
 
   it("shows the empty state", () => {
     const wrapper = render(DataView, { props: { items: [], title: "Parts" }, slots, global });
-    expect(wrapper.get(".data-view-empty").text()).toBe("Nothing to show");
+    expect(wrapper.get(".data-view-empty").text()).toBe(tk("common.dataView.empty"));
   });
 });

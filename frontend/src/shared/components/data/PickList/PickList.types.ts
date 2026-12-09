@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface PickItem {
   key: string | number;
   label: string;
@@ -18,4 +20,6 @@ export interface PickListProps<T extends PickItem = PickItem> {
   /** Rows shown before the lists scroll (6–10; default 8). */
   rows?: number;
   disabled?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "loading" | "orderList" | "pickList" | "selection">;
 }

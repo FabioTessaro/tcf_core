@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 import type { DropPosition } from "@shared/composables";
 
@@ -66,4 +67,6 @@ export interface TreeProps<N extends TreeNode = TreeNode> {
   openOnTap?: boolean;
   /** Prefix of the rows' ids (default a unique one). */
   id?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "loading…": "…" }. */
+  texts?: TextOverrides<"loading" | "tree" | "virtualScroller">;
 }

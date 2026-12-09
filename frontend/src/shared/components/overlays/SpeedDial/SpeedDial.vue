@@ -17,7 +17,13 @@
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from "vue";
 
 import { Button } from "@shared/components/primitives";
-import { useDismiss, useHideOnScroll, useKeyboardOpen, usePhone } from "@shared/composables";
+import {
+  useDismiss,
+  useHideOnScroll,
+  useKeyboardOpen,
+  usePhone,
+  useTexts,
+} from "@shared/composables";
 import { tokenMs } from "@shared/utils";
 
 import type { SpeedDialDirection, SpeedDialItem, SpeedDialProps } from "./SpeedDial.types";
@@ -29,6 +35,8 @@ const props = withDefaults(defineProps<SpeedDialProps>(), {
   floating: false,
   hoverOpen: false,
 });
+// Built-in texts of the shared components inside (FE-I18N-005).
+useTexts(() => props.texts);
 
 const emit = defineEmits<{
   "update:open": [open: boolean];

@@ -5,6 +5,7 @@ import { nextTick, ref } from "vue";
 
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { MenuItem } from "./Menu.types";
 import { filterItems } from "./menu-model";
@@ -279,7 +280,9 @@ describe("Menu (07.05)", () => {
     );
     exportRow?.click();
     await tick();
-    expect(document.querySelector(".menu-back")?.textContent).toContain("Back to Part actions");
+    expect(document.querySelector(".menu-back")?.textContent).toContain(
+      tk("common.menu.back", { label: "Part actions" }),
+    );
     expect(document.querySelector(".menu-path")?.textContent).toContain("Part actions › Export");
     expect(document.querySelectorAll('[role="menuitem"]')).toHaveLength(2);
     document.querySelector<HTMLElement>(".menu-back")?.click();

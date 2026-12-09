@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** What is blocked (03.04): a region, or the page below its header. */
 export type BlockUIScope = "region" | "page";
 
@@ -11,4 +13,6 @@ export interface BlockUIProps {
   scope?: BlockUIScope;
   /** Announced politely when the block ends ("Saved"). */
   doneMessage?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "loading…": "…" }. */
+  texts?: TextOverrides<"loading">;
 }

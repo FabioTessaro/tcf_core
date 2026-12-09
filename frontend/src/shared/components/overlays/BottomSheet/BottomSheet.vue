@@ -11,7 +11,6 @@
 // 64 px peek that expands. One sheet at a time: a deeper step slides in
 // inside the same sheet (step). The sheet rises with the on-screen keyboard.
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Button } from "@shared/components/primitives";
 import {
@@ -21,6 +20,7 @@ import {
   useLayerTarget,
   useScrollable,
   useScrollLock,
+  useTexts,
 } from "@shared/composables";
 
 import type { BottomSheetProps } from "./BottomSheet.types";
@@ -38,7 +38,7 @@ const emit = defineEmits<{
   "after-leave": [];
 }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `sheet-${getCurrentInstance()?.uid ?? 0}`;
 
 const layer = ref<HTMLElement>();

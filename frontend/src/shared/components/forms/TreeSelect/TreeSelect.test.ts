@@ -6,6 +6,7 @@ import { nextTick } from "vue";
 import type { TreeNode } from "@shared/components/data/Tree";
 import { typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import TreeSelect from "./TreeSelect.vue";
 
@@ -57,7 +58,7 @@ describe("TreeSelect (05.21)", () => {
     const field = wrapper.get("[role=combobox]");
     expect(field.text()).toContain("Intake");
     expect(field.text()).not.toContain("Plenum");
-    expect(field.text()).toContain("3 selected");
+    expect(field.text()).toContain(tk("common.selection.count", { count: 3 }, 3));
     await field.trigger("click");
     await nextTick();
     const exhaust = [...document.querySelectorAll<HTMLElement>("[role=treeitem]")].find((row) =>

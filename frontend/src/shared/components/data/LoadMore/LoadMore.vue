@@ -4,9 +4,8 @@
 // it ("40 of 240"); gone once everything is shown. The list that owns it
 // moves focus to the first new item and announces how many were loaded.
 import { computed } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { usePhone } from "@shared/composables";
+import { usePhone, useTexts } from "@shared/composables";
 import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -16,7 +15,7 @@ import type { LoadMoreProps } from "./LoadMore.types";
 const props = withDefaults(defineProps<LoadMoreProps>(), { loading: false, size: undefined });
 const emit = defineEmits<{ load: [] }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const phone = usePhone();
 const size = computed(() => props.size ?? (phone.value ? "m" : "s"));
 const count = computed(() =>

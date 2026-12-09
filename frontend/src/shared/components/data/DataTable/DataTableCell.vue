@@ -6,13 +6,13 @@
 // column carries the row's link. Conditional styling adds a tone and an
 // icon, or an in-cell bar 6 high with its percentage. Internal to DataTable.
 import { computed, inject } from "vue";
-import { useI18n } from "vue-i18n";
 import { RouterLink } from "vue-router";
 
 import { Avatar } from "../../primitives/Avatar";
 import { Icon } from "../../primitives/Icon";
 import { StatusIndicator } from "../StatusIndicator";
 
+import { useTexts } from "@shared/composables";
 import { tableKey, type Column, type Row } from "./table-context";
 import { cellText } from "./table-format";
 import { cellValue } from "./table-model";
@@ -26,7 +26,7 @@ const props = defineProps<{
 
 defineSlots<{ default?: (scope: { row: Row; value: unknown; text: string }) => unknown }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts();
 const table = inject(tableKey);
 
 const value = computed(() => cellValue(props.row, props.column));

@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 
 import { resetAnnouncer } from "@shared/composables";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import PickList from "./PickList.vue";
 
@@ -28,11 +29,13 @@ describe("PickList (10.06)", () => {
     const lists = wrapper.findAll("[role=listbox]");
     expect(lists).toHaveLength(2);
     expect(lists.at(0)?.attributes("aria-multiselectable")).toBe("true");
-    const move = wrapper.get("[aria-label='Move selected to Selected']");
+    const move = wrapper.get(
+      `[aria-label='${tk("common.pickList.moveSelected", { list: tk("common.pickList.selected") })}']`,
+    );
     expect(move.attributes("disabled")).toBeDefined();
     await lists.at(0)?.findAll("[role=option]").at(1)?.trigger("click");
     await lists.at(0)?.findAll("[role=option]").at(2)?.trigger("click");
-    expect(wrapper.text()).toContain("2 selected");
+    expect(wrapper.text()).toContain(tk("common.selection.count", { count: 2 }, 2));
     await move.trigger("click");
     expect(labels(wrapper.emitted("update:source")?.at(-1)?.[0])).toEqual(["Print build plate"]);
     expect(labels(wrapper.emitted("update:target")?.at(-1)?.[0])).toEqual([
@@ -42,7 +45,7 @@ describe("PickList (10.06)", () => {
     ]);
     await frame();
     expect(document.querySelector("[data-announcer=polite]")?.textContent).toBe(
-      "2 items moved to Selected",
+      tk("common.pickList.moved", { count: 2, list: tk("common.pickList.selected") }, 2),
     );
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
@@ -54,7 +57,11 @@ describe("PickList (10.06)", () => {
       "CT inspection",
       "Print build plate",
     ]);
-    await wrapper.get("[aria-label='Move all to Available']").trigger("click");
+    await wrapper
+      .get(
+        `[aria-label='${tk("common.pickList.moveAll", { list: tk("common.pickList.available") })}']`,
+      )
+      .trigger("click");
     expect(labels(wrapper.emitted("update:source")?.at(-1)?.[0])).toHaveLength(4);
   });
 
@@ -62,7 +69,11 @@ describe("PickList (10.06)", () => {
     const wrapper = render(PickList, {
       props: { source, target: [...target, { key: 5, label: "Release" }] },
     });
-    await wrapper.get("[aria-label='Select all in Available']").trigger("click");
+    await wrapper
+      .get(
+        `[aria-label='${tk("common.pickList.selectAll", { list: tk("common.pickList.available") })}']`,
+      )
+      .trigger("click");
     expect(wrapper.findAll("[role=listbox]").at(0)?.findAll("[aria-selected=true]")).toHaveLength(
       3,
     );

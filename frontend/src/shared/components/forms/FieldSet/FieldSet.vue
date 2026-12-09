@@ -10,11 +10,11 @@
 // legend; off disables the fields and keeps their values. A group error
 // sits under the fields. One level: no field set inside a field set.
 import { computed, getCurrentInstance, onMounted, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
 import { Icon } from "../../primitives/Icon";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch.vue";
 
+import { useTexts } from "@shared/composables";
 import type { FieldSetProps } from "./FieldSet.types";
 
 const props = withDefaults(defineProps<FieldSetProps>(), {
@@ -35,7 +35,7 @@ const emit = defineEmits<{
 
 defineSlots<{ default?: () => unknown }>();
 
-const { t } = useI18n();
+const { t } = useTexts(() => props.texts);
 const uid = `fieldset-${getCurrentInstance()?.uid ?? 0}`;
 const body = ref<HTMLElement>();
 

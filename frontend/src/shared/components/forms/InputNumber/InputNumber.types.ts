@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { FieldControlProps } from "@shared/composables";
 
 /** Steppers (05.08): none, stacked arrows inside, buttons at the sides, or above and below. */
@@ -27,4 +28,6 @@ export interface InputNumberProps extends FieldControlProps {
   /** Text alignment (default start; centred between side or vertical steppers). */
   align?: "start" | "end" | "center";
   name?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "form…": "…" }. */
+  texts?: TextOverrides<"form" | "loading">;
 }

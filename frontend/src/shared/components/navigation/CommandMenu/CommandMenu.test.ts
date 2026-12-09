@@ -6,6 +6,7 @@ import { nextTick, ref } from "vue";
 import { resetAnnouncer, resetHotkeys } from "@shared/composables";
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import type { CommandItem } from "./CommandMenu.types";
 import CommandMenu from "./CommandMenu.vue";
@@ -90,7 +91,7 @@ describe("CommandMenu (07.02)", () => {
     await tick();
     expect(open.value).toBe(true);
     const dialog = document.querySelector('[role="dialog"]');
-    expect(dialog?.getAttribute("aria-label")).toBe("Command menu");
+    expect(dialog?.getAttribute("aria-label")).toBe(tk("common.command.label"));
     expect(document.activeElement).toBe(field());
     expect(field()?.getAttribute("aria-controls")).toBe(
       document.querySelector('[role="listbox"]')?.id,
@@ -146,7 +147,7 @@ describe("CommandMenu (07.02)", () => {
     await tick();
     await type("0420");
     expect(search).toHaveBeenCalledWith("0420", expect.any(AbortSignal));
-    expect(options()).toEqual(["INL-0420", "Search everywhere for “0420”"]);
+    expect(options()).toEqual(["INL-0420", tk("common.command.deeper", { query: "0420" })]);
     expect(deepSearch).not.toHaveBeenCalled();
     vi.advanceTimersByTime(600);
     await tick();
@@ -154,7 +155,7 @@ describe("CommandMenu (07.02)", () => {
     // Deep results replace the quick matches.
     expect(options()).toEqual(["Doc 1", "Doc 2", "Doc 3", "Doc 4", "Doc 5"]);
     expect(document.querySelector('[role="group"]:last-child')?.textContent).toContain(
-      "Deep search",
+      tk("common.command.more"),
     );
   });
 
@@ -164,7 +165,7 @@ describe("CommandMenu (07.02)", () => {
     open.value = true;
     await tick();
     await type("zzz");
-    expect(activeLabel()).toBe("Search everywhere for “zzz”");
+    expect(activeLabel()).toBe(tk("common.command.deeper", { query: "zzz" }));
     key("Enter");
     await tick();
     expect(options()).toEqual(["Report"]);
@@ -174,10 +175,12 @@ describe("CommandMenu (07.02)", () => {
     const { open } = mount(':recents="recents"', { recents: [{ label: "INL-0420 Plenum" }] });
     open.value = true;
     await tick();
-    expect(document.querySelector(".command-heading")?.textContent?.trim()).toBe("Recent");
+    expect(document.querySelector(".command-heading")?.textContent?.trim()).toBe(
+      tk("common.command.recent"),
+    );
     await type("qqq");
     expect(document.querySelector(".command-empty")?.textContent?.trim()).toBe(
-      "Nothing matches “qqq”.",
+      tk("common.command.empty", { query: "qqq" }),
     );
   });
 
@@ -216,7 +219,7 @@ describe("CommandMenu (07.02)", () => {
     open.value = true;
     await tick();
     const cancel = [...document.querySelectorAll<HTMLElement>(".command button")].find(
-      (b) => b.textContent?.trim() === "Cancel",
+      (b) => b.textContent?.trim() === tk("common.cancel"),
     );
     cancel?.click();
     await tick();

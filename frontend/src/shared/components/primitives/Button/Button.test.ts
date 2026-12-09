@@ -3,6 +3,7 @@ import { axe } from "vitest-axe";
 import { createMemoryHistory, createRouter } from "vue-router";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Button from "./Button.vue";
 
@@ -120,7 +121,9 @@ describe("Button (04.01)", () => {
     const icon = render(Button, {
       props: { label: "Inbox", badge: 4, icon: "inbox", iconOnly: true },
     });
-    expect(icon.get("button").attributes("aria-label")).toBe("Inbox, 4");
+    expect(icon.get("button").attributes("aria-label")).toBe(
+      tk("common.button.badge", { label: "Inbox", badge: 4 }),
+    );
     expect(icon.get(".button-badge").attributes("aria-hidden")).toBe("true");
   });
 

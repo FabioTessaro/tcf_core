@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 /** Fill colours (03.12): accent while working, success when done well, danger when failing. */
 export type ProgressTone = "accent" | "success" | "danger";
 
@@ -12,4 +14,6 @@ export interface ProgressBarProps {
   showValue?: boolean;
   /** Time left, when known ("2 min left"). */
   timeLeft?: string;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "progress…": "…" }. */
+  texts?: TextOverrides<"progress">;
 }

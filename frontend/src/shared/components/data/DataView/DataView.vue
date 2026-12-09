@@ -25,9 +25,8 @@
 // "Loading page 2" announced; after Load more focus moves to the first new
 // item and the count loaded is announced. Items fade in (160).
 import { computed, nextTick, onMounted, onScopeDispose, provide, ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-import { announce, useFieldId, usePersistedState, usePhone } from "@shared/composables";
+import { announce, useFieldId, usePersistedState, usePhone, useTexts } from "@shared/composables";
 import { formatNumber } from "@shared/utils";
 
 import { SkeletonShape } from "../../feedback/SkeletonShape";
@@ -81,7 +80,7 @@ defineSlots<{
   empty?(): unknown;
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale } = useTexts(() => props.texts);
 const phone = usePhone();
 const id = useFieldId("data-view");
 const number = (value: number) => formatNumber(value, locale.value);

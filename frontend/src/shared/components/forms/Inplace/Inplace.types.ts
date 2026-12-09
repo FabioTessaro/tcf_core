@@ -1,3 +1,5 @@
+import type { TextOverrides } from "@shared/i18n";
+
 export interface InplaceProps {
   /** The value; the editing field works on a copy until it is saved. */
   modelValue?: unknown;
@@ -14,4 +16,6 @@ export interface InplaceProps {
   disabled?: boolean;
   /** Phones: edit in a bottom sheet (long values, pickers). */
   sheet?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "form" | "loading">;
 }

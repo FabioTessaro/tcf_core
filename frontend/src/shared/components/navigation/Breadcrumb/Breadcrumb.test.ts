@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Breadcrumb from "./Breadcrumb.vue";
 
@@ -29,7 +30,7 @@ const items = [
 describe("Breadcrumb (07.01)", () => {
   it("a labelled nav with an ordered list; the last is the current page", async () => {
     const wrapper = render(Breadcrumb, { props: { items: items.slice(0, 3) } });
-    expect(wrapper.get("nav").attributes("aria-label")).toBe("Breadcrumb");
+    expect(wrapper.get("nav").attributes("aria-label")).toBe(tk("common.breadcrumb.label"));
     const entries = wrapper.findAll("li");
     expect(entries).toHaveLength(3);
     expect(entries[2]?.get('[aria-current="page"]').text()).toBe("Inlet");
@@ -61,7 +62,7 @@ describe("Breadcrumb (07.01)", () => {
     const wrapper = render(Breadcrumb, { props: { items: items.slice(0, 4), home: true } });
     expect(wrapper.get(".breadcrumb-link").attributes("aria-label")).toBe("Home");
     expect(wrapper.get(".breadcrumb-siblings").attributes("aria-label")).toBe(
-      "Other pages next to Inlet",
+      tk("common.breadcrumb.siblings", { label: "Inlet" }),
     );
   });
 

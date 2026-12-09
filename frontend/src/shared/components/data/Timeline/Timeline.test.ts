@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import Timeline from "./Timeline.vue";
 import type { TimelineEvent } from "./Timeline.types";
@@ -24,7 +25,9 @@ describe("Timeline (10.07)", () => {
     const wrapper = render(Timeline, { props: { events, ariaLabel: "History" } });
     const items = wrapper.findAll("ol > li");
     expect(items).toHaveLength(4);
-    expect(items.at(2)?.text()).toContain("Rev C in review, current");
+    expect(items.at(2)?.text()).toContain(
+      `Rev C in review, ${tk("common.timeline.state.current")}`,
+    );
     expect(items.at(0)?.attributes("data-line-done")).toBeDefined();
     expect(items.at(2)?.attributes("data-line-done")).toBeUndefined();
     expect(await axe(wrapper.element)).toHaveNoViolations();

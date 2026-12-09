@@ -4,6 +4,7 @@ import { axe } from "vitest-axe";
 import { defineComponent, nextTick, ref } from "vue";
 
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import ConfirmPopup from "./ConfirmPopup.vue";
 
@@ -42,7 +43,7 @@ describe("ConfirmPopup (08.03)", () => {
     const panel = document.querySelector<HTMLElement>(".popover");
     expect(panel?.getAttribute("role")).toBe("alertdialog");
     expect(panel?.getAttribute("aria-label")).toBe("Delete TCF-INL-0425 from this list?");
-    expect(document.activeElement?.textContent).toBe("Cancel");
+    expect(document.activeElement?.textContent).toBe(tk("common.cancel"));
     expect(panel?.querySelector(".ms-warning")).not.toBeNull();
     expect(await axe(document.body)).toHaveNoViolations();
   });

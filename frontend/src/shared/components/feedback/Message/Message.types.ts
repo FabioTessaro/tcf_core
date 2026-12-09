@@ -1,3 +1,4 @@
+import type { TextOverrides } from "@shared/i18n";
 import type { IconName } from "@/icon-names";
 
 /** Five severities (09.01): help is neutral, for remarks. */
@@ -41,4 +42,6 @@ export interface MessageProps {
   fields?: readonly MessageField[];
   /** Move focus to the message when it appears (the form summary on submit). */
   focus?: boolean;
+  /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
+  texts?: TextOverrides<"badge" | "button" | "close" | "loading" | "severity">;
 }

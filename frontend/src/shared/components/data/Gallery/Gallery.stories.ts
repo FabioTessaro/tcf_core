@@ -5,7 +5,6 @@ import { Button } from "@shared/components/primitives";
 import { partPhotos } from "@tests/mocks/fixtures/media";
 
 import Gallery from "./Gallery.vue";
-import GalleryViewer from "./GalleryViewer.vue";
 
 const photos = partPhotos(12);
 
@@ -54,22 +53,4 @@ export const Selection: Story = {
 export const Phone: Story = {
   globals: { viewport: { value: "phone", isRotated: false } },
   args: { items: photos, selectable: true },
-};
-
-/** The viewer on its own: count, title, zoom, download, close; the strip below. */
-export const Viewer: Story = {
-  render: () => ({
-    components: { GalleryViewer, Button },
-    setup: () => ({ photos, open: ref(true), index: ref(2) }),
-    template: `<div style="padding: 12px">
-      <Button label="Open the viewer" @click="open = true" />
-      <GalleryViewer v-model:open="open" v-model:index="index" :items="photos" />
-    </div>`,
-  }),
-};
-
-/** Phones: full screen; swipe sideways, pinch to zoom, swipe down to close. */
-export const ViewerPhone: Story = {
-  ...Viewer,
-  globals: { viewport: { value: "phone", isRotated: false } },
 };
