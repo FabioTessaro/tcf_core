@@ -1,28 +1,31 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 1.8.0
+This repository **targets** Platform Architecture Guide 1.9.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
 
 ## Open rules
 
-| Rule                                   | What is missing                                                                                                                                                                                                      | Closes when                                                 |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| BE-API-032                             | `just api-diff` is inactive (ADR 0001)                                                                                                                                                                               | A release tag exists and the core sdk exports the contracts |
-| BE-SDK-002, BE-SDK-020, CT-ERR-001…008 | The sdk has only `boot` and `roles`: no API decorators, error catalog, pagination, capabilities, party, settings, realtime, jobs, files, audit, esign, classification, records, logging, testing modules (guide 202) | Each module exists as its first user needs it               |
-| DEL-CD-003                             | `tcf_core.sdk.audit.record_deploy`, which every platform deploy calls (step 8), does not exist                                                                                                                       | The audit module exists                                     |
-| SYS-DEP-002                            | Core does not refuse to install an app outside its `core_sdk_version` range                                                                                                                                          | The install check exists                                    |
-| SYS-ACC-002, SYS-ACC-006               | The portal page does not redirect guests from protected paths; no request guard for Website Users                                                                                                                    | The page controller and the request guard exist             |
-| CT-BOOT-001, 003, 004, FE-CACHE-004    | Boot data has only `csrf_token`, `lang` and `session`: no `available_languages`, `parties`, `capabilities`, `settings`, `portal_boot` hook, `build_id`, `X-Build-Id` header or reload prompt                         | The boot sdk module and the client exist                    |
-| CT-REG-001, 002                        | No app-list method; the launcher view is blank                                                                                                                                                                       | The launcher is built                                       |
-| FE-SHELL-002, 003, 004                 | The guard checks the session only (no roles or party types); the login view is blank, so no destination to validate; errors are not reported with `trace_id`                                                         | The auth views, the client and the app routes exist         |
-| FE-CLI-002, 004, 005, FE-CACHE-005     | `shared/frappe` has only `session.ts`: no client, call, resource, realtime, errors, permissions; no `ConnectionBanner`                                                                                               | The first API call                                          |
-| Guide 403                              | The backend contract tests do not exist                                                                                                                                                                              | The sdk exists                                              |
-| CT-GEN-001, guide 31                   | No API types, error catalog or role constants exporters                                                                                                                                                              | The sdk modules they read exist                             |
-| TST-STR-004, TST-E2E-001               | The mandatory core journeys (guide 404) have no specs                                                                                                                                                                | The views they exercise exist                               |
-| TST-STR-001                            | Accessibility runs in component tests only: the e2e spec has no axe scan, and `tests/integration/` is empty                                                                                                          | The views and journeys exist                                |
-| CMP-REG-003, CMP-TRC-003               | No traceability rows for the norms the app covers                                                                                                                                                                    | The first feature covering a norm                           |
+| Rule | What is missing | Closes when |
+|---|---|---|
+| BE-API-032, CT-ERR-003 | `just api-diff` is inactive (ADR 0001); `errors.catalog.json` exists for it to compare | A release tag exists and the core sdk exports the contracts |
+| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal and guest), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`; not `integration_api`, pagination, capabilities, party, realtime, jobs, files, esign, classification, records (guide 202) | Each module exists as its first user needs it |
+| CT-ERR-004, guide 403 | Codes are checked unique on import, not in CI; the backend contract tests (`whitelist`, `error_catalog`, `hooks_schema`, `permissions`) do not exist | The backend contract tests exist |
+| SYS-DEP-002 | Core does not refuse to install an app outside its `core_sdk_version` range | The install check exists |
+| CT-BOOT-001 | Boot data has no `parties`, `capabilities` or portal-safe `settings` | The party model, capabilities and branding settings exist |
+| CT-REG-001, 002 | No app-list method; the launcher view is blank | The launcher is built |
+| FE-SHELL-002, 003 | The guard checks the session only (no roles or party types); `internalRedirect` exists but no login view uses it yet | The auth views and the app routes exist |
+| FE-CLI-005, FE-CACHE-005 | No read retries; no `resource.ts`, `realtime.ts`, `permissions.ts`; no `ConnectionBanner` (the client raises `NetworkError`) | Their first user |
+| SEC-AUD-001, 002 | Captured: login, failed login, logout, business actions (`sdk.audit`), Core Settings, deploys. Not yet: data changes on audited doctypes (`doc_events["*"]`), other configuration changes (roles, permissions, Party membership, …), MFA, API key, session expiry and permission-denial events, reads of controlled data | The first business doctype; each event source as it is built |
+| SEC-AUD-005, 006, 011, 020 | No archive copy or signed checkpoints, no daily verification job (`audit.service.verify` exists), no Auditor reports, no anomaly alerts | The audit-archive storage class, the security incident doctype, the Auditor reports |
+| SEC-MOD-020 | Integration service accounts are guarded like other Website Users; the integration router does not exist | The integration router exists |
+| DOM-SET-002 | No lint rule forbids `get_single_value` outside `*/public/settings.py` | The custom lint check exists |
+| CT-GEN-001, guide 31 | No API types or role constants exporters; error messages of other apps are not exported yet | The schemas they read exist; the second app with error codes |
+| FE-STR-002 | No check covers the slice layout | The structure contract test exists |
+| TST-STR-004, TST-E2E-001 | The mandatory core journeys (guide 404) have no specs | The views they exercise exist |
+| TST-STR-001 | Accessibility runs in component tests only: the e2e spec has no axe scan, and `tests/integration/` is empty | The views and journeys exist |
+| CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
 
 ## Implemented
 
@@ -50,6 +53,15 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | TST-STR-005                          | `tests/utils/texts.ts` (`tk`: texts asserted through keys), `tests/contract/texts.test.ts`                                                                                                                                                                                                                                                                                                                                |
 | Guide 403 (frontend contract tests)  | `tests/contract/`: `tokens`, `typography`, `icons`, `locales-parity`, `manifests`, `texts`, `component-folders`                                                                                                                                                                                                                                                                                                           |
 | DEL-TOOL-001, 002                    | Storybook for component stories (`just storybook`), `vitest-axe` for the axe layer, the runtime libraries `@floating-ui/dom`, `@tanstack/vue-virtual` and Luxon (ADR 0003)                                                                                                                                                                                                                                                |
+| BE-API-001, BE-API-020, BE-API-022, BE-LAY-005, SEC-RATE-001…004 | `tcf_core/sdk/api.py`: `portal_api` and `guest_api` (whitelisting, session and role checks, pydantic input and output, rate tiers with Frappe's rate limiter and limits from Core Settings, envelope on failure); `tcf_core/auth/patches/apply_security_settings.py` (login lockout 5 attempts / 10 minutes, password score 3) |
+| CT-ERR-001, 002, 005…008, FE-CLI-002, FE-I18N-006 | `tcf_core/sdk/errors.py` (catalog, core codes, envelope, Frappe-exception mapping); Frappe's own errors rewritten for the platform's clients in `tcf_core_shared/requests.py`; `tcf_core/sdk/errors_export.py` (`just generate`: `frontend/src/shared/frappe/generated/`); `src/shared/frappe/errors.ts`, `client.ts`, `types.ts` |
+| SYS-ACC-002, SYS-ACC-006, SEC-MOD-020, 021 | `www/portal.py` (guests to login with the destination, logged-in users away from login); request guard in `tcf_core_shared/requests.py` (sdk-declared methods only, ADR 0005) |
+| SYS-LIFE-001, 004, CT-BOOT-003, 004, FE-CACHE-004 | Trace id and `X-Build-Id` in `tcf_core_shared/requests.py`; `build_id`, `available_languages`, `app_boot` (`portal_boot` hook) in `sdk/boot.py`; reload prompt in `src/app/providers/client.ts` |
+| FE-SHELL-004 | `src/app/providers/error-handler.ts` (trace id, fallback message by error code, unhandled rejections) |
+| SEC-BASE-007 | `tcf_core_shared/requests.py`: portal Content-Security-Policy without third-party origins, `nosniff`, `Referrer-Policy`, `frame-ancestors` |
+| SEC-AUD-003, 004, 007, DEL-CD-003 | `tcf_core/audit/` (Audit Event, Audit Stream, hash chain written in the caller's transaction, immutable controller and permissions, Auditor role); `tcf_core/sdk/audit.py` (`audit`, `configuration_change`, `record_deploy`) |
+| DOM-SET-001, 002, 006 | Core Settings in `tcf_core_shared/`; `tcf_core/sdk/settings.py`, `tcf_core/public/settings.py`; changes audited |
+| FE-SDK-001…003, FE-STR-006, FE-I18N-001, TST-CT-001, DEL-TOOL-004 | Frontend sdk boundaries and version, re-export files only at boundaries, portal-only keys, contract tests, pinned tool versions (already in place, recorded 2026-12-14) |
 
 ## Recorded deviations
 

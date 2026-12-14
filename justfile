@@ -92,6 +92,10 @@ generate: (_fe "generate")
     # Babel ends the file with a blank line, which the end-of-file-fixer hook removes.
     sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$a/$pot"
     [[ "$a/$pot" -ef "{{ root }}/$pot" ]] || cp "$a/$pot" "{{ root }}/$pot"
+    # Error catalog: catalog JSON, code union and portal messages (guide 31, CT-ERR-008).
+    out="{{ root }}/frontend/src/shared/frappe/generated"
+    PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.errors_export {{ app }} "$out"
+    "{{ core_frontend }}/node_modules/.bin/prettier" --log-level warn --write "$out"
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate

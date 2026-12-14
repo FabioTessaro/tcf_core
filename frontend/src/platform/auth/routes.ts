@@ -9,9 +9,9 @@ export const authRoutes: RouteRecordRaw[] = [
     meta: { public: true, title: "tcf_core.auth.login.title" },
   },
   {
-    path: "reset-password",
-    name: "reset-password",
-    component: () => import("./views/ResetPasswordView"),
-    meta: { public: true, title: "tcf_core.auth.reset_password.title" },
+    path: "forgot-password",
+    name: "forgot-password",
+    component: () => import("./views/ForgotPasswordView"),
+    meta: { public: true, title: "tcf_core.auth.forgot_password.title" },
   },
 ];

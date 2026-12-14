@@ -1,0 +1,38 @@
+// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+
+/** Every error code of this app's catalog (guide 30). */
+export type ErrorCode =
+  | "core.audit.immutable"
+  | "core.conflict"
+  | "core.field.invalid_choice"
+  | "core.field.invalid_format"
+  | "core.field.required"
+  | "core.field.too_large"
+  | "core.field.too_long"
+  | "core.field.too_short"
+  | "core.field.too_small"
+  | "core.forbidden"
+  | "core.internal"
+  | "core.not_found"
+  | "core.rate_limited"
+  | "core.session_expired"
+  | "core.validation_failed";
+
+/** The params of each code. */
+export interface ErrorParams {
+  "core.audit.immutable": Record<string, never>;
+  "core.conflict": Record<string, never>;
+  "core.field.invalid_choice": Record<string, never>;
+  "core.field.invalid_format": Record<string, never>;
+  "core.field.required": Record<string, never>;
+  "core.field.too_large": { limit: number };
+  "core.field.too_long": { limit: number };
+  "core.field.too_short": { limit: number };
+  "core.field.too_small": { limit: number };
+  "core.forbidden": Record<string, never>;
+  "core.internal": Record<string, never>;
+  "core.not_found": Record<string, never>;
+  "core.rate_limited": { retry_after: number };
+  "core.session_expired": Record<string, never>;
+  "core.validation_failed": Record<string, never>;
+}

@@ -2,7 +2,7 @@
   "tcf_core": {
     "auth": {
       "login": { "title": "Sign in" },
-      "reset_password": { "title": "Reset password" }
+      "forgot_password": { "title": "Forgot password" }
     }
   }
 }

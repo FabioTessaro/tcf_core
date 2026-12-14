@@ -1,5 +1,7 @@
 [pre_model_sync]
 # Patches that run before doctypes are migrated: <feature>.patches.<name>
+tcf_core.audit.patches.create_auditor_role
 
 [post_model_sync]
 # Patches that run after doctypes are migrated
+tcf_core.auth.patches.apply_security_settings
