@@ -7,8 +7,13 @@ import type { IconName } from "@/icon-names";
 export type ButtonSeverity =
   "primary" | "secondary" | "success" | "warning" | "danger" | "contrast";
 
-/** How important it is: solid for the one main action, outlined for alternatives, text for low emphasis; link for navigation styled as text. */
-export type ButtonFill = "solid" | "outlined" | "text" | "link";
+/**
+ * How important it is: solid for the one main action, outlined for
+ * alternatives, text for low emphasis (a fill on hover), subtle for the
+ * lowest (the label turns accent and underlines on hover, no fill: dense
+ * rows, toolbars on busy surfaces); link for navigation styled as text.
+ */
+export type ButtonFill = "solid" | "outlined" | "text" | "subtle" | "link";
 
 /** Heights 28 · 36 · 44 (the default follows density). */
 export type ButtonSize = "s" | "m" | "l";

@@ -61,6 +61,7 @@ const props = withDefaults(defineProps<DataTableProps<T>>(), {
   multiSort: true,
   filters: undefined,
   filterRow: false,
+  filterRowChips: false,
   paging: "paginator",
   rowsPerPage: 20,
   rowsOptions: () => [10, 20, 50, 100],
@@ -178,12 +179,14 @@ const engine = useTable({
     return [own ?? { field: groupBy.value, order: "asc" }, ...sort.filter((item) => item !== own)];
   },
   group: { by: groupBy, set: setGroupBy },
-  pipeline: ({ rows, columns, filters, sort, page, perPage, appending, day }) => {
+  pipeline: ({ rows, columns, filters, sort, page, perPage, appending, day, locale }) => {
     const matches = computed(() =>
-      props.lazy ? rows.value : filterRows(rows.value, filters.value, columns.value, day),
+      props.lazy
+        ? rows.value
+        : filterRows(rows.value, filters.value, columns.value, day, undefined, locale.value),
     );
     const sorted = computed(() =>
-      props.lazy ? rows.value : sortRows(matches.value, sort.value, columns.value),
+      props.lazy ? rows.value : sortRows(matches.value, sort.value, columns.value, locale.value),
     );
     const total = computed(() => props.total ?? matches.value.length);
     const visible = computed<readonly Row[]>(() =>
@@ -260,13 +263,14 @@ const rowSlots = computed(() =>
     :ref="(element) => (engine.root = element as HTMLElement)"
     class="data-table"
     :aria-labelledby="`${engine.id}-caption`"
-    :aria-busy="props.loading || undefined"
+    :aria-busy="props.loading || engine.pull.refreshing.value || undefined"
     :data-cards="engine.compact || undefined"
     :data-density="props.density"
     :data-lines="props.lines"
     :data-scrolled-start="engine.scrolled.start || undefined"
     :data-scrolled-end="engine.scrolled.end || undefined"
     :data-sorting="engine.sorting || undefined"
+    :data-cells="engine.cellsOn || undefined"
   >
     <TableBars>
       <template v-if="$slots.toolbar" #toolbar><slot name="toolbar" /></template>
@@ -395,7 +399,7 @@ const rowSlots = computed(() =>
                     :data-open="!collapsed.has(entry.key) || undefined"
                   />
                   <span class="data-table-group-label">{{ groupLabel(entry.value) }}</span>
-                  <span class="data-table-group-count">{{ entry.count }}</span>
+                  <span class="data-table-group-count">{{ engine.number(entry.count) }}</span>
                 </button>
               </th>
               <td

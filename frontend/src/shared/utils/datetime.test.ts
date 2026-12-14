@@ -113,7 +113,13 @@ describe("datetime: dates", () => {
     });
     expect(datePattern("it")).toBe(italian);
     expect(datePattern("en-US").order).toEqual(["month", "day", "year"]);
-    expect(datePattern("de").separator).toBe(".");
+    expect(datePattern("de-DE").separator).toBe(".");
+    // A bare language takes the portal's default: dd/mm/yyyy.
+    expect(datePattern("en")).toMatchObject({
+      hint: "dd/mm/yyyy",
+      order: ["day", "month", "year"],
+    });
+    expect(datePattern("de").separator).toBe("/");
   });
 
   it("reads typed dates in the locale's order", () => {

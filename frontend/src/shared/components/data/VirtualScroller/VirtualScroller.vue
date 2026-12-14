@@ -211,13 +211,13 @@ defineExpose({ scrollToIndex, element: scroller });
       '--virtual-item': `${size}px`,
       '--virtual-columns': columns,
       '--virtual-gap': `${props.gap}px`,
+      height: props.height,
     }"
     :data-grid="columns > 1 || undefined"
   >
     <div
       ref="scroller"
       class="virtual-scroller-viewport"
-      :style="{ height: props.height }"
       :tabindex="scrollable && props.itemRole === 'listitem' ? 0 : undefined"
       data-scroller
       @scroll.passive="onScroll"

@@ -124,11 +124,13 @@
   color: inherit;
 }
 
+// Over the bottom border and under the severity edge, so edge and bar meet
+// as one corner (no mitred notch between them).
 .toast-life {
   position: absolute;
   right: 0;
-  bottom: 0;
-  left: 0;
+  bottom: calc(-1 * var(--line-hair));
+  left: calc(-1 * var(--line-severity));
 }
 
 // Actions on the ink fill.

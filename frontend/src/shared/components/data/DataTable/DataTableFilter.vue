@@ -18,6 +18,7 @@ import { Select } from "../../forms/Select";
 import { Button } from "../../primitives/Button";
 
 import { useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 import type { ColumnFilter, FilterCondition, FilterOperator, FilterType } from "./DataTable.types";
 import type { Column } from "./table-context";
 import type { ValueCount } from "./table-model";
@@ -39,7 +40,8 @@ const emit = defineEmits<{
   group: [on: boolean];
 }>();
 
-const { t } = useTexts();
+const { t, locale } = useTexts();
+const number = (value: number) => formatNumber(value, locale.value);
 
 const operators: Record<Exclude<FilterType, "values">, FilterOperator[]> = {
   text: ["contains", "notContains", "startsWith", "endsWith", "equals", "empty", "notEmpty"],
@@ -151,7 +153,7 @@ const dateValue = (value: unknown) => (typeof value === "string" && value ? valu
           :label="item.label"
           @update:model-value="toggleValue(item.value, !!$event)"
         />
-        <span class="data-table-filter-count">{{ item.count }}</span>
+        <span class="data-table-filter-count">{{ number(item.count) }}</span>
       </li>
     </ul>
 

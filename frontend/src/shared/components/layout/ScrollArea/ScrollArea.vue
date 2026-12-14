@@ -3,8 +3,9 @@
 // in panels, menus, side navigation. The page scrolls natively; this is
 // only for regions that must keep their size, one per axis. The edges tell:
 // a 12 px top fade and a rule once scrolled, a 16 px bottom fade while more
-// is below (left and right for rows). Horizontal rows may snap to items and
-// show arrow buttons at the edges (hidden from the tab order; phones swipe).
+// is below (left and right for rows). Horizontal rows scroll with a thin
+// scrollbar under them, may snap to items, and may show arrow buttons at the
+// edges instead (arrows; hidden from the tab order; phones swipe).
 //
 // Scrollbars are the browser's own, thin and in the line colours (a
 // deviation from the specified overlay scrollbar, docs/adr/0003). When
@@ -23,7 +24,7 @@ const props = withDefaults(defineProps<ScrollAreaProps>(), {
   label: undefined,
   maxHeight: undefined,
   snap: false,
-  arrows: true,
+  arrows: false,
 });
 
 defineSlots<{ default?: () => unknown }>();

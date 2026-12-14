@@ -5,6 +5,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { defineComponent, type Component } from "vue";
 import { createI18n } from "vue-i18n";
 
+import { pluralRules } from "@shared/i18n";
 import en from "@shared/i18n/locales/en.json";
 
 export function render<C extends Component>(
@@ -13,7 +14,12 @@ export function render<C extends Component>(
 ) {
   const pinia = createPinia();
   setActivePinia(pinia);
-  const i18n = createI18n({ legacy: false, locale: "en", messages: { en } });
+  const i18n = createI18n({
+    legacy: false,
+    locale: "en",
+    messages: { en },
+    pluralRules: pluralRules(["en"]),
+  });
   return mount(component, {
     attachTo: document.body,
     ...options,

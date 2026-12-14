@@ -4,7 +4,7 @@
 // 14 / 600 (16), footer under a rule 10 × 14 (12 × 16). Clickable: the
 // border darkens on hover (120). Selected: accent border and a 1 + 3 accent
 // edge (120); the control 18 at the top left (20 with a 44 hit on phones);
-// media checkboxes on a white backing fade in on hover (120). The stat
+// on media the mark has a surface halo and fades in on hover (120). The stat
 // card's right edge is cut at 10° over its full height.
 
 .card {
@@ -210,10 +210,8 @@
   }
 
   .card[data-media] & {
-    top: var(--space-2);
-    left: var(--space-2);
-    padding: var(--space-1);
-    background: var(--color-surface);
+    top: var(--space-3);
+    left: var(--space-3);
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
@@ -269,6 +267,12 @@
   .card[data-selected] & {
     border-color: var(--color-accent);
     background: var(--color-accent);
+  }
+
+  // On a photo the mark has a surface halo that follows its shape (round for
+  // a radio), so it reads on any image without a box behind it.
+  .card[data-media] & {
+    box-shadow: 0 0 0 var(--line-select) var(--color-surface);
   }
 
   .card-select-input:focus-visible + & {

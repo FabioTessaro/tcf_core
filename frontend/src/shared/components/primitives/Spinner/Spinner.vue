@@ -1,7 +1,9 @@
 <script setup lang="ts">
-// Spinner (03.15): a short wait of unknown length. Three 10° slashes light up
-// in turn, left to right, 300 ms each; nothing shows for the first 300 ms, so
-// fast answers do not flicker. With reduced motion the slashes stand still.
+// Spinner (03.15): a short wait of unknown length. Three 10° slashes fill
+// from the bottom in turn, left to right, hold, then drain in the same order,
+// the light running out over the top (1.8 s). Nothing shows for the first
+// 300 ms, so fast answers do not flicker. With reduced motion the slashes
+// stand still, half lit.
 import { computed } from "vue";
 
 import { useTexts } from "@shared/composables";
@@ -36,7 +38,20 @@ const slashes = [5.46, 13.46, 21.46].map(
     :aria-hidden="props.decorative ? 'true' : undefined"
   >
     <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
-      <polygon v-for="(points, i) in slashes" :key="i" :points="points" :data-slash="i" />
+      <!-- The dim track, then the lit slashes that fill over it. -->
+      <polygon
+        v-for="(points, i) in slashes"
+        :key="`track-${i}`"
+        class="spinner-track"
+        :points="points"
+      />
+      <polygon
+        v-for="(points, i) in slashes"
+        :key="i"
+        class="spinner-lit"
+        :points="points"
+        :data-slash="i"
+      />
     </svg>
   </span>
 </template>

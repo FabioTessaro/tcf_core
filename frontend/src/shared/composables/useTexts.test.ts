@@ -6,7 +6,7 @@ import { defineComponent, h, type PropType } from "vue";
 import { render } from "@tests/utils/render";
 import { tk } from "@tests/utils/texts";
 
-import { formatText, useTexts } from "./useTexts";
+import { formatText, localizeArgs, useTexts } from "./useTexts";
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -67,10 +67,25 @@ describe("useTexts (FE-I18N-005)", () => {
   });
 
   it("an override chooses plural forms as vue-i18n does", () => {
-    expect(formatText("No images | {count} image | {count} images", {}, 0)).toBe("No images");
-    expect(formatText("No images | {count} image | {count} images", {}, 1)).toBe("1 image");
+    expect(formatText("{count} image | {count} images", {}, 0)).toBe("0 images");
+    expect(formatText("{count} image | {count} images", {}, 1)).toBe("1 image");
     expect(formatText("{n} image | {n} images", {}, 4)).toBe("4 images");
     expect(formatText("{name} left", { name: "Plenum" })).toBe("Plenum left");
     expect(formatText("{missing} stays")).toBe("{missing} stays");
+  });
+
+  it("writes numbers as the locale does, the count included", () => {
+    expect(localizeArgs([{ total: 1240, name: "Plenum" }, 1240], "it")).toEqual({
+      named: { count: "1.240", n: "1.240", total: "1.240", name: "Plenum" },
+      count: 1240,
+    });
+    expect(formatText("{count} file | {count} files", {}, 1240, "en")).toBe("1,240 files");
+  });
+
+  it("an override chooses the language's own plural forms", () => {
+    const polish = "{count} plik | {count} pliki | {count} plików | {count} pliku";
+    expect(formatText(polish, {}, 1, "pl")).toBe("1 plik");
+    expect(formatText(polish, {}, 3, "pl")).toBe("3 pliki");
+    expect(formatText(polish, {}, 5, "pl")).toBe("5 plików");
   });
 });

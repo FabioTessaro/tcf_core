@@ -18,6 +18,7 @@
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, ref, watch } from "vue";
 
 import { announce, usePhone, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -47,7 +48,8 @@ const slots = defineSlots<
   }
 >();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const number = (value: number) => formatNumber(value, locale.value);
 const uid = `stepper-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const content = ref<HTMLElement>();
@@ -207,7 +209,7 @@ defineExpose({ next, back, go });
         :data-state="state(step, at)"
         :aria-current="at === index ? 'step' : undefined"
       >
-        <span>{{ at + 1 }} · {{ step.label }}</span>
+        <span>{{ number(at + 1) }} · {{ step.label }}</span>
         <span class="stepper-sr">{{ hidden(step, at) }}</span>
       </li>
     </ol>
@@ -231,7 +233,7 @@ defineExpose({ next, back, go });
           <span class="stepper-marker" aria-hidden="true">
             <Icon v-if="state(step, at) === 'error'" name="priority_high" size="s" />
             <Icon v-else-if="state(step, at) === 'done'" name="check" size="s" />
-            <template v-else>{{ at + 1 }}</template>
+            <template v-else>{{ number(at + 1) }}</template>
           </span>
           <span class="stepper-text">
             <span class="stepper-label"

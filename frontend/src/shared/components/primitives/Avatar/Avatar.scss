@@ -43,6 +43,24 @@
   }
 }
 
+// With presence the tile gives up the corner under the ring: the slanted
+// ring leaves a sliver of the corner bare (its sloped edge), and a photo would
+// show there. The notch follows the ring's top and sloped left edges.
+.avatar:has(> .avatar-presence) > .avatar-tile {
+  $mark: calc(var(--avatar-size) / 4);
+  $edge: calc(100% - #{$mark} - var(--line-select));
+  $slope: calc((#{$mark} + 2 * var(--line-select)) * var(--cut-slope));
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% #{$edge},
+    calc(#{$edge} + #{$slope}) #{$edge},
+    #{$edge} 100%,
+    0 100%
+  );
+}
+
 .avatar-photo {
   position: absolute;
   inset: 0;

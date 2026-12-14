@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import { Button } from "@shared/components/primitives";
+import { placeholder } from "@tests/mocks/fixtures/media";
 
 import Card from "./Card.vue";
 
@@ -17,6 +18,7 @@ const meta = {
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["outlined", "filled", "highlighted"] },
+    select: { control: "inline-radio", options: [undefined, "checkbox", "radio", "tab"] },
   },
 } satisfies Meta<typeof Card>;
 
@@ -53,5 +55,24 @@ export const Stat: Story = {
     components: { Card },
     setup: () => ({ args }),
     template: `<div style="max-width: 14rem"><Card v-bind="args" /></div>`,
+  }),
+};
+
+/** A media card: the checkbox or radio sits on the image (a tab is not offered: it falls back to a checkbox). */
+export const Media: Story = {
+  args: { media: true, select: "checkbox" },
+  argTypes: { select: { control: "inline-radio", options: ["checkbox", "radio"] } },
+  render: (args) => ({
+    components: { Card },
+    setup: () => ({ args, image: placeholder(1, 1200, 900) }),
+    template: `
+      <div style="max-width: 16rem">
+        <Card v-bind="args" v-model:selected="args.selected">
+          <template #media>
+            <img :src="image" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover" />
+          </template>
+          <p class="type-body">AlSi10Mg · Rev C</p>
+        </Card>
+      </div>`,
   }),
 };

@@ -33,7 +33,7 @@ import {
   usePullToRefresh,
   useTexts,
 } from "@shared/composables";
-import { formatNumber, today, tokenPx } from "@shared/utils";
+import { formatList, formatNumber, today, tokenPx } from "@shared/utils";
 
 import type { MenuItem } from "../../overlays/Menu";
 
@@ -84,6 +84,8 @@ export interface PipelineInput {
   /** Load more (pages add up) instead of the paginator. */
   appending: ComputedRef<boolean>;
   day: string;
+  /** The portal's language, for the order of text. */
+  locale: ComputedRef<string>;
 }
 
 export interface TablePipeline {
@@ -236,6 +238,7 @@ export function useTable(options: TableEngineOptions) {
     perPage,
     appending,
     day,
+    locale: computed(() => locale.value),
   });
   const { matches, total, visible, entries } = pipeline;
   const anyFilter = computed(() => Object.values(filters.value).some(isActive));
@@ -283,11 +286,14 @@ export function useTable(options: TableEngineOptions) {
     emit("update:sort", next);
     const parts = next.map((item) => {
       const column = columnsAll.value.find((entry) => entry.key === item.field);
-      return `${column?.label ?? item.field} ${t(item.order === "asc" ? "common.dataTable.ascending" : "common.dataTable.descending")}`;
+      return t(
+        item.order === "asc" ? "common.dataTable.sortAscending" : "common.dataTable.sortDescending",
+        { column: column?.label ?? item.field },
+      );
     });
     announce(
       parts.length
-        ? t("common.dataTable.sortedBy", { columns: parts.join(", ") })
+        ? t("common.dataTable.sortedBy", { columns: formatList(parts, locale.value) })
         : t("common.dataTable.sortCleared"),
     );
     sortFade();
@@ -302,7 +308,7 @@ export function useTable(options: TableEngineOptions) {
     if (!props.lazy) {
       nextTick(() => {
         const found = counts.value.matches;
-        announce(t("common.dataTable.results", { count: number(found) }, found));
+        announce(found ? t("common.dataTable.results", found) : t("common.dataTable.resultsNone"));
       });
     }
   }
@@ -349,7 +355,11 @@ export function useTable(options: TableEngineOptions) {
     selected.value = next;
     allMatching.value = false;
     emit("update:selection", [...next]);
-    announce(t("common.dataTable.selectionCount", { count: number(next.size) }, next.size));
+    announce(
+      next.size
+        ? t("common.dataTable.selectionCount", next.size)
+        : t("common.dataTable.selectionCountNone"),
+    );
   }
   const clearSelection = () => commitSelection(new Set());
 
@@ -574,6 +584,19 @@ export function useTable(options: TableEngineOptions) {
     (rangeAnchor.value.row !== active.value.row || rangeAnchor.value.col !== active.value.col) &&
     inRange({ row, col }, rangeAnchor.value, active.value);
 
+  /** The range's outer edges this cell sits on ("t b s e"), drawn as one frame. */
+  function cellRangeEdges(row: number, col: number): string | undefined {
+    if (!inCellRange(row, col) || !rangeAnchor.value || !active.value) return undefined;
+    const bounds = rangeBounds(rangeAnchor.value, active.value);
+    const edges = [
+      row === bounds.top && "t",
+      row === bounds.bottom && "b",
+      col === bounds.left && "s",
+      col === bounds.right && "e",
+    ].filter(Boolean);
+    return edges.length ? edges.join(" ") : "in";
+  }
+
   const table = ref<HTMLTableElement>();
   function cellElement(position: CellPosition): HTMLElement | undefined {
     const column = shown.value.at(position.col);
@@ -770,7 +793,7 @@ export function useTable(options: TableEngineOptions) {
     if (type !== "values") return [];
     const others = props.lazy
       ? rowsAll.value
-      : filterRows(rowsAll.value, filters.value, columnsAll.value, day, column.key);
+      : filterRows(rowsAll.value, filters.value, columnsAll.value, day, column.key, locale.value);
     const found = valueCounts(others, column);
     return column.filterOptions
       ? column.filterOptions.map((option) => ({
@@ -1030,22 +1053,6 @@ export function useTable(options: TableEngineOptions) {
   // --- Loading and empty -----------------------------------------------------------------------
 
   const skeleton = computed(() => !!props.loading && !visible.value.length);
-  const overlay = ref(false);
-  let overlayTimer = 0;
-  watch(
-    () => props.loading,
-    (loading) => {
-      window.clearTimeout(overlayTimer);
-      if (loading) {
-        announce(t("common.dataTable.loading", { label: props.label.toLocaleLowerCase() }));
-        overlayTimer = window.setTimeout(() => (overlay.value = !!visible.value.length), 200);
-      } else {
-        overlay.value = false;
-        if (focusFrom !== undefined) nextTick(focusNew);
-      }
-    },
-    { immediate: true },
-  );
   const emptyTitle = computed(
     () =>
       props.emptyTitle ??
@@ -1152,6 +1159,7 @@ export function useTable(options: TableEngineOptions) {
     active,
     isActiveCell,
     inCellRange,
+    cellRangeEdges,
     cellPointerdown,
     cellPointerenter,
     frozenStyle,
@@ -1163,7 +1171,9 @@ export function useTable(options: TableEngineOptions) {
 
   const sheetOpen = ref(false);
   const countFor = (next: DataTableFilters) =>
-    props.lazy ? undefined : filterRows(rowsAll.value, next, columnsAll.value, day).length;
+    props.lazy
+      ? undefined
+      : filterRows(rowsAll.value, next, columnsAll.value, day, undefined, locale.value).length;
   function applySheet(next: { sort: DataTableSort[]; filters: DataTableFilters }): void {
     ownFilters.value = next.filters;
     emit("update:filters", next.filters);
@@ -1184,6 +1194,24 @@ export function useTable(options: TableEngineOptions) {
     enabled: () => !!props.refreshable && compact.value,
     onRefresh: () => new Promise<void>((resolve) => emit("refresh", resolve)),
   });
+
+  const overlay = ref(false);
+  let overlayTimer = 0;
+  // A refresh (the toolbar button) replaces the rows too: the same overlay.
+  watch(
+    () => !!props.loading || (!compact.value && pull.refreshing.value),
+    (loading) => {
+      window.clearTimeout(overlayTimer);
+      if (loading) {
+        announce(t("common.dataTable.loading", { label: props.label.toLocaleLowerCase() }));
+        overlayTimer = window.setTimeout(() => (overlay.value = !!visible.value.length), 200);
+      } else {
+        overlay.value = false;
+        if (focusFrom !== undefined) nextTick(focusNew);
+      }
+    },
+    { immediate: true },
+  );
 
   return proxyRefs({
     props,

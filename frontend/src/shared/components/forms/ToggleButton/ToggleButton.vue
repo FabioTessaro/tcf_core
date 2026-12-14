@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<ToggleButtonProps>(), {
   onLabel: undefined,
   icon: undefined,
   iconOnly: false,
+  variant: "outlined",
   size: undefined,
   disabled: false,
 });
@@ -46,6 +47,7 @@ function toggle(): void {
     class="toggle-button"
     :data-on="props.modelValue || undefined"
     :data-size="props.size"
+    :data-variant="props.variant"
     :data-icon-only="props.iconOnly || undefined"
     :aria-pressed="swaps ? undefined : props.modelValue"
     :aria-label="props.iconOnly ? text : undefined"

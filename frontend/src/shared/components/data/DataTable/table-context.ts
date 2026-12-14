@@ -47,6 +47,8 @@ export interface TableContext {
   unlock: (row: Row) => void;
   relock: (row: Row) => void;
   actions: (row: Row) => readonly MenuItem[];
+  /** Actions that stay under "more" even with an icon (the tree table's structure actions). */
+  menuOnly?: (item: MenuItem) => boolean;
   hasActions: () => boolean;
   onAction: (item: MenuItem, row: Row) => void;
   rowLink: (row: Row) => RouteLocationRaw | string | undefined;
@@ -66,6 +68,8 @@ export interface TableContext {
   active: Readonly<Ref<CellPosition | undefined>>;
   isActiveCell: (row: number, col: number) => boolean;
   inCellRange: (row: number, col: number) => boolean;
+  /** The range's outer edges this cell sits on ("t b s e"), drawn as one frame. */
+  cellRangeEdges: (row: number, col: number) => string | undefined;
   cellPointerdown: (event: PointerEvent, row: number, col: number) => void;
   cellPointerenter: (row: number, col: number) => void;
   /** Sticky offsets of a frozen column (inline style). */

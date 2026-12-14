@@ -87,6 +87,23 @@ const decimals = computed(() =>
 const format = (value: number | null) =>
   value === null ? "" : formatNumber(value, locale.value, options.value);
 
+// Vertical steppers are as wide as the longest value and its affixes (at
+// least a large control): the limits as they are shown (grouping, decimals,
+// sign), a space and each affix, the side padding and the 2 px focus border,
+// with one character spare so the caret never pushes the value out.
+const verticalWidth = computed(() => {
+  if (stepper.value !== "vertical" || control.fluid.value) return undefined;
+  const limits = [props.min, props.max].filter((limit): limit is number => limit !== undefined);
+  const digits = props.chars ?? Math.max(2, ...limits.map((limit) => format(limit).length)) + 1;
+  const affixes = [prefix.value, props.suffix].reduce(
+    (sum, affix) => sum + (affix ? affix.length + 1 : 0),
+    0,
+  );
+  return {
+    width: `max(var(--size-control-l), calc(${digits + affixes}ch + 2 * var(--space-3) + 2 * var(--line-select)))`,
+  };
+});
+
 // --- Text and value -----------------------------------------------------------------
 
 const focused = ref(false);
@@ -266,6 +283,7 @@ const inputmode = computed(() =>
     :data-variant="control.variant.value"
     :data-fluid="control.fluid.value || undefined"
     :data-size="control.size.value"
+    :style="verticalWidth"
   >
     <button
       v-if="showSteppers && stepper !== 'stacked'"

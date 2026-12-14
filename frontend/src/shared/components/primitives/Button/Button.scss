@@ -20,6 +20,9 @@
   --button-tint: var(--color-surface-2);
   --button-tint-pressed: var(--color-surface-3);
 
+  // The cut and slanted shapes cover the (transparent) border too.
+  --cut-border: var(--line-hair);
+
   @include type-role("button");
   @include state-transition(background-color, border-color, color, filter);
   @include focus-ring;
@@ -200,6 +203,37 @@
   }
 }
 
+// Subtle: a text button's box and size, but no fill on hover: the label
+// turns accent and underlines; pressed, the accent one step darker. Danger
+// keeps its own colour.
+.button[data-fill="subtle"] {
+  --ripple-tint: transparent;
+  --button-subtle-hover: var(--color-accent-hover);
+  --button-subtle-pressed: var(--color-accent-pressed);
+
+  text-decoration-thickness: var(--line-hair);
+  text-underline-offset: 0.2em;
+
+  &[data-severity="danger"] {
+    --button-subtle-hover: var(--color-danger-hover);
+    --button-subtle-pressed: var(--color-danger-pressed);
+  }
+
+  @include hover {
+    color: var(--button-subtle-hover);
+    text-decoration-line: underline;
+  }
+
+  @include pressed {
+    color: var(--button-subtle-pressed);
+    text-decoration-line: underline;
+  }
+
+  &[aria-expanded="true"] {
+    color: var(--button-subtle-pressed);
+  }
+}
+
 // A link: accent text, underlined on hover, no box.
 .button[data-fill="link"] {
   --button-ink: var(--color-accent);
@@ -222,6 +256,38 @@
 
 // --- Shapes -----------------------------------------------------------------------
 // The fill moves to ::before (clipped); the button's own box is transparent.
+
+// Outlined cut and slanted: ::before is the outline, so the hover and
+// pressed tint goes to .button-shape, clipped to the same shape; the box's
+// own background would show square past the cut.
+@mixin shape-tint {
+  @include hover {
+    --button-shape-tint: var(--button-tint);
+
+    background: none;
+  }
+
+  @include pressed {
+    --button-shape-tint: var(--button-tint-pressed);
+
+    background: none;
+  }
+
+  &[aria-expanded="true"] {
+    --button-shape-tint: var(--button-tint-pressed);
+
+    background: none;
+  }
+}
+
+.button-shape {
+  position: absolute;
+  z-index: -2; // under the outline (::before, at -1)
+  inset: calc(-1 * var(--cut-border, calc(0 * var(--line-hair))));
+  background: var(--button-shape-tint, transparent);
+  clip-path: var(--cut-clip);
+  pointer-events: none;
+}
 
 .button[data-cut] {
   &[data-fill="solid"] {
@@ -258,6 +324,7 @@
     --cut-line: var(--button-line);
 
     @include cut-outline(var(--button-height));
+    @include shape-tint;
 
     border-color: transparent;
   }
@@ -295,6 +362,7 @@
     --cut-line: var(--button-line);
 
     @include slant-outline(var(--button-height));
+    @include shape-tint;
 
     border-color: transparent;
   }
@@ -335,10 +403,14 @@
     border-color: var(--color-line);
   }
 
+  // The shapes set their fill and line at a higher specificity: restate.
   &[data-cut][data-fill="solid"],
   &[data-shape="slanted"][data-fill="solid"],
   &[data-cut][data-fill="outlined"],
   &[data-shape="slanted"][data-fill="outlined"] {
+    --cut-fill: var(--color-surface-2);
+    --cut-line: var(--color-line);
+
     border-color: transparent;
     background: none;
   }

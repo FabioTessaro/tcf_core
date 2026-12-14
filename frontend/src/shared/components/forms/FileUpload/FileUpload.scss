@@ -40,6 +40,12 @@
 .file-upload-field {
   cursor: pointer;
 
+  // The field's frame runs over the Browse segment too, so both share one
+  // border (its colour follows hover, focus and errors).
+  :deep(.field-box-outline) {
+    z-index: 1;
+  }
+
   &[data-over] {
     outline: var(--line-select) solid var(--color-accent);
     background: var(--color-accent-subtle);

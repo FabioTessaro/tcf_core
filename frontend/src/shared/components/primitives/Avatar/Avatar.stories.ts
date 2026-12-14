@@ -57,11 +57,15 @@ export const Content: Story = {
 export const Presence: Story = {
   render: () => ({
     components: { Avatar },
-    setup: () => ({ states: ["available", "busy", "away", "offline"] as const }),
+    setup: () => ({
+      states: ["available", "busy", "away", "offline"] as const,
+      photo,
+    }),
     template: `
       <div style="display: flex; gap: var(--space-5); align-items: center">
         <Avatar v-for="p in states" :key="p" name="Anna Weber" size="l" :presence="p" />
         <Avatar name="Anna Weber" size="xl" presence="available" />
+        <Avatar name="Anna Weber" size="xl" presence="busy" :src="photo" />
         <Avatar name="Anna Weber" size="s" presence="busy" />
       </div>`,
   }),

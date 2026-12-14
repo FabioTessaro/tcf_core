@@ -16,10 +16,10 @@ export const CoreIcons: StoryObj = {
     components: { Icon },
     setup: () => ({ names }),
     template: `
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-4)">
-        <div v-for="name in names" :key="name" style="display: flex; gap: var(--space-2); align-items: center">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-4)">
+        <div v-for="name in names" :key="name" style="display: flex; gap: var(--space-2); align-items: center; min-width: 0">
           <Icon :name="name" /><Icon :name="name" filled />
-          <span class="type-mono-s" style="color: var(--color-ink-muted)">{{ name }}</span>
+          <span class="type-mono-s" style="min-width: 0; overflow: hidden; color: var(--color-ink-muted); text-overflow: ellipsis; white-space: nowrap" :title="name">{{ name }}</span>
         </div>
       </div>`,
   }),

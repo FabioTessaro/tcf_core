@@ -30,9 +30,19 @@
     min-width: var(--width-field-min);
   }
 
+  // A disabled control's line is lighter: the add-ons' stronger line draws
+  // over the shared edge, so they keep all four sides.
+  > :deep(.input-group-addon) {
+    z-index: 1;
+  }
+
+  > :deep(:not(.input-group-addon, :has([data-disabled]), [data-disabled]):hover) {
+    z-index: 1;
+  }
+
   > :deep(:focus-within),
   > :deep([data-invalid]) {
-    z-index: 1;
+    z-index: 2;
   }
 
   @include phone {

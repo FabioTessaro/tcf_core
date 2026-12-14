@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { ref } from "vue";
 
 import BottomNav from "./BottomNav.vue";
 
@@ -23,13 +24,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// The page feeds `current` from the route; here a tap on an item moves it.
 const render: Story["render"] = (args) => ({
   components: { BottomNav },
-  setup: () => ({ args }),
+  setup: () => ({ args, current: ref(args.current) }),
   template: `
     <div style="display: flex; flex-direction: column; min-height: 100vh">
-      <div style="flex: 1; padding: var(--space-4)" class="type-body"><p v-for="n in 40" :key="n">Row {{ n }}</p></div>
-      <BottomNav v-bind="args" />
+      <div style="flex: 1; padding: var(--space-4)" class="type-body">
+        <p>Current: {{ current }}</p>
+        <p v-for="n in 40" :key="n">Row {{ n }}</p>
+      </div>
+      <BottomNav v-bind="args" :current="current" @navigate="(link) => (current = link.key ?? link.label)" />
     </div>`,
 });
 

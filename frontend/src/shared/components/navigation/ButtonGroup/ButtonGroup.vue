@@ -33,16 +33,29 @@ const moreOpen = ref(false);
 
 const roving = useRovingFocus(root, { selector: "[data-roving]:not([data-folded])" });
 
+// A cap (max, about three on phones) folds items whatever the room.
+const cap = computed(() => props.max ?? (phone.value ? 3 : Number.POSITIVE_INFINITY));
+
 const overflow = useOverflow(root, {
   items: () => [...(root.value?.querySelectorAll<HTMLElement>("[data-group-item]") ?? [])],
-  reserve: () => tokenPx("--density-control-height", 36),
+  // The More button's own width once it is there (it follows the size).
+  reserve: () =>
+    root.value?.querySelector(".button-group-more")?.getBoundingClientRect().width ||
+    tokenPx("--density-control-height", 36),
   gap: () => (props.variant === "primary" ? 1 : -1),
+  max: () => cap.value,
 });
 
-const limit = computed(() => {
-  const cap = props.max ?? (phone.value ? 3 : Number.POSITIVE_INFINITY);
-  return Math.min(cap, overflow.visible.value);
-});
+const limit = computed(() => Math.min(cap.value, overflow.visible.value));
+// The group asks for the width its items want (capped at 100 %), so it
+// grows back when room returns, or the cap rises, and folded items come out
+// again: folded items leave the flow, and without it the group would stay as
+// narrow as what it shows.
+const widthStyle = computed(() =>
+  props.fullWidth || overflow.wanted.value === undefined
+    ? undefined
+    : { width: `${overflow.wanted.value}px` },
+);
 const folded = computed(() =>
   limit.value < props.items.length ? props.items.slice(limit.value) : [],
 );
@@ -58,7 +71,7 @@ const moreItems = computed<MenuItem[]>(() =>
 );
 
 watch(
-  () => props.items,
+  [() => props.items, cap, () => props.size, () => props.variant],
   () => void nextTick(overflow.update),
   { deep: true },
 );
@@ -94,6 +107,7 @@ function isLastShown(index: number): boolean {
     :aria-label="props.label"
     :data-variant="props.variant"
     :data-full-width="props.fullWidth || undefined"
+    :style="widthStyle"
     @keydown="roving.onKeydown"
     @focusin="roving.onFocusin"
   >

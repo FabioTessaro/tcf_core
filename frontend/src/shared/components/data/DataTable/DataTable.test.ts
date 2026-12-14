@@ -64,14 +64,14 @@ describe("DataTable (10.01)", () => {
     const wrapper = render(PartTable, { props: base });
     const header = () => wrapper.get("th[data-column='mass']");
     await header().get("button.data-table-sort").trigger("click");
-    expect(header().attributes("aria-sort")).toBe(tk("common.dataTable.ascending"));
+    expect(header().attributes("aria-sort")).toBe("ascending");
     const masses = wrapper
       .findAll("[data-column='mass']")
       .slice(1)
       .map((cell) => Number(cell.text()));
     expect([...masses].sort((a, b) => a - b)).toEqual(masses);
     await header().get("button.data-table-sort").trigger("click");
-    expect(header().attributes("aria-sort")).toBe(tk("common.dataTable.descending"));
+    expect(header().attributes("aria-sort")).toBe("descending");
     await header().get("button.data-table-sort").trigger("click");
     expect(header().attributes("aria-sort")).toBeUndefined();
     expect(wrapper.emitted("update:sort")).toHaveLength(3);
@@ -255,10 +255,10 @@ describe("DataTable (10.01)", () => {
     await button.trigger("click");
     const done = wrapper.emitted("refresh")?.[0]?.[0] as () => void;
     expect(typeof done).toBe("function");
-    expect(wrapper.find(".data-table-toolbar [aria-busy='true']").exists()).toBe(true);
+    expect(wrapper.find(".data-table[aria-busy='true']").exists()).toBe(true);
     done();
     await flushPromises();
-    expect(wrapper.find(".data-table-toolbar [aria-busy='true']").exists()).toBe(false);
+    expect(wrapper.find(".data-table[aria-busy='true']").exists()).toBe(false);
   });
 
   it("takes its texts as overrides, down to its parts and the paginator (FE-I18N-005)", () => {

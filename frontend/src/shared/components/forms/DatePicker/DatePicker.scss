@@ -2,7 +2,8 @@
 
 // Date & time picker (05.23): the field 36 (44 on phones) with the typed
 // parts side by side and a calendar button at the end; the popover holds the
-// calendar and, for times, the columns beside it, with Done under them.
+// calendar and, for times, the columns beside it; under them Today (Now with
+// a time) on the left and, with a time, Done on the right.
 
 .date-picker {
   display: inline-flex;
@@ -70,10 +71,38 @@
   align-items: flex-start;
 }
 
+// Today / Now on the left, Done (with a time) on the right.
 .date-picker-foot {
   display: flex;
-  justify-content: flex-end;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
   padding: 0 var(--space-3) var(--space-3);
+}
+
+// A text action in the accent, as the calendar's links.
+.date-picker-now {
+  @include type-role("button");
+  @include focus-ring;
+
+  height: var(--size-control-s);
+  padding: 0 var(--space-2);
+  margin-inline-start: calc(-1 * var(--space-2));
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  @include hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    text-decoration: none;
+    cursor: default;
+  }
 }
 
 .date-picker-done {
@@ -81,6 +110,7 @@
   @include focus-ring;
 
   height: var(--size-control-s);
+  margin-inline-start: auto;
   padding: 0 var(--space-3);
   border: var(--line-hair) solid var(--color-accent);
   background: var(--color-accent);

@@ -41,6 +41,23 @@ export function formatNumber(
   }).format(value);
 }
 
+/** FRACTION (0.5) as the locale writes a percentage: "50%", "50 %", "%50". */
+export function formatPercent(fraction: number, locale: string, maxFractionDigits = 0): string {
+  return new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: maxFractionDigits,
+  }).format(fraction);
+}
+
+/** ITEMS joined as the locale joins a list: "A, B and C" ("A, B o C" with "or"). */
+export function formatList(
+  items: readonly string[],
+  locale: string,
+  type: "conjunction" | "disjunction" | "unit" = "conjunction",
+): string {
+  return new Intl.ListFormat(locale, { style: "long", type }).format(items);
+}
+
 /** The currency's symbol in LOCALE ("€"). */
 export function currencySymbol(currency: string, locale: string): string {
   return (

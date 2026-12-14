@@ -57,6 +57,13 @@ export function today(zone = localZone()): IsoDate {
   return DateTime.now().setZone(zone).toISODate() ?? "";
 }
 
+/** The time now in ZONE, rounded down to STEP minutes. */
+export function nowTime(zone = localZone(), step = 1): IsoTime {
+  const now = DateTime.now().setZone(zone);
+  const minute = Math.floor(now.minute / step) * step;
+  return `${String(now.hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
+
 export function addDays(value: IsoDate, days: number): IsoDate {
   return utcDay(value).plus({ days }).toISODate() ?? value;
 }
@@ -84,9 +91,23 @@ export function daysInMonth(year: number, month: number): number {
   return DateTime.utc(year, month, 1).daysInMonth ?? 31;
 }
 
-/** First day of the week in LOCALE: 1 Monday … 7 Sunday. */
+/**
+ * Whether LOCALE names a region ("en-GB", "it-IT", "en-US"). Only a regional
+ * locale brings its own conventions (date order, 12- or 24-hour clock, first
+ * weekday); a bare language ("en") takes the portal's defaults: dd/mm/yyyy,
+ * a 24-hour clock, weeks from Monday. Guide candidate.
+ */
+export function hasRegion(locale: string): boolean {
+  try {
+    return Boolean(new Intl.Locale(locale).region);
+  } catch {
+    return false;
+  }
+}
+
+/** First day of the week in LOCALE: 1 Monday … 7 Sunday (Monday without a region). */
 export function weekStart(locale: string): number {
-  return Info.getStartOfWeek({ locale });
+  return hasRegion(locale) ? Info.getStartOfWeek({ locale }) : 1;
 }
 
 /** Weekday of a date: 1 Monday … 7 Sunday. */
@@ -150,8 +171,18 @@ export interface DatePattern {
 
 const patterns = new Map<string, DatePattern>();
 
-/** How LOCALE writes a short numeric date. */
+/** The default without a region: day, month, year. */
+const defaultPattern: DatePattern = {
+  display: "dd'/'MM'/'yyyy",
+  parse: "d'/'M'/'yyyy",
+  hint: "dd/mm/yyyy",
+  order: ["day", "month", "year"],
+  separator: "/",
+};
+
+/** How LOCALE writes a short numeric date (dd/mm/yyyy when it names no region). */
 export function datePattern(locale: string): DatePattern {
+  if (!hasRegion(locale)) return defaultPattern;
   const known = patterns.get(locale);
   if (known) return known;
   const parts = new Intl.DateTimeFormat(locale, {
@@ -239,8 +270,9 @@ export function isIsoTime(value: unknown): boolean {
   return typeof value === "string" && isoTimePattern.test(value);
 }
 
-/** Whether LOCALE uses a 12-hour clock. */
+/** Whether LOCALE uses a 12-hour clock (never without a region). */
 export function uses12Hours(locale: string): boolean {
+  if (!hasRegion(locale)) return false;
   const cycle = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
   return cycle === "h12" || cycle === "h11";
 }

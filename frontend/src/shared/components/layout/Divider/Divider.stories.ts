@@ -41,8 +41,9 @@ export const Variants: Story = {
         <Divider />
         <Divider variant="strong" />
         <Divider variant="dashed" />
-        <Divider variant="slanted" />
+        <Divider variant="slanted" orientation="horizontal" />
         <Divider label="Or" />
+        <Divider label="Or" variant="slanted" orientation="horizontal" />
         <Divider label="Revision C" label-position="start" variant="strong" />
       </div>`,
   }),
@@ -55,6 +56,13 @@ export const Vertical: Story = {
     template: `
       <div style="display: flex; align-items: center; height: 2rem" class="type-body-s">
         <span>Rev C</span><Divider orientation="vertical" /><span>AlSi10Mg</span><Divider orientation="vertical" /><span>Released</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4)" class="type-body-s">
+        <span>Plant</span><Divider variant="slanted" /><span>Line 3</span><Divider variant="slanted" /><span>Cell 12</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-4)" class="type-body-s">
+        <span>Design</span><Divider variant="slanted" label="then" /><span>Review</span>
+        <Divider orientation="vertical" label="or" /><span>Release</span>
       </div>`,
   }),
 };

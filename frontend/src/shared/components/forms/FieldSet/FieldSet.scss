@@ -27,6 +27,13 @@
     background: var(--color-bg);
   }
 
+  // Filled: the fields sit on the fill too (only their frames show), so the
+  // group reads as one surface. Disabled fields keep their own grey.
+  &[data-variant="filled"]
+    :deep(.field-box[data-variant="boxed"]:not([data-disabled], [data-readonly])) {
+    background: transparent;
+  }
+
   &[data-invalid] {
     border-color: var(--color-danger);
   }
@@ -133,9 +140,16 @@
   }
 }
 
+// Clipped while it folds, but not the fields' focus rings and accent edges,
+// which reach a little past them (the first and last field alike).
 .field-set-collapse-inner {
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: calc(var(--focus-ring-offset) + var(--focus-ring-width));
+
+  .field-set[data-collapsed] & {
+    overflow-clip-margin: 0;
+  }
 }
 
 .field-set-body {

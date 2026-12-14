@@ -22,10 +22,14 @@
   }
 }
 
+// The divider takes no room: it lies over the toggle's first pixel, so the
+// halves meet with no gap and the page never shows between them.
 .split-button-divider {
+  position: relative;
+  z-index: 1;
   align-self: stretch;
   width: var(--line-hair);
-  margin: var(--split-inset) 0;
+  margin: var(--split-inset) calc(-1 * var(--line-hair)) var(--split-inset) 0;
   background: currentcolor;
   opacity: 0.4;
 
@@ -34,7 +38,7 @@
   }
 
   .split-button[data-fill="solid"] & {
-    margin: 0;
+    margin: 0 calc(-1 * var(--line-hair)) 0 0;
     padding: var(--split-inset) 0;
     background: var(--color-surface);
     background-clip: content-box;

@@ -94,6 +94,18 @@ const pull = usePullToRefresh(
   },
 );
 
+// The one progress mark while refreshing: on desktop the header button turns
+// into a spinner in place (the list does not move); on phones, where the
+// refresh is a pull, the spinner above the list and the button hides. Focus
+// comes back to the button when the refresh is done.
+async function refresh(event: MouseEvent): Promise<void> {
+  const button = event.currentTarget as HTMLElement | null;
+  const focused = button === document.activeElement;
+  await pull.refresh();
+  await nextTick();
+  if (focused) button?.focus();
+}
+
 const comment = ref("");
 function send(): void {
   const text = comment.value.trim();
@@ -131,8 +143,10 @@ async function earlier(): Promise<void> {
         fill="text"
         severity="secondary"
         size="s"
-        :loading="pull.refreshing.value"
-        @click="pull.refresh()"
+        class="activity-feed-refresh"
+        :loading="pull.refreshing.value && !phone"
+        :data-hidden="(pull.refreshing.value && phone) || undefined"
+        @click="refresh"
       />
     </div>
     <div
@@ -144,7 +158,10 @@ async function earlier(): Promise<void> {
       @touchmove="pull.onTouchmove"
       @touchend="pull.onTouchend"
     >
-      <div v-if="pull.distance.value || pull.refreshing.value" class="activity-feed-pull">
+      <div
+        v-if="phone && (pull.distance.value || pull.refreshing.value)"
+        class="activity-feed-pull"
+      >
         <Spinner size="s" :immediate="true" :label="t('common.feed.refreshing')" />
       </div>
       <div

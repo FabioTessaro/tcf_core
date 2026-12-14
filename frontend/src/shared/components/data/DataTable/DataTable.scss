@@ -7,7 +7,12 @@
 
 .data-table {
   --data-table-row-height: var(--size-data-table-row);
-  --data-table-actions-width: calc(3 * var(--size-data-table-action) + 2 * var(--space-2));
+
+  // Three 26 icons, the 4 gaps between them, the cell's 4 padding on the left
+  // and 12 on the right.
+  --data-table-actions-width: calc(
+    3 * var(--size-data-table-action) + 3 * var(--space-1) + var(--space-3)
+  );
 
   display: flex;
   flex-direction: column;
@@ -15,6 +20,11 @@
   color: var(--color-ink);
   background: var(--color-surface);
   border: var(--line-hair) solid var(--color-line);
+
+  // Cells mode: a drag selects a range of cells, never the text in them.
+  &[data-cells] :deep(.data-table-row > td) {
+    user-select: none;
+  }
 
   &[data-density="compact"] {
     --data-table-row-height: var(--size-data-table-row-compact);

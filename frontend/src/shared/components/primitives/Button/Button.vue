@@ -210,6 +210,13 @@ function onClick(event: MouseEvent): void {
     :style="lockedWidth ? { minWidth: lockedWidth } : undefined"
     @click="onClick"
   >
+    <!-- Outlined cut and slanted buttons: the hover and pressed tint, clipped
+      to the shape (::before draws their outline). -->
+    <span
+      v-if="props.fill === 'outlined' && (cut || props.shape === 'slanted')"
+      class="button-shape"
+      aria-hidden="true"
+    />
     <Spinner
       v-if="props.loading"
       class="button-busy-in"

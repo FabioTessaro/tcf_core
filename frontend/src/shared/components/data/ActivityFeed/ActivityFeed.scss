@@ -23,6 +23,10 @@
   padding: var(--space-1) var(--space-2);
 }
 
+.activity-feed-refresh[data-hidden] {
+  visibility: hidden;
+}
+
 .activity-feed-scroller {
   position: relative;
   min-height: 0;

@@ -27,6 +27,10 @@ import { tableKey, type Column, type Row } from "./table-context";
 import { alignOf } from "./table-format";
 import { cellValue } from "./table-model";
 
+// Several roots (the row, its detail, its errors): attributes such as
+// data-entry (load more focuses the first new row by it) go to the row.
+defineOptions({ inheritAttrs: false });
+
 const props = defineProps<{
   row: Row;
   /** Position among the data rows on screen (grid focus, ranges); -1 for pinned rows. */
@@ -68,7 +72,14 @@ const actions = computed(() => (props.pinned ? [] : table.actions(props.row)));
 /** On the row: the first two with icons; the rest under "more". */
 const inline = computed(() =>
   actions.value
-    .filter((item) => (item.kind ?? "item") === "item" && item.icon && !item.danger && !item.items)
+    .filter(
+      (item) =>
+        (item.kind ?? "item") === "item" &&
+        item.icon &&
+        !item.danger &&
+        !item.items &&
+        !table.menuOnly?.(item),
+    )
     .slice(0, 2),
 );
 const more = computed(() => actions.value.filter((item) => !inline.value.includes(item)));
@@ -118,6 +129,7 @@ function onPointerdown(event: PointerEvent): void {
 <template>
   <tr
     v-ripple
+    v-bind="$attrs"
     class="data-table-row"
     :data-key="String(key)"
     :data-index="props.index"
@@ -269,7 +281,7 @@ function onPointerdown(event: PointerEvent): void {
       :data-frozen="column.frozen"
       :data-edge="table.frozenEdge(column)"
       :data-active="table.isActiveCell(props.index, colOf(column)) || undefined"
-      :data-range="table.inCellRange(props.index, colOf(column)) || undefined"
+      :data-range="table.cellRangeEdges(props.index, colOf(column))"
       :data-editing="editingCell(column) || undefined"
       :data-tree="isTreeCell(column) || undefined"
       :style="table.frozenStyle(column)"

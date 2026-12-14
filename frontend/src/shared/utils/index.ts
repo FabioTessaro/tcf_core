@@ -22,6 +22,7 @@ export {
   meridiems,
   monthGrid,
   monthNames,
+  nowTime,
   parseDate,
   parseTime,
   timeZones,
@@ -30,13 +31,16 @@ export {
   weekday,
   weekdayNames,
   weekStart,
+  hasRegion,
   zoneOffsetName,
 } from "./datetime";
 export type { DateParseResult, DatePattern, IsoDate, IsoInstant, IsoTime } from "./datetime";
 export {
   currencySymbol,
   decimalsOf,
+  formatList,
   formatNumber,
+  formatPercent,
   numberSeparators,
   parseNumber,
   roundTo,

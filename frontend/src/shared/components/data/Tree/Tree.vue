@@ -446,7 +446,11 @@ defineExpose({ onKeydown, onFocus, activeId, focusKey, first: () => listbox.firs
         <Icon name="close" size="s" />
       </button>
       <span class="tree-filter-count" role="status">{{
-        query ? t("common.tree.matches", { count: filterCount }, filterCount) : ""
+        !query
+          ? ""
+          : filterCount
+            ? t("common.tree.matches", filterCount)
+            : t("common.tree.matchesNone")
       }}</span>
     </div>
 

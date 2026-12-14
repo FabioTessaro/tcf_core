@@ -78,9 +78,9 @@ describe("v-reveal (03.01)", () => {
     expect(all[0]?.style.translate).toBe("0 var(--distance-m)");
     enter(all, true);
     expect(all.every((b) => b.dataset.reveal === "shown" && b.style.opacity === "")).toBe(true);
-    expect(all[1]?.style.transition).toContain("calc(var(--delay-stagger) * 1)");
+    expect(all[1]?.style.transition).toContain("calc(var(--delay-stagger) * 1 + 0ms)");
     // Six at most: the seventh and eighth start with the sixth.
-    expect(all[7]?.style.transition).toContain("calc(var(--delay-stagger) * 5)");
+    expect(all[7]?.style.transition).toContain("calc(var(--delay-stagger) * 5 + 0ms)");
     expect(observed.size).toBe(0);
   });
 

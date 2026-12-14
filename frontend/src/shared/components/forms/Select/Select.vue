@@ -27,6 +27,7 @@ import type { SelectProps } from "./Select.types";
 const props = withDefaults(defineProps<SelectProps>(), {
   modelValue: null,
   multiple: false,
+  multipleDisplay: "chips",
   placeholder: undefined,
   filter: "auto",
   remote: false,
@@ -271,8 +272,11 @@ function toggle(): void {
 
 // --- Display ----------------------------------------------------------------------------
 
+const textDisplay = computed(() => props.multiple && props.multipleDisplay === "text");
 const display = computed(() => {
-  if (props.multiple) return "";
+  if (props.multiple && !textDisplay.value) return "";
+  if (chosen.value.length > 1)
+    return t("common.form.select.selected", { count: chosen.value.length });
   return chosen.value[0]?.label ?? "";
 });
 const fieldText = computed(() =>
@@ -318,7 +322,7 @@ const showSheetFilter = computed(() => phone.value && filterMode.value !== "none
       @clear="clear"
       @click="!typing && toggle()"
     >
-      <template v-if="props.multiple && chosen.length" #leading>
+      <template v-if="props.multiple && !textDisplay && chosen.length" #leading>
         <span class="select-chips">
           <span v-for="option in visibleChips" :key="String(option.value)" class="select-chip">
             {{ option.label }}
@@ -348,7 +352,9 @@ const showSheetFilter = computed(() => phone.value && filterMode.value !== "none
         autocomplete="off"
         aria-autocomplete="list"
         :value="fieldText"
-        :placeholder="props.multiple && chosen.length ? undefined : props.placeholder"
+        :placeholder="
+          props.multiple && !textDisplay && chosen.length ? undefined : props.placeholder
+        "
         :name="props.name"
         :disabled="control.disabled.value"
         :readonly="control.readonly.value"
@@ -385,7 +391,7 @@ const showSheetFilter = computed(() => phone.value && filterMode.value !== "none
         :data-placeholder="!filled || undefined"
         @keydown="onKeydown"
       >
-        <template v-if="!props.multiple || !chosen.length">{{
+        <template v-if="!props.multiple || textDisplay || !chosen.length">{{
           display || (control.labelPosition.value === "float" ? "" : props.placeholder)
         }}</template>
       </div>

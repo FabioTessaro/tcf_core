@@ -6,6 +6,7 @@
 import { computed, ref, watch, type ComponentPublicInstance } from "vue";
 
 import { type DropPosition, useListbox, usePhone, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 import { vRipple } from "@shared/directives";
 
 import { Icon } from "../../primitives/Icon";
@@ -39,7 +40,8 @@ const emit = defineEmits<{
   "drag-start": [event: PointerEvent, item: PickItem];
 }>();
 
-const { t } = useTexts();
+const { t, locale } = useTexts();
+const number = (value: number) => formatNumber(value, locale.value);
 const phone = usePhone();
 const group = ref<ComponentPublicInstance>();
 const list = computed(() => group.value?.$el as HTMLElement | undefined);
@@ -161,7 +163,7 @@ const activeId = computed(() => (active.value ? optionId(active.value) : undefin
         <Icon v-else-if="allState === 'mixed'" name="remove" size="s" />
       </button>
       <span :id="`${props.id}-title`" class="pick-list-title">{{ props.title }}</span>
-      <span class="pick-list-count">{{ props.items.length }}</span>
+      <span class="pick-list-count">{{ number(props.items.length) }}</span>
       <span v-if="checkedCount && !phone" class="pick-list-checked">{{
         t("common.selection.count", { count: checkedCount }, checkedCount)
       }}</span>

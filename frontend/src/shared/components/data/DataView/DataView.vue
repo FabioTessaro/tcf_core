@@ -165,7 +165,7 @@ watch(
 
 const total = computed(() => props.total ?? props.items.length);
 const sorted = computed(() =>
-  props.lazy ? props.items : sortItems(props.items, sort.value, props.compare),
+  props.lazy ? props.items : sortItems(props.items, sort.value, props.compare, locale.value),
 );
 const shown = computed(() =>
   props.lazy ? props.items : visibleSlice(sorted.value, paging.value, page.value, props.rows),

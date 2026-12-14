@@ -44,7 +44,7 @@ describe("Rating (05.26)", () => {
   it("hovering previews; read-only is an image with the average", async () => {
     const wrapper = render(Rating, { props: { ariaLabel: "Service", modelValue: 1 } });
     wrapper
-      .findAll(".rating-star")
+      .findAll(".rating-input")
       .at(4)
       ?.element.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
     await nextTick();

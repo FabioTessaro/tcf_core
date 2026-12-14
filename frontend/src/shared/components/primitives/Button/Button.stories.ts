@@ -24,7 +24,7 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "contrast"],
     },
-    fill: { control: "inline-radio", options: ["solid", "outlined", "text", "link"] },
+    fill: { control: "inline-radio", options: ["solid", "outlined", "text", "subtle", "link"] },
     size: { control: "inline-radio", options: ["s", "m", "l"] },
     shape: { control: "inline-radio", options: ["square", "slanted"] },
     iconPosition: { control: "inline-radio", options: ["start", "end", "top"] },
@@ -39,11 +39,11 @@ export const Playground: Story = {};
 const severities = ["primary", "secondary", "success", "warning", "danger", "contrast"];
 const labels = ["Release", "Export", "Accept", "Hold", "Delete", "Open"];
 
-/** Six severities × solid, outlined and text. One solid button per area; primary carries the 10° cut. */
+/** Six severities × solid, outlined, text and subtle. One solid button per area; primary carries the 10° cut. */
 export const SeverityAndFill: Story = {
   render: () => ({
     components: { Button },
-    setup: () => ({ severities, labels, fills: ["solid", "outlined", "text"] }),
+    setup: () => ({ severities, labels, fills: ["solid", "outlined", "text", "subtle"] }),
     template: `
       <div style="display: grid; grid-template-columns: repeat(6, max-content); gap: var(--space-4) var(--space-5); align-items: center">
         <template v-for="fill in fills" :key="fill">

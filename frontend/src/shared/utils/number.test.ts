@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   currencySymbol,
   decimalsOf,
+  formatList,
   formatNumber,
+  formatPercent,
   numberSeparators,
   parseNumber,
   roundTo,
@@ -56,5 +58,19 @@ describe("number: reading typed numbers", () => {
     expect(decimalsOf(1e-7)).toBe(7);
     expect(roundTo(0.1 + 0.2, 2)).toBe(0.3);
     expect(roundTo(1.005, 0)).toBe(1);
+  });
+});
+
+describe("percentages and lists in the locale", () => {
+  it("writes a percentage as the locale does", () => {
+    expect(formatPercent(0.5, "en")).toBe("50%");
+    expect(formatPercent(0.5, "de")).toBe("50\u00a0%");
+    expect(formatPercent(0.125, "en", 1)).toBe("12.5%");
+  });
+
+  it("joins a list as the locale does", () => {
+    expect(formatList(["A", "B", "C"], "en")).toBe("A, B, and C");
+    expect(formatList(["A", "B"], "it")).toBe("A e B");
+    expect(formatList(["A", "B"], "en", "disjunction")).toBe("A or B");
   });
 });

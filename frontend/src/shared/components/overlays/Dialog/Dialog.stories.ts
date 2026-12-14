@@ -51,6 +51,12 @@ export const Form: Story = {
   }),
 };
 
+/** Full screen (as on phones): slides up from the bottom, and back down on closing. */
+export const FullScreen: Story = {
+  ...Form,
+  args: { fullScreen: true },
+};
+
 /** The body scrolls between a fixed header and footer; rules appear once it scrolls. */
 export const Scrolling: Story = {
   render: (args) => ({

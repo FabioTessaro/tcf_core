@@ -138,6 +138,12 @@ $shadow-light: (
     0 1px 2px rgb(22 23 24 / 8%),
     0 4px 12px rgb(22 23 24 / 8%),
   ),
+  // Level 1 for things stacked close together (toasts 8 apart): a shorter
+  // blur, so the shadows do not pile up in the gaps and dim the page.
+  "1-stacked": (
+    0 1px 2px rgb(22 23 24 / 8%),
+    0 2px 5px rgb(22 23 24 / 8%),
+  ),
   "2": (
     0 2px 4px rgb(22 23 24 / 10%),
     0 16px 40px rgb(22 23 24 / 16%),
@@ -147,6 +153,10 @@ $shadow-dark: (
   "1": (
     0 1px 2px rgb(0 0 0 / 40%),
     0 6px 16px rgb(0 0 0 / 40%),
+  ),
+  "1-stacked": (
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 2px 6px rgb(0 0 0 / 40%),
   ),
   "2": (
     0 2px 4px rgb(0 0 0 / 50%),
@@ -587,6 +597,8 @@ $easing: (
   "standard": cubic-bezier(0.2, 0, 0, 1),
   "enter": cubic-bezier(0, 0, 0, 1),
   "exit": cubic-bezier(0.3, 0, 1, 1),
+  // The spinner's fill and drain (03.15): symmetric, so both read as one flow.
+  "spinner": cubic-bezier(0.45, 0, 0.55, 1),
 );
 
 // Delays, holds and loops.
@@ -597,10 +609,23 @@ $delay: (
   "table-overlay": 200ms,
   "press-hold": 100ms,
   "ripple-min": 100ms,
+  // The ripple (01.13.3): slower than the other state changes so a quick
+  // tap still shows it. The band spreads, stays at least ripple-hold from
+  // the press, then fades. A mouse click gets a shorter one: it is clicked
+  // far more often, and the pointer already shows where.
+  "ripple-spread": 450ms,
+  "ripple-hold": 300ms,
+  "ripple-fade": 300ms,
+  "ripple-spread-mouse": 300ms,
+  "ripple-hold-mouse": 150ms,
+  "ripple-fade-mouse": 200ms,
   "success-hold": 1200ms,
   "scrollbar-hide": 800ms,
   "stagger": 30ms,
-  "spinner-loop": 900ms,
+  // Spinner (03.15): one fill-and-drain loop; each slash starts 180 after
+  // the one before.
+  "spinner-loop": 1800ms,
+  "spinner-step": 180ms,
   "shimmer-loop": 1200ms,
   "progress-loop": 1400ms,
   "block": 200ms,
@@ -665,7 +690,9 @@ $breakpoint: (
 
 // Container widths at which a component changes layout (container queries;
 // rem, since they cannot read custom properties either): a split stacks
-// below 720 px of its container (02.10).
+// below 720 px of its container (02.10); an interactive timeline event puts
+// its date under the title below 240 px.
 $container-breakpoint: (
   "split-stack": 45rem,
+  "timeline-stack": 15rem,
 );

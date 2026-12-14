@@ -45,6 +45,15 @@ describe("FieldBox (05.04)", () => {
     expect(
       box({ label: "Part", labelPosition: "float", variant: "subtle" }).attributes("data-frame"),
     ).toBe("float-inside");
+    // Subtle: every placement sits inside, so the spacing to the underline is one.
+    expect(
+      box({
+        label: "Part",
+        labelPosition: "float",
+        floatPlacement: "above",
+        variant: "subtle",
+      }).attributes("data-frame"),
+    ).toBe("float-inside");
   });
 
   it("the clear button shows while filled, emits clear and keeps focus in the field", async () => {

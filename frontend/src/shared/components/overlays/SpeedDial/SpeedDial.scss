@@ -4,7 +4,8 @@
 // 36 (44 on phones), 8 apart, in a line from the trigger. Floating: 24 from
 // the screen edges (16 on phones, above the tab bar and the safe area).
 // Trigger icon turns 45° in 160 (200 on phones); items enter in 160 (200)
-// from 0.8 scale, 30 ms apart, closest first; close together in 120 (160).
+// out of the trigger (from its place and 0.6 scale), 30 ms apart, closest
+// first; back into it together in 120 (160). Opening never moves the trigger.
 // Phones: a scrim, hides on scroll (200, translate 150 %). Reduced motion:
 // no turn, no scale, a 100 ms fade, all at once.
 
@@ -12,23 +13,34 @@
   // Room for a tab bar under it (set by the shell).
   --speed-dial-bottom-offset: 0px;
 
+  // Where the items travel from: one step (an item and the gap) toward the
+  // trigger per place in the line (x and y signs per direction).
+  --speed-dial-step: calc(var(--density-control-height) + var(--space-2));
+  --speed-dial-x: 0;
+  --speed-dial-y: 1;
+
+  // Only the trigger is in the flow: the items lie outside it, so opening
+  // never moves the trigger.
   display: inline-flex;
   position: relative;
-  flex-direction: column-reverse;
-  gap: var(--space-2);
-  align-items: center;
   transition: translate var(--dur-moderate) var(--ease-exit);
 
+  @include phone {
+    --speed-dial-step: calc(var(--size-control-l) + var(--space-2));
+  }
+
   &[data-direction="down"] {
-    flex-direction: column;
+    --speed-dial-y: -1;
   }
 
   &[data-direction="right"] {
-    flex-direction: row;
+    --speed-dial-x: -1;
+    --speed-dial-y: 0;
   }
 
   &[data-direction="left"] {
-    flex-direction: row-reverse;
+    --speed-dial-x: 1;
+    --speed-dial-y: 0;
   }
 
   &[data-floating] {
@@ -82,15 +94,55 @@
   }
 }
 
+// The line of items, out of the trigger's side, centred on it; the first
+// item nearest the trigger.
 .speed-dial-items {
   display: flex;
+  position: absolute;
   z-index: 1;
-  flex-direction: inherit;
   gap: var(--space-2);
-  align-items: inherit;
+  align-items: center;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  [data-direction="up"] > & {
+    bottom: calc(100% + var(--space-2));
+    left: 50%;
+    flex-direction: column-reverse;
+    translate: -50% 0;
+  }
+
+  [data-direction="down"] > & {
+    top: calc(100% + var(--space-2));
+    left: 50%;
+    flex-direction: column;
+    translate: -50% 0;
+  }
+
+  [data-direction="right"] > & {
+    top: 50%;
+    left: calc(100% + var(--space-2));
+    flex-direction: row;
+    translate: 0 -50%;
+  }
+
+  [data-direction="left"] > & {
+    top: 50%;
+    right: calc(100% + var(--space-2));
+    flex-direction: row-reverse;
+    translate: 0 -50%;
+  }
+
+  // Phones: the buttons over the trigger's centre, their labels to the left.
+  @include phone {
+    [data-direction] > & {
+      right: calc((var(--size-control-xl) - var(--size-control-l)) / 2);
+      left: auto;
+      align-items: flex-end;
+      translate: none;
+    }
+  }
 }
 
 .speed-dial-item {
@@ -142,6 +194,7 @@
   > .speed-dial-item {
     transition:
       opacity var(--dur-base) var(--ease-enter),
+      translate var(--dur-base) var(--ease-enter),
       scale var(--dur-base) var(--ease-enter);
     transition-delay: calc(var(--speed-dial-index) * var(--delay-stagger));
   }
@@ -153,17 +206,24 @@
   > .speed-dial-item {
     transition:
       opacity var(--dur-fast) var(--ease-exit),
+      translate var(--dur-fast) var(--ease-exit),
       scale var(--dur-fast) var(--ease-exit);
   }
 }
 
+// Items grow out of the trigger: each starts at the trigger, small, and
+// travels out to its place.
 .speed-dial-items-enter-from,
 .speed-dial-items-leave-to {
   > .speed-dial-item {
+    $distance: calc((var(--speed-dial-index) + 1) * var(--speed-dial-step));
+
     opacity: 0;
-    scale: 0.8;
+    translate: calc(var(--speed-dial-x) * #{$distance}) calc(var(--speed-dial-y) * #{$distance});
+    scale: 0.6;
 
     @include reduced-motion {
+      translate: none;
       scale: none;
     }
   }

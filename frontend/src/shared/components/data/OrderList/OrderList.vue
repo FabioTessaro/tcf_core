@@ -21,6 +21,7 @@ import {
   useTexts,
 } from "@shared/composables";
 import { vRipple } from "@shared/directives";
+import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -39,7 +40,8 @@ const emit = defineEmits<{ "update:modelValue": [items: T[]] }>();
 
 defineSlots<{ item?(props: { item: T; index: number }): unknown }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const countText = (value: number) => formatNumber(value, locale.value);
 const phone = usePhone();
 const id = useFieldId("order-list");
 const group = ref<ComponentPublicInstance>();
@@ -219,7 +221,7 @@ const activeId = computed(() => (active.value ? optionId(active.value) : undefin
     <div class="order-list-main">
       <div class="order-list-head">
         <span :id="`${id}-title`" class="order-list-title">{{ props.title }}</span>
-        <span class="order-list-count">{{ items.length }}</span>
+        <span class="order-list-count">{{ countText(items.length) }}</span>
         <Button
           v-if="phone && !props.disabled"
           class="order-list-edit"

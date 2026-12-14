@@ -29,8 +29,10 @@ export interface DatePickerProps extends FieldControlProps {
   max?: IsoDate;
   /** Other days that cannot be chosen (holidays, closed days). */
   isDisabled?: (date: IsoDate) => boolean;
-  /** Minutes between the offered times (typing accepts any minute). */
+  /** Minutes between the offered times (default 1: every minute; typing accepts any minute). */
   minuteStep?: number;
+  /** The Today (date, range) or Now (time, date-time) button under the picker (default true). */
+  showToday?: boolean;
   name?: string;
   /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
   texts?: TextOverrides<"badge" | "button" | "close" | "dialog" | "form" | "loading" | "severity">;

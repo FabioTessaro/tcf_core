@@ -270,7 +270,7 @@ watch(drawer, (value) => {
         class="mega-panel"
         @keydown="onPanelKeydown"
       >
-        <Transition name="mega-swap" mode="out-in">
+        <Transition name="mega-swap">
           <div :key="open ?? -1" class="mega-content">
             <div class="mega-columns">
               <section

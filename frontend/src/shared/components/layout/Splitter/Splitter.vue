@@ -3,7 +3,7 @@
 // list and detail, model and console. The gutter is a 1 px line (2 on hover
 // and drag) in a 9 px hit area with a grip of two 10° strokes; it is a
 // focusable separator with aria-valuenow (% of the first pane), min and max,
-// controlling the pane before it. Each pane has a minimum (240) and an
+// controlling the pane before it. Each pane has a minimum (240; 96 stacked) and an
 // optional maximum; dragging stops there. Dragging 48 px past the minimum
 // shows a snap preview and collapses the pane to its edge on release
 // (unless required); releasing earlier springs back. A collapsed pane
@@ -80,7 +80,10 @@ function available(): number {
 
 const px = (percent: number) => (percent / 100) * available();
 const percent = (pixels: number) => (available() ? (pixels / available()) * 100 : 0);
-const minOf = (index: number) => props.panes.at(index)?.min ?? 240;
+/** Default minimum: 240 wide side by side, 96 tall stacked (--space-8 + --space-6). */
+const minOf = (index: number) =>
+  props.panes.at(index)?.min ??
+  (horizontal.value ? 240 : tokenPx("--space-8", 64) + tokenPx("--space-6", 32));
 const maxOf = (index: number) => props.panes.at(index)?.max ?? Number.POSITIVE_INFINITY;
 const collapsible = (index: number) => !props.panes.at(index)?.required;
 
@@ -89,6 +92,9 @@ function limits(index: number): { min: number; max: number } {
   const pair = px((sizes.value.at(index) ?? 0) + (sizes.value.at(index + 1) ?? 0));
   const min = Math.max(minOf(index), pair - maxOf(index + 1));
   const max = Math.min(maxOf(index), pair - minOf(index + 1));
+  // The two minimums do not fit in the pair (a short splitter): the limits
+  // would cross and pin the gutter at one end, so the whole pair is free.
+  if (min > max) return { min: 0, max: Math.max(0, pair) };
   return { min: Math.max(0, min), max: Math.max(0, max) };
 }
 
@@ -106,6 +112,15 @@ function commit(): void {
 }
 
 const collapsed = (index: number) => (sizes.value.at(index) ?? 0) < 0.01;
+/** The restore arrow points the way the collapsed pane will open: across side by side, up or down stacked. */
+const restoreIcon = (index: number) =>
+  horizontal.value
+    ? collapsed(index)
+      ? "chevron_right"
+      : "chevron_left"
+    : collapsed(index)
+      ? "expand_more"
+      : "expand_less";
 
 function collapse(index: number, side: 0 | 1 = 0, previous = [...sizes.value]): void {
   const target = index + side;
@@ -310,7 +325,7 @@ const sheetPanes = computed(() => props.panes.slice(1));
           @pointerdown.stop
           @click="restore"
         >
-          <Icon :name="collapsed(index) ? 'chevron_right' : 'chevron_left'" size="s" />
+          <Icon :name="restoreIcon(index)" size="s" />
         </button>
       </div>
     </template>

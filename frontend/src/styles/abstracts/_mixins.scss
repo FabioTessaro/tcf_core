@@ -100,7 +100,9 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
 // The cut on an element of HEIGHT (a length or custom property): the fill is
 // drawn by ::before with --cut-fill, so ::after can draw the focus ring
 // outside the shape (cut-focus-ring) and children are not clipped.
-// --cut-clip carries the shape to v-ripple.
+// --cut-clip carries the shape to v-ripple. An element with a (transparent)
+// border sets --cut-border to its width, so the shape covers the border box
+// (absolute children otherwise start inside the border, 2 px short).
 @mixin cut($height) {
   --cut-clip: #{functions.cut-shape($height)};
 
@@ -111,7 +113,7 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
   &::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: calc(-1 * var(--cut-border, calc(0 * var(--line-hair))));
     z-index: -1;
     background: var(--cut-fill, transparent);
     clip-path: var(--cut-clip);
@@ -135,6 +137,7 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
 // grown by offset + width and by offset; the gap shows the page.
 @mixin cut-focus-ring($height) {
   $reach: calc(var(--focus-ring-offset) + var(--focus-ring-width));
+  $border: var(--cut-border, calc(0 * var(--line-hair)));
 
   &:focus {
     outline: none;
@@ -143,7 +146,8 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
   &:focus-visible::after {
     content: "";
     position: absolute;
-    inset: calc(-1 * #{$reach}) calc(-2 * #{$reach}) calc(-1 * #{$reach}) calc(-1 * #{$reach});
+    inset: calc(-1 * #{$reach} - #{$border}) calc(-2 * #{$reach} - #{$border})
+      calc(-1 * #{$reach} - #{$border}) calc(-1 * #{$reach} - #{$border});
     background: var(--color-accent);
     pointer-events: none;
     clip-path: functions.cut-frame($height, $reach, var(--focus-ring-offset), $reach, $reach);
@@ -171,6 +175,7 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
 // The focus ring following the slanted shape (01.11).
 @mixin slant-focus-ring($height) {
   $reach: calc(var(--focus-ring-offset) + var(--focus-ring-width));
+  $border: var(--cut-border, calc(0 * var(--line-hair)));
 
   &:focus {
     outline: none;
@@ -179,7 +184,7 @@ $-enabled: ":not(:disabled, [aria-disabled='true'])";
   &:focus-visible::after {
     content: "";
     position: absolute;
-    inset: calc(-1 * #{$reach}) calc(-2 * #{$reach});
+    inset: calc(-1 * #{$reach} - #{$border}) calc(-2 * #{$reach} - #{$border});
     background: var(--color-accent);
     pointer-events: none;
     clip-path: functions.slant-frame($height, $reach, var(--focus-ring-offset), $reach, $reach);

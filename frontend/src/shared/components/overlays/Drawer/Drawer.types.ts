@@ -19,6 +19,7 @@ export interface DrawerProps {
   title: string;
   position?: DrawerPosition;
   size?: DrawerSize;
+  /** Push and slide need the page in the page slot; without it the drawer is modal. */
   mode?: DrawerMode;
   /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
   texts?: TextOverrides<"badge" | "button" | "close" | "loading">;

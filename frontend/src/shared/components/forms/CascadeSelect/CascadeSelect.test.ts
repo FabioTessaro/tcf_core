@@ -82,7 +82,7 @@ describe("CascadeSelect (05.20)", () => {
 
   it("clicks a parent to open it; disabled rows and clearing", async () => {
     const wrapper = render(CascadeSelect, {
-      props: { ariaLabel: "Site", options, clearable: true, modelValue: "us" },
+      props: { ariaLabel: "Site", options, clearable: true, modelValue: "us", overflow: "extend" },
     });
     await wrapper.get("[role=combobox]").trigger("click");
     await flush();
@@ -96,10 +96,33 @@ describe("CascadeSelect (05.20)", () => {
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
     items()
       .find((item) => item.textContent?.includes("Italy"))
-      ?.dispatchEvent(new Event("pointerenter"));
+      ?.dispatchEvent(
+        new PointerEvent("pointermove", { pointerType: "mouse", clientX: 40, clientY: 60 }),
+      );
+    await flush();
+    // Hover intent: the level opens only once the pointer has rested 200 ms.
+    expect(items().some((item) => item.textContent?.includes("Turin"))).toBe(false);
+    await new Promise((resolve) => setTimeout(resolve, 250));
     await flush();
     expect(items().some((item) => item.textContent?.includes("Turin"))).toBe(true);
     await wrapper.get(".field-box-clear").trigger("click");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([null]);
+  });
+
+  it("slide: hover only marks a row; a click opens its level", async () => {
+    const wrapper = render(CascadeSelect, { props: { ariaLabel: "Site", options } });
+    await wrapper.get("[role=combobox]").trigger("click");
+    await flush();
+    const europe = () => items().find((item) => item.textContent?.includes("Europe"));
+    europe()?.dispatchEvent(
+      new PointerEvent("pointermove", { pointerType: "mouse", clientX: 40, clientY: 60 }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await flush();
+    expect(europe()?.hasAttribute("data-active")).toBe(true);
+    expect(items().some((item) => item.textContent?.includes("Italy"))).toBe(false);
+    europe()?.click();
+    await flush();
+    expect(items().some((item) => item.textContent?.includes("Italy"))).toBe(true);
   });
 });

@@ -10,6 +10,10 @@ const meta = {
   component: Drawer,
   tags: ["autodocs"],
   args: { open: false, title: "Filters", position: "right", size: "m", mode: "modal" },
+  // The page fills the canvas, so every mode comes in from the same edge: a
+  // modal drawer covers the viewport, and push and slide move the page that
+  // fills it. In the docs each story is its own frame.
+  parameters: { layout: "fullscreen", docs: { story: { inline: false, height: "26rem" } } },
   argTypes: {
     position: { control: "inline-radio", options: ["right", "left"] },
     size: { control: "inline-radio", options: ["s", "m", "l"] },
@@ -28,27 +32,10 @@ const filters = `
     <input id="owner" class="type-input" value="Anyone" />
   </div>`;
 
-/** Modal, from the right over a scrim: Escape, × or the scrim close it. On phones: a bottom sheet. */
-export const Modal: Story = {
-  render: (args) => ({
-    components: { Drawer, Button },
-    setup: () => ({ args, open: ref(false) }),
-    template: `
-      <Button label="Filters" icon="filter_list" @click="open = true" />
-      <Drawer v-bind="args" v-model:open="open">
-        ${filters}
-        <template #footer>
-          <Button label="Clear" fill="text" @click="open = false" />
-          <Button label="Apply" severity="primary" fill="solid" @click="open = false" />
-        </template>
-      </Drawer>`,
-  }),
-};
-
 const page = `
   <template #page>
     <div style="padding: var(--space-4)">
-      <Button label="Details" @click="open = !open" />
+      <Button label="Details" icon="filter_list" @click="open = !open" />
       <table class="type-cell" style="width: 100%; margin-top: var(--space-3); border-collapse: collapse">
         <tr v-for="n in 8" :key="n" style="border-bottom: var(--line-hair) solid var(--color-line)">
           <td style="padding: var(--space-2)">TCF-INL-04{{ 20 + n }}</td><td>Plenum</td><td>Rev C</td><td>AlSi10Mg</td>
@@ -57,33 +44,29 @@ const page = `
     </div>
   </template>`;
 
+// One page for every mode, so the mode control switches between them: push
+// and slide need the page (the page slot) to move it.
+const render: Story["render"] = (args) => ({
+  components: { Drawer, Button },
+  setup: () => ({ args, open: ref(args.mode !== "modal") }),
+  template: `
+    <div style="height: 100vh">
+      <Drawer v-bind="args" v-model:open="open">
+        ${filters}
+        ${page}
+        <template #footer>
+          <Button label="Clear" fill="text" @click="open = false" />
+          <Button label="Apply" severity="primary" fill="solid" @click="open = false" />
+        </template>
+      </Drawer>
+    </div>`,
+});
+
+/** Modal, from the right over a scrim: Escape, × or the scrim close it. On phones: a bottom sheet. */
+export const Modal: Story = { render };
+
 /** Push: the page shrinks to keep everything in view; the drawer stays open until ×. */
-export const Push: Story = {
-  render: (args) => ({
-    components: { Drawer, Button },
-    setup: () => ({ args, open: ref(true) }),
-    template: `
-      <div style="height: 22rem; border: var(--line-hair) solid var(--color-line)">
-        <Drawer v-bind="args" v-model:open="open" title="Details" mode="push" size="s">
-          <p class="type-body">TCF-INL-0420 · Plenum, upper</p>
-          ${page}
-        </Drawer>
-      </div>`,
-  }),
-};
+export const Push: Story = { args: { mode: "push", size: "s" }, render };
 
 /** Slide: the page keeps its width and moves out to the left. */
-export const Slide: Story = {
-  ...Push,
-  render: (args) => ({
-    components: { Drawer, Button },
-    setup: () => ({ args, open: ref(true) }),
-    template: `
-      <div style="height: 22rem; border: var(--line-hair) solid var(--color-line)">
-        <Drawer v-bind="args" v-model:open="open" title="Details" mode="slide" size="s">
-          <p class="type-body">TCF-INL-0420 · Plenum, upper</p>
-          ${page}
-        </Drawer>
-      </div>`,
-  }),
-};
+export const Slide: Story = { args: { mode: "slide", size: "s" }, render };

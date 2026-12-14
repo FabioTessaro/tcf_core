@@ -25,7 +25,10 @@
 }
 
 .panel-header {
+  @include state-transition(background-color);
+
   display: flex;
+  position: relative;
   gap: var(--space-2);
   align-items: center;
   box-sizing: border-box;
@@ -48,6 +51,20 @@
 
   .panel:not([data-subtle], [data-collapsed]) & {
     border-bottom: var(--line-hair) solid var(--color-line);
+  }
+
+  // The toggle's focus ring goes round the whole row.
+  &:has(> .panel-heading > .panel-toggle:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset-inset);
+  }
+
+  // Collapsible: the whole row is the toggle's target and lights up on hover
+  // (the actions keep their own).
+  @media (hover: hover) {
+    &:has(> .panel-heading > .panel-toggle:not([data-static]):hover) {
+      background: var(--color-surface-2);
+    }
   }
 }
 
@@ -77,14 +94,24 @@
   text-align: start;
 
   &:not([data-static]) {
-    margin-left: calc(-1 * var(--space-2));
-    padding: 0 var(--space-2);
     cursor: pointer;
 
-    @include hover {
-      background: var(--color-surface-2);
+    &:focus-visible {
+      outline: none;
+    }
+
+    // Its target spans the header row.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
   }
+}
+
+.panel-actions {
+  position: relative;
+  z-index: 1;
 }
 
 .panel-chevron {

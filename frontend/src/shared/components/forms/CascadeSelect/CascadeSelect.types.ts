@@ -19,6 +19,14 @@ export interface CascadeSelectProps extends FieldControlProps {
   /** Up to 4 levels; deeper or larger trees: a tree select with search. */
   options: readonly CascadeOption[];
   placeholder?: string;
+  /**
+   * Deeper levels on desktop: slide (default) keeps three columns at most and
+   * slides the earlier ones out to the left; extend adds columns, widening the
+   * menu. Either way the earlier levels slide out once no more columns fit
+   * on the screen. Slide opens levels on a click (or →); extend also on
+   * hover, while the columns stay put.
+   */
+  overflow?: "slide" | "extend";
   clearable?: boolean;
   icon?: IconName;
   name?: string;

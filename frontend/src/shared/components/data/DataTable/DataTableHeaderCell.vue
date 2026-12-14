@@ -11,6 +11,7 @@ import { computed, ref } from "vue";
 import { Icon } from "../../primitives/Icon";
 
 import { useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 import type { DataTableSort } from "./DataTable.types";
 import type { Column } from "./table-context";
 import { alignOf } from "./table-format";
@@ -46,7 +47,8 @@ const emit = defineEmits<{
   "drag-start": [event: PointerEvent];
 }>();
 
-const { t } = useTexts();
+const { t, locale } = useTexts();
+const number = (value: number) => formatNumber(value, locale.value);
 const cell = ref<HTMLElement>();
 
 const ariaSort = computed(() =>
@@ -121,7 +123,7 @@ function onPointerdown(event: PointerEvent): void {
           v-if="props.sort && props.sortIndex"
           class="data-table-sort-index"
           aria-hidden="true"
-          >{{ props.sortIndex }}</span
+          >{{ number(props.sortIndex) }}</span
         >
       </button>
       <span v-else class="data-table-header-label"

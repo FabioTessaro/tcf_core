@@ -195,6 +195,15 @@ describe("table model", () => {
     expect(isActive({ conditions: [{ operator: "contains", value: "" }] })).toBe(false);
   });
 
+  it("lowercases text in the portal's language, not the browser's", () => {
+    const has = (value: string, target: string, locale: string) =>
+      testCondition(value, { operator: "contains", value: target }, "text", today, locale);
+    // English: "INLET" contains "inlet"; Turkish: "I" lowercases to "ı".
+    expect(has("INLET", "inlet", "en")).toBe(true);
+    expect(has("INLET", "ınlet", "tr")).toBe(true);
+    expect(has("INLET", "inlet", "tr")).toBe(false);
+  });
+
   it("counts values, groups with totals and pages", () => {
     expect(valueCounts(parts, columns[2] as DataTableColumn<Part>)).toEqual([
       { value: "released", count: 2 },

@@ -461,8 +461,9 @@ keys.
   ancestor; both emit `refresh` with a `done` callback, and the button spins
   until it is called. As for the activity feed, the pull is always paired
   with the button.
-- **Row touch ripple.** Rows and cards take `v-ripple` (touch only). The
-  band is drawn in a layer positioned inside the row.
+- **Row ripple.** Rows and cards take `v-ripple`. A table row cannot hold
+  an element of its own (the browser makes it a cell), so each cell draws
+  its part of the band (see the graphical passes below).
 - **The filter row's values columns take several values** (a multiple
   select, "Any" when empty), the same filter as the header's checklist.
 - **New tokens:**
@@ -629,6 +630,49 @@ decisions came out of it.
 - **Rule IDs in test names (TST-STR-002).** Tests name the specification
   section they follow (`"Paginator (10.05)"`) and, when they verify a guide
   rule, its ID as well (`"takes its texts as overrides (FE-I18N-005)"`).
+
+### Graphical passes
+
+After phase 6 every component was reviewed in Storybook, on desktop and on
+phones, in both themes. Besides fixes to the specification's measures,
+these decisions came out of it.
+
+- **The ripple also answers the mouse.** 01.13.3 keeps the band for touch;
+  it now also runs on a left mouse press, shorter: touch spreads in 450,
+  stays at least 300 from the press and fades in 300 (`--delay-ripple-spread`,
+  `-hold`, `-fade`); the mouse in 300, 150 and 200 (`-mouse` tokens). The
+  keyboard keeps the instant pressed fill. On a table row the band is drawn
+  in each cell; a container is positioned for the band only while a band is
+  in it, counted, so a double click's second band keeps it.
+- **Overflowing bars come back.** `useOverflow` measures fractional widths,
+  watches the items as well as the bar, and takes a `max` (the button
+  group's cap, three on phones), so items folded into More return when the
+  room or the cap grows.
+- **Cascade select:** `overflow` `slide` (default) or `extend`. Slide opens
+  levels on a click or →, hover only marks a row: a level sliding under a
+  moving pointer would open the next. Extend also opens on hover while the
+  columns stay put.
+- **New options**, each defaulting to the earlier behaviour unless said:
+  - `Button` `fill="subtle"`: no fill, the label turns accent and
+    underlines on hover (the lowest emphasis); `ToggleButton`
+    `variant="subtle"`.
+  - `Rating` `allowHalf`; `InputOtp` `groups` (`[4, 4]`, `[3, 2, 3]`);
+    `TreeSelect` `selectable` (`all` or `leaves`); `Select`
+    `multipleDisplay` (`chips` or `text`).
+  - `DatePicker`: time columns with `minuteStep`, the date format of the
+    locale (Luxon), `showToday` (default true) to hide Today / Now; its
+    panel fits its content (`FieldPanel` `wide`).
+  - `DataTable`: the active filters show as chips above the table only;
+    `filterRowChips` shows them in the filter row too (off by default).
+  - `ScrollArea`: horizontal arrows off by default, the thin scrollbar
+    shows instead.
+- **Subtle fields with float labels** sit as ifta fields (52, label above
+  the value, the same space above and below); under a top label the subtle
+  field loses the box's space above the value.
+- **Outlined cut and slanted buttons** draw their hover and pressed tint in
+  a layer clipped to the shape, under the outline.
+- **The splitter's grip** is a gap in the line (a mask), not a painted
+  patch.
 
 ### How the work is split
 

@@ -52,7 +52,12 @@ defineSlots<{
 const uid = `card-${getCurrentInstance()?.uid ?? 0}`;
 const grid = inject(cardGridKey, null);
 
-const select = computed(() => grid?.select.value ?? props.select);
+// A media card is picked by its checkbox or radio over the image: a tab
+// has nowhere to sit there, so a media card asked for one gets a checkbox.
+const select = computed(() => {
+  const kind = grid?.select.value ?? props.select;
+  return props.media && kind === "tab" ? "checkbox" : kind;
+});
 const selected = computed(() =>
   grid && props.value !== undefined ? grid.isSelected(props.value) : Boolean(props.selected),
 );

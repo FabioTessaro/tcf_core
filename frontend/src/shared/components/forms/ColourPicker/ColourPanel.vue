@@ -10,6 +10,7 @@ import { computed, ref, watch } from "vue";
 import { useFieldId, usePointerDrag, useTexts } from "@shared/composables";
 import {
   contrastRatio,
+  formatNumber,
   hexToRgb,
   hsvToRgb,
   normaliseHex,
@@ -50,7 +51,7 @@ const emit = defineEmits<{
   pick: [value: string];
 }>();
 
-const { t } = useTexts();
+const { t, locale } = useTexts();
 const id = useFieldId("colour");
 const swatchButtons = ref<HTMLButtonElement[]>([]);
 const area = ref<HTMLElement>();
@@ -228,7 +229,10 @@ const ratio = computed(() =>
   value.value ? contrastRatio(rgb.value, { r: 255, g: 255, b: 255 }) : 0,
 );
 const ratioText = computed(() => {
-  const shown = (Math.floor(ratio.value * 10) / 10).toFixed(1);
+  const shown = formatNumber(Math.floor(ratio.value * 10) / 10, locale.value, {
+    minFractionDigits: 1,
+    maxFractionDigits: 1,
+  });
   return ratio.value < 4.5
     ? t("common.form.colour.contrastLow", { ratio: shown })
     : t("common.form.colour.contrastOk", { ratio: shown });

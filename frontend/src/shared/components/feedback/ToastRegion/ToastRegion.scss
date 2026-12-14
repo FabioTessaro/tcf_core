@@ -74,7 +74,7 @@
 }
 
 .toast-item {
-  filter: var(--drop-shadow-1);
+  filter: var(--drop-shadow-1-stacked);
 }
 
 .toast-more {
@@ -86,7 +86,7 @@
   padding: var(--space-1) var(--space-3);
   background: var(--color-surface-raised);
   color: var(--color-ink-muted);
-  filter: var(--drop-shadow-1);
+  filter: var(--drop-shadow-1-stacked);
 }
 
 // --- Motion ------------------------------------------------------------------------

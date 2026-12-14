@@ -11,6 +11,8 @@ export interface FieldPanelProps {
   sheet?: boolean;
   /** At least as wide as the field (default true). */
   matchWidth?: boolean;
+  /** As wide as its content needs, up to the screen less 16 each side (not 360): cascade columns, calendars. */
+  wide?: boolean;
   /** Phones: the sheet's inner step; changing it slides the new one in (drill-downs). */
   step?: string | number;
   /** The panel's id. */

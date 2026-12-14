@@ -69,7 +69,7 @@ watch(
   },
 );
 const current = computed(() => stack.value.at(-1));
-const order = (rows: readonly Row[]) => sortRows(rows, engine.sort, engine.shown);
+const order = (rows: readonly Row[]) => sortRows(rows, engine.sort, engine.shown, engine.locale);
 const waiting = computed(() => !!current.value && !props.children(current.value));
 const rows = computed<readonly Row[]>(() => {
   if (props.matches) return props.matches;
@@ -117,7 +117,7 @@ const subtitleColumns = computed(() => {
 function subtitle(row: Row): string {
   const parts: string[] = [];
   const below = props.children(row);
-  if (below?.length) parts.push(t("common.treeTable.items", { count: below.length }, below.length));
+  if (below?.length) parts.push(t("common.treeTable.items", below.length));
   for (const column of subtitleColumns.value) {
     const value = text(row, column);
     if (value) parts.push(value);

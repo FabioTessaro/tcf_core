@@ -6,11 +6,14 @@
 // are skeleton rows; the position label shows beside the scrollbar while
 // scrolling fast.
 
+// The height (the prop, or the container's) is the root's: the viewport
+// fills it and scrolls. A flex item's own height would be ignored.
 .virtual-scroller {
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
+  max-height: 100%;
 }
 
 .virtual-scroller-viewport {

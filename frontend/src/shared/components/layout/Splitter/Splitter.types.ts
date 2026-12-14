@@ -7,7 +7,7 @@ export interface SplitterPane {
   label: string;
   /** Default share in % (the rest is split evenly). */
   size?: number;
-  /** Minimum in px (default 240); dragging stops there. */
+  /** Minimum in px (default 240; 96 when stacked); dragging stops there. */
   min?: number;
   /** Maximum in px (default none). */
   max?: number;

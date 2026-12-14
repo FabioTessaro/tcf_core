@@ -8,6 +8,7 @@ import { useOverflow } from "./useOverflow";
 function sized(element: HTMLElement, width: number): void {
   Object.defineProperty(element, "offsetWidth", { configurable: true, value: width });
   Object.defineProperty(element, "clientWidth", { configurable: true, value: width });
+  element.getBoundingClientRect = () => new DOMRect(0, 0, width, 0);
 }
 
 describe("useOverflow (06.10)", () => {

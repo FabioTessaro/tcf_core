@@ -28,3 +28,28 @@
     }
   }
 }
+
+// Outside a FormField: the area and its own counter, right-aligned under it.
+.text-area-wrap {
+  display: inline-grid;
+  gap: var(--space-1);
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: grid;
+    width: 100%;
+  }
+}
+
+.text-area-counter {
+  @include type-role("mono-s");
+  @include state-transition(color);
+
+  justify-self: end;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+
+  &[data-full] {
+    color: var(--color-danger);
+  }
+}

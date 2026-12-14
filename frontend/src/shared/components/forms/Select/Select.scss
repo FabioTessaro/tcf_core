@@ -21,10 +21,19 @@
     cursor: not-allowed;
   }
 
+  // Chips wrap inside their own group, so clear-all and the chevron stay at
+  // the end of the box and never drop to a line of their own.
   &[data-multiple] {
-    flex-wrap: wrap;
     padding-block: var(--space-1);
   }
+}
+
+.select-box[data-multiple] > :deep(.field-box-main) {
+  flex: 1 1 0;
+}
+
+.select-box[data-multiple]:has(input.field-box-input) > :deep(.field-box-main) {
+  flex: 1 1 calc(6 * 1ch);
 }
 
 .select-value {
@@ -55,6 +64,7 @@
 
 .select-chips {
   display: flex;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: var(--space-1);
   align-items: center;

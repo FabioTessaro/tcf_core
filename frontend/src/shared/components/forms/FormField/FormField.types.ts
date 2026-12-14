@@ -6,7 +6,7 @@ export interface FormFieldProps {
   label: string;
   /** Top (default), side (compact forms; top on phones), hidden, float or ifta. */
   labelPosition?: LabelPosition;
-  /** Float labels: on the border (default; inside on phones), inside a 48 px box, or above. */
+  /** Float labels: on the border (default; inside on phones), inside a 48 px box, or above. Subtle fields always sit inside. */
   floatPlacement?: FloatPlacement;
   /** Under the control: a hint, an example, the limits. Replaced by an error. */
   helper?: string;

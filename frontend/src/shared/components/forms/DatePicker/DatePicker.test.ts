@@ -5,6 +5,7 @@ import { nextTick } from "vue";
 
 import { renderInField, typeInto } from "@tests/utils/field";
 import { render } from "@tests/utils/render";
+import { tk } from "@tests/utils/texts";
 
 import DatePicker from "./DatePicker.vue";
 
@@ -24,11 +25,12 @@ describe("DatePicker (05.23)", () => {
   it("a typed date is read in the locale's order and stored as ISO", async () => {
     const wrapper = render(DatePicker, { props: { ariaLabel: "Due", modelValue: null } });
     const input = wrapper.get("input");
-    await typeInto(input.element, "12/5/2026");
+    // "en" names no region: the portal's default order, day / month / year.
+    await typeInto(input.element, "5/12/2026");
     await input.trigger("blur");
     expect(wrapper.emitted("update:modelValue")).toEqual([["2026-12-05"]]);
     await wrapper.setProps({ modelValue: "2026-12-05" });
-    expect(input.element.value).toBe("12/05/2026");
+    expect(input.element.value).toBe("05/12/2026");
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 
@@ -48,11 +50,11 @@ describe("DatePicker (05.23)", () => {
       return error.exists() ? error.text() : "";
     };
     expect(await tryText("banana")).toContain("Use the format");
-    expect(await tryText("2/30/2026")).toContain("February has");
-    expect(await tryText("12/1/2025")).toContain("or later");
+    expect(await tryText("30/2/2026")).toContain("February has");
+    expect(await tryText("1/12/2025")).toContain("or later");
     expect(await tryText("1/1/2027")).toContain("or earlier");
-    expect(await tryText("6/1/2026")).toContain("can’t be chosen");
-    expect(await tryText("6/2/2026")).toBe("");
+    expect(await tryText("1/6/2026")).toContain("can’t be chosen");
+    expect(await tryText("2/6/2026")).toBe("");
     expect(wrapper.value).toBe("2026-06-02");
   });
 
@@ -71,12 +73,13 @@ describe("DatePicker (05.23)", () => {
     expect(focusedDay().getAttribute("aria-label")).toMatch(/January/);
     focusedDay().dispatchEvent(new KeyboardEvent("keydown", { key: "PageUp", bubbles: true }));
     await flush();
-    expect(focusedDay().getAttribute("aria-label")).toMatch(/December 5/);
+    // Weeks start on Monday, so End lands on Sunday the 6th.
+    expect(focusedDay().getAttribute("aria-label")).toMatch(/December 6/);
     focusedDay().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     await flush();
     focusedDay().dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await flush();
-    expect(wrapper.emitted("update:modelValue")).toEqual([["2026-12-12"]]);
+    expect(wrapper.emitted("update:modelValue")).toEqual([["2026-12-13"]]);
     expect(document.querySelector("[role=grid]")).toBeNull();
   });
 
@@ -137,24 +140,22 @@ describe("DatePicker (05.23)", () => {
       props: { ariaLabel: "At", mode: "time", modelValue: "09:15" },
     });
     const input = wrapper.get("input");
-    expect(input.element.value).toMatch(/9:15/);
-    await typeInto(input.element, "2:30 PM");
+    expect(input.element.value).toBe("09:15");
+    await typeInto(input.element, "14:30");
     await input.trigger("blur");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["14:30"]);
     await wrapper.setProps({ modelValue: "14:30" });
     await wrapper.get(".date-picker-button").trigger("click");
     await flush();
     const lists = document.querySelectorAll<HTMLElement>("[role=listbox]");
-    expect(lists).toHaveLength(3);
+    // A 24-hour clock without a region: hours and minutes, no AM / PM column.
+    expect(lists).toHaveLength(2);
     lists.item(1).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     await flush();
-    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["14:45"]);
-    lists.item(2).querySelectorAll<HTMLElement>("[role=option]").item(0).click();
-    await flush();
-    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["02:45"]);
+    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["14:31"]);
     lists.item(0).dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     await flush();
-    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["11:45"]);
+    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["23:31"]);
     document.querySelector<HTMLElement>(".date-picker-done")?.click();
     await flush();
     expect(document.querySelector("[role=listbox]")).toBeNull();
@@ -166,11 +167,59 @@ describe("DatePicker (05.23)", () => {
     });
     const [date, time] = wrapper.findAll("input");
     if (!date || !time) return;
-    await typeInto(date.element, "12/5/2026");
-    await typeInto(time.element, "9:00 AM");
+    await typeInto(date.element, "5/12/2026");
+    await typeInto(time.element, "9:00");
     await time.trigger("blur");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["2026-12-05T08:00:00Z"]);
     await wrapper.setProps({ modelValue: "2026-12-05T08:00:00Z" });
     expect(wrapper.text()).toMatch(/GMT\+1|CET/);
+  });
+
+  it("Today picks today; Now sets the time now; both respect the limits", async () => {
+    const day = new Date();
+    const iso = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    const wrapper = render(DatePicker, { props: { ariaLabel: "Due", modelValue: null } });
+    await wrapper.get(".date-picker-button").trigger("click");
+    await flush();
+    const quick = () => document.querySelector<HTMLButtonElement>(".date-picker-now");
+    expect(quick()?.textContent?.trim()).toBe(tk("common.form.date.today"));
+    quick()?.click();
+    await flush();
+    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([iso]);
+    await wrapper.setProps({ max: "2000-01-01" });
+    await wrapper.get(".date-picker-button").trigger("click");
+    await flush();
+    expect(quick()?.disabled).toBe(true);
+    wrapper.unmount();
+
+    const time = render(DatePicker, {
+      props: { ariaLabel: "At", mode: "time", modelValue: null, minuteStep: 15 },
+    });
+    await time.get(".date-picker-button").trigger("click");
+    await flush();
+    expect(quick()?.textContent?.trim()).toBe(tk("common.form.date.now"));
+    quick()?.click();
+    await flush();
+    const [value] = (time.emitted("update:modelValue")?.at(-1) ?? []) as string[];
+    expect(value).toMatch(/^\d{2}:(00|15|30|45)$/);
+    time.unmount();
+  });
+
+  it("hides Today / Now with showToday false; Done stays for times", async () => {
+    const wrapper = render(DatePicker, {
+      props: { ariaLabel: "At", mode: "datetime", modelValue: null, showToday: false },
+    });
+    await wrapper.get(".date-picker-button").trigger("click");
+    await flush();
+    expect(document.querySelector(".date-picker-now")).toBeNull();
+    expect(document.querySelector(".date-picker-done")).not.toBeNull();
+    wrapper.unmount();
+
+    const date = render(DatePicker, {
+      props: { ariaLabel: "Due", modelValue: null, showToday: false },
+    });
+    await date.get(".date-picker-button").trigger("click");
+    await flush();
+    expect(document.querySelector(".date-picker-foot")).toBeNull();
   });
 });

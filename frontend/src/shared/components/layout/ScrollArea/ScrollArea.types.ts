@@ -12,7 +12,7 @@ export interface ScrollAreaProps {
   maxHeight?: string;
   /** Horizontal: snap to the items. */
   snap?: boolean;
-  /** Horizontal: arrow buttons at the edges (hidden on phones). */
+  /** Horizontal: arrow buttons at the edges (hidden on phones); default off, the scrollbar shows. */
   arrows?: boolean;
   /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "scroll…": "…" }. */
   texts?: TextOverrides<"scroll">;

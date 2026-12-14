@@ -12,6 +12,7 @@ import { computed, inject, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 
 import { announce, useLongPress, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 import { vRipple } from "@shared/directives";
 
 import { SkeletonShape } from "../../feedback/SkeletonShape";
@@ -54,6 +55,7 @@ const table = inject(tableKey);
 if (!table) throw new Error("DataTableCards is internal to DataTable");
 
 const { t, locale } = useTexts();
+const number = (value: number) => formatNumber(value, locale.value);
 
 const role = (name: Column["card"]) => props.columns.find((column) => column.card === name);
 /** Without roles: the first text or id column titles the card. */
@@ -214,7 +216,8 @@ const sections = computed(() =>
         :aria-label="section.label || undefined"
       >
         <h3 v-if="section.label" class="data-table-cards-heading">
-          {{ section.label }} <span class="data-table-group-count">{{ section.rows.length }}</span>
+          {{ section.label }}
+          <span class="data-table-group-count">{{ number(section.rows.length) }}</span>
         </h3>
         <ul
           class="data-table-cards-list"

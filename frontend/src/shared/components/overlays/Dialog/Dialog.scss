@@ -296,4 +296,23 @@
   > .dialog-scrim {
     opacity: 0;
   }
+
+  // Full screen: back down the way it came.
+  &[data-full-screen] > .dialog {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+}
+
+// Full screen travels the whole height: slow in (enter), base out (exit).
+.dialog-enter-active[data-full-screen] > .dialog {
+  transition: transform var(--dur-slow) var(--ease-enter);
+}
+
+.dialog-leave-active[data-full-screen] {
+  transition: opacity var(--dur-slow) linear;
+
+  > .dialog {
+    transition: transform var(--dur-slow) var(--ease-exit);
+  }
 }

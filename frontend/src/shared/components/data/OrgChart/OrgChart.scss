@@ -128,6 +128,6 @@
   transition: rotate var(--dur-moderate) var(--ease-standard);
 
   &[data-open] {
-    rotate: -90deg;
+    rotate: 90deg;
   }
 }

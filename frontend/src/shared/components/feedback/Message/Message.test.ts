@@ -99,6 +99,8 @@ describe("Message (09.01)", () => {
     expect(document.activeElement).toBe(wrapper.get(".message").element);
     const links = wrapper.findAll(".message-link");
     expect(links.map((link) => link.text())).toEqual(["Part number", "Material"]);
+    // Joined as the locale joins a list, the full stop from the strings.
+    expect(wrapper.get(".message-text").text()).toContain("Part number and Material.");
     await links[0]?.trigger("click");
     expect(document.activeElement).toBe(field);
     expect(await axe(wrapper.element)).toHaveNoViolations();

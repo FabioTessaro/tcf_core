@@ -81,6 +81,16 @@
   margin: 0;
   opacity: 0;
   cursor: inherit;
+
+  // With halves, the half radio takes the star's start half and the whole one
+  // its end half.
+  .rating-star:has(> &[data-half]) > & {
+    width: 50%;
+  }
+
+  .rating-star:has(> &[data-half]) > &:not([data-half]) {
+    inset-inline-start: 50%;
+  }
 }
 
 .rating-word {

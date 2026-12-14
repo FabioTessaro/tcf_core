@@ -30,6 +30,16 @@
   }
 }
 
+// A subtle field under its label has no box: its value sits low, by the
+// rule, so the label stays close to it (the box's space above goes).
+.form-field[data-label-position="top"]
+  :deep(.field-box[data-variant="subtle"][data-frame="plain"]:not([data-multiline])) {
+  --field-height: calc(var(--type-input-line) + var(--space-2));
+
+  align-items: flex-end;
+  padding-bottom: var(--space-2);
+}
+
 .form-field-head {
   display: flex;
   gap: var(--space-1);
