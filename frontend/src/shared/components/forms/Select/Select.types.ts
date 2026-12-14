@@ -15,6 +15,12 @@ export interface SelectProps extends FieldControlProps {
   modelValue?: OptionValue | readonly OptionValue[] | null;
   options: readonly SelectOption[];
   multiple?: boolean;
+  /**
+   * Multiple: how the chosen values show in the field. Chips (default), each
+   * removable; or text, one label or "2 selected" (dense places, like a
+   * table's filter row).
+   */
+  multipleDisplay?: "chips" | "text";
   /** Shown while nothing is chosen ("Choose a material"). */
   placeholder?: string;
   filter?: SelectFilter;

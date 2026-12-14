@@ -19,6 +19,10 @@
   box-shadow: var(--shadow-1);
   color: var(--color-ink);
   overscroll-behavior: contain;
+
+  &[data-wide] {
+    max-width: calc(100vw - 2 * var(--space-4));
+  }
 }
 
 .field-panel-sheet {

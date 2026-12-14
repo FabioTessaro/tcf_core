@@ -11,7 +11,7 @@
   gap: var(--space-2);
   align-items: center;
   min-height: var(--size-control-l);
-  padding: 0 var(--space-2) 0 var(--space-3);
+  padding: 0 var(--space-3);
   border-bottom: var(--line-hair) solid var(--color-line);
 }
 
@@ -52,12 +52,22 @@
   justify-content: flex-end;
 }
 
-// Buttons on the ink bar take its colours (Delete stays danger).
+// Buttons on the ink bar take its colours. Delete stays danger, filled: red
+// text or a red line on the ink would not reach 4.5 : 1.
 .data-table-selection :deep(.button:not([data-severity="danger"])) {
   --button-ink: var(--color-on-contrast);
   --button-line: var(--color-on-contrast);
   --button-tint: color-mix(in srgb, var(--color-on-contrast) 12%, transparent);
   --button-tint-pressed: color-mix(in srgb, var(--color-on-contrast) 20%, transparent);
+}
+
+.data-table-selection :deep(.button[data-severity="danger"]:not([data-fill="solid"], :disabled)) {
+  --button-ink: var(--color-on-danger);
+  --button-line: var(--color-danger);
+  --button-tint: var(--color-danger-hover);
+  --button-tint-pressed: var(--color-danger-pressed);
+
+  background: var(--color-danger);
 }
 
 // Pull to refresh on cards: the spinner in the space the pull opens.

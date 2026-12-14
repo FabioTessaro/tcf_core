@@ -110,6 +110,8 @@ export function useDragSort<S>(options: DragSortOptions<S>): DragSort<S> {
   function begin(value: S): void {
     source.value = value;
     document.documentElement.dataset.dragging = "";
+    // A text selection started by the press would follow the pointer.
+    window.getSelection()?.removeAllRanges();
     frame = requestAnimationFrame(autoscroll);
   }
 

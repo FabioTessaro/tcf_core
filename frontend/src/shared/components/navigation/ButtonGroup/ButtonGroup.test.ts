@@ -67,6 +67,21 @@ describe("ButtonGroup (04.01.6)", () => {
     ).toEqual(["Zoom in", "Zoom out", "Measure"]);
   });
 
+  it("brings folded items back when max rises", async () => {
+    const wrapper = render(ButtonGroup, { props: { items, label: "View", max: 0 } });
+    await nextTick();
+    expect(wrapper.findAll("[data-folded]")).toHaveLength(5);
+    await wrapper.setProps({ max: 3 });
+    await nextTick();
+    await nextTick();
+    expect(wrapper.findAll("[data-folded]")).toHaveLength(2);
+    await wrapper.setProps({ max: undefined });
+    await nextTick();
+    await nextTick();
+    expect(wrapper.findAll("[data-folded]")).toHaveLength(0);
+    expect(wrapper.find(".button-group-more").exists()).toBe(false);
+  });
+
   it("keeps about three on phones", async () => {
     vi.stubGlobal("matchMedia", fakeMatchMedia([phoneQuery]).matchMedia);
     const wrapper = render(ButtonGroup, { props: { items, label: "View" } });

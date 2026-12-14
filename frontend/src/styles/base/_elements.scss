@@ -56,3 +56,11 @@ html {
     overflow: hidden;
   }
 }
+
+// While something is dragged (useDragSort marks the root), no text is
+// selected and the cursor says what is happening.
+:root[data-dragging],
+:root[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}

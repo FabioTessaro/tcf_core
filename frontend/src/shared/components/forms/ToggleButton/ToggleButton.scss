@@ -1,7 +1,7 @@
 @use "@/styles/abstracts" as *;
 
 // Toggle button (05.17): heights 28 · 36 · 44 (44 on phones), icon-only
-// square; off: surface with the strong line; on: accent-subtle, accent line
+// square; off: surface with the strong line (subtle: none, no fill); on: accent-subtle, accent line
 // and text, the icon filled (120 standard). Square, never the cut.
 
 .toggle-button {
@@ -67,10 +67,39 @@
     }
   }
 
+  // Subtle: borderless, no fill until hovered; on, the accent-subtle fill
+  // and accent text, still without a line.
+  &[data-variant="subtle"] {
+    border-color: transparent;
+    background: transparent;
+
+    @include hover {
+      background: var(--color-surface-2);
+    }
+
+    @include pressed {
+      background: var(--color-surface-3);
+    }
+
+    &[data-on] {
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+
+      @include hover {
+        color: var(--color-accent-hover);
+      }
+    }
+  }
+
   &:disabled {
     border-color: var(--color-line);
     background: var(--color-surface-2);
     color: var(--color-ink-disabled);
     cursor: not-allowed;
+
+    &[data-variant="subtle"] {
+      border-color: transparent;
+      background: transparent;
+    }
   }
 }

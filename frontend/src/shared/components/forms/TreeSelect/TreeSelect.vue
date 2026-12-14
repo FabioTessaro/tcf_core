@@ -24,6 +24,7 @@ import type { TreeSelectProps } from "./TreeSelect.types";
 const props = withDefaults(defineProps<TreeSelectProps<N>>(), {
   modelValue: null,
   multiple: false,
+  selectable: "all",
   placeholder: undefined,
   filter: true,
   load: undefined,
@@ -85,10 +86,19 @@ const nodeOf = (key: TreeKey): N | undefined =>
   findNode(props.nodes, key, (node) => node.children as readonly N[] | undefined)?.node ??
   known.get(key);
 
+const leavesOnly = computed(() => props.selectable === "leaves");
+/** A parent: children loaded, or still to load (leaf false). */
+const isParent = (node: N | undefined): boolean =>
+  Boolean(node && (node.children?.length || node.leaf === false));
+
 const shown = computed<N[]>(() => {
   if (!props.multiple) {
     const node = keys.value[0] === undefined ? undefined : nodeOf(keys.value[0]);
     return node ? [node] : [];
+  }
+  // Leaves only: the chosen leaves themselves, in tree order.
+  if (leavesOnly.value) {
+    return keys.value.map(nodeOf).filter((node): node is N => Boolean(node));
   }
   const top = topChecked(
     props.nodes,
@@ -135,9 +145,20 @@ function setOpen(next: boolean): void {
 
 function onSelection(value: TreeKey | TreeKey[] | null): void {
   if (props.multiple) {
-    const next = (value as TreeKey[] | null) ?? [];
+    let next = (value as TreeKey[] | null) ?? [];
+    // Leaves only: the cascade checked the parents too; keep the leaves.
+    // Parents whose children are not loaded yet stay, standing for them.
+    if (leavesOnly.value) next = next.filter((key) => !nodeOf(key)?.children?.length);
     if (deferred.value) pending.value = next;
     else commit(next);
+    return;
+  }
+  // Leaves only: a parent opens or closes instead of being chosen.
+  if (leavesOnly.value && value !== null && isParent(nodeOf(value as TreeKey))) {
+    const key = value as TreeKey;
+    expanded.value = expanded.value.includes(key)
+      ? expanded.value.filter((open) => open !== key)
+      : [...expanded.value, key];
     return;
   }
   commit(value);
@@ -300,7 +321,7 @@ const countLabel = computed(() =>
           :query="query"
           :aria-label="control.label.value || props.ariaLabel"
           controlled
-          :open-on-tap="false"
+          :open-on-tap="leavesOnly"
           max-height="20rem"
           @update:selection="onSelection"
         />

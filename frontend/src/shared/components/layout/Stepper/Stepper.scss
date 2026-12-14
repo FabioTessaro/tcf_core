@@ -27,6 +27,12 @@
     gap: 0;
     align-items: stretch;
   }
+
+  // Below: every marker on one line at the top, however many lines its
+  // label and note take.
+  .stepper[data-layout="below"] & {
+    align-items: flex-start;
+  }
 }
 
 .stepper-step {
@@ -40,10 +46,12 @@
     flex: 0 0 auto;
   }
 
+  // Below: equal columns (the last too), so each connector meets the next
+  // marker and none runs past the end.
   .stepper[data-layout="below"] & {
     position: relative;
+    flex: 1 1 0;
     flex-direction: column;
-    flex-basis: 0;
     align-items: center;
   }
 
@@ -194,7 +202,9 @@
     position: absolute;
     top: calc(var(--size-control-xs) / 2);
     left: calc(50% + var(--size-control-xs) / 2 + var(--space-2));
-    width: calc(100% - var(--size-control-xs) - 2 * var(--space-2));
+
+    // To the next marker: one column and the gap between them.
+    width: calc(100% + var(--space-2) - var(--size-control-xs) - 2 * var(--space-2));
     min-width: 0;
   }
 

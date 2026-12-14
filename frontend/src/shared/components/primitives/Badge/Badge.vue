@@ -6,6 +6,7 @@
 import { computed, getCurrentInstance, useSlots, watch } from "vue";
 
 import { announce as speak, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 
 import type { BadgeProps } from "./Badge.types";
 
@@ -19,13 +20,15 @@ const props = withDefaults(defineProps<BadgeProps>(), {
 });
 
 const slots = useSlots();
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
 const uid = `badge-${getCurrentInstance()?.uid ?? 0}`;
 
 const overlay = computed(() => Boolean(slots.default));
 const tone = computed(() => props.tone ?? (overlay.value ? "danger" : "neutral"));
 const text = computed(() =>
-  props.count > props.max ? t("common.badge.overflow", { max: props.max }) : String(props.count),
+  props.count > props.max
+    ? t("common.badge.overflow", { max: props.max })
+    : formatNumber(props.count, locale.value),
 );
 
 watch(

@@ -2,8 +2,9 @@
 // Cascade select (05.20): a value from a hierarchy (division, system,
 // sub-system, part), one level at a time; only leaves can be chosen. On
 // desktop the levels open as columns to the right (140–200 each, 3 at most,
-// then they shift left; in 160 with an 8 px slide); hover or → opens a
-// level, ← goes back, Enter chooses a leaf. On phones a drill-down sheet
+// then they glide left; in 280 with a 16 px slide); a click or → opens a
+// level (extend: also resting the pointer 200 on a row, unless the columns
+// would move), ← goes back, Enter chooses a leaf. On phones a drill-down sheet
 // with a back arrow and the current path; choosing a leaf closes it. The
 // field shows the full path with slanted separators; a long one keeps the
 // last levels that fit and folds the rest into "…" (never the leaf), the
@@ -21,6 +22,7 @@ import {
 
 import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 import { vTooltip } from "@shared/directives";
+import { tokenMs, tokenPx } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
 import { FieldBox } from "../FieldBox";
@@ -32,6 +34,7 @@ import type { CascadeOption, CascadeSelectProps } from "./CascadeSelect.types";
 const props = withDefaults(defineProps<CascadeSelectProps>(), {
   modelValue: null,
   placeholder: undefined,
+  overflow: "slide",
   clearable: false,
   icon: undefined,
   name: undefined,
@@ -112,9 +115,26 @@ const columns = computed(() => {
   }
   return lists;
 });
-/** Desktop: the last 3 levels; phones: the current one. */
-const firstShown = computed(() =>
-  phone.value ? columns.value.length - 1 : Math.max(0, columns.value.length - 3),
+// How many columns fit on the screen (the panel shifts to stay in view).
+const screenWidth = ref(typeof window === "undefined" ? 0 : window.innerWidth);
+const onResize = () => (screenWidth.value = window.innerWidth);
+onMounted(() => window.addEventListener("resize", onResize, { passive: true }));
+onBeforeUnmount(() => window.removeEventListener("resize", onResize));
+const fitting = computed(() => {
+  const room = screenWidth.value - 2 * tokenPx("--space-4", 16);
+  return Math.max(1, Math.floor(room / tokenPx("--width-cascade-column-max", 200)));
+});
+/** Desktop: slide keeps 3 levels, extend as many as fit; phones: the current one. */
+const firstShown = computed(() => {
+  if (phone.value) return columns.value.length - 1;
+  const shown = props.overflow === "extend" ? fitting.value : Math.min(3, fitting.value);
+  return Math.max(0, columns.value.length - shown);
+});
+/** Desktop: the level before the first column shown, named on the back column. */
+const hiddenParent = computed(() =>
+  firstShown.value > 0
+    ? columns.value.at(firstShown.value - 1)?.at(opened.value.at(firstShown.value - 1) ?? -1)
+    : undefined,
 );
 
 const isParent = (option: CascadeOption | undefined) => Boolean(option?.children?.length);
@@ -122,9 +142,16 @@ const rowId = (level: number, index: number) => `${treeId.value}-${level}-${inde
 
 // --- Opening and moving ------------------------------------------------------------------
 
+// Hover intent state (see onHover).
+let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+let lastPointer = "";
+let hovered = "";
+
 function setOpen(next: boolean): void {
   if (next === open.value || control.disabled.value || control.readonly.value) return;
   open.value = next;
+  clearTimeout(hoverTimer);
+  hovered = "";
   if (next) {
     const indices = indicesTo(props.modelValue);
     opened.value = indices.slice(0, -1);
@@ -194,12 +221,43 @@ function pick(level: number, index: number): void {
   trigger.value?.focus();
 }
 
-function onHover(level: number, index: number): void {
-  if (phone.value) return;
-  active.value = { level, index };
-  opened.value = opened.value.slice(0, level);
-  openLevel(level, index);
+// Hover (desktop): the row under the pointer is marked at once. Levels open
+// on hover only in extend, and only when the columns stay put: a slide moves
+// another row under a pointer still on its way and would open it too. Slide
+// menus (and extend ones out of room) open levels on a click or →. Hover
+// intent: levels change only after --delay-menu-open (200) of the pointer
+// resting there, so a pass across rows, or the diagonal towards an open
+// level, does not open or close levels on the way. Only a real pointer move
+// counts: when the columns move under a still pointer, nothing opens.
+
+/** Whether hovering the row at LEVEL / INDEX may open and close levels. */
+function hoverOpens(level: number, index: number): boolean {
+  if (props.overflow !== "extend") return false;
+  const length = level + 1 + (isParent(columns.value.at(level)?.at(index)) ? 1 : 0);
+  return Math.max(0, length - fitting.value) === firstShown.value;
 }
+
+function onHover(event: PointerEvent, level: number, index: number): void {
+  if (phone.value || event.pointerType !== "mouse") return;
+  const at = `${event.clientX},${event.clientY}`;
+  if (at === lastPointer) return;
+  lastPointer = at;
+  if (hovered === `${level}-${index}`) return;
+  hovered = `${level}-${index}`;
+  active.value = { level, index };
+  clearTimeout(hoverTimer);
+  if (!hoverOpens(level, index)) return;
+  hoverTimer = setTimeout(
+    () => {
+      if (active.value.level !== level || active.value.index !== index) return;
+      opened.value = opened.value.slice(0, level);
+      openLevel(level, index);
+    },
+    tokenMs("--delay-menu-open", 200),
+  );
+}
+
+onBeforeUnmount(() => clearTimeout(hoverTimer));
 
 function clear(): void {
   emit("update:modelValue", null);
@@ -359,6 +417,7 @@ const currentTitle = computed(() => {
       :anchor="anchor"
       :title="phone ? currentTitle : control.label.value"
       :match-width="false"
+      wide
       :step="columns.length"
       @update:open="(next: boolean) => setOpen(next)"
       @dismiss="onDismiss"
@@ -377,6 +436,18 @@ const currentTitle = computed(() => {
           @click="back"
         >
           <Icon name="arrow_back" size="l" />{{ t("common.form.cascade.back") }}
+        </button>
+        <button
+          v-if="!phone && hiddenParent"
+          v-tooltip="hiddenParent.label"
+          type="button"
+          class="cascade-select-earlier"
+          tabindex="-1"
+          :aria-label="t('common.form.cascade.back')"
+          @mousedown.prevent
+          @click="back"
+        >
+          <Icon name="chevron_left" size="l" />
         </button>
         <TransitionGroup name="cascade-column">
           <ul
@@ -405,7 +476,7 @@ const currentTitle = computed(() => {
               :data-open="opened[firstShown + level - 1] === index || undefined"
               @mousedown.prevent
               @click="pick(firstShown + level - 1, index)"
-              @pointerenter="onHover(firstShown + level - 1, index)"
+              @pointermove="onHover($event, firstShown + level - 1, index)"
             >
               <Icon v-if="option.icon" :name="option.icon" size="l" />
               <span class="cascade-select-label">{{ option.label }}</span>

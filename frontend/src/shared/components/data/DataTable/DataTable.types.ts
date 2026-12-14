@@ -180,6 +180,12 @@ export interface TableBaseProps<T extends DataTableRecord> {
   filters?: DataTableFilters;
   /** A row of filter inputs under the header (text and values columns). */
   filterRow?: boolean;
+  /**
+   * The filter row's value pickers show the chosen values as chips; off by
+   * default, where they show as text ("Released", "2 selected"): the chips
+   * above the table already list every active filter.
+   */
+  filterRowChips?: boolean;
   /** Paginator (default), Load more, or every row. Phones and cards: Load more. */
   paging?: "paginator" | "load-more" | "none";
   /** Rows per page (v-model:rowsPerPage; default 20). */

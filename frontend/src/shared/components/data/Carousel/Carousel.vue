@@ -196,7 +196,16 @@ const autoplays = computed(
     !stopped.value,
 );
 const playing = computed(() => autoplays.value && !userPaused.value);
-const held = computed(() => hovered.value || focused.value);
+// Hover and focus hold the timer, except right after the play button is
+// pressed: the pointer and focus are on the carousel then, and the timer
+// must run. The hold comes back once the pointer or focus leaves.
+const resumed = ref(false);
+const held = computed(() => !resumed.value && (hovered.value || focused.value));
+
+function togglePlay(): void {
+  userPaused.value = !userPaused.value;
+  resumed.value = !userPaused.value;
+}
 
 function advance(): void {
   steps += 1;
@@ -208,7 +217,9 @@ function advance(): void {
 }
 
 function onFocusout(event: FocusEvent): void {
-  if (!root.value?.contains(event.relatedTarget as Node | null)) focused.value = false;
+  if (root.value?.contains(event.relatedTarget as Node | null)) return;
+  focused.value = false;
+  resumed.value = false;
 }
 
 // --- Swipes (touch) -----------------------------------------------------------------
@@ -248,6 +259,20 @@ function onKeydown(event: KeyboardEvent): void {
   action();
 }
 
+// At an end the arrow that cannot move hides (not disabled). If it had the
+// focus, the focus moves to the other arrow.
+watch(
+  [atStart, atEnd],
+  () => {
+    const active = document.activeElement;
+    if (!root.value?.contains(active) || !active?.closest("[data-hidden]")) return;
+    root.value
+      .querySelector<HTMLElement>(":is(.carousel-arrow, .carousel-step .button):not([data-hidden])")
+      ?.focus();
+  },
+  { flush: "post" },
+);
+
 // The current thumbnail stays in the strip's view.
 watch(current, () => {
   strip.value
@@ -266,14 +291,17 @@ const trackStyle = computed(() => ({
   <section
     ref="root"
     class="carousel"
-    aria-roledescription="carousel"
+    :aria-roledescription="t('common.carousel.name')"
     :aria-label="props.label"
     :data-ratio="props.ratio"
     :data-per="per"
     :data-peek="(phone && count > 1) || undefined"
     @keydown="onKeydown"
     @pointerenter="(event: PointerEvent) => event.pointerType === 'mouse' && (hovered = true)"
-    @pointerleave="hovered = false"
+    @pointerleave="
+      hovered = false;
+      resumed = false;
+    "
     @focusin="focused = true"
     @focusout="onFocusout"
   >
@@ -295,7 +323,7 @@ const trackStyle = computed(() => ({
           :key="keyOf(item, index)"
           class="carousel-slide"
           role="group"
-          aria-roledescription="slide"
+          :aria-roledescription="t('common.carousel.slide')"
           :aria-label="t('common.carousel.slideOf', { index: index + 1, count })"
           :inert="!inView(index) || undefined"
           :data-active="inView(index) || undefined"
@@ -356,7 +384,9 @@ const trackStyle = computed(() => ({
           icon-only
           severity="contrast"
           fill="solid"
-          :disabled="atStart"
+          :data-hidden="atStart || undefined"
+          :tabindex="atStart ? -1 : undefined"
+          :aria-hidden="atStart || undefined"
           @click="go(current - 1)"
         />
         <Button
@@ -367,7 +397,9 @@ const trackStyle = computed(() => ({
           icon-only
           severity="contrast"
           fill="solid"
-          :disabled="atEnd"
+          :data-hidden="atEnd || undefined"
+          :tabindex="atEnd ? -1 : undefined"
+          :aria-hidden="atEnd || undefined"
           @click="go(current + 1)"
         />
       </template>
@@ -381,15 +413,14 @@ const trackStyle = computed(() => ({
           severity="contrast"
           fill="solid"
           size="s"
-          @click="userPaused = !userPaused"
+          @click="togglePlay"
         />
         <LifeBar
-          v-if="playing"
           :key="`${current}-${changes}`"
           class="carousel-life"
           tone="accent"
           :duration="autoplayMs"
-          :paused="held"
+          :paused="held || userPaused"
           @end="advance"
         />
       </div>
@@ -449,7 +480,9 @@ const trackStyle = computed(() => ({
           fill="outlined"
           severity="secondary"
           size="s"
-          :disabled="atStart"
+          :data-hidden="atStart || undefined"
+          :tabindex="atStart ? -1 : undefined"
+          :aria-hidden="atStart || undefined"
           @click="go(current - 1)"
         />
         <Button
@@ -459,7 +492,9 @@ const trackStyle = computed(() => ({
           fill="outlined"
           severity="secondary"
           size="s"
-          :disabled="atEnd"
+          :data-hidden="atEnd || undefined"
+          :tabindex="atEnd ? -1 : undefined"
+          :aria-hidden="atEnd || undefined"
           @click="go(current + 1)"
         />
       </div>

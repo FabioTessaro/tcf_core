@@ -111,9 +111,11 @@
   width: var(--tree-indent);
   height: 100%;
 
+  // Under the ancestor's chevron: past the 8 gap that follows the guides,
+  // then half the chevron.
   [data-guides] > .tree-guides > & {
     background: linear-gradient(var(--color-line), var(--color-line)) no-repeat
-      calc(var(--size-icon-m) / 2) 0 / var(--line-hair) 100%;
+      calc(var(--space-2) + var(--size-icon-m) / 2 - var(--line-hair) / 2) 0 / var(--line-hair) 100%;
   }
 }
 
@@ -136,7 +138,7 @@
   transition: rotate var(--dur-base) var(--ease-standard);
 
   [aria-expanded="true"] > .tree-toggle > & {
-    rotate: -90deg;
+    rotate: 90deg;
     transition-duration: var(--dur-moderate);
   }
 }

@@ -107,7 +107,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="timeline" :data-layout="layout">
+  <div class="timeline" :data-layout="layout" :data-interactive="props.interactive || undefined">
     <button
       v-if="props.earlier && !unfolded"
       type="button"
@@ -128,7 +128,9 @@ onMounted(async () => {
         :data-last="index === shown.length - 1 || undefined"
         :aria-current="isHorizontal && stateOf(event) === 'current' ? 'step' : undefined"
       >
-        <span v-if="event.date && !props.interactive" class="timeline-date">{{ event.date }}</span>
+        <span v-if="event.date && (!props.interactive || isHorizontal)" class="timeline-date">{{
+          event.date
+        }}</span>
         <span class="timeline-track" aria-hidden="true">
           <span class="timeline-marker" />
         </span>
@@ -147,7 +149,7 @@ onMounted(async () => {
               <span class="timeline-title">{{ event.title }}</span>
               <span v-if="event.subtitle" class="timeline-subtitle">{{ event.subtitle }}</span>
             </span>
-            <span v-if="event.date" class="timeline-date">{{ event.date }}</span>
+            <span v-if="event.date && !isHorizontal" class="timeline-date">{{ event.date }}</span>
             <Icon class="timeline-chevron" name="expand_more" size="m" />
             <span class="timeline-state">{{ t(`common.timeline.state.${stateOf(event)}`) }}</span>
           </button>

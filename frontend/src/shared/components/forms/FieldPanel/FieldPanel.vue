@@ -26,6 +26,7 @@ const props = withDefaults(defineProps<FieldPanelProps>(), {
   title: undefined,
   sheet: true,
   matchWidth: true,
+  wide: false,
   step: undefined,
   id: undefined,
   role: undefined,
@@ -89,6 +90,7 @@ defineExpose({ panel });
         :id="props.id"
         ref="panel"
         class="field-panel"
+        :data-wide="props.wide || undefined"
         :role="props.role"
         :aria-label="props.role ? props.label : undefined"
       >

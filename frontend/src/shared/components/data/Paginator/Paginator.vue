@@ -12,7 +12,7 @@
 // nav "Pagination"; the current page has aria-current="page".
 import { computed, ref, watch } from "vue";
 
-import { usePhone, useTexts } from "@shared/composables";
+import { textSegments, usePhone, useTexts } from "@shared/composables";
 import { vRipple } from "@shared/directives";
 import { formatNumber } from "@shared/utils";
 
@@ -47,18 +47,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useTexts(() => props.texts);
 
-/**
- * A message whose placeholders the template draws in their own style (the
- * numbers): its text parts and placeholder names, overrides included.
- */
-function segments(key: string, names: readonly string[]): { text?: string; slot?: string }[] {
-  const mark = "\u0000";
-  const marked = Object.fromEntries(names.map((name) => [name, `${mark}${name}${mark}`]));
-  return t(key, marked)
-    .split(mark)
-    .map((part, index) => (index % 2 ? { slot: part } : { text: part }))
-    .filter((part) => part.slot !== undefined || part.text);
-}
+const segments = (key: string, names: readonly string[]) => textSegments(t, key, names);
 const phone = usePhone();
 
 const count = computed(() => Math.max(1, Math.ceil(props.total / Math.max(1, props.rows))));
@@ -196,10 +185,15 @@ const navLabel = computed(() =>
           :fluid="false"
           @change="jumpTo"
         />
-        <span aria-hidden="true"
-          >{{ t("common.paginator.of") }}
-          <span class="paginator-number">{{ number(count) }}</span></span
-        >
+        <span aria-hidden="true">
+          <template
+            v-for="(part, index) in segments('common.paginator.ofCount', ['count'])"
+            :key="index"
+          >
+            <span v-if="part.slot" class="paginator-number">{{ number(count) }}</span>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </span>
       </form>
 
       <template v-if="variant === 'simple'">

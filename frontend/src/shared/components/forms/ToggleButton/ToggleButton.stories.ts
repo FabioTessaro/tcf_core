@@ -8,7 +8,10 @@ const meta = {
   component: ToggleButton,
   tags: ["autodocs"],
   args: { label: "Show dimensions", icon: "straighten", size: "m" },
-  argTypes: { size: { control: "inline-radio", options: ["s", "m", "l"] } },
+  argTypes: {
+    size: { control: "inline-radio", options: ["s", "m", "l"] },
+    variant: { control: "inline-radio", options: ["outlined", "subtle"] },
+  },
   render: (args) => ({
     components: { ToggleButton },
     setup: () => ({ args, value: ref(false) }),
@@ -30,4 +33,18 @@ export const SwapLabel: Story = {
 /** Icon only: the label becomes its name and tooltip. */
 export const IconOnly: Story = {
   args: { iconOnly: true, label: "Pin to the top", icon: "push_pin" },
+};
+
+/** Subtle: no line or fill until hovered; on, the accent (toolbars). */
+export const Subtle: Story = {
+  render: () => ({
+    components: { ToggleButton },
+    setup: () => ({ bold: ref(true), italic: ref(false), grid: ref(false) }),
+    template: `
+      <div style="display: flex; gap: var(--space-1)">
+        <ToggleButton v-model="bold" variant="subtle" icon-only label="Bold" icon="format_bold" />
+        <ToggleButton v-model="italic" variant="subtle" icon-only label="Italic" icon="format_italic" />
+        <ToggleButton v-model="grid" variant="subtle" label="Show grid" icon="grid_on" />
+      </div>`,
+  }),
 };

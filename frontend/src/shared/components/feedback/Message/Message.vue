@@ -15,7 +15,7 @@
 import { computed, onMounted, ref } from "vue";
 import type { IconName } from "@/icon-names";
 
-import { useTexts } from "@shared/composables";
+import { textSegments, useTexts } from "@shared/composables";
 import { Button, Icon } from "@shared/components/primitives";
 
 import { LifeBar, type LifeTone } from "../LifeBar";
@@ -41,7 +41,18 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+
+// The fields as the locale joins a list ("A, B and C"), each one a link.
+const fieldList = computed(() => {
+  const fields = props.fields ?? [];
+  let at = 0;
+  return new Intl.ListFormat(locale.value, { style: "long", type: "conjunction" })
+    .formatToParts(fields.map((field) => field.label))
+    .map((part) =>
+      part.type === "element" ? { field: fields[at++] } : { text: part.value, field: undefined },
+    );
+});
 const root = ref<HTMLElement>();
 const visible = ref(true);
 const paused = ref(false);
@@ -113,14 +124,24 @@ onMounted(() => {
             }}</span>
             <slot>{{ props.text }}</slot>
             <template v-if="props.fields?.length">
-              <template v-for="(field, index) in props.fields" :key="field.id">
-                {{ " "
-                }}<a
-                  class="message-link"
-                  :href="`#${field.id}`"
-                  @click.prevent="focusField(field)"
-                  >{{ field.label }}</a
-                >{{ index < props.fields.length - 1 ? "," : "." }}
+              {{ " " }}
+              <template
+                v-for="(part, index) in textSegments(t, 'common.message.fields', ['list'])"
+                :key="index"
+              >
+                <template v-if="part.slot">
+                  <template v-for="(item, at) in fieldList" :key="at">
+                    <a
+                      v-if="item.field"
+                      class="message-link"
+                      :href="`#${item.field.id}`"
+                      @click.prevent="focusField(item.field)"
+                      >{{ item.field.label }}</a
+                    >
+                    <template v-else>{{ item.text }}</template>
+                  </template>
+                </template>
+                <template v-else>{{ part.text }}</template>
               </template>
             </template>
             <template v-if="props.action">

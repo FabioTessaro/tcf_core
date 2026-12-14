@@ -32,6 +32,21 @@ export const Up: Story = {
   }),
 };
 
+/** Each direction: the trigger stays put and the items grow out of it that way. */
+export const Directions: Story = {
+  render: (args) => ({
+    components: { SpeedDial },
+    setup: () => ({ args }),
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(4, 16rem); height: 30rem; place-items: center">
+        <SpeedDial v-bind="args" direction="up" label="Up" />
+        <SpeedDial v-bind="args" direction="down" label="Down" />
+        <SpeedDial v-bind="args" direction="left" label="Left" />
+        <SpeedDial v-bind="args" direction="right" label="Right" />
+      </div>`,
+  }),
+};
+
 /** Along a toolbar, opening on hover after 200 ms. */
 export const Toolbar: Story = {
   ...Up,

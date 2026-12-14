@@ -93,8 +93,6 @@ const unitOptions = computed(() => [
         severity="secondary"
         size="s"
         :tooltip="t('common.dataTable.refresh')"
-        :loading="engine.pull.refreshing.value"
-        :loading-label="t('common.dataTable.refreshing')"
         @click="engine.pull.refresh()"
       />
       <Button

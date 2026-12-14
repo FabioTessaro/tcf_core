@@ -84,6 +84,9 @@
       "danger": "Error:",
       "help": "Help:"
     },
+    "message": {
+      "fields": "{list}."
+    },
     "toast": {
       "region": "Notifications",
       "more": "+{count} more",
@@ -182,9 +185,12 @@
         "timeInvalid": "Enter a time such as {example}.",
         "selected": "Selected",
         "today": "Today",
+        "now": "Now",
         "done": "Done",
         "hours": "Hours",
+        "hoursShort": "h",
         "minutes": "Minutes",
+        "minutesShort": "min",
         "period": "AM or PM",
         "start": "Start",
         "end": "End",
@@ -222,7 +228,8 @@
           "4": "Very good",
           "5": "Excellent"
         },
-        "average": "{value} out of 5 | {value} out of 5, {count} review | {value} out of 5, {count} reviews"
+        "averageNoCount": "{value} out of 5",
+        "average": "{value} out of 5, {count} review | {value} out of 5, {count} reviews"
       },
       "file": {
         "browse": "Browse",
@@ -391,7 +398,7 @@
       "goToLabel": "Go to page, 1 to {count}",
       "goToTitle": "Go to page",
       "goToAction": "Go",
-      "of": "of",
+      "ofCount": "of {count}",
       "first": "First page",
       "previous": "Previous page",
       "next": "Next page",
@@ -411,7 +418,8 @@
     "tree": {
       "filter": "Filter",
       "clearFilter": "Clear filter",
-      "matches": "No matches | {count} match | {count} matches",
+      "matchesNone": "No matches",
+      "matches": "{count} match | {count} matches",
       "noMatches": "Nothing matches “{query}”",
       "failed": "Failed",
       "retry": "Retry",
@@ -509,12 +517,13 @@
       "selectAll": "All {total}",
       "allSelected": "All {total} selected",
       "clearSelection": "Clear selection",
-      "selectionCount": "No rows selected | {count} row selected | {count} rows selected",
+      "selectionCountNone": "No rows selected",
+      "selectionCount": "{count} row selected | {count} rows selected",
       "selectUnit": "Select",
       "rows": "Rows",
       "cells": "Cells",
-      "ascending": "ascending",
-      "descending": "descending",
+      "sortAscending": "{column} ascending",
+      "sortDescending": "{column} descending",
       "sortedBy": "Sorted by {columns}",
       "sortCleared": "Sort cleared",
       "filterColumn": "Filter {column}",
@@ -561,9 +570,10 @@
       },
       "activeFilters": "Active filters",
       "clearAll": "Clear all",
-      "of": "of",
+      "matchCount": "{count} of {total}",
       "chip": "{column}: {value}",
-      "results": "No results | {count} result | {count} results",
+      "resultsNone": "No results",
+      "results": "{count} result | {count} results",
       "groupBy": "Group by {column}",
       "ungroup": "Stop grouping",
       "groupLabel": "{value}, {count} rows",
@@ -630,7 +640,7 @@
       "delete": "Delete",
       "total": "Total · {count} {label}",
       "totalShort": "Total",
-      "items": "No items | {count} item | {count} items",
+      "items": "{count} item | {count} items",
       "path": "Path",
       "back": "Back"
     },
@@ -661,7 +671,8 @@
       "open": "Open {title}",
       "select": "Select {title}",
       "selected": "{count} selected",
-      "selectedCount": "No images selected | {count} image selected | {count} images selected",
+      "selectedCountNone": "No images selected",
+      "selectedCount": "{count} image selected | {count} images selected",
       "image": "Image {index}",
       "failed": "The image could not be loaded",
       "done": "Done"

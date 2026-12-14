@@ -77,7 +77,7 @@ export const Interactive: Story = {
   render: (args) => ({
     components: { Timeline },
     setup: () => ({ args }),
-    template: `<div style="max-width: 22rem; padding: 16px; background: var(--color-surface)">
+    template: `<div :style="{ maxWidth: args.layout === 'left' || args.layout === 'right' || !args.layout ? '22rem' : '44rem', padding: '16px', background: 'var(--color-surface)' }">
       <Timeline v-bind="args">
         <template #detail="{ event }">
           <dl style="display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0">
@@ -87,4 +87,22 @@ export const Interactive: Story = {
         </template>
       </Timeline></div>`,
   }),
+};
+
+/** Interactive, alternating sides: each event opens on its own side. */
+export const InteractiveAlternate: Story = {
+  args: { interactive: true, layout: "alternate" },
+  render: Interactive.render,
+};
+
+/** Interactive milestones: the dates stay above the line, the titles open below. */
+export const InteractiveHorizontal: Story = {
+  args: { interactive: true, layout: "horizontal", events: short },
+  render: Interactive.render,
+};
+
+/** Interactive, alternating milestones. */
+export const InteractiveHorizontalAlternate: Story = {
+  args: { interactive: true, layout: "horizontal-alternate", events: short },
+  render: Interactive.render,
 };

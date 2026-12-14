@@ -9,6 +9,7 @@
   display: inline-flex;
   flex-direction: column;
   min-width: var(--width-field-min);
+  max-width: 100%;
 
   &[data-fluid] {
     display: flex;

@@ -25,6 +25,10 @@
   &[data-stepper="side"] > [data-direction="down"] {
     order: -1;
   }
+
+  &[data-stepper="side"] > [data-direction="up"] {
+    order: 1;
+  }
 }
 
 .input-number-input {
@@ -116,7 +120,12 @@
   flex: none;
   flex-direction: column;
   align-self: stretch;
-  margin-right: calc(-1 * var(--space-2));
+
+  // Flush with the box's end and inside its border, so a hovered half never
+  // covers the outline: clear of the 2 px focused border too, so nothing
+  // shifts when the field takes focus.
+  margin-block: var(--line-select);
+  margin-right: calc(var(--line-select) - var(--field-pad));
   border-left: var(--line-hair) solid var(--color-line);
 
   .input-number[data-variant="subtle"] & {

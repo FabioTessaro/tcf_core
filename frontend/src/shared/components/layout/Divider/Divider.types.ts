@@ -1,12 +1,14 @@
 /**
  * Default 1 px --border; strong 1.5 px ink (under section titles and table
  * headers only); dashed for read-only areas; slanted: a 1 × 12 stroke at 10°
- * between items of a path.
+ * between items of a path (vertical, its default), or horizontal: a line
+ * broken by that stroke (on either side of a label).
  */
 export type DividerVariant = "default" | "strong" | "dashed" | "slanted";
 
 export interface DividerProps {
   variant?: DividerVariant;
+  /** Default horizontal; slanted defaults to vertical (between path items). */
   orientation?: "horizontal" | "vertical";
   /** A label in the line: centred ("or"), or at the start (a section name). */
   label?: string;

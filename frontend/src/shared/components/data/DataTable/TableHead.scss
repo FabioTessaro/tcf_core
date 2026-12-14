@@ -105,7 +105,9 @@
   inset-block-start: var(--size-data-table-header);
   z-index: 2;
   height: var(--size-data-table-filter-row);
-  padding: 0 var(--space-1);
+
+  // The subtle inputs have no padding: their text lines up with the labels.
+  padding: 0 var(--size-data-table-cell-pad);
   vertical-align: middle;
   background: var(--color-surface);
   border-bottom: var(--line-hair) solid var(--color-line);

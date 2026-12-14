@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { ref } from "vue";
 
+import { FormField } from "../FormField";
+import { InputText } from "../InputText";
+
 import FieldSet from "./FieldSet.vue";
 
 const meta = {
@@ -23,17 +26,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const fields = `
-  <div style="display: grid; gap: var(--space-2)">
-    <label class="type-field-label" for="temp">Temperature (°C)</label>
-    <input id="temp" class="type-input" value="530" />
-    <label class="type-field-label" for="time">Time (h)</label>
-    <input id="time" class="type-input" value="6" />
-  </div>`;
+  <FormField label="Alloy"><InputText model-value="AlSi10Mg" /></FormField>
+  <FormField label="Temperature (°C)"><InputText model-value="530" /></FormField>
+  <FormField label="Time (h)"><InputText model-value="6" /></FormField>`;
 
 /** Groups related fields under a legend. */
 export const Default: Story = {
   render: (args) => ({
-    components: { FieldSet },
+    components: { FieldSet, FormField, InputText },
     setup: () => ({ args }),
     template: `<FieldSet v-bind="args">${fields}</FieldSet>`,
   }),
@@ -43,7 +43,7 @@ export const Default: Story = {
 export const Switchable: Story = {
   args: { switchable: true },
   render: (args) => ({
-    components: { FieldSet },
+    components: { FieldSet, FormField, InputText },
     setup: () => ({ args, enabled: ref(true) }),
     template: `<FieldSet v-bind="args" v-model:enabled="enabled">${fields}</FieldSet>`,
   }),

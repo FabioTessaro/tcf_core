@@ -13,7 +13,7 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 
 import { announce, useFieldControl, usePhone, useTexts } from "@shared/composables";
-import { acceptsFile, formatBytes, isPreviewableImage } from "@shared/utils";
+import { acceptsFile, formatBytes, formatPercent, isPreviewableImage } from "@shared/utils";
 
 import { BottomSheet } from "../../overlays/BottomSheet";
 import { Button } from "../../primitives/Button";
@@ -459,7 +459,7 @@ const inputId = computed(() =>
           >
           <template v-else>{{ first.name }}</template>
           <span v-if="first.status === 'uploading'" class="file-upload-percent">
-            {{ Math.round(first.progress * 100) }} %
+            {{ formatPercent(first.progress, locale) }}
           </span>
         </template>
         <template v-else>{{ t("common.form.file.none") }}</template>
@@ -587,7 +587,7 @@ const inputId = computed(() =>
           <img v-if="first?.preview" :src="first.preview" :alt="first.name" />
           <Icon v-else name="add_photo_alternate" size="2xl" />
           <span v-if="first?.status === 'uploading'" class="file-upload-overlay">
-            {{ Math.round(first.progress * 100) }} %
+            {{ formatPercent(first.progress, locale) }}
             <span class="file-upload-progress"
               ><span class="file-upload-bar" :style="{ width: `${first.progress * 100}%` }"
             /></span>
@@ -652,7 +652,7 @@ const inputId = computed(() =>
             <Icon v-else :name="fileIcon(entry)" size="2xl" />
           </span>
           <span v-if="entry.status === 'uploading'" class="file-upload-overlay" role="status">
-            {{ Math.round(entry.progress * 100) }} %
+            {{ formatPercent(entry.progress, locale) }}
             <span class="file-upload-progress"
               ><span class="file-upload-bar" :style="{ width: `${entry.progress * 100}%` }"
             /></span>

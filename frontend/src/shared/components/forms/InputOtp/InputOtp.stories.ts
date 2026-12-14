@@ -43,3 +43,6 @@ export const Verifying: Story = {
 };
 
 export const Alphanumeric: Story = { args: { mode: "alphanumeric", length: 8, groupBy: 4 } };
+
+/** Custom grouping: sizes in order. */
+export const CustomGroups: Story = { args: { length: 8, groups: [3, 2, 3] } };

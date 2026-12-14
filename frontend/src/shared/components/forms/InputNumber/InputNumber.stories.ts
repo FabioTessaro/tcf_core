@@ -37,12 +37,13 @@ export const Default: Story = {};
 export const Steppers: Story = {
   render: () => ({
     components: { InputNumber, FormField },
-    setup: () => ({ a: ref(4), b: ref(4), c: ref(4) }),
+    setup: () => ({ a: ref(4), b: ref(4), c: ref(4), d: ref(250) }),
     template: `
       <div style="display: flex; gap: var(--space-6); align-items: end">
         <FormField label="Stacked"><InputNumber v-model="a" stepper="stacked" :min="0" :max="10" /></FormField>
         <FormField label="Side"><InputNumber v-model="b" stepper="side" :min="0" :max="10" /></FormField>
         <FormField label="Vertical"><InputNumber v-model="c" stepper="vertical" :min="0" :max="10" /></FormField>
+        <FormField label="Vertical, suffix"><InputNumber v-model="d" stepper="vertical" suffix="kg" :min="0" :max="1000" /></FormField>
       </div>`,
   }),
 };

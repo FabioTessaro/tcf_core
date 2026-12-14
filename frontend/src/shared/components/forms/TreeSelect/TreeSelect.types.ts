@@ -10,6 +10,12 @@ export interface TreeSelectProps<N extends TreeNode = TreeNode> extends FieldCon
   nodes: readonly N[];
   /** Several, with checkboxes: checking a parent checks its children. */
   multiple?: boolean;
+  /**
+   * Which nodes can be chosen: any (default), or only leaves. With leaves,
+   * choosing a parent opens or closes it, and checking one checks its leaves:
+   * the value and the field hold the leaves alone.
+   */
+  selectable?: "all" | "leaves";
   placeholder?: string;
   /** A search field on top of the tree (default true): matches show with their ancestors. */
   filter?: boolean;

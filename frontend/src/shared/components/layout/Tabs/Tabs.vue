@@ -25,7 +25,7 @@ import {
   useScrollEdges,
   useTexts,
 } from "@shared/composables";
-import { tokenPx } from "@shared/utils";
+import { formatNumber, tokenPx } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
 import Menu from "../../overlays/Menu/Menu.vue";
@@ -53,7 +53,8 @@ const slots = defineSlots<
   }
 >();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const number = (value: number) => formatNumber(value, locale.value);
 const uid = `tabs-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 const reduced = useReducedMotion();
@@ -277,7 +278,7 @@ const panelSlot = (tab: TabItem) => slots[String(tab.value)] ?? slots.panel;
           >
             <Icon v-if="tab.icon" :name="tab.icon" size="l" />
             <span class="tabs-label">{{ tab.label }}</span>
-            <span v-if="tab.count !== undefined" class="tabs-count">{{ tab.count }}</span>
+            <span v-if="tab.count !== undefined" class="tabs-count">{{ number(tab.count) }}</span>
             <Icon class="tabs-list-chevron" name="chevron_right" size="l" />
           </button>
         </li>
@@ -336,7 +337,7 @@ const panelSlot = (tab: TabItem) => slots[String(tab.value)] ?? slots.panel;
                 :filled="tab.value === active"
               />
               <span class="tabs-label">{{ tab.label }}</span>
-              <span v-if="tab.count !== undefined" class="tabs-count">{{ tab.count }}</span>
+              <span v-if="tab.count !== undefined" class="tabs-count">{{ number(tab.count) }}</span>
               <span
                 v-if="tab.closable"
                 class="tabs-close"

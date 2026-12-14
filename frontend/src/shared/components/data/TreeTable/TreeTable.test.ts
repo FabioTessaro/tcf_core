@@ -100,7 +100,9 @@ describe("TreeTable (10.09)", () => {
     const wrapper = render(ItemTable, { props: { ...base, filters } });
     expect(shown(wrapper)).toEqual(["a", "a1", "a1y", "b", "b1"]);
     expect(wrapper.findAll("tr[data-path-only]")).toHaveLength(3);
-    expect(wrapper.get(".data-table-chips").text()).toContain(`2 ${tk("common.dataTable.of")} 7`);
+    expect(wrapper.get(".data-table-chips").text()).toContain(
+      tk("common.dataTable.matchCount", { count: 2, total: 7 }),
+    );
 
     await wrapper.setProps({ filterMode: "matches" });
     expect(shown(wrapper)).toEqual(["a1y", "b1"]);

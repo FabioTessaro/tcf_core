@@ -170,6 +170,11 @@
   right: 0;
   bottom: 0;
   left: 0;
+
+  // Outlined: over the bottom border, so the edge ends where the bar does.
+  [data-variant="outlined"] > & {
+    bottom: calc(-1 * var(--line-hair));
+  }
 }
 
 // --- Motion: appear 160 (fade, 4 px down); close 120 (fade), height 160 ---------------

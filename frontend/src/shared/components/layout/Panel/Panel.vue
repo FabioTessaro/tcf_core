@@ -11,6 +11,7 @@
 import { computed, getCurrentInstance, watch } from "vue";
 
 import { usePersistedState, usePhone, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
 import { Icon } from "../../primitives/Icon";
@@ -43,7 +44,8 @@ defineSlots<{
   tools?: () => unknown;
 }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const number = (value: number) => formatNumber(value, locale.value);
 const uid = `panel-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 
@@ -113,13 +115,17 @@ function onMore(item: MenuItem): void {
           <Icon class="panel-chevron" name="expand_more" size="l" />
           <Icon v-if="props.icon" class="panel-icon" :name="props.icon" size="m" />
           <span :id="`${uid}-title`" class="panel-title">{{ props.title }}</span>
-          <span v-if="props.count !== undefined" class="panel-count">{{ props.count }}</span>
+          <span v-if="props.count !== undefined" class="panel-count">{{
+            typeof props.count === "number" ? number(props.count) : props.count
+          }}</span>
           <span v-if="collapsed && props.summary" class="panel-summary">{{ props.summary }}</span>
         </button>
         <span v-else class="panel-toggle" data-static>
           <Icon v-if="props.icon" class="panel-icon" :name="props.icon" size="m" />
           <span :id="`${uid}-title`" class="panel-title">{{ props.title }}</span>
-          <span v-if="props.count !== undefined" class="panel-count">{{ props.count }}</span>
+          <span v-if="props.count !== undefined" class="panel-count">{{
+            typeof props.count === "number" ? number(props.count) : props.count
+          }}</span>
         </span>
       </component>
       <div v-if="$slots.tools || props.actions.length" class="panel-actions">

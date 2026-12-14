@@ -7,6 +7,7 @@
 // Enter adds a line; Ctrl / ⌘ + Enter submits when the area is the form's
 // main input. Read-only: a rule on the left, the text selectable.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import type { FunctionalComponent } from "vue";
 
 import { announce, useFieldControl, usePhone, usePlatform, useTexts } from "@shared/composables";
 
@@ -49,6 +50,21 @@ const phone = usePhone();
 const { isMac } = usePlatform();
 const area = ref<HTMLTextAreaElement>();
 
+/** Renders its slot as is: the root when the counter is the FormField's. */
+const Bare: FunctionalComponent = (_, { slots }) => slots.default?.();
+/** Outside a FormField the area shows its own counter, in a wrapper under it. */
+const ownCounter = computed(
+  () => !control.field && Boolean(props.maxlength) && props.counter !== "never",
+);
+const counterId = computed(() => `${control.id.value}-counter`);
+const counterInfo = ref<{ text: string; full: boolean }>();
+const describedBy = computed(
+  () =>
+    [control.describedBy.value, ownCounter.value && counterInfo.value ? counterId.value : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined,
+);
+
 const maxRows = computed(() => props.maxRows ?? (phone.value ? 6 : 10));
 
 // --- Auto-grow -------------------------------------------------------------------------
@@ -85,14 +101,15 @@ watch(
   ([value, shown], previous) => {
     const max = props.maxlength;
     if (!shown || !max) {
+      counterInfo.value = undefined;
       control.setCounter(undefined);
       return;
     }
-    control.setCounter({
+    counterInfo.value = {
       text: t("common.form.counter", { count: value, max }),
       full: value >= max,
-      placement: "below",
-    });
+    };
+    control.setCounter({ ...counterInfo.value, placement: "below" });
     // Near the limit: the remaining count, politely, at most every 2 s.
     const [before] = previous ?? [0];
     if (value !== before && value >= max * 0.9) {
@@ -130,48 +147,63 @@ defineExpose({ focus: () => area.value?.focus() });
 </script>
 
 <template>
-  <FieldBox
-    :id="control.id.value"
-    class="text-area"
-    :size="control.size.value"
-    :variant="control.variant.value"
-    :invalid="control.invalid.value"
-    :disabled="control.disabled.value"
-    :readonly="control.readonly.value"
-    :filled="props.modelValue !== ''"
-    :label="control.label.value"
-    :label-id="control.field?.labelId"
-    :label-position="control.labelPosition.value === 'float' ? 'ifta' : control.labelPosition.value"
-    :required="control.required.value"
-    :fluid="control.fluid.value"
-    :data-fixed="!props.autoGrow || undefined"
-    multiline
+  <component
+    :is="ownCounter ? 'div' : Bare"
+    :class="ownCounter ? 'text-area-wrap' : undefined"
+    :data-fluid="ownCounter && control.fluid.value ? true : undefined"
   >
-    <textarea
+    <FieldBox
       :id="control.id.value"
-      ref="area"
-      class="field-box-input text-area-input"
-      :value="props.modelValue"
-      :name="props.name"
-      :rows="props.rows"
-      :placeholder="props.placeholder"
-      :maxlength="props.maxlength"
-      :autocomplete="props.autocomplete"
+      class="text-area"
+      :size="control.size.value"
+      :variant="control.variant.value"
+      :invalid="control.invalid.value"
       :disabled="control.disabled.value"
       :readonly="control.readonly.value"
-      :required="control.required.value"
-      :aria-required="control.required.value || undefined"
-      :aria-invalid="control.invalid.value || undefined"
-      :aria-describedby="control.describedBy.value"
-      :aria-label="control.ariaLabel.value"
-      :aria-keyshortcuts="
-        props.submitOnModEnter ? (isMac ? 'Meta+Enter' : 'Control+Enter') : undefined
+      :filled="props.modelValue !== ''"
+      :label="control.label.value"
+      :label-id="control.field?.labelId"
+      :label-position="
+        control.labelPosition.value === 'float' ? 'ifta' : control.labelPosition.value
       "
-      @input="onInput"
-      @blur="onBlur"
-      @keydown="onKeydown"
-    ></textarea>
-  </FieldBox>
+      :required="control.required.value"
+      :fluid="control.fluid.value"
+      :data-fixed="!props.autoGrow || undefined"
+      multiline
+    >
+      <textarea
+        :id="control.id.value"
+        ref="area"
+        class="field-box-input text-area-input"
+        :value="props.modelValue"
+        :name="props.name"
+        :rows="props.rows"
+        :placeholder="props.placeholder"
+        :maxlength="props.maxlength"
+        :autocomplete="props.autocomplete"
+        :disabled="control.disabled.value"
+        :readonly="control.readonly.value"
+        :required="control.required.value"
+        :aria-required="control.required.value || undefined"
+        :aria-invalid="control.invalid.value || undefined"
+        :aria-describedby="describedBy"
+        :aria-label="control.ariaLabel.value"
+        :aria-keyshortcuts="
+          props.submitOnModEnter ? (isMac ? 'Meta+Enter' : 'Control+Enter') : undefined
+        "
+        @input="onInput"
+        @blur="onBlur"
+        @keydown="onKeydown"
+      ></textarea>
+    </FieldBox>
+    <span
+      v-if="ownCounter && counterInfo"
+      :id="counterId"
+      class="text-area-counter"
+      :data-full="counterInfo.full || undefined"
+      >{{ counterInfo.text }}</span
+    >
+  </component>
 </template>
 
 <style scoped lang="scss" src="./TextArea.scss"></style>

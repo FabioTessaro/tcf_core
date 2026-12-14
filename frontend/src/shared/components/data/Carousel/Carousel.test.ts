@@ -47,7 +47,9 @@ describe("Carousel (11.01)", () => {
   it("without loop previous is disabled at the start; next moves one slide", async () => {
     const wrapper = render(Carousel, { props: { items: photos, label: "Part photos" } });
     const [previous, next] = wrapper.findAll(".carousel-arrow");
-    expect(previous?.attributes("disabled")).toBeDefined();
+    // At an end the arrow that cannot move is hidden and out of the tab order.
+    expect(previous?.attributes("data-hidden")).toBeDefined();
+    expect(previous?.attributes("tabindex")).toBe("-1");
     await next?.trigger("click");
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([1]);
     expect(wrapper.get(".carousel-indicator[aria-current='true']").attributes("aria-label")).toBe(
@@ -130,12 +132,12 @@ describe("Carousel (11.01)", () => {
     });
     await wrapper.vm.$nextTick();
     await wrapper.get(".carousel-pause").trigger("click");
-    expect(wrapper.find(".life-bar").exists()).toBe(false);
+    expect(wrapper.get(".life-bar").attributes("data-paused")).toBeDefined();
     expect(wrapper.get(".carousel-pause").attributes("aria-label")).toBe(
       tk("common.carousel.play"),
     );
     await wrapper.get(".carousel-pause").trigger("click");
-    expect(wrapper.find(".life-bar").exists()).toBe(true);
+    expect(wrapper.get(".life-bar").attributes("data-paused")).toBeUndefined();
   });
 
   it("cards as slides keep their own content; openable images emit open", async () => {

@@ -9,7 +9,7 @@ const meta = {
   title: "Forms/DatePicker",
   component: DatePicker,
   tags: ["autodocs"],
-  args: { ariaLabel: "Due date", mode: "date" },
+  args: { ariaLabel: "Due date", mode: "date", showToday: true },
   argTypes: { mode: { control: "inline-radio", options: ["date", "range", "time", "datetime"] } },
   render: (args) => ({
     components: { DatePicker },

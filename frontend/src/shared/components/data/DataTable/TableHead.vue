@@ -141,6 +141,7 @@ const headerRole = (role: string) => (engine.grid ? role : undefined);
           :options="engine.rowFilterOptions(column)"
           :placeholder="t('common.dataTable.any')"
           multiple
+          :multiple-display="engine.props.filterRowChips ? 'chips' : 'text'"
           :aria-label="t('common.dataTable.filterColumn', { column: column.label })"
           variant="subtle"
           size="s"

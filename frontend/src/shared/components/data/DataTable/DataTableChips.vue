@@ -8,7 +8,7 @@
 import { Chip } from "../../primitives/Chip";
 import { Icon } from "../../primitives/Icon";
 
-import { useTexts } from "@shared/composables";
+import { textSegments, useTexts } from "@shared/composables";
 
 const props = defineProps<{
   chips: readonly { key: string; label: string }[];
@@ -33,9 +33,18 @@ const { t } = useTexts();
     <button type="button" class="data-table-chips-clear" @click="emit('clear')">
       {{ t("common.dataTable.clearAll") }}
     </button>
-    <span class="data-table-chips-count"
-      ><span class="data-table-chips-number">{{ props.count }}</span
-      >{{ props.total ? ` ${t("common.dataTable.of")} ${props.total}` : "" }}</span
+    <span v-if="props.total" class="data-table-chips-count">
+      <template
+        v-for="(part, index) in textSegments(t, 'common.dataTable.matchCount', ['count', 'total'])"
+        :key="index"
+      >
+        <span v-if="part.slot === 'count'" class="data-table-chips-number">{{ props.count }}</span>
+        <template v-else-if="part.slot">{{ props.total }}</template>
+        <template v-else>{{ part.text }}</template>
+      </template>
+    </span>
+    <span v-else class="data-table-chips-count"
+      ><span class="data-table-chips-number">{{ props.count }}</span></span
     >
   </div>
 </template>

@@ -2,8 +2,9 @@
 
 // Scroll area (06.06): thin native scrollbars (thumb in --line-strong, the
 // ink on hover; no track), edge fades 12 at the start and 16 at the end in
-// the surface colour (120), a rule under the top once scrolled. Arrows 28
-// in a 48 fade on horizontal rows, hidden on phones.
+// the surface colour (120), a rule under the top once scrolled. Rows keep 8
+// between the items and their scrollbar; arrows (optional) 28 in a 48 fade,
+// hidden on phones.
 
 .scroll-area {
   --scroll-area-bg: var(--color-surface);
@@ -31,7 +32,9 @@
     scrollbar-color: var(--color-ink-muted) transparent;
   }
 
+  // Rows: the scrollbar sits under the items, clear of them.
   .scroll-area[data-orientation="horizontal"] & {
+    padding-bottom: var(--space-2);
     overflow: auto hidden;
   }
 

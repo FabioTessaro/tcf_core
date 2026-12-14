@@ -10,7 +10,7 @@ import { createI18n } from "vue-i18n";
 import { createMemoryHistory, createRouter } from "vue-router";
 
 import en from "../src/shared/i18n/locales/en.json";
-import { applyLanguage } from "../src/shared/i18n";
+import { applyLanguage, pluralRules } from "../src/shared/i18n";
 import {
   densities,
   themePreferences,
@@ -25,7 +25,12 @@ import { DialogHost, HotkeysHelp, TooltipHost } from "../src/shared/components/o
 import { PageMenuHost } from "../src/shared/components/overlays";
 
 const pinia = createPinia();
-const i18n = createI18n({ legacy: false, locale: "en", messages: { en } });
+const i18n = createI18n({
+  legacy: false,
+  locale: "en",
+  messages: { en },
+  pluralRules: pluralRules(["en"]),
+});
 
 // Any path matches one empty route: stories show where a link goes in the
 // address only (the current route is what `current` props are fed from).

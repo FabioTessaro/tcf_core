@@ -27,14 +27,14 @@ export const Vertical: Story = {
   }),
 };
 
-/** Horizontal with arrows and snapping: a row of cards. */
+/** Horizontal with snapping: a row of cards over a thin scrollbar. */
 export const Horizontal: Story = {
-  args: { orientation: "horizontal", arrows: true, snap: true, label: "Recent parts" },
+  args: { orientation: "horizontal", snap: true, label: "Recent parts" },
   render: (args) => ({
     components: { ScrollArea },
     setup: () => ({ args }),
     template: `
-      <ScrollArea v-bind="args">
+      <ScrollArea v-bind="args" style="padding: var(--space-3); background: var(--color-surface)">
         <div style="display: flex; gap: var(--space-3)">
           <div v-for="n in 12" :key="n"
             style="flex: none; width: 10rem; height: 6rem; padding: var(--space-3); border: var(--line-hair) solid var(--color-line)"
@@ -42,4 +42,10 @@ export const Horizontal: Story = {
         </div>
       </ScrollArea>`,
   }),
+};
+
+/** Horizontal with arrow buttons at the edges instead (desktop). */
+export const HorizontalArrows: Story = {
+  ...Horizontal,
+  args: { ...Horizontal.args, arrows: true },
 };

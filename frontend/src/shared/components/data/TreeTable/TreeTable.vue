@@ -27,6 +27,7 @@ import { SelectButton } from "../../forms/SelectButton";
 import { Menu, type MenuItem } from "../../overlays/Menu";
 import { Button } from "../../primitives/Button";
 import { Spinner } from "../../primitives/Spinner";
+import { SkeletonShape } from "../../feedback/SkeletonShape";
 import type {
   DataTableFilters,
   DataTableKey,
@@ -75,6 +76,7 @@ const props = withDefaults(defineProps<TreeTableProps<T>>(), {
   multiSort: true,
   filters: undefined,
   filterRow: false,
+  filterRowChips: false,
   paging: "paginator",
   rowsPerPage: 20,
   rowsOptions: () => [10, 20, 50, 100],
@@ -193,6 +195,9 @@ function setOpened(next: Set<DataTableKey>): void {
   opened.value = next;
   emit("update:expandedRows", [...next]);
 }
+
+/** Skeleton rows under a parent whose children are loading. */
+const lazySkeletonRows = 2;
 
 function load(row: Row): void {
   const key = String(row.key);
@@ -334,9 +339,9 @@ const engine = useTable({
   idPrefix: "tree-table",
   compact: { mode: () => props.mobileWhen, below: () => props.mobileBelow },
   role: ({ compact }) => (compact ? undefined : "treegrid"),
-  pipeline: ({ rows, columns: shown, filters, sort, page, perPage, appending, day }) => {
+  pipeline: ({ rows, columns: shown, filters, sort, page, perPage, appending, day, locale }) => {
     const order = (list: readonly Row[]) =>
-      props.lazy ? list : sortRows(list, sort.value, shown.value);
+      props.lazy ? list : sortRows(list, sort.value, shown.value, locale.value);
     found = computed(() => {
       const active = !props.lazy && Object.values(filters.value).some(isActive);
       if (!active) return undefined;
@@ -346,6 +351,8 @@ const engine = useTable({
           filters.value,
           shown.value,
           day,
+          undefined,
+          locale.value,
         ).map((row) => row.key),
       );
       return matchTree(rows.value, children, (row) => passing.has(row.key));
@@ -427,7 +434,14 @@ const engine = useTable({
           },
         }
       : {}),
-    ...(props.rowActions || props.structure ? { actions: actionsFor, onAction: onRowAction } : {}),
+    ...(props.rowActions || props.structure
+      ? {
+          actions: actionsFor,
+          onAction: onRowAction,
+          // Structure actions live in the row's more menu (10.09.4), never inline.
+          menuOnly: (item: MenuItem) => String(item.key ?? "").startsWith("tree-"),
+        }
+      : {}),
     tree: {
       column: computed(() => columns.value[0]?.key),
       info: (row) => infos.value.get(String(row.key)),
@@ -656,13 +670,14 @@ const rowSlots = (names: Record<string, unknown>) =>
     :ref="(element) => (engine.root = element as HTMLElement)"
     class="data-table tree-table"
     :aria-labelledby="`${engine.id}-caption`"
-    :aria-busy="props.loading || undefined"
+    :aria-busy="props.loading || engine.pull.refreshing.value || undefined"
     :data-cards="engine.compact || undefined"
     :data-density="props.density"
     :data-lines="props.lines"
     :data-scrolled-start="engine.scrolled.start || undefined"
     :data-scrolled-end="engine.scrolled.end || undefined"
     :data-sorting="engine.sorting || undefined"
+    :data-cells="engine.cellsOn || undefined"
   >
     <TableBars>
       <template v-if="$slots.toolbar" #toolbar><slot name="toolbar" /></template>
@@ -811,6 +826,31 @@ const rowSlots = (names: Record<string, unknown>) =>
                 <slot :name="name as 'detail'" v-bind="scope as { row: T }" />
               </template>
             </DataTableRow>
+            <!-- Lazy children (10.09.1): skeleton rows one level in while they load. -->
+            <template v-if="entry.kind === 'row' && loading.has(String(entry.row.key))">
+              <tr
+                v-for="index in lazySkeletonRows"
+                :key="`${entryKey(entry)}-skeleton-${index}`"
+                class="tree-table-skeleton"
+                aria-hidden="true"
+              >
+                <td v-for="utility in engine.utilities" :key="utility" />
+                <td
+                  v-for="(column, columnIndex) in engine.shown"
+                  :key="column.key"
+                  :data-align="column.type === 'number' ? 'end' : undefined"
+                  :data-tree="columnIndex === 0 || undefined"
+                  :style="
+                    columnIndex === 0
+                      ? { '--tree-level': (infos.get(String(entry.row.key))?.level ?? 1) + 1 }
+                      : undefined
+                  "
+                >
+                  <SkeletonShape :width="column.type === 'number' ? '40%' : '60%'" />
+                </td>
+                <td v-if="engine.hasActions" />
+              </tr>
+            </template>
           </template>
           <tr v-if="engine.padBottom" class="data-table-spacer" aria-hidden="true">
             <td :colspan="engine.span" :style="{ blockSize: `${engine.padBottom}px` }" />

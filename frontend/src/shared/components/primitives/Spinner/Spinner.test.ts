@@ -7,11 +7,13 @@ import { tk } from "@tests/utils/texts";
 import Spinner from "./Spinner.vue";
 
 describe("Spinner (03.15)", () => {
-  it("is a status named 'Loading…' by default, with three slashes", async () => {
+  it("is a status named 'Loading…' by default, with three slashes over their tracks", async () => {
     const wrapper = render(Spinner);
     const status = wrapper.get("[role='status']");
     expect(status.attributes("aria-label")).toBe(tk("common.loading"));
-    expect(wrapper.findAll("polygon")).toHaveLength(3);
+    // Each slash: a dim track and the lit copy that fills over it.
+    expect(wrapper.findAll(".spinner-track")).toHaveLength(3);
+    expect(wrapper.findAll(".spinner-lit")).toHaveLength(3);
     expect(status.attributes("data-size")).toBe("m");
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });

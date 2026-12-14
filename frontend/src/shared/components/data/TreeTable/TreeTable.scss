@@ -21,3 +21,24 @@
     text-align: end;
   }
 }
+
+// Skeleton rows under a parent whose children load: one level in, like the
+// rows they stand for (the toggle's width, then the indent).
+.tree-table-skeleton > td {
+  height: var(--data-table-row-height);
+  padding: 0 var(--size-data-table-cell-pad);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  &[data-align="end"] {
+    text-align: end;
+  }
+
+  &[data-tree] {
+    --tree-table-indent-total: calc((var(--tree-level) - 1) * var(--size-tree-table-indent));
+    --tree-table-chevron: calc(var(--size-icon-s) + var(--space-1));
+
+    padding-inline-start: calc(
+      var(--size-data-table-cell-pad) + var(--tree-table-indent-total) + var(--tree-table-chevron)
+    );
+  }
+}

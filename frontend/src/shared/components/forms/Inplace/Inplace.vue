@@ -206,7 +206,8 @@ onBeforeUnmount(() => {
           :label="t('common.form.inplace.save')"
           icon="check"
           icon-only
-          size="s"
+          severity="primary"
+          fill="solid"
           :loading="saving"
           :loading-label="t('common.form.inplace.saving')"
           @click="commit()"
@@ -215,7 +216,6 @@ onBeforeUnmount(() => {
           :label="t('common.form.inplace.cancel')"
           icon="close"
           icon-only
-          size="s"
           severity="secondary"
           fill="outlined"
           :disabled="saving"

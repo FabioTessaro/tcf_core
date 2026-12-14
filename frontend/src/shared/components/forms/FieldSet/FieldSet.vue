@@ -120,8 +120,9 @@ const describedBy = computed(
         <Icon class="field-set-chevron" name="expand_more" size="l" />
       </button>
       <span v-else class="field-set-title">{{ props.legend }}</span>
+      <!-- A disabled set offers no switch: nothing in it can be turned on. -->
       <ToggleSwitch
-        v-if="props.switchable"
+        v-if="props.switchable && !props.disabled"
         class="field-set-switch"
         :model-value="localEnabled"
         :aria-label="t('common.fieldSet.enable', { label: props.legend })"

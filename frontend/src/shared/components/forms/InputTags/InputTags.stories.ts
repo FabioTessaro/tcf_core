@@ -23,6 +23,18 @@ type Story = StoryObj<typeof meta>;
 /** Enter, comma or Tab adds; a pasted list splits; Backspace and the arrows move through the chips. */
 export const Default: Story = {};
 
+/** Many chips: the box grows to three lines, then scrolls; clear-all stays bottom right. */
+export const Many: Story = {
+  render: (args) => ({
+    components: { InputTags },
+    setup: () => ({
+      args,
+      value: ref(["plenum", "inlet", "outlet", "damper", "diffuser", "duct", "runner", "grille"]),
+    }),
+    template: `<div style="max-width: 28rem"><InputTags v-bind="args" v-model="value" /></div>`,
+  }),
+};
+
 /** Suggestions as you type. */
 export const Suggestions: Story = {
   args: { suggestions: ["damper", "diffuser", "duct", "inlet", "outlet", "plenum", "runner"] },

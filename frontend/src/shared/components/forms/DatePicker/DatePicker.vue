@@ -22,6 +22,7 @@ import {
   localZone,
   meridiems,
   monthNames,
+  nowTime,
   parseDate,
   parseTime,
   today,
@@ -48,7 +49,8 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   min: undefined,
   max: undefined,
   isDisabled: undefined,
-  minuteStep: 15,
+  minuteStep: 1,
+  showToday: true,
   name: undefined,
   id: undefined,
   ariaLabel: undefined,
@@ -294,6 +296,35 @@ function onPickTime(time: IsoTime): void {
   stage({ ...draft.value, time });
 }
 
+// --- Today / Now ---------------------------------------------------------------------
+// One action to the current day or moment: "Today" for date and range (as a
+// click on today in the calendar), "Now" for time and date-time (today and
+// the time now, in the picker's zone, rounded down to the minute step).
+// Unavailable when today is outside min / max or is a disabled day.
+
+const quickLabel = computed(() =>
+  hasTime.value ? t("common.form.date.now") : t("common.form.date.today"),
+);
+const quickDisabled = computed(() => {
+  if (!hasDate.value) return false;
+  const date = todayDate.value;
+  return (
+    (!!props.min && date < props.min) ||
+    (!!props.max && date > props.max) ||
+    !!props.isDisabled?.(date)
+  );
+});
+
+function pickNow(): void {
+  if (quickDisabled.value) return;
+  if (props.mode === "date" || props.mode === "range") {
+    onPickDate(todayDate.value);
+    return;
+  }
+  const time = nowTime(props.mode === "datetime" ? zone.value : localZone(), props.minuteStep);
+  stage({ ...draft.value, start: props.mode === "datetime" ? todayDate.value : null, time });
+}
+
 function done(): void {
   commit(draft.value);
   errors.value = {};
@@ -445,6 +476,7 @@ const pickerTitle = computed(() => control.label.value || openLabel.value);
       :anchor="anchor"
       :sheet="false"
       :match-width="false"
+      wide
       role="dialog"
       :label="pickerTitle"
       @update:open="(next: boolean) => setOpen(next)"
@@ -472,8 +504,17 @@ const pickerTitle = computed(() => control.label.value || openLabel.value);
           @update:model-value="onPickTime"
         />
       </div>
-      <div v-if="hasTime" class="date-picker-foot">
-        <button type="button" class="date-picker-done" @click="close()">
+      <div v-if="props.showToday || hasTime" class="date-picker-foot">
+        <button
+          v-if="props.showToday"
+          type="button"
+          class="date-picker-now"
+          :disabled="quickDisabled"
+          @click="pickNow"
+        >
+          {{ quickLabel }}
+        </button>
+        <button v-if="hasTime" type="button" class="date-picker-done" @click="close()">
           {{ t("common.form.date.done") }}
         </button>
       </div>
@@ -513,6 +554,15 @@ const pickerTitle = computed(() => control.label.value || openLabel.value);
         :step="props.minuteStep"
         @update:model-value="onPickTime"
       />
+      <button
+        v-if="props.showToday"
+        type="button"
+        class="date-picker-now"
+        :disabled="quickDisabled"
+        @click="pickNow"
+      >
+        {{ quickLabel }}
+      </button>
     </Dialog>
   </div>
 </template>

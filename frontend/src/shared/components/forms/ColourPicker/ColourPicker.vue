@@ -9,7 +9,7 @@
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
 
 import { useFieldControl, useTexts } from "@shared/composables";
-import { contrastRatio, hexToRgb, normaliseHex } from "@shared/utils";
+import { contrastRatio, formatNumber, hexToRgb, normaliseHex } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
 import { FieldBox } from "../FieldBox";
@@ -41,7 +41,7 @@ const emit = defineEmits<{
   change: [value: string | null];
 }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
 const control = useFieldControl(props, "colour");
 
 const box = ref<ComponentPublicInstance>();
@@ -90,6 +90,25 @@ const text = ref("");
 
 watch(value, (hex) => (text.value = hex ?? ""), { immediate: true });
 
+// The input mask: "#" then up to six hex digits, upper case; anything else
+// typed or pasted is dropped. The caret stays where it was.
+function maskText(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  const before = input.value;
+  const caret = input.selectionStart ?? before.length;
+  const digits = before
+    .replace(/[^0-9a-f]/gi, "")
+    .slice(0, 6)
+    .toUpperCase();
+  const masked = digits || before.includes("#") ? `#${digits}` : "";
+  if (masked === before) return;
+  const kept = before.slice(0, caret).replace(/[^0-9a-f]/gi, "").length;
+  text.value = masked;
+  input.value = masked;
+  const position = Math.min(masked.length, kept + (masked ? 1 : 0));
+  input.setSelectionRange(position, position);
+}
+
 function commitText(): void {
   if (!text.value.trim()) {
     control.setError(undefined);
@@ -110,7 +129,10 @@ function commitText(): void {
 const contrast = computed(() => {
   const rgb = value.value ? hexToRgb(value.value) : null;
   const ratio = rgb ? contrastRatio(rgb, { r: 255, g: 255, b: 255 }) : 0;
-  const shown = (Math.floor(ratio * 10) / 10).toFixed(1);
+  const shown = formatNumber(Math.floor(ratio * 10) / 10, locale.value, {
+    minFractionDigits: 1,
+    maxFractionDigits: 1,
+  });
   const low = ratio < 4.5;
   return {
     low,
@@ -164,7 +186,14 @@ const selectedName = computed(() => {
       mono
       :style="
         !control.fluid.value
-          ? { width: 'calc(7ch + 2 * var(--field-pad) + 2 * var(--size-control-xs))' }
+          ? {
+              // The whole code (7 mono characters and the caret), the preview,
+              // the chevron and the gaps between them; less when the
+              // container is narrower.
+              width:
+                'calc(8ch + 2 * var(--field-pad) + var(--size-swatch-width) + var(--size-icon-l) + 3 * var(--space-2))',
+              maxWidth: '100%',
+            }
           : undefined
       "
     >
@@ -191,6 +220,7 @@ const selectedName = computed(() => {
         :aria-invalid="control.invalid.value || undefined"
         :aria-describedby="control.describedBy.value"
         :aria-label="control.ariaLabel.value"
+        @input="maskText"
         @blur="commitText"
         @keydown.enter.prevent="commitText"
       />

@@ -9,7 +9,7 @@
 // page slot) that stays open until ×; push shrinks the page, slide moves it
 // out to the left at its full width; both move together. On phones every
 // drawer is a bottom sheet with a handle (50 %, dragged up to 90 %).
-import { computed, getCurrentInstance, nextTick, ref, watch } from "vue";
+import { computed, getCurrentInstance, nextTick, ref, useSlots, watch } from "vue";
 
 import { Button } from "@shared/components/primitives";
 import {
@@ -50,7 +50,10 @@ const { scrollable: modalScrolls } = useScrollable(modalBody);
 const { scrollable: inlineScrolls } = useScrollable(inlineBody);
 provideLayer(layer);
 
-const modal = computed(() => props.mode === "modal");
+const slots = useSlots();
+// Push and slide move the page slot; without one there is nothing to move,
+// so the drawer opens as a modal instead of not at all.
+const modal = computed(() => props.mode === "modal" || !slots.page);
 const modalOpen = computed(() => props.open && modal.value && !phone.value);
 const inlineOpen = computed(() => props.open && !modal.value && !phone.value);
 

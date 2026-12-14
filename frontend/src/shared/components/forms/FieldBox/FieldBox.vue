@@ -59,7 +59,10 @@ defineSlots<{
 }>();
 
 const inBox = computed(() => props.labelPosition === "float" || props.labelPosition === "ifta");
-// Subtle fields have no border to sit on: float labels sit inside.
+// Subtle fields have no box: a border label has nothing to sit on, and a
+// label above would float further from the underline than the others. Every
+// subtle float label sits inside, so label, value and underline keep one
+// spacing whatever the placement.
 const placement = computed(() => (props.variant === "subtle" ? "inside" : props.floatPlacement));
 const frame = computed(() => {
   if (props.labelPosition === "ifta") return "ifta";

@@ -6,7 +6,7 @@ export type CardValue = string | number;
 /** Outlined (default), filled (--bg), highlighted (accent frame, a featured item). */
 export type CardVariant = "outlined" | "filled" | "highlighted";
 
-/** How a card is picked: checkbox (several), radio (one), tab (very dense grids). */
+/** How a card is picked: checkbox (several), radio (one), tab (very dense grids; not on media cards, which take a checkbox instead). */
 export type CardSelect = "checkbox" | "radio" | "tab";
 
 export interface CardStat {

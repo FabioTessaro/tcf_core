@@ -94,7 +94,10 @@ function done(): void {
 watch(
   () => props.selection.length,
   (count, was) => {
-    if (count !== was) announce(t("common.gallery.selectedCount", count));
+    if (count !== was)
+      announce(
+        count ? t("common.gallery.selectedCount", count) : t("common.gallery.selectedCountNone"),
+      );
   },
 );
 

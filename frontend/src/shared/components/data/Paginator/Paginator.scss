@@ -153,23 +153,35 @@
   }
 }
 
+// Every page number has the current one's slanted shape: hover and press
+// fill it, so the hover never shows a square where the current is slanted.
 .paginator-page {
   @include type-role("mono-s");
+  @include slant(var(--paginator-button));
+  @include slant-focus-ring(var(--paginator-button));
+
+  padding: 0 var(--space-2);
+
+  @include hover {
+    --cut-fill: var(--color-surface-2);
+
+    background: none;
+  }
+
+  @include pressed {
+    --cut-fill: var(--color-surface-3);
+
+    background: none;
+  }
 
   &[aria-current="page"] {
-    @include slant(var(--paginator-button));
-    @include slant-focus-ring(var(--paginator-button));
-
     --cut-fill: var(--color-accent);
 
-    padding: 0 var(--space-2);
     color: var(--color-on-accent);
     font-weight: 600;
 
     @include hover {
       --cut-fill: var(--color-accent-hover);
-
-      background: none;
     }
   }
 }

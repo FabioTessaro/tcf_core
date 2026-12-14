@@ -43,7 +43,7 @@ describe("ScrollArea (06.06)", () => {
 
   it("horizontal rows get arrows out of the tab order", async () => {
     const wrapper = renderTemplate(
-      `<ScrollArea orientation="horizontal"><button>Inlet</button></ScrollArea>`,
+      `<ScrollArea orientation="horizontal" arrows><button>Inlet</button></ScrollArea>`,
       { ScrollArea },
     );
     const viewport = wrapper.get(".scroll-area-viewport").element as HTMLElement;

@@ -21,6 +21,7 @@ const props = withDefaults(defineProps<InputOtpProps>(), {
   length: 6,
   mode: "numeric",
   groupBy: undefined,
+  groups: undefined,
   verifying: false,
   verified: false,
   name: undefined,
@@ -48,13 +49,25 @@ const focused = ref(false);
 const caret = ref(0);
 
 const group = computed(() => props.groupBy ?? (props.length >= 6 ? 3 : 0));
+// Indexes that start a new group: from `groups` when given, else every `group`.
+const breaks = computed(() => {
+  if (props.groups?.length) {
+    const starts = new Set<number>();
+    let at = 0;
+    for (const size of props.groups.slice(0, -1)) starts.add((at += size));
+    return starts;
+  }
+  return null;
+});
 const allowed = computed(() => (props.mode === "numeric" ? /\d/ : /[\da-z]/i));
 const locked = computed(() => props.verifying || props.verified || control.readonly.value);
 
 const boxes = computed(() =>
   Array.from({ length: props.length }, (_, index) => ({
     char: props.modelValue.charAt(index),
-    separator: group.value > 0 && index > 0 && index % group.value === 0,
+    separator: breaks.value
+      ? breaks.value.has(index)
+      : group.value > 0 && index > 0 && index % group.value === 0,
     active: focused.value && !locked.value && index === Math.min(caret.value, props.length - 1),
   })),
 );

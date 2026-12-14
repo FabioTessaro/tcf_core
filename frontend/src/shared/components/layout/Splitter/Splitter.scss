@@ -47,6 +47,9 @@
 .splitter-gutter {
   @include focus-ring(true);
 
+  // The gap the grip leaves in the line.
+  --splitter-grip-length: calc(var(--space-6) - var(--space-1) - var(--line-select));
+
   display: flex;
   position: relative;
   flex: none;
@@ -74,7 +77,18 @@
   translate: -50% 0;
   background: var(--color-line);
 
+  // The line stops around the grip: a gap, not a painted patch, so any
+  // background shows through. A mask reads only the alpha: any opaque colour.
+  mask-image: linear-gradient(
+    var(--splitter-line-direction, to bottom),
+    var(--color-ink) calc(50% - var(--splitter-grip-length) / 2),
+    transparent 0 calc(50% + var(--splitter-grip-length) / 2),
+    var(--color-ink) 0
+  );
+
   .splitter[data-orientation="vertical"] & {
+    --splitter-line-direction: to right;
+
     inset: 50% 0 auto;
     width: auto;
     height: var(--line-hair);
@@ -100,8 +114,7 @@
 .splitter-grip {
   position: relative;
   width: calc(var(--space-2) - var(--line-hair));
-  height: calc(var(--space-6) - var(--space-1) - var(--line-select));
-  background: var(--color-surface);
+  height: var(--splitter-grip-length);
 
   &::before,
   &::after {

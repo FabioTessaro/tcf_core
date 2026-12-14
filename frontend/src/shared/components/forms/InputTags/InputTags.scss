@@ -30,6 +30,21 @@
   }
 }
 
+// The typing area takes the rest of the last line (at least a few characters),
+// and clear-all sits at its end: it adds no width to the line, so it never
+// wraps alone and always shows bottom right, after the last chip.
+.input-tags-box > :deep(.field-box-main) {
+  flex: 1 1 calc(8 * 1ch);
+}
+
+.input-tags-box:has(> .field-box-clear) > :deep(.field-box-main) {
+  padding-inline-end: var(--size-icon-m);
+}
+
+.input-tags-box > :deep(.field-box-clear) {
+  margin-inline-start: calc(-1 * (var(--size-icon-m) + var(--space-2)));
+}
+
 .input-tags-chips {
   display: contents;
   margin: 0;

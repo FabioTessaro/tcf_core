@@ -21,6 +21,7 @@ import {
   useRovingFocus,
   useTexts,
 } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
 import { dropItems, moveItems } from "../OrderList/order-moves";
@@ -42,7 +43,8 @@ const emit = defineEmits<{
   "update:target": [items: T[]];
 }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const number = (value: number) => formatNumber(value, locale.value);
 const phone = usePhone();
 const id = useFieldId("pick-list");
 
@@ -279,7 +281,7 @@ const paneProps = (zone: Zone) => ({
         >
           {{ titles[zone] }}
           <span v-if="zone === 'target'" class="pick-list-tab-count">{{
-            props.target.length
+            number(props.target.length)
           }}</span>
         </button>
       </div>

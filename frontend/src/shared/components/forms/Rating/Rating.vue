@@ -10,6 +10,7 @@
 import { computed, ref } from "vue";
 
 import { useFieldControl, useFieldId, usePhone, useTexts } from "@shared/composables";
+import { formatNumber } from "@shared/utils";
 
 import { Icon } from "../../primitives/Icon";
 
@@ -17,6 +18,7 @@ import type { RatingProps } from "./Rating.types";
 
 const props = withDefaults(defineProps<RatingProps>(), {
   modelValue: null,
+  allowHalf: false,
   words: false,
   clearable: false,
   count: undefined,
@@ -34,7 +36,8 @@ const emit = defineEmits<{
   change: [value: number | null];
 }>();
 
-const { t } = useTexts(() => props.texts);
+const { t, locale } = useTexts(() => props.texts);
+const number = (value: number) => formatNumber(value, locale.value);
 const control = useFieldControl(props, "rating");
 const name = useFieldId("rating-name");
 const preview = ref<number>();
@@ -46,6 +49,8 @@ const starSize = computed(() => {
 });
 
 const stars = [1, 2, 3, 4, 5];
+/** The radios inside one star: its half (with allowHalf) and the whole star. */
+const values = (star: number): number[] => (props.allowHalf ? [star - 0.5, star] : [star]);
 const shown = computed(() => preview.value ?? props.modelValue ?? 0);
 
 function fill(star: number): "full" | "half" | "none" {
@@ -60,9 +65,13 @@ function set(value: number | null): void {
   emit("change", value);
 }
 
-/** A click on the chosen star clears; native radios do not fire change for it. */
-function onClick(star: number): void {
-  if (star === props.modelValue) set(null);
+/** A click on the chosen score clears; native radios do not fire change for it. */
+function onClick(value: number): void {
+  if (value === props.modelValue) set(null);
+}
+
+function onEnter(event: PointerEvent, value: number): void {
+  if (event.pointerType === "mouse" && !control.disabled.value) preview.value = value;
 }
 
 const word = computed(() => {
@@ -71,11 +80,9 @@ const word = computed(() => {
 });
 
 const summary = computed(() =>
-  t(
-    "common.form.rating.average",
-    { value: props.modelValue ?? 0, count: props.count ?? 0 },
-    props.count === undefined ? 0 : props.count === 1 ? 1 : 2,
-  ),
+  props.count === undefined
+    ? t("common.form.rating.averageNoCount", { value: props.modelValue ?? 0 })
+    : t("common.form.rating.average", { value: props.modelValue ?? 0 }, props.count),
 );
 </script>
 
@@ -98,7 +105,7 @@ const summary = computed(() =>
       </span>
     </span>
     <span v-if="props.count !== undefined" class="rating-count" aria-hidden="true">
-      {{ props.modelValue ?? 0 }} · {{ props.count }}
+      {{ number(props.modelValue ?? 0) }} · {{ number(props.count) }}
     </span>
   </div>
   <div
@@ -124,23 +131,27 @@ const summary = computed(() =>
         :data-fill="fill(star)"
         :data-preview="preview !== undefined || undefined"
         :style="{ '--star-index': star - 1 }"
-        @pointerenter="
-          (event: PointerEvent) =>
-            event.pointerType === 'mouse' && !control.disabled.value && (preview = star)
-        "
       >
         <input
+          v-for="value in values(star)"
+          :key="value"
           class="rating-input"
           type="radio"
           :name="name"
-          :value="star"
-          :checked="props.modelValue === star"
+          :value="value"
+          :data-half="value % 1 ? true : undefined"
+          :checked="props.modelValue === value"
           :disabled="control.disabled.value"
-          :aria-label="t('common.form.rating.star', { count: star }, star)"
-          @change="set(star)"
-          @click="onClick(star)"
+          :aria-label="t('common.form.rating.star', value)"
+          @change="set(value)"
+          @click="onClick(value)"
+          @pointerenter="onEnter($event, value)"
         />
-        <Icon name="star" :filled="fill(star) !== 'none'" :size="starSize" />
+        <Icon
+          :name="fill(star) === 'half' ? 'star_half' : 'star'"
+          :filled="fill(star) !== 'none'"
+          :size="starSize"
+        />
       </label>
     </span>
     <span v-if="props.words" class="rating-word" aria-hidden="true">{{ word }}</span>

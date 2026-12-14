@@ -1,17 +1,19 @@
 <script setup lang="ts">
-// The time of the date picker (05.23): columns of hours and minutes (in
-// steps, 15 by default) and, where the locale uses a 12-hour clock, AM / PM.
-// Each column is a list box with one tab stop: ↑ ↓ change it, Home and End
-// jump; the chosen row stays centred. On phones the columns scroll and snap
-// like wheels.
-import { computed, nextTick, onMounted, ref, watch } from "vue";
+// The time of the date picker (05.23): columns of hours and minutes (every
+// minute by default, or in steps) and, where the locale uses a 12-hour
+// clock, AM / PM; each under a short heading, a colon between hours and
+// minutes. The columns scroll and snap like wheels with the chosen row in a
+// band across the middle, so the first and last rows can reach it too.
+// Each column is a list box with one tab stop: ↑ ↓ change it, Page Up /
+// Down move 5, Home and End jump.
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 import { useFieldId, useTexts } from "@shared/composables";
 import { meridiems, uses12Hours, type IsoTime } from "@shared/utils";
 
 const props = withDefaults(defineProps<{ modelValue?: IsoTime | null; step?: number }>(), {
   modelValue: null,
-  step: 15,
+  step: 1,
 });
 
 const emit = defineEmits<{ "update:modelValue": [value: IsoTime] }>();
@@ -29,6 +31,8 @@ const parts = computed(() => {
 interface Column {
   key: "hour" | "minute" | "period";
   label: string;
+  /** The heading over the column ("h", "min"). */
+  short: string;
   options: { value: number; text: string }[];
   chosen: number;
 }
@@ -57,16 +61,24 @@ const columns = computed<Column[]>(() => {
     {
       key: "hour",
       label: t("common.form.date.hours"),
+      short: t("common.form.date.hoursShort"),
       options: hours,
       chosen: twelve.value ? hour % 12 : hour,
     },
-    { key: "minute", label: t("common.form.date.minutes"), options: minutes, chosen: minute },
+    {
+      key: "minute",
+      label: t("common.form.date.minutes"),
+      short: t("common.form.date.minutesShort"),
+      options: minutes,
+      chosen: minute,
+    },
   ];
   if (twelve.value) {
     const [am, pm] = meridiems(locale.value);
     list.push({
       key: "period",
       label: t("common.form.date.period"),
+      short: "",
       options: [
         { value: 0, text: am },
         { value: 1, text: pm },
@@ -92,8 +104,8 @@ function onKeydown(event: KeyboardEvent, column: Column): void {
     ["ArrowUp", index - 1],
     ["Home", 0],
     ["End", column.options.length - 1],
-    ["PageDown", index + 4],
-    ["PageUp", index - 4],
+    ["PageDown", index + 5],
+    ["PageUp", index - 5],
   ]);
   const target = targets.get(event.key);
   if (target === undefined) return;
@@ -102,13 +114,34 @@ function onKeydown(event: KeyboardEvent, column: Column): void {
   if (option) set(column.key, option.value);
 }
 
+// Scrolling a wheel picks the row that settles in the band.
+const settle = new Map<string, ReturnType<typeof setTimeout>>();
+function onScroll(event: Event, column: Column): void {
+  const list = event.currentTarget as HTMLElement;
+  clearTimeout(settle.get(column.key));
+  settle.set(
+    column.key,
+    setTimeout(() => {
+      const row = list.querySelector<HTMLElement>("li")?.offsetHeight ?? 0;
+      if (!row) return;
+      const option = column.options.at(Math.round(list.scrollTop / row));
+      if (option && option.value !== column.chosen) set(column.key, option.value);
+    }, 120),
+  );
+}
+onBeforeUnmount(() => settle.forEach((timer) => clearTimeout(timer)));
+
 const optionId = (column: Column, value: number) => `${id}-${column.key}-${value}`;
 
+// The chosen row of each column into the middle band (the column itself
+// scrolls, never the page).
 function centre(): void {
   void nextTick(() => {
-    root.value
-      ?.querySelectorAll<HTMLElement>('[aria-selected="true"]')
-      .forEach((option) => option.scrollIntoView({ block: "center" }));
+    root.value?.querySelectorAll<HTMLElement>(".time-columns-list").forEach((list) => {
+      const chosen = list.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!chosen) return;
+      list.scrollTop = chosen.offsetTop - (list.clientHeight - chosen.offsetHeight) / 2;
+    });
   });
 }
 
@@ -118,28 +151,35 @@ watch(() => props.modelValue, centre);
 
 <template>
   <div ref="root" class="time-columns">
-    <ul
-      v-for="column in columns"
-      :key="column.key"
-      class="time-columns-column"
-      role="listbox"
-      tabindex="0"
-      :aria-label="column.label"
-      :aria-activedescendant="optionId(column, column.chosen)"
-      @keydown="onKeydown($event, column)"
-    >
-      <li
-        v-for="option in column.options"
-        :id="optionId(column, option.value)"
-        :key="option.value"
-        class="time-columns-option"
-        role="option"
-        :aria-selected="props.modelValue !== null && option.value === column.chosen"
-        @click="set(column.key, option.value)"
-      >
-        {{ option.text }}
-      </li>
-    </ul>
+    <template v-for="(column, columnIndex) in columns" :key="column.key">
+      <span v-if="columnIndex === 1" class="time-columns-colon" aria-hidden="true">:</span>
+      <div class="time-columns-column" :data-key="column.key">
+        <span class="time-columns-head" aria-hidden="true">{{ column.short }}</span>
+        <div class="time-columns-wheel">
+          <ul
+            class="time-columns-list"
+            role="listbox"
+            tabindex="0"
+            :aria-label="column.label"
+            :aria-activedescendant="optionId(column, column.chosen)"
+            @keydown="onKeydown($event, column)"
+            @scroll.passive="onScroll($event, column)"
+          >
+            <li
+              v-for="option in column.options"
+              :id="optionId(column, option.value)"
+              :key="option.value"
+              class="time-columns-option"
+              role="option"
+              :aria-selected="props.modelValue !== null && option.value === column.chosen"
+              @click="set(column.key, option.value)"
+            >
+              {{ option.text }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </template>
   </div>
 </template>
 

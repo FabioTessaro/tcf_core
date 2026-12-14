@@ -66,3 +66,29 @@ export const States: Story = {
       </div>`,
   }),
 };
+
+/** Floating labels: each placement, boxed and subtle, empty and filled. The label never covers the value. Subtle fields have no box, so every placement sits inside: one spacing from label to underline. */
+export const FloatingLabels: Story = {
+  render: () => ({
+    components: { FormField, InputText },
+    setup: () => ({
+      placements: ["border", "inside", "above"] as const,
+      variants: ["boxed", "subtle"] as const,
+    }),
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(2, 14rem); gap: var(--space-5) var(--space-4)">
+        <template v-for="placement in placements" :key="placement">
+          <template v-for="variant in variants" :key="variant">
+            <div style="display: grid; gap: var(--space-4)">
+              <FormField :label="'Part · ' + placement + ', ' + variant" label-position="float" :float-placement="placement" :variant="variant">
+                <InputText />
+              </FormField>
+              <FormField :label="'Part · ' + placement + ', ' + variant" label-position="float" :float-placement="placement" :variant="variant">
+                <InputText model-value="TCF-INL-0420" />
+              </FormField>
+            </div>
+          </template>
+        </template>
+      </div>`,
+  }),
+};

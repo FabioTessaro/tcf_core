@@ -79,10 +79,12 @@
   }
 }
 
+// The field and its ✓ ✕ joined as an input group: no gap, the buttons the
+// field's height, each overlapping the previous line by 1.
 .inplace-editor {
   display: flex;
   flex: 1 1 auto;
-  gap: var(--space-2);
+  gap: 0;
   align-items: flex-start;
   min-width: 0;
   animation: inplace-in var(--dur-fast) var(--ease-standard);
@@ -92,15 +94,36 @@
   }
 }
 
+// As wide as the control in it, so the buttons join its edge; focused, its
+// 2 px line draws over theirs.
 .inplace-field {
-  flex: 1 1 auto;
+  position: relative;
+  flex: 0 1 auto;
   min-width: 0;
+
+  &:focus-within {
+    z-index: 2;
+  }
 }
 
 .inplace-actions {
   display: inline-flex;
   flex: none;
-  gap: var(--space-1);
+  gap: 0;
+  margin-inline-start: calc(-1 * var(--line-hair));
+
+  > * + * {
+    margin-inline-start: calc(-1 * var(--line-hair));
+  }
+
+  > * {
+    position: relative;
+  }
+
+  > :hover,
+  > :focus-visible {
+    z-index: 3;
+  }
 }
 
 .inplace-sheet-body {

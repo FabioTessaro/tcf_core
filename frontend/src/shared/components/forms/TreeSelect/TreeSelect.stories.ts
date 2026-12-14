@@ -60,6 +60,19 @@ export const Multiple: Story = {
   }),
 };
 
+/** Leaves only: a parent opens instead of being chosen. */
+export const LeavesSingle: Story = { args: { selectable: "leaves" } };
+
+/** Leaves only, several: checking a parent checks its leaves; the field lists the leaves. */
+export const LeavesMultiple: Story = {
+  args: { multiple: true, clearable: true, selectable: "leaves" },
+  render: (args) => ({
+    components: { TreeSelect },
+    setup: () => ({ args, value: ref<TreeKey[]>(["0420", "0425"]) }),
+    template: `<div style="max-width: 20rem"><TreeSelect v-bind="args" v-model="value" /><p>{{ value }}</p></div>`,
+  }),
+};
+
 /** Children load on opening, a spinner in place of the chevron. */
 export const LazyLoading: Story = {
   args: {

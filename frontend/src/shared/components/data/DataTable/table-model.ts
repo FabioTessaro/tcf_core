@@ -71,6 +71,7 @@ export function sortRows<T>(
   rows: readonly T[],
   sorts: readonly DataTableSort[],
   columns: readonly Column<T>[],
+  locale?: string,
 ): readonly T[] {
   const keys = sorts
     .map((sort) => ({ sort, column: columns.find((column) => column.key === sort.field) }))
@@ -80,7 +81,7 @@ export function sortRows<T>(
     .map((row, index) => ({ row, index }))
     .sort((a, b) => {
       for (const { sort, column } of keys) {
-        const order = compareValues(cellValue(a.row, column), cellValue(b.row, column));
+        const order = compareValues(cellValue(a.row, column), cellValue(b.row, column), locale);
         if (order) return sort.order === "desc" ? -order : order;
       }
       return a.index - b.index;
@@ -113,12 +114,17 @@ function day(value: unknown): number | undefined {
   return Number.isNaN(time) ? undefined : Math.floor(time / 86_400_000);
 }
 
-/** Does VALUE pass CONDITION, for a column filtered as TYPE. TODAY: an ISO date. */
+/**
+ * Does VALUE pass CONDITION, for a column filtered as TYPE. TODAY: an ISO
+ * date. LOCALE: the portal's language, whose rules lowercase text ("I" is
+ * "ı" in Turkish); the browser's without one.
+ */
 export function testCondition(
   value: unknown,
   condition: FilterCondition,
   type: FilterType,
   today: string,
+  locale?: string,
 ): boolean {
   const { operator } = condition;
   if (operator === "empty") return isEmpty(value);
@@ -165,8 +171,8 @@ export function testCondition(
     }
   }
 
-  const text = String(value).toLocaleLowerCase();
-  const target = String(condition.value ?? "").toLocaleLowerCase();
+  const text = String(value).toLocaleLowerCase(locale);
+  const target = String(condition.value ?? "").toLocaleLowerCase(locale);
   switch (operator) {
     case "contains":
       return text.includes(target);
@@ -185,29 +191,34 @@ export function testCondition(
   }
 }
 
-/** Does VALUE pass FILTER. */
+/** Does VALUE pass FILTER (text in LOCALE's rules). */
 export function testFilter(
   value: unknown,
   filter: ColumnFilter,
   type: FilterType,
   today: string,
+  locale?: string,
 ): boolean {
   if (filter.values?.length && !filter.values.some((choice) => String(choice) === String(value))) {
     return false;
   }
   const conditions = filter.conditions?.filter(isComplete) ?? [];
   if (!conditions.length) return true;
-  const pass = (condition: FilterCondition) => testCondition(value, condition, type, today);
+  const pass = (condition: FilterCondition) => testCondition(value, condition, type, today, locale);
   return filter.join === "or" ? conditions.some(pass) : conditions.every(pass);
 }
 
-/** ROWS passing every active filter. EXCEPT: a column whose filter is skipped (its own counts). */
+/**
+ * ROWS passing every active filter. EXCEPT: a column whose filter is skipped
+ * (its own counts). LOCALE: the portal's language, for text.
+ */
 export function filterRows<T>(
   rows: readonly T[],
   filters: DataTableFilters,
   columns: readonly Column<T>[],
   today: string,
   except?: string,
+  locale?: string,
 ): readonly T[] {
   const active = columns
     .filter((column) => column.key !== except && isActive(filters[column.key]))
@@ -219,7 +230,7 @@ export function filterRows<T>(
   if (!active.length) return rows;
   return rows.filter((row) =>
     active.every(({ column, filter, type }) =>
-      testFilter(cellValue(row, column), filter, type, today),
+      testFilter(cellValue(row, column), filter, type, today, locale),
     ),
   );
 }
