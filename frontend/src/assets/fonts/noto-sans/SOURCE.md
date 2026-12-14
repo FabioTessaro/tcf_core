@@ -25,3 +25,33 @@ Google's unicode-range slices, kept as served.
 
 To refresh: request the same URL with a current browser user agent, download
 the `latin` and `latin-ext` slices, and update this file.
+
+## Chinese and Japanese
+
+Bundled ahead of use: no language registered in `shared/i18n/languages.ts`
+has these scripts yet, so no type role names the families and the browser
+loads none of the files. Declared in
+`src/styles/typography/typefaces/_noto-sans-cjk.scss`, merged into the Noto
+Sans typeface.
+
+|         | Japanese                            | Chinese simplified                  | Chinese traditional                 |
+| ------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
+| Family  | Noto Sans JP                        | Noto Sans SC                        | Noto Sans TC                        |
+| Folder  | `japanese/`                         | `chinese-simplified/`               | `chinese-traditional/`              |
+| Request | `family=Noto+Sans+JP:wght@250..700` | `family=Noto+Sans+SC:wght@250..700` | `family=Noto+Sans+TC:wght@250..700` |
+| Version | v57                                 | v41                                 | v40                                 |
+| Slices  | 120                                 | 97                                  | 104                                 |
+
+- Source: Google Fonts, `fonts.googleapis.com/css2`, downloaded 2026-12-14.
+- Licence: SIL Open Font License 1.1 (Adobe, Reserved Font Name "Source"),
+  in each folder's `LICENSE.txt`.
+- Axes kept: `wght` 250–700 (the families have no width axis or italics).
+- Slices: Google's numbered unicode-range slices, kept as served and named
+  after their number (`noto-sans-jp-0.woff2` is Google's `.0` slice); the
+  ranges are in the typeface file. The `latin`, `latin-ext`, `cyrillic` and
+  `vietnamese` slices are left out: Latin text falls back to Noto Sans, the
+  next family in the script's stack.
+
+To refresh: request the same URLs with a current browser user agent, download
+the numbered slices, and regenerate `_noto-sans-cjk.scss` from the
+stylesheet.
