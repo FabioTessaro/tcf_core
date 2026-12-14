@@ -1,0 +1,100 @@
+"""Error catalog and envelope (guide 30)."""
+
+import frappe
+from frappe.tests import IntegrationTestCase
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from tcf_core.sdk.errors import (
+    CoreErrors,
+    ErrorCatalog,
+    ErrorCode,
+    FieldErrors,
+    declared_codes,
+    from_exception,
+    generic_messages,
+)
+
+
+class Dates(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    start: str
+    end: str
+
+
+class SampleErrors(ErrorCatalog):
+    namespace = "tcf_core.sample"
+    generic = "The sample failed."
+
+    OVERLAPPING = ErrorCode(409, "Overlaps {start} to {end}", Dates)
+
+
+class Form(BaseModel):
+    name: str = Field(max_length=3)
+    count: int = Field(ge=1)
+    kind: str
+
+
+class TestErrors(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
+    def test_ct_err_002_codes_are_namespaced(self) -> None:
+        self.assertEqual(SampleErrors.OVERLAPPING.code, "tcf_core.sample.overlapping")
+        self.assertEqual(CoreErrors.NOT_FOUND.code, "core.not_found")
+        self.assertEqual(FieldErrors.REQUIRED.code, "core.field.required")
+        with self.assertRaises(TypeError):
+
+            class Bad(ErrorCatalog):
+                namespace = "Bad-Namespace"
+
+    def test_ct_err_004_a_code_is_declared_once(self) -> None:
+        with self.assertRaises(TypeError):
+
+            class Again(ErrorCatalog):
+                namespace = "tcf_core.sample"
+                OVERLAPPING = ErrorCode(409, "Again")
+
+        self.assertIn("tcf_core.sample.overlapping", declared_codes())
+        self.assertEqual(generic_messages()["tcf_core.sample"], "The sample failed.")
+
+    def test_ct_err_001_the_envelope_carries_code_params_message_fields_trace(self) -> None:
+        error = SampleErrors.OVERLAPPING(start="2026-12-01", end="2026-12-05")
+        body = error.envelope()["error"]
+        self.assertEqual(body["code"], "tcf_core.sample.overlapping")
+        self.assertEqual(body["params"], {"start": "2026-12-01", "end": "2026-12-05"})
+        self.assertEqual(body["message"], "Overlaps 2026-12-01 to 2026-12-05")
+        self.assertEqual(body["fields"], [])
+        self.assertTrue(body["trace_id"])
+        self.assertEqual(error.response().status_code, 409)
+
+    def test_ct_err_001_params_are_validated(self) -> None:
+        with self.assertRaises(ValidationError):
+            SampleErrors.OVERLAPPING(start="2026-12-01")
+
+    def test_fe_cli_003_pydantic_errors_become_field_codes(self) -> None:
+        try:
+            Form.model_validate({"name": "long", "count": 0})
+        except ValidationError as exc:
+            error = from_exception(exc)
+        self.assertEqual(error.code, CoreErrors.VALIDATION_FAILED)
+        fields = {f.field: (f.code, f.params) for f in error.fields}
+        self.assertEqual(fields["name"], ("core.field.too_long", {"limit": 3}))
+        self.assertEqual(fields["count"], ("core.field.too_small", {"limit": 1.0}))
+        self.assertEqual(fields["kind"], ("core.field.required", {}))
+
+    def test_ct_err_001_frappe_exceptions_map_to_core_codes(self) -> None:
+        cases = [
+            (frappe.DoesNotExistError(), CoreErrors.NOT_FOUND),
+            (frappe.DuplicateEntryError(), CoreErrors.CONFLICT),
+            (frappe.TimestampMismatchError(), CoreErrors.CONFLICT),
+            (frappe.RateLimitExceededError(), CoreErrors.RATE_LIMITED),
+            (frappe.LinkValidationError(), CoreErrors.VALIDATION_FAILED),
+            (frappe.SessionExpired(), CoreErrors.SESSION_EXPIRED),
+        ]
+        for exc, code in cases:
+            self.assertEqual(from_exception(exc).code, code, exc)
+
+    def test_ct_err_007_unexpected_errors_are_internal_without_details(self) -> None:
+        try:
+            raise RuntimeError("secret detail")
+        except RuntimeError as exc:
+            body = from_exception(exc).envelope()["error"]
+        self.assertEqual(body["code"], "core.internal")
+        self.assertNotIn("secret", str(body))
