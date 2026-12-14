@@ -1,0 +1,65 @@
+@use "@/styles/abstracts" as *;
+
+// Hotkeys help (03.08): the filter on top; groups two per row (one on
+// phones), headed in overline; rows 28, the action on the left and its keys
+// (S) on the right.
+
+.hotkeys-help-filter {
+  margin-bottom: var(--space-4);
+}
+
+.hotkeys-help-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+
+  @include phone {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hotkeys-help-heading {
+  @include type-role("overline");
+
+  margin: 0 0 var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+.hotkeys-help-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hotkeys-help-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--size-control-s);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.hotkeys-help-label {
+  @include type-role("body");
+}
+
+.hotkeys-help-keys {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.hotkeys-help-then {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.hotkeys-help-empty {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}

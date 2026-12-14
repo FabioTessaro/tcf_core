@@ -1,0 +1,73 @@
+@use "@/styles/abstracts" as *;
+
+// Active filters (10.01.5): a bar padded 8 · 10; chips fade in and out
+// (120); the count mono at the end. Phones: the chips scroll sideways.
+
+.data-table-chips {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--size-data-table-cell-pad);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-chips-icon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.data-table-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include phone {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.data-table-chips-clear {
+  @include type-role("caption");
+  @include focus-ring;
+
+  flex: none;
+  padding: 0;
+  color: var(--color-accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+.data-table-chips-count {
+  @include type-role("caption");
+
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--color-ink-muted);
+}
+
+.data-table-chips-number {
+  @include type-role("mono-s");
+
+  color: var(--color-ink);
+}
+
+.data-table-chip-enter-active,
+.data-table-chip-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.data-table-chip-enter-from,
+.data-table-chip-leave-to {
+  opacity: 0;
+}

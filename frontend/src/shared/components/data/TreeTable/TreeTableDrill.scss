@@ -1,0 +1,232 @@
+@use "@/styles/abstracts" as *;
+
+// The tree table on phones (10.09.5): the breadcrumb panel (26), rows of
+// 48 (title and subtitle), 44 tap targets, the total row (surface-2). A
+// level slides in from the right (280); back reverses; reduced motion
+// cross-fades.
+
+.tree-table-drill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tree-table-crumbs {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--size-tree-table-crumbs);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.tree-table-crumbs-list {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  list-style: none;
+
+  li + li::before {
+    margin-inline-end: var(--space-1);
+    color: var(--color-ink-muted);
+    content: "›";
+  }
+}
+
+.tree-table-crumb {
+  @include type-role("caption");
+  @include focus-ring;
+
+  padding: 0;
+  color: var(--color-accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &[aria-current] {
+    @include type-role("caption-strong");
+
+    color: var(--color-ink);
+    cursor: default;
+  }
+}
+
+.tree-table-drill-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tree-table-drill-item {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--size-tree-table-row-phone);
+  padding-inline: var(--space-2);
+  background: var(--color-surface);
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  [data-mode="inline"] & {
+    padding-inline-start: calc(
+      var(--space-2) + (var(--tree-level, 1) - 1) * var(--size-tree-table-indent-phone)
+    );
+  }
+
+  &[data-selected] {
+    background: var(--color-accent-subtle);
+    box-shadow: inset var(--line-select) 0 0 var(--color-accent);
+  }
+}
+
+.tree-table-drill-check {
+  flex: none;
+}
+
+.tree-table-drill-row {
+  @include focus-ring(true);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--size-control-l);
+  padding: var(--space-1) 0;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.tree-table-drill-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.tree-table-drill-title {
+  @include type-role("body-s-strong");
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-table-drill-subtitle,
+.tree-table-drill-path {
+  @include type-role("caption");
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.tree-table-drill-toggle,
+.tree-table-drill-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.tree-table-drill-toggle {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: 90deg;
+  }
+}
+
+.tree-table-drill-chevron:dir(rtl),
+.tree-table-drill-toggle:dir(rtl):not([data-open]) {
+  rotate: 180deg;
+}
+
+.tree-table-drill-total {
+  @include type-role("body-s-strong");
+
+  display: flex;
+  justify-content: space-between;
+  min-height: var(--size-control-l);
+  align-items: center;
+  padding-inline: var(--space-2);
+  background: var(--color-surface-2);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.tree-table-drill-total-value {
+  @include type-role("mono-s");
+
+  font-weight: 600;
+}
+
+.tree-table-drill-waiting {
+  display: grid;
+  place-items: center;
+  min-height: calc(3 * var(--size-tree-table-row-phone));
+}
+
+.tree-table-drill-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.tree-table-drill-empty-icon {
+  color: var(--color-ink-muted);
+}
+
+.tree-table-drill-empty-title {
+  @include type-role("body-s-strong");
+
+  margin: 0;
+}
+
+// Drill: the level slides in from the right (280); back reverses.
+.tree-table-down-enter-active,
+.tree-table-up-enter-active {
+  transition:
+    translate var(--dur-slow) var(--ease-enter),
+    opacity var(--dur-slow) var(--ease-enter);
+}
+
+.tree-table-down-leave-active,
+.tree-table-up-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.tree-table-down-enter-from {
+  translate: 100% 0;
+}
+
+.tree-table-up-enter-from {
+  translate: -100% 0;
+}
+
+.tree-table-down-enter-from,
+.tree-table-up-enter-from,
+.tree-table-down-leave-to,
+.tree-table-up-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-table-down-enter-from,
+  .tree-table-up-enter-from {
+    translate: none;
+  }
+}

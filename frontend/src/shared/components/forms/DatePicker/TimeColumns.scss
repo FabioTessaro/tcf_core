@@ -1,0 +1,114 @@
+@use "@/styles/abstracts" as *;
+
+// Time columns (05.23): rows 32 (44 on phones), 7 rows tall; a heading over
+// each column (caption, muted), a colon between hours and minutes. The
+// columns scroll and snap like wheels; the middle row is the band where the
+// chosen value sits (accent-subtle across the columns, the value in accent,
+// 600). Padding of three rows above and below lets the ends reach it.
+
+.time-columns {
+  --time-row: var(--size-option);
+  --time-rows: 7;
+
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-3);
+
+  @include phone {
+    --time-row: var(--size-control-l);
+    --time-rows: 5;
+
+    justify-content: center;
+  }
+}
+
+.time-columns-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: stretch;
+}
+
+.time-columns-head {
+  @include type-role("caption");
+
+  min-height: var(--type-caption-line);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.time-columns-colon {
+  @include type-role("body-strong");
+
+  display: flex;
+  align-items: center;
+  height: calc(var(--time-rows) * var(--time-row));
+  color: var(--color-ink-muted);
+}
+
+// The band behind the middle row.
+.time-columns-wheel {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    top: calc((var(--time-rows) - 1) / 2 * var(--time-row));
+    right: 0;
+    left: 0;
+    height: var(--time-row);
+    pointer-events: none;
+    content: "";
+    background: var(--color-accent-subtle);
+  }
+}
+
+.time-columns-list {
+  @include focus-ring;
+
+  position: relative;
+  box-sizing: border-box;
+  width: var(--size-control-l);
+  height: calc(var(--time-rows) * var(--time-row));
+  margin: 0;
+  padding: calc((var(--time-rows) - 1) / 2 * var(--time-row)) 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+
+  [data-key="period"] & {
+    width: auto;
+    min-width: var(--size-control-l);
+  }
+
+  @include phone {
+    width: var(--size-control-xl);
+  }
+}
+
+.time-columns-option {
+  @include type-role("body");
+  @include state-transition(background-color, color);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--time-row);
+  padding: 0 var(--space-2);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  scroll-snap-align: center;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--color-accent);
+    font-weight: 600;
+    background: none;
+  }
+}

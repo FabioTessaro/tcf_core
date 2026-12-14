@@ -1,0 +1,55 @@
+@use "@/styles/abstracts" as *;
+
+// Confirm popup (08.03): 200–320 wide, the message 13 / 18 with a 20 icon in
+// the tone's colour, small buttons on the right (full width on phones).
+
+.confirm-popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: var(--width-confirm-min);
+  max-width: var(--width-confirm-max);
+
+  @include phone {
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+.confirm-popup-message {
+  @include type-role("body-s");
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.confirm-popup-icon {
+  flex: none;
+  color: var(--color-accent);
+
+  [data-tone="danger"] & {
+    color: var(--color-danger);
+  }
+}
+
+.confirm-popup-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+
+  @include phone {
+    > * {
+      flex: 1;
+    }
+  }
+}
+
+// On phones the sheet's title is the message.
+.confirm-popup-message {
+  @include phone {
+    display: none;
+  }
+}

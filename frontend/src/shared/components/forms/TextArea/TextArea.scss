@@ -1,0 +1,55 @@
+@use "@/styles/abstracts" as *;
+
+// Text area (05.07): line height 20 (22 on phones), padding 12 × 8 (12 × 10
+// on phones), from 3 rows. Read-only: a 1 px rule on the left instead of the
+// dashed one beneath.
+
+.text-area {
+  @include phone {
+    padding-block: var(--space-2);
+  }
+
+  &[data-readonly] {
+    padding-left: var(--space-3);
+    border-bottom: 0;
+    border-left: var(--line-hair) solid var(--color-line-strong);
+  }
+}
+
+.text-area-input {
+  display: block;
+  resize: none;
+
+  .text-area[data-fixed] & {
+    resize: vertical;
+
+    @include phone {
+      resize: none;
+    }
+  }
+}
+
+// Outside a FormField: the area and its own counter, right-aligned under it.
+.text-area-wrap {
+  display: inline-grid;
+  gap: var(--space-1);
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: grid;
+    width: 100%;
+  }
+}
+
+.text-area-counter {
+  @include type-role("mono-s");
+  @include state-transition(color);
+
+  justify-self: end;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+
+  &[data-full] {
+    color: var(--color-danger);
+  }
+}

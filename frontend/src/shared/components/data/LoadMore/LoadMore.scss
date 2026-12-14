@@ -1,0 +1,18 @@
+@use "@/styles/abstracts" as *;
+
+// Load more (10.02.2): the button centred under the list, the count beside
+// it in mono.
+
+.load-more {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) 0;
+}
+
+.load-more-count {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}

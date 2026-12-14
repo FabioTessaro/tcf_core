@@ -1,0 +1,10 @@
+@use "latin";
+
+// The registered scripts, keyed as in shared/i18n/languages.ts (data-script on
+// the root). Emits no CSS.
+$scripts: (
+  latin.$name: latin.$rules,
+);
+
+// The script used before a language marks the document.
+$default: latin.$name;

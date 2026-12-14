@@ -1,0 +1,244 @@
+@use "@/styles/abstracts" as *;
+
+// A branch of the chart (10.04): square nodes 110–160 wide with 8 padding
+// and a 1 px border (hover 80: border-strong); the selected one accent with
+// an accent top edge (120). Elbow connectors only, 1 px border-strong.
+
+// Levels are 40 apart: a 20 stem from the parent down to the children's
+// bar, and a 20 drop from the bar to each child. With a toggle the stem is
+// 42, the 20 toggle in its middle, so the levels are 62 apart. Siblings sit
+// 12 apart. A collapsed toggle shows the hidden count, an open one "−".
+
+// Stacked children (OrgNode.stack): a column with a 24 indent; the bar runs
+// from the parent's centre left to a spine in the middle of the indent, and
+// the spine meets each child's node at its middle.
+
+.org-branch {
+  --org-drop: calc(var(--size-org-level-gap) / 2);
+  --org-stem-toggle: calc(var(--size-org-level-gap-toggle) - var(--org-drop));
+  --org-sibling: var(--space-3);
+  --org-indent: var(--size-org-stack-indent);
+  --org-line: var(--line-hair) solid var(--color-line-strong);
+
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.org-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.org-node {
+  @include state-transition(border-color, background-color, box-shadow);
+
+  display: flex;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: var(--width-org-node-min);
+  max-width: var(--width-org-node-max);
+  padding: var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition-duration: var(--dur-quick);
+
+  @include hover {
+    border-color: var(--color-line-strong);
+  }
+
+  &[data-selected] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-subtle);
+    box-shadow: inset 0 var(--line-select) 0 var(--color-accent);
+    transition-duration: var(--dur-fast);
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  .org-branch:focus-visible > .org-node-wrap > & {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+// The stem under a node: a line, with the toggle in its middle.
+.org-stem {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--org-drop);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: var(--org-line);
+  }
+
+  &[data-toggle] {
+    height: var(--org-stem-toggle);
+  }
+
+  // Collapsed: the line ends at the toggle.
+  &[data-toggle]:not([data-open]) {
+    justify-content: flex-end;
+    height: calc((var(--org-stem-toggle) - var(--size-org-toggle)) / 2 + var(--size-org-toggle));
+  }
+}
+
+.org-toggle {
+  @include type-role("mono-s");
+  @include hit-area;
+  @include state-transition(border-color);
+
+  display: grid;
+  position: relative;
+  box-sizing: border-box;
+  place-items: center;
+  min-width: var(--size-org-toggle);
+  height: var(--size-org-toggle);
+  padding: 0 var(--space-1);
+  border: var(--org-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    border-color: var(--color-ink);
+  }
+}
+
+// --- Children in a row: a bar over them, a drop to each. -------------------------------
+
+.org-children {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-children:not([data-stack]) > .org-branch {
+  padding: var(--org-drop) calc(var(--org-sibling) / 2) 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    border-top: var(--org-line);
+  }
+
+  &:first-child::before {
+    left: 50%;
+  }
+
+  &:last-child::before {
+    right: 50%;
+  }
+
+  &:only-child::before {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: var(--org-drop);
+    border-left: var(--org-line);
+  }
+}
+
+// --- Stacked: a column on a spine. ------------------------------------------------------
+
+.org-children[data-stack] {
+  flex-direction: column;
+  gap: var(--org-sibling);
+  padding: var(--org-drop) 0 0 var(--org-indent);
+
+  // From the parent's centre left to the spine.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 50%;
+    left: calc(var(--org-indent) / 2);
+    border-top: var(--org-line);
+  }
+}
+
+.org-branch[data-stacked] {
+  align-items: flex-start;
+
+  > .org-node-wrap {
+    align-items: flex-start;
+  }
+
+  // The spine past this child, down to the next one.
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--org-sibling));
+    left: calc(var(--org-indent) / -2);
+    border-left: var(--org-line);
+  }
+
+  > .org-node-wrap > .org-node {
+    // The spine down to this node's middle…
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(-1 * var(--line-hair));
+      bottom: 50%;
+      left: calc(var(--org-indent) / -2 - var(--line-hair));
+      border-left: var(--org-line);
+    }
+
+    // …and the elbow into it.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(var(--org-indent) / -2 - var(--line-hair));
+      width: calc(var(--org-indent) / 2);
+      border-top: var(--org-line);
+    }
+  }
+
+  &:first-child > .org-node-wrap > .org-node::after {
+    top: calc(-1 * var(--org-drop) - var(--line-hair));
+  }
+}
+
+// Expand and collapse: the children fade (200).
+.org-fade-enter-active,
+.org-fade-leave-active {
+  transition: opacity var(--dur-moderate) var(--ease-standard);
+}
+
+.org-fade-enter-from,
+.org-fade-leave-to {
+  opacity: 0;
+}

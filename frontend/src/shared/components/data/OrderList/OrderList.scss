@@ -1,0 +1,278 @@
+@use "@/styles/abstracts" as *;
+
+// Order list (10.03): the header 36 on surface-2 (title, count); rows 36
+// (44 on phones) with a 16 handle, a mono number and the label; the
+// selected row accent-subtle with a 2 px edge; the stacked move buttons 32
+// on the right. Matches marked warning-bg; the drop line 2 accent. Moves
+// 200, a drop settles in 160.
+
+.order-list {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.order-list-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.order-list-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-m);
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+
+  @include phone {
+    min-height: var(--size-control-l);
+    background: var(--color-surface);
+    border-bottom: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.order-list-title {
+  @include type-role("body-s-strong");
+
+  @include phone {
+    @include type-role("bar-title");
+  }
+}
+
+.order-list-count {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.order-list-edit {
+  margin-inline-start: auto;
+}
+
+.order-list-hint {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+
+  @include type-role("caption");
+}
+
+.order-list-filter {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  color: var(--color-ink-muted);
+
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+}
+
+.order-list-filter-input {
+  @include type-role("input-s");
+
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--size-control-s) + var(--line-select));
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.order-list-filter-clear {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.order-list-items {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    --order-list-focus: var(--color-accent);
+  }
+}
+
+.order-list-item {
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--size-control-m);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border-top: var(--line-hair) solid var(--color-line);
+  color: var(--color-ink);
+  user-select: none;
+
+  @include type-role("body-s");
+  @include state-transition(background-color, box-shadow);
+
+  @include phone {
+    height: var(--size-control-l);
+
+    @include type-role("body");
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-active] {
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--order-list-focus, transparent);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--color-accent-subtle);
+    box-shadow:
+      inset var(--line-select) 0 0 var(--color-accent),
+      inset 0 0 0 var(--focus-ring-width) var(--order-list-focus, transparent);
+  }
+
+  &[data-dragged] {
+    opacity: 0.45;
+  }
+
+  &[data-drop="before"]::after,
+  &[data-drop="after"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: var(--line-select);
+    background: var(--color-accent);
+  }
+
+  &[data-drop="before"]::after {
+    top: calc(-1 * var(--line-hair));
+  }
+
+  &[data-drop="after"]::after {
+    bottom: calc(-1 * var(--line-hair));
+  }
+}
+
+.order-list-handle {
+  @include hit-area(before);
+
+  display: inline-flex;
+  flex: none;
+  color: var(--color-ink-muted);
+  cursor: grab;
+  touch-action: none;
+
+  @include phone {
+    order: 9;
+    margin-inline-start: auto;
+  }
+}
+
+.order-list-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  border: var(--line-mark) solid var(--color-line-strong);
+  color: var(--color-on-accent);
+
+  &[data-checked] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+}
+
+.order-list-number {
+  @include type-role("mono-s");
+
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.order-list-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.order-list-match {
+  background: var(--color-warning-bg);
+  color: inherit;
+}
+
+.order-list-note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--line-hair) solid var(--color-line);
+  color: var(--color-ink-muted);
+
+  @include type-role("caption");
+}
+
+.order-list-help {
+  @include visually-hidden;
+}
+
+.order-list-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.order-list-ghost {
+  display: inline-flex;
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+  pointer-events: none;
+  translate: var(--space-3) calc(-1 * var(--space-2));
+
+  @include type-role("body-s");
+}
+
+.order-list-item-move {
+  transition: transform var(--dur-moderate) var(--ease-standard);
+}

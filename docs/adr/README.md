@@ -12,3 +12,5 @@ Platform Architecture Guide (rule `FND-GOV-004`).
 |---|---|---|
 | [0001](0001-pre-production-inactive-steps.md) | Pre-production: steps with nothing to act on are inactive | accepted |
 | [0002](0002-recipes-run-in-place.md) | Recipes run where they are started | accepted |
+| [0003](0003-component-library.md) | The portal component library | accepted |
+| [0004](0004-component-localisation.md) | Localisation in the component library | accepted |

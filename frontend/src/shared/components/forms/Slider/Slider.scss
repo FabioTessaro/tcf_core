@@ -1,0 +1,222 @@
+@use "@/styles/abstracts" as *;
+
+// Slider (05.25): a 4 px track (surface-3, the value in accent); the thumb a
+// 10 × 20 bar leaning 10° (12 × 24 on phones, 44 hit) in surface with a
+// 2 px accent edge; a 6 px halo on hover and focus (10 on phones) leaning
+// with it; ticks 1 × 5 (1 × 6), leaning too. A click on the track glides
+// the thumb (160); a drag follows 1:1 with the value bubble (120 in).
+
+.slider {
+  --thumb-width: var(--size-slider-thumb-width);
+  --thumb-height: var(--size-slider-thumb-height);
+  --halo: var(--offset-slider-halo);
+  --tick: var(--offset-slider-tick);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: var(--width-field-min);
+  min-width: var(--width-field-min);
+  padding-inline: calc(var(--thumb-width) / 2 + var(--halo));
+  touch-action: none;
+  user-select: none;
+
+  @include phone {
+    --thumb-width: var(--size-slider-thumb-width-phone);
+    --thumb-height: var(--size-slider-thumb-height-phone);
+    --halo: var(--offset-slider-halo-phone);
+    --tick: var(--offset-slider-tick-phone);
+  }
+
+  &[data-fluid] {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &[data-orientation="vertical"] {
+    width: auto;
+    min-width: 0;
+    height: var(--width-field-min);
+    padding: calc(var(--thumb-width) / 2 + var(--halo)) 0;
+  }
+}
+
+.slider-track {
+  position: relative;
+  height: var(--line-track);
+  margin-block: calc(var(--thumb-height) / 2 + var(--halo) - var(--line-track) / 2);
+  background: var(--color-surface-3);
+  cursor: pointer;
+
+  // The whole height of the thumb and its halo takes presses (44 on touch).
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * (var(--thumb-height) / 2 + var(--halo))) 0;
+  }
+
+  .slider[data-orientation="vertical"] & {
+    width: var(--line-track);
+    height: 100%;
+    margin: 0 calc(var(--thumb-height) / 2 + var(--halo) - var(--line-track) / 2);
+  }
+
+  .slider[data-disabled] & {
+    cursor: not-allowed;
+  }
+}
+
+.slider-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--color-accent);
+
+  .slider[data-orientation="vertical"] & {
+    top: auto;
+    left: 0;
+    width: 100%;
+  }
+
+  .slider[data-gliding] & {
+    transition:
+      left var(--dur-base) var(--ease-standard),
+      width var(--dur-base) var(--ease-standard),
+      bottom var(--dur-base) var(--ease-standard),
+      height var(--dur-base) var(--ease-standard);
+  }
+
+  .slider[data-invalid] & {
+    background: var(--color-danger);
+  }
+
+  .slider[data-disabled] & {
+    background: var(--color-ink-disabled);
+  }
+}
+
+.slider-tick {
+  position: absolute;
+
+  &[data-on] {
+    background: var(--color-accent);
+  }
+
+  top: calc(100% + var(--space-1));
+  width: var(--line-hair);
+  height: var(--tick);
+  background: var(--color-line-strong);
+  transform: translateX(-50%) skewX(-10deg);
+
+  .slider[data-orientation="vertical"] & {
+    top: auto;
+    left: calc(100% + var(--space-1));
+    width: var(--tick);
+    height: var(--line-hair);
+    transform: translateY(50%) skewY(-10deg);
+  }
+}
+
+.slider-thumb {
+  @include state-transition(box-shadow);
+
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--thumb-width);
+  height: var(--thumb-height);
+  border: var(--line-select) solid var(--color-accent);
+  background: var(--color-surface);
+  outline: none;
+  cursor: grab;
+  transform: translate(-50%, -50%) skewX(-10deg);
+
+  .slider[data-orientation="vertical"] & {
+    top: auto;
+    left: 50%;
+    width: var(--thumb-height);
+    height: var(--thumb-width);
+    transform: translate(-50%, 50%) skewY(-10deg);
+  }
+
+  .slider[data-gliding] & {
+    transition:
+      left var(--dur-base) var(--ease-standard),
+      bottom var(--dur-base) var(--ease-standard);
+  }
+
+  &[data-active] {
+    z-index: 2;
+    cursor: grabbing;
+  }
+
+  @include hover {
+    box-shadow: 0 0 0 var(--halo) var(--color-accent-subtle);
+  }
+
+  &:focus-visible,
+  &[data-active] {
+    box-shadow: 0 0 0 var(--halo) var(--color-accent-subtle);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--halo);
+  }
+
+  .slider[data-invalid] & {
+    border-color: var(--color-danger);
+  }
+
+  .slider[data-disabled] & {
+    border-color: var(--color-ink-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.slider-bubble {
+  @include type-role("tooltip");
+
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-ink-strong);
+  color: var(--color-surface);
+  white-space: nowrap;
+  transform: translateX(-50%) skewX(10deg);
+  animation: slider-bubble var(--dur-fast) var(--ease-enter);
+
+  @include phone {
+    bottom: calc(100% + var(--space-6));
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.slider-labels {
+  @include type-role("caption");
+
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(-1 * (var(--thumb-width) / 2 + var(--halo)));
+  color: var(--color-ink-muted);
+
+  .slider[data-orientation="vertical"] & {
+    display: none;
+  }
+}
+
+@keyframes slider-bubble {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,144 @@
+@use "@/styles/abstracts" as *;
+
+// Meter group (03.11): the title 12 / 600 with the total in mono on the
+// right; the bar 8 (compact 4), segments 2 apart on the surface, the rest a
+// lighter track; the legend in 11 with slanted 8 swatches and mono values,
+// wrapping. Vertical: one column per item. Values change in 200.
+
+.meter-group {
+  --meter-bar: var(--size-meter);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+
+  &[data-compact] {
+    --meter-bar: var(--line-track);
+  }
+}
+
+.meter-group-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.meter-group-label {
+  @include type-role("body-s-strong");
+}
+
+.meter-group-total {
+  @include type-role("mono-s");
+
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.meter-group-bar {
+  display: flex;
+  gap: var(--line-select);
+  height: var(--meter-bar);
+  background: var(--color-surface);
+}
+
+.meter-group-segment {
+  min-width: var(--line-select);
+  transition:
+    flex-grow var(--dur-moderate) var(--ease-standard),
+    height var(--dur-moderate) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard);
+
+  .meter-group-bar:has([data-active]) &:not([data-active]),
+  .meter-group-stack:has([data-active]) &:not([data-active]) {
+    opacity: 0.6;
+  }
+}
+
+.meter-group-rest {
+  background: var(--color-surface-3);
+  transition: flex-grow var(--dur-moderate) var(--ease-standard);
+}
+
+.meter-group-columns {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+  height: calc(var(--space-8) * 2);
+}
+
+.meter-group-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  height: 100%;
+}
+
+.meter-group-stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: var(--line-select);
+  width: calc(var(--space-5) - var(--space-1));
+}
+
+.meter-group-column-label {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.meter-group-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meter-group-entry-body {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+
+  @include type-role("caption");
+
+  &:is(button) {
+    @include focus-ring;
+
+    min-height: var(--size-target-touch);
+    cursor: pointer;
+  }
+
+  [data-active] > & {
+    color: var(--color-ink-strong);
+    text-decoration: underline;
+  }
+}
+
+.meter-group-swatch {
+  @include slanted(var(--size-badge-dot));
+
+  flex: none;
+  width: var(--size-badge-dot);
+  height: var(--size-badge-dot);
+}
+
+.meter-group-value,
+.meter-group-share {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.meter-group-share:not([data-visible]),
+.meter-group-sr {
+  @include visually-hidden;
+}

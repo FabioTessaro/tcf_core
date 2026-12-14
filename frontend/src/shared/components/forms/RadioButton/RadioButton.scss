@@ -1,0 +1,168 @@
+@use "@/styles/abstracts" as *;
+
+// Radio button (05.15): circle 18 · 1.5 border, chosen 5 (the border grows,
+// 120 standard); 10 to the label (12 on phones); rows 24 (44 on phones).
+// Card: padding 12 × 14 (14 × 16 on phones), 1 px border, hover darkens
+// it; chosen: accent border and a 3 px accent edge on the left.
+
+.radio {
+  @include type-role("body");
+
+  display: flex;
+  position: relative;
+  gap: var(--offset-check-gap);
+  align-items: flex-start;
+  min-height: var(--size-control-xs);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include phone {
+    gap: var(--space-3);
+    align-items: center;
+    min-height: var(--size-control-l);
+  }
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+}
+
+.radio[data-card] {
+  @include state-transition(border-color, box-shadow);
+
+  box-sizing: border-box;
+  padding: var(--space-3) var(--offset-radio-card-x);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+
+  @include phone {
+    padding: var(--offset-radio-card-y-phone) var(--space-4);
+  }
+
+  &:hover:not([data-disabled], [data-readonly]) {
+    @media (hover: hover) {
+      border-color: var(--color-line-strong);
+    }
+  }
+
+  &[data-checked] {
+    border-color: var(--color-accent);
+    box-shadow: inset var(--line-severity) 0 0 var(--color-accent);
+  }
+
+  &[data-invalid] {
+    border-color: var(--color-danger);
+  }
+
+  &:has(.radio-input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.radio-circle {
+  @include state-transition(border-width, border-color, box-shadow);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin-block: calc((var(--size-control-xs) - var(--size-check)) / 2);
+  border: var(--line-mark) solid var(--color-line-strong);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+
+  @include phone {
+    margin-block: 0;
+  }
+
+  .radio:not([data-card]):hover:not([data-disabled], [data-readonly]) & {
+    @media (hover: hover) {
+      box-shadow: 0 0 0 var(--offset-slider-halo) var(--color-surface-2);
+    }
+  }
+
+  .radio[data-checked] & {
+    border-width: var(--offset-radio-selected);
+    border-color: var(--color-accent);
+  }
+
+  .radio[data-invalid] & {
+    border-color: var(--color-danger);
+  }
+
+  .radio[data-disabled] & {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+  }
+
+  .radio[data-disabled][data-checked] & {
+    border-color: var(--color-ink-disabled);
+  }
+
+  .radio[data-readonly] & {
+    border-style: dashed;
+  }
+
+  .radio[data-readonly][data-checked] & {
+    border-style: solid;
+    border-color: var(--color-ink-muted);
+  }
+
+  .radio:not([data-card]) &:has(.radio-input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-accent);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.radio-input {
+  position: absolute;
+  inset: calc(-1 * var(--offset-radio-selected));
+  width: calc(100% + 2 * var(--offset-radio-selected));
+  height: calc(100% + 2 * var(--offset-radio-selected));
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+
+  .radio[data-card] & {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.radio-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .radio[data-checked] & {
+    color: var(--color-accent);
+  }
+}
+
+.radio-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--size-control-xs);
+}
+
+.radio[data-card] .radio-label {
+  @include type-role("body-strong");
+}
+
+.radio-description {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+
+  .radio[data-disabled] & {
+    color: var(--color-ink-disabled);
+  }
+}

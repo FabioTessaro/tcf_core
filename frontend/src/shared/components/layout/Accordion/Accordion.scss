@@ -1,0 +1,22 @@
+@use "@/styles/abstracts" as *;
+
+// Accordion (06.01): headers 44 (48 on phones), padding 14 (16), title 14 /
+// 500 (600 open; 16 on phones), content 0 · 14 · 14; 1 px --border rules.
+// Boxed: a 1 px frame; subtle: rules only. Expand 200 (standard, height),
+// collapse 160 (exit); the chevron turns 180° (200), the leading chevron
+// 90°, plus to minus 160. Radio headers 52 (48), 6 apart, the content
+// inset 42; chosen: a 1 + 3 accent edge.
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  &[data-variant="boxed"]:not([data-radio]) {
+    border: var(--line-hair) solid var(--color-line);
+    background: var(--color-surface);
+  }
+
+  &[data-radio] {
+    gap: calc(var(--space-1) + var(--line-select));
+  }
+}

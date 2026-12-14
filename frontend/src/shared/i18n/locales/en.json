@@ -1,5 +1,695 @@
 {
   "common": {
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "brand": "TCF",
+    "avatar": {
+      "presence": {
+        "available": "Available",
+        "busy": "Busy",
+        "away": "Away",
+        "offline": "Offline"
+      }
+    },
+    "badge": {
+      "overflow": "{max}+"
+    },
+    "chip": {
+      "remove": "Remove {label}"
+    },
+    "keys": {
+      "short": {
+        "control": "Ctrl",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Esc",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "Space",
+        "backspace": "Backspace",
+        "delete": "Del",
+        "up": "↑",
+        "down": "↓",
+        "left": "←",
+        "right": "→",
+        "command": "⌘",
+        "option": "⌥",
+        "macShift": "⇧"
+      },
+      "name": {
+        "control": "Control",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Escape",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "Space",
+        "backspace": "Backspace",
+        "delete": "Delete",
+        "up": "Up arrow",
+        "down": "Down arrow",
+        "left": "Left arrow",
+        "right": "Right arrow",
+        "command": "Command",
+        "option": "Option"
+      }
+    },
+    "progress": {
+      "done": "{label}: done"
+    },
+    "skeleton": {
+      "slow": "This is taking longer than usual."
+    },
+    "close": "Close",
+    "cancel": "Cancel",
+    "button": {
+      "badge": "{label}, {badge}",
+      "working": "Working…"
+    },
+    "dialog": {
+      "maximise": "Maximise",
+      "restore": "Restore",
+      "move": "Move dialog",
+      "moveHint": "Arrow keys move it, Home puts it back.",
+      "discard": {
+        "title": "Discard your changes?",
+        "message": "Your edits are not saved.",
+        "keep": "Keep editing",
+        "confirm": "Discard"
+      }
+    },
+    "severity": {
+      "info": "Info:",
+      "success": "Success:",
+      "warning": "Warning:",
+      "danger": "Error:",
+      "help": "Help:"
+    },
+    "message": {
+      "fields": "{list}."
+    },
+    "toast": {
+      "region": "Notifications",
+      "more": "+{count} more",
+      "showAll": "Show all",
+      "showFewer": "Show fewer"
+    },
+    "scrollTop": "Back to top",
+    "form": {
+      "optional": "(optional)",
+      "info": "About {label}",
+      "clear": "Clear {label}",
+      "clearAll": "Clear all",
+      "counter": "{count} / {max}",
+      "remaining": "{count} characters left",
+      "summary": "Check {count} field: | Check {count} fields:",
+      "readonly": "read-only",
+      "number": {
+        "increment": "Increase {label}",
+        "decrement": "Decrease {label}",
+        "min": "Must be at least {min}.",
+        "max": "Must be at most {max}.",
+        "invalid": "Enter a number."
+      },
+      "password": {
+        "show": "Show password",
+        "capsLock": "Caps Lock is on",
+        "strength": "Strength: {level}",
+        "levels": {
+          "weak": "Weak",
+          "fair": "Fair",
+          "good": "Good",
+          "strong": "Strong"
+        },
+        "met": "done",
+        "unmet": "to do",
+        "match": "Passwords match.",
+        "mismatch": "Passwords don't match."
+      },
+      "otp": {
+        "verifying": "Verifying code…",
+        "verified": "Code accepted"
+      },
+      "tags": {
+        "added": "{value} added",
+        "removed": "{value} removed",
+        "more": "+{count}",
+        "duplicate": "{value} is already there",
+        "list": "{label}: values"
+      },
+      "mask": {
+        "incomplete": "{label} is incomplete.",
+        "format": "Format {pattern}"
+      },
+      "keyFilter": {
+        "integer": "0–9 only",
+        "decimal": "Numbers only",
+        "alpha": "Letters only",
+        "alphanumeric": "Letters and digits only",
+        "hex": "0–9 and A–F only",
+        "custom": "Not allowed here",
+        "removed": "Removed {count} character that isn't allowed. | Removed {count} characters that aren't allowed."
+      },
+      "select": {
+        "placeholder": "Choose…",
+        "filter": "Filter",
+        "noMatches": "No matches",
+        "create": "Create “{value}”",
+        "more": "+{count}",
+        "loading": "Loading options…",
+        "done": "Done",
+        "selected": "{count} selected"
+      },
+      "cascade": {
+        "back": "Back",
+        "separator": "/"
+      },
+      "listbox": {
+        "selected": "{count} selected",
+        "clear": "Clear",
+        "noMatches": "No matches for “{query}”."
+      },
+      "date": {
+        "open": "Choose date",
+        "openTime": "Choose time",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "previousYear": "Previous years",
+        "nextYear": "Next years",
+        "chooseMonth": "Choose month and year",
+        "invalid": "Use the format {pattern}.",
+        "daysInMonth": "{month} has {days} days.",
+        "before": "Choose {date} or later.",
+        "after": "Choose {date} or earlier.",
+        "unavailable": "{date} can’t be chosen.",
+        "rangeOrder": "The end is before the start.",
+        "timeInvalid": "Enter a time such as {example}.",
+        "selected": "Selected",
+        "today": "Today",
+        "now": "Now",
+        "done": "Done",
+        "hours": "Hours",
+        "hoursShort": "h",
+        "minutes": "Minutes",
+        "minutesShort": "min",
+        "period": "AM or PM",
+        "start": "Start",
+        "end": "End",
+        "range": "{start} – {end}",
+        "time": "time"
+      },
+      "colour": {
+        "open": "Choose colour",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "format": "Format",
+        "area": "Saturation and brightness",
+        "hue": "Hue",
+        "value": "Saturation {saturation} %, brightness {brightness} %",
+        "invalid": "Use 6 hex digits.",
+        "contrastLow": "{ratio} : 1 on white — too light for text",
+        "contrastOk": "{ratio} : 1 on white",
+        "swatches": "Preset colours",
+        "custom": "Custom colour {hex}",
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue"
+      },
+      "slider": {
+        "minimum": "Minimum",
+        "maximum": "Maximum"
+      },
+      "rating": {
+        "star": "{count} star | {count} stars",
+        "clear": "Clear rating",
+        "words": {
+          "1": "Poor",
+          "2": "Fair",
+          "3": "Good",
+          "4": "Very good",
+          "5": "Excellent"
+        },
+        "averageNoCount": "{value} out of 5",
+        "average": "{value} out of 5, {count} review | {value} out of 5, {count} reviews"
+      },
+      "file": {
+        "browse": "Browse",
+        "none": "No file chosen",
+        "drop": "Drop files here or",
+        "dropLink": "browse",
+        "release": "Release to upload",
+        "remove": "Remove {name}",
+        "retry": "Retry",
+        "retryFile": "Retry {name}",
+        "progress": "{name}, {percent} %",
+        "uploaded": "{name} uploaded",
+        "failed": "{name} failed: {reason}",
+        "tooLarge": "File is over {max}",
+        "wrongType": "This file type isn't accepted",
+        "tooMany": "Up to {max} files",
+        "sizeOf": "{done} of {total}",
+        "replace": "Replace",
+        "open": "Open",
+        "add": "Add",
+        "addFiles": "Add files",
+        "addFile": "Add a file",
+        "camera": "Take photo",
+        "library": "Photo library",
+        "files": "Browse files",
+        "photo": "Photo {index}: {name}",
+        "removePhoto": "Remove photo {index}",
+        "count": "{count} / {max}",
+        "pickedUp": "{name} picked up, position {position} of {total}. Arrow keys move it, Space drops it.",
+        "moved": "{name}, position {position} of {total}",
+        "dropped": "{name} dropped at position {position}"
+      },
+      "inplace": {
+        "edit": "Edit {label}, {value}",
+        "save": "Save",
+        "cancel": "Cancel",
+        "empty": "Empty",
+        "saving": "Saving…"
+      },
+      "switch": {
+        "saving": "Saving…"
+      },
+      "treeSelect": {
+        "apply": "Apply"
+      }
+    },
+    "confirm": {
+      "typeToConfirm": "Type {text} to confirm.",
+      "dontAsk": "Don't ask again today"
+    },
+    "hotkeys": {
+      "title": "Keyboard shortcuts",
+      "filter": "Filter shortcuts",
+      "noMatches": "No shortcuts match “{query}”.",
+      "then": "then",
+      "row": "{label}, {keys}",
+      "groups": {
+        "global": "Global"
+      },
+      "open": "This list"
+    },
+    "menu": {
+      "back": "Back to {label}",
+      "filter": "Filter {label}",
+      "filterPlaceholder": "Filter",
+      "noMatches": "Nothing matches “{query}”.",
+      "more": "More",
+      "moreLabel": "More: {label}"
+    },
+    "contextMenu": {
+      "label": "Page menu",
+      "thisPage": "This page",
+      "anywhere": "Anywhere"
+    },
+    "scroll": {
+      "back": "Scroll back",
+      "forward": "Scroll forward"
+    },
+    "accordion": {
+      "errors": "{count} error | {count} errors"
+    },
+    "fieldSet": {
+      "fields": "{count} field | {count} fields",
+      "enable": "Enable {label}"
+    },
+    "tabs": {
+      "back": "Back to {label}",
+      "close": "Close {label}",
+      "more": "More tabs: {label}"
+    },
+    "selection": {
+      "count": "{count} selected | {count} selected",
+      "clear": "Clear selection",
+      "cleared": "Selection cleared"
+    },
+    "stepper": {
+      "announce": "Step {n} of {total}, {label}",
+      "counter": "Step {n} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "finish": "Finish",
+      "edit": "Edit",
+      "completed": "completed",
+      "errors": "{count} error | {count} errors",
+      "optional": "optional",
+      "optionalNote": "Optional"
+    },
+    "splitter": {
+      "resize": "Resize {label}",
+      "size": "{label}: {percent} %",
+      "restore": "Show {label}"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "more": "Show hidden levels",
+      "siblings": "Other pages next to {label}"
+    },
+    "menuBar": {
+      "open": "Open menu",
+      "drawer": "Menu"
+    },
+    "titleBar": {
+      "back": "Back",
+      "done": "Done"
+    },
+    "sideBar": {
+      "collapse": "Collapse side bar",
+      "expand": "Expand side bar",
+      "toggle": "Toggle side bar",
+      "resize": "Resize side bar",
+      "group": "Navigation",
+      "nextRegion": "Next region",
+      "prevRegion": "Previous region",
+      "action": "{action}: {label}"
+    },
+    "command": {
+      "label": "Command menu",
+      "placeholder": "Type a command or search…",
+      "trigger": "Search or jump to…",
+      "recent": "Recent",
+      "actions": "Actions",
+      "matches": "Quick matches",
+      "more": "Deep search",
+      "deeper": "Search everywhere for “{query}”",
+      "searching": "Searching…",
+      "results": "{count} result | {count} results",
+      "empty": "Nothing matches “{query}”.",
+      "failed": "The search failed. Try again.",
+      "move": "Move",
+      "open": "Open"
+    },
+    "pageShell": {
+      "skip": "Skip to content",
+      "main": "Content",
+      "detail": "Details"
+    },
+    "paginator": {
+      "label": "Pagination",
+      "range": "{from}–{to} of {total}",
+      "matches": "{count} of {total} match",
+      "clearFilters": "Clear",
+      "selectAll": "Select all {total}",
+      "rows": "Rows",
+      "rowsLabel": "Rows per page",
+      "goTo": "Go to",
+      "goToLabel": "Go to page, 1 to {count}",
+      "goToTitle": "Go to page",
+      "goToAction": "Go",
+      "ofCount": "of {count}",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "previousText": "Previous",
+      "nextText": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}",
+      "pageOfGo": "Page {page} of {count}, go to page",
+      "loadMore": "Load more",
+      "loadMoreCount": "{shown} of {total}",
+      "loaded": "{count} more loaded"
+    },
+    "virtualScroller": {
+      "position": "{index} of {total}"
+    },
+    "tree": {
+      "filter": "Filter",
+      "clearFilter": "Clear filter",
+      "matchesNone": "No matches",
+      "matches": "{count} match | {count} matches",
+      "noMatches": "Nothing matches “{query}”",
+      "failed": "Failed",
+      "retry": "Retry",
+      "loading": "Loading…",
+      "moved": "{node} moved",
+      "movedInto": "{node} moved under {parent}"
+    },
+    "meter": {
+      "other": "Other",
+      "ofMax": "{value} of {max}",
+      "tooltip": "{label}: {value} ({share}%)",
+      "share": "{share}%"
+    },
+    "timeline": {
+      "earlier": "Show {count} earlier | Show {count} earlier",
+      "state": {
+        "done": "done",
+        "current": "current",
+        "upcoming": "upcoming",
+        "failed": "failed"
+      }
+    },
+    "feed": {
+      "system": "System",
+      "new": "New activity: {entry}",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing…",
+      "earlier": "Earlier",
+      "empty": "No activity yet.",
+      "comment": "Comment",
+      "commentPlaceholder": "Add a comment…",
+      "send": "Send comment"
+    },
+    "orderList": {
+      "edit": "Edit",
+      "done": "Done",
+      "dragHint": "Hold and drag to reorder",
+      "filter": "Filter",
+      "filtered": "Clear the filter to reorder",
+      "help": "Arrow keys move through the list, Space selects, Ctrl and an arrow key moves the item.",
+      "move": "Move",
+      "top": "Move to top",
+      "up": "Move up",
+      "down": "Move down",
+      "bottom": "Move to bottom",
+      "moved": "{item} moved to position {position} of {count}",
+      "movedBlock": "{count} items moved to position {position} of {total}"
+    },
+    "pickList": {
+      "available": "Available",
+      "selected": "Selected",
+      "selectAll": "Select all in {list}",
+      "filter": "Filter {list}",
+      "moveSelected": "Move selected to {list}",
+      "moveAll": "Move all to {list}",
+      "moved": "{count} item moved to {list} | {count} items moved to {list}",
+      "items": "{count} items",
+      "tapAdd": "Tap an item to add it to {list}.",
+      "tapRemove": "Tap an item, or swipe it left, to move it back to {list}."
+    },
+    "dataView": {
+      "layout": "Layout",
+      "list": "List",
+      "grid": "Grid",
+      "showList": "Show as list",
+      "showGrid": "Show as grid",
+      "sort": "Sort",
+      "sortBy": "Sort by",
+      "order": "Order",
+      "ascending": "Ascending",
+      "descending": "Descending",
+      "sortLabel": "Sort: {field}, {order}",
+      "sorted": "Sorted by {field}, {order}",
+      "loadingPage": "Loading page {page}…",
+      "loading": "Loading…",
+      "loadingMore": "Loading more…",
+      "page": "Page {page} of {count}",
+      "empty": "Nothing to show"
+    },
+    "orgChart": {
+      "hidden": "{count} person hidden | {count} people hidden",
+      "more": "More levels",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit to view",
+      "zoomLevel": "{value} %",
+      "help": "Drag the canvas to pan, Ctrl + wheel or the buttons to zoom. Arrow keys move between nodes, Enter selects, Space opens or closes a level.",
+      "teamOf": "Team · {count}"
+    },
+    "dataTable": {
+      "selectRow": "Select {name}",
+      "selectPage": "Select page",
+      "selected": "{count} selected",
+      "selectAll": "All {total}",
+      "allSelected": "All {total} selected",
+      "clearSelection": "Clear selection",
+      "selectionCountNone": "No rows selected",
+      "selectionCount": "{count} row selected | {count} rows selected",
+      "selectUnit": "Select",
+      "rows": "Rows",
+      "cells": "Cells",
+      "sortAscending": "{column} ascending",
+      "sortDescending": "{column} descending",
+      "sortedBy": "Sorted by {columns}",
+      "sortCleared": "Sort cleared",
+      "filterColumn": "Filter {column}",
+      "filterActive": "Filter {column}, active",
+      "any": "Any",
+      "contains": "Contains…",
+      "clear": "Clear",
+      "apply": "Apply",
+      "addCondition": "Add condition",
+      "removeCondition": "Remove condition",
+      "condition": "Condition {index}",
+      "join": "Join conditions",
+      "and": "And",
+      "or": "Or",
+      "operatorLabel": "{column}: condition",
+      "valueLabel": "{column}: value",
+      "toLabel": "{column}: to",
+      "days": "days",
+      "operator": {
+        "contains": "Contains",
+        "notContains": "Doesn’t contain",
+        "startsWith": "Starts with",
+        "endsWith": "Ends with",
+        "equals": "Equals",
+        "empty": "Is empty",
+        "notEmpty": "Is not empty",
+        "number": {
+          "equals": "=",
+          "notEquals": "≠",
+          "lt": "<",
+          "gt": ">",
+          "between": "Between",
+          "empty": "Is empty",
+          "notEmpty": "Is not empty"
+        },
+        "date": {
+          "before": "Before",
+          "after": "After",
+          "between": "Between",
+          "lastDays": "In the last",
+          "empty": "Is empty",
+          "notEmpty": "Is not empty"
+        }
+      },
+      "activeFilters": "Active filters",
+      "clearAll": "Clear all",
+      "matchCount": "{count} of {total}",
+      "chip": "{column}: {value}",
+      "resultsNone": "No results",
+      "results": "{count} result | {count} results",
+      "groupBy": "Group by {column}",
+      "ungroup": "Stop grouping",
+      "groupLabel": "{value}, {count} rows",
+      "groupToggle": "Show or hide {value}",
+      "details": "Details of {name}",
+      "columns": "Columns",
+      "columnsCount": "Columns · {shown} of {total}",
+      "reset": "Reset",
+      "done": "Done",
+      "columnMoved": "{column} moved to position {position}",
+      "columnResized": "{column} {width} px",
+      "width": "{width} px",
+      "more": "More actions for {name}",
+      "locked": "Locked: {reason}",
+      "unlockRow": "Unlock row. Locked: {reason}",
+      "unlock": "Unlock",
+      "unlockQuestion": "Unlock {name} for editing?",
+      "unlocked": "{name} unlocked for editing",
+      "relock": "Lock row",
+      "edit": "Edit row",
+      "save": "Save",
+      "cancel": "Cancel",
+      "loading": "Loading {label}…",
+      "emptyTitle": "No {label}",
+      "emptyFiltered": "No matches",
+      "clearFilters": "Clear filters",
+      "yes": "Yes",
+      "no": "No",
+      "sortAndFilter": "Sort & filter",
+      "sort": "Sort",
+      "filter": "Filter",
+      "show": "Show {count}",
+      "showResults": "Show results",
+      "textAsc": "A–Z",
+      "textDesc": "Z–A",
+      "numberAsc": "lowest first",
+      "numberDesc": "highest first",
+      "dateAsc": "oldest first",
+      "dateDesc": "newest first",
+      "sortOption": "{column} · {order}",
+      "copied": "{count} cell copied | {count} cells copied",
+      "total": "Σ {value}",
+      "selectionMode": "Selection mode",
+      "exitSelection": "Leave selection",
+      "actions": "Actions",
+      "detailsColumn": "Details",
+      "lockColumn": "Lock",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing…"
+    },
+    "treeTable": {
+      "expand": "Expand {name}",
+      "collapse": "Collapse {name}",
+      "expandAll": "Expand",
+      "collapseAll": "Collapse",
+      "openToLevel": "Open to level",
+      "level": "Level {level}",
+      "show": "Show",
+      "withPath": "With path",
+      "matchesOnly": "Matches only",
+      "addChild": "Add child",
+      "indent": "Indent",
+      "outdent": "Outdent",
+      "delete": "Delete",
+      "total": "Total · {count} {label}",
+      "totalShort": "Total",
+      "items": "{count} item | {count} items",
+      "path": "Path",
+      "back": "Back"
+    },
+    "carousel": {
+      "name": "carousel",
+      "slide": "slide",
+      "slideOf": "{index} of {count}",
+      "position": "{index} / {count}",
+      "show": "Show slide {index}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause",
+      "play": "Play",
+      "open": "Open {title}",
+      "announce": "Slide {index} of {count}: {title}",
+      "announceUntitled": "Slide {index} of {count}"
+    },
+    "compare": {
+      "name": "Compare {before} and {after}",
+      "value": "{value} %",
+      "showFull": "Show {label} in full",
+      "blend": "Blend {before} and {after}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoom": "{value} %"
+    },
+    "gallery": {
+      "open": "Open {title}",
+      "select": "Select {title}",
+      "selected": "{count} selected",
+      "selectedCountNone": "No images selected",
+      "selectedCount": "{count} image selected | {count} images selected",
+      "image": "Image {index}",
+      "failed": "The image could not be loaded",
+      "done": "Done"
+    },
+    "viewer": {
+      "count": "{index} / {count}",
+      "announce": "Image {index} of {count}: {title}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoom": "{value} %",
+      "download": "Download",
+      "close": "Close",
+      "show": "Show image {index}",
+      "swipe": "Swipe for the next",
+      "thumbnails": "Images"
+    }
   }
 }

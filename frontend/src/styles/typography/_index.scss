@@ -1,2 +1,5 @@
-// Entry of the typography system (guide 106): typefaces, scripts, devices,
-// roles and the resolver. Not built yet (docs/conformance.md).
+// Entry of the typography system (guide 106), imported once by main.scss:
+// the font faces and every type role's variables, resolved for the script,
+// device and density. Typefaces, scripts, devices and roles emit no CSS;
+// only the resolver does.
+@use "resolve";

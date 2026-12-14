@@ -1,0 +1,167 @@
+@use "@/styles/abstracts" as *;
+
+// A header cell's contents (10.01.4, 10.01.5): the sort button (the arrow
+// 14 in accent; the order number mono 9 / 700 when several are sorted; a
+// faint hint on hover otherwise), the filter icon (filled when active), the
+// resize handle (8 hit, a 2 px accent line, the width in a tip) and the
+// drop marker while a column is dragged. The cell itself (34, surface-2) is
+// styled by the table.
+
+.data-table-header-inner {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+
+  [data-align="end"] > & {
+    flex-direction: row-reverse;
+  }
+
+  [data-align="center"] > & {
+    justify-content: center;
+  }
+}
+
+.data-table-sort {
+  @include type-role("label-s");
+  @include focus-ring(true);
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.data-table-header-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-table-unit {
+  margin-inline-start: var(--space-1);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.data-table-sort-icon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.data-table-sort-hint {
+  flex: none;
+  color: var(--color-ink-muted);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-standard);
+
+  .data-table-sort:hover &,
+  .data-table-sort:focus-visible & {
+    opacity: 1;
+  }
+}
+
+.data-table-sort-index {
+  @include type-role("mono-s");
+
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+// The filter icon (14) in a box no wider than it needs, so narrow columns
+// keep their label; touch gets the full target.
+.data-table-filter-button {
+  @include focus-ring(true);
+  @include hit-area;
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-icon-m);
+  height: var(--size-data-table-action);
+  padding: 0;
+  margin-inline-start: auto;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  [data-align="end"] & {
+    margin-inline: 0 auto;
+  }
+
+  &[data-active],
+  &[aria-expanded="true"] {
+    color: var(--color-accent);
+  }
+
+  @include hover {
+    color: var(--color-ink);
+    background: var(--color-surface-3);
+  }
+}
+
+.data-table-resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(-1 * var(--space-1));
+  z-index: 1;
+  width: var(--space-2);
+  cursor: col-resize;
+  touch-action: none;
+
+  &::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - var(--line-hair));
+    width: var(--line-select);
+    content: "";
+    background: var(--color-accent);
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-standard);
+  }
+
+  &:hover::before,
+  &[data-resizing]::before {
+    opacity: 1;
+  }
+}
+
+.data-table-resize-tip {
+  @include type-role("mono-s");
+
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 50%;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-on-contrast);
+  background: var(--color-contrast);
+  translate: -50% 0;
+}
+
+// Reordering: the dragged header dims; the drop side shows a 2 px accent line.
+.data-table-header {
+  &[data-drag-key] {
+    cursor: grab;
+  }
+
+  &[data-dragged] {
+    opacity: 0.5;
+  }
+
+  &[data-drop="before"] {
+    box-shadow: inset var(--line-select) 0 0 var(--color-accent);
+  }
+
+  &[data-drop="after"] {
+    box-shadow: inset calc(-1 * var(--line-select)) 0 0 var(--color-accent);
+  }
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}

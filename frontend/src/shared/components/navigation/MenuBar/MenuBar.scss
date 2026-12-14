@@ -1,0 +1,119 @@
+@use "@/styles/abstracts" as *;
+
+// Menu bar (07.06): 40 high (phones 44 with 36 icons), triggers 10 padding,
+// 12 / 600; the open trigger on surface-2 with a 2 px ink underline; the
+// right zone 6 apart. Dark: the contrast fill. Menus open under their
+// trigger (160, fade + 4 px); switching while open is instant.
+
+.menu-bar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: calc(var(--size-control-m) + var(--space-1));
+  padding: 0 var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &[data-phone] {
+    gap: var(--space-1);
+    min-height: var(--size-control-l);
+    padding: 0 var(--space-1);
+  }
+
+  &[data-dark] {
+    border-bottom-color: transparent;
+    background: var(--color-contrast);
+    color: var(--color-on-contrast);
+
+    :deep(.button) {
+      --button-ink: var(--color-on-contrast);
+      --button-tint: var(--color-ripple-on-fill);
+    }
+  }
+}
+
+.menu-bar-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+
+  .menu-bar[data-phone] & {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.menu-bar-menus {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.menu-bar-triggers {
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.menu-bar-trigger {
+  @include type-role("button-s");
+  @include state-transition(background-color, color, box-shadow);
+  @include focus-ring(true);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 0 calc(var(--space-2) + var(--space-1) / 2);
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+
+    .menu-bar[data-dark] & {
+      background: var(--color-ripple-on-fill);
+    }
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--color-surface-2);
+    box-shadow: inset 0 calc(-1 * var(--line-select)) 0 var(--color-ink);
+
+    .menu-bar[data-dark] & {
+      background: var(--color-ripple-on-fill);
+      box-shadow: inset 0 calc(-1 * var(--line-select)) 0 var(--color-on-contrast);
+    }
+  }
+
+  &[data-folded] {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.menu-bar-end {
+  display: flex;
+  flex: none;
+  gap: calc(var(--space-1) + var(--space-1) / 2);
+  align-items: center;
+}
+
+.menu-bar-drawer-top {
+  padding: var(--space-3) var(--space-4);
+}
+
+.menu-bar-drawer-menu :deep(.menu-panel) {
+  border: 0;
+}

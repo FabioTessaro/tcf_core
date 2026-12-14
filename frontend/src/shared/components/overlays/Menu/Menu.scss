@@ -1,0 +1,319 @@
+@use "@/styles/abstracts" as *;
+
+// Menu (07.05, 07.08): 180–280 wide (submenus 160–240), rows 32 · 13 with an
+// 18 icon (phones 44 · 14), group labels 10 / 700 caps, separators 1 px with
+// 4 margin, a 2 px accent edge on accent-subtle for the current row, badges
+// 18 accent. Inline in a 1 px bordered panel; popups add the menu shadow.
+// In 160 (fade + 4 px), tiers 80 (fade); out 120.
+
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: var(--width-menu-min);
+  max-width: var(--width-menu-max);
+  padding: var(--space-1) 0;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+
+  &[data-popup],
+  &[data-tier] {
+    position: fixed;
+    z-index: var(--layer-menu);
+    width: max-content;
+    max-height: calc(10 * var(--size-option) + 2 * var(--space-1));
+    overflow: auto;
+    box-shadow: var(--shadow-1);
+    overscroll-behavior: contain;
+  }
+
+  &[data-tier] {
+    min-width: var(--width-tier-min);
+    max-width: var(--width-tier-max);
+  }
+
+  &[data-inline] {
+    background: var(--color-surface);
+  }
+}
+
+.menu-sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-list,
+.menu-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.menu-group-item,
+.menu-row-item,
+.menu-custom {
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.menu-heading {
+  @include type-role("overline");
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-option);
+  padding: var(--space-2) var(--space-3) 0;
+  color: var(--color-ink-muted);
+}
+
+.menu-separator {
+  height: 0;
+  margin: var(--space-1) 0;
+  border-top: var(--line-hair) solid var(--color-line);
+}
+
+.menu-row {
+  @include type-role("menu-item");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-option);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+
+  @include phone {
+    min-height: var(--size-control-l);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &:focus {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-expanded="true"]:not([data-group]) {
+    background: var(--color-surface-2);
+  }
+
+  &[data-current] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &[data-danger] {
+    color: var(--color-danger);
+  }
+
+  &[data-group] {
+    @include type-role("body-strong");
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+
+    @include hover {
+      background: none;
+    }
+  }
+}
+
+.menu-group[data-expandable] .menu-row {
+  padding-left: var(--space-5);
+}
+
+.menu-row-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .menu-row[data-danger] &,
+  .menu-row[data-current] & {
+    color: inherit;
+  }
+
+  .menu-row[aria-disabled="true"] & {
+    color: var(--color-ink-disabled);
+  }
+}
+
+.menu-row-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  color: var(--color-accent);
+}
+
+.menu-row-radio {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+
+  .menu-row[aria-checked="true"] &::after {
+    content: "";
+    width: var(--size-badge-dot);
+    height: var(--size-badge-dot);
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+  }
+}
+
+.menu-row-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu-row-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.menu-row-description {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+  white-space: normal;
+}
+
+.menu-row-badge,
+.menu-row-shortcut {
+  flex: none;
+}
+
+.menu-row-shortcut {
+  margin-left: var(--space-3);
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.menu-row-chevron {
+  @include state-transition(rotate);
+
+  flex: none;
+  margin-right: calc(-1 * var(--space-1));
+  color: var(--color-ink-muted);
+
+  .menu-row[data-group][aria-expanded="true"] & {
+    rotate: 180deg;
+    transition-duration: var(--dur-moderate);
+  }
+}
+
+.menu-custom {
+  padding: var(--space-1) var(--space-3);
+}
+
+.menu-filter {
+  @include type-role("input-s");
+  @include focus-ring(true);
+
+  box-sizing: border-box;
+  height: var(--size-control-s);
+  margin: 0 var(--space-2) var(--space-1);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  @include phone {
+    height: var(--size-control-m);
+  }
+}
+
+.menu-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.menu-back {
+  @include type-role("menu-item");
+  @include focus-ring(true);
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.menu-path {
+  @include type-role("caption");
+
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.menu-popup-enter-active {
+  transition:
+    opacity var(--dur-base) var(--ease-enter),
+    translate var(--dur-base) var(--ease-enter);
+}
+
+.menu-popup-leave-active,
+.menu-tier-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.menu-tier-enter-active {
+  transition: opacity var(--dur-quick) var(--ease-enter);
+}
+
+.menu-popup-enter-from {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--distance-s));
+}
+
+.menu-popup-leave-to,
+.menu-tier-enter-from,
+.menu-tier-leave-to {
+  opacity: 0;
+}

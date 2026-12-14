@@ -1,0 +1,139 @@
+@use "@/styles/abstracts" as *;
+
+// Toolbar (06.10): 48 high (40 subtle; 44 on phones), padding 12, items 8
+// apart, groups 8 + a 20 px divider; icon buttons 32 in 48. Pressed tools:
+// accent-subtle and accent ink. Contextual swap 160 (cross-fade). Phones:
+// the bottom action bar is 56 with 12 padding.
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--space-7);
+  padding: 0 var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+
+  @include phone {
+    gap: var(--space-1);
+    min-height: var(--size-control-l);
+    padding: 0 calc(var(--space-1) + var(--space-1) / 2);
+  }
+
+  .toolbar[data-subtle] & {
+    min-height: calc(var(--size-control-m) + var(--space-1));
+    padding: 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  &[data-contextual] {
+    background: var(--color-contrast);
+    color: var(--color-on-contrast);
+
+    :deep(.button) {
+      --button-ink: var(--color-on-contrast);
+      --button-tint: var(--color-ripple-on-fill);
+    }
+  }
+}
+
+.toolbar-start {
+  display: flex;
+  flex: 0 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.toolbar-tools {
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+
+  :deep(.button[data-on]) {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+
+  :deep(.button[data-folded]) {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.toolbar-divider {
+  flex: none;
+  width: 0;
+  height: var(--size-icon-l);
+  border-left: var(--line-hair) solid var(--color-line);
+}
+
+.toolbar-end {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.toolbar-count {
+  @include type-role("body-strong");
+}
+
+.toolbar-bottom {
+  @include safe-area(var(--space-2), bottom);
+
+  display: flex;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--layer-sticky);
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-bar-bottom);
+  padding-top: var(--space-2);
+  padding-right: var(--space-3);
+  padding-left: var(--space-3);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+
+  > :deep(:last-child) {
+    flex: 1 1 auto;
+  }
+}
+
+.toolbar-swap-enter-active,
+.toolbar-swap-leave-active {
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.toolbar-swap-enter-from,
+.toolbar-swap-leave-to {
+  opacity: 0;
+}

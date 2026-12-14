@@ -1,0 +1,80 @@
+@use "@/styles/abstracts" as *;
+
+// Section (02.08): title 22 / 500 (18 on phones), subsection 14 / 600;
+// 16 from header to body (12 for a subsection), 12 and 8 on phones. Actions
+// right of the title line; under the description on phones.
+
+.section {
+  --section-body-gap: var(--space-4);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-body-gap);
+  min-width: 0;
+
+  &[data-level="3"] {
+    --section-body-gap: var(--space-3);
+  }
+
+  &[data-divider] {
+    padding-top: var(--space-6);
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+
+  @include phone {
+    --section-body-gap: var(--space-3);
+
+    &[data-level="3"] {
+      --section-body-gap: var(--space-2);
+    }
+
+    &[data-divider] {
+      padding-top: var(--space-5);
+    }
+  }
+}
+
+.section-header {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @include phone {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.section-title {
+  @include type-role("section-title");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+
+  [data-level="3"] & {
+    @include type-role("subsection");
+  }
+}
+
+.section-description {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.section-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}

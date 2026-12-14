@@ -1,0 +1,57 @@
+@use "@/styles/abstracts" as *;
+
+// Button group (04.01.6): one rectangle. Outlined items overlap their
+// borders by 1 px; a primary group keeps 1 px gaps; subtle and contrast
+// items sit edge to edge. Folded items stay in the layout, hidden and out of
+// flow, so the row can measure them when it grows again.
+
+.button-group {
+  display: inline-flex;
+  position: relative;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+
+  &[data-variant="primary"] {
+    gap: var(--line-hair);
+  }
+
+  &[data-full-width] {
+    display: flex;
+    width: 100%;
+
+    .button-group-item:not([data-folded]) {
+      flex: 1 1 0;
+    }
+  }
+}
+
+.button-group-item {
+  flex: none;
+
+  // Only the ends of the row keep the minimum width of a lone button.
+  min-width: 0;
+
+  &:focus-visible {
+    z-index: 1;
+  }
+
+  &[data-folded] {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.button-group[data-variant="outlined"] .button-group-item + .button-group-item,
+.button-group[data-variant="outlined"] .button-group-item + :deep(.button-group-more) {
+  margin-left: calc(-1 * var(--line-hair));
+}
+
+.button-group[data-variant="outlined"] .button-group-item {
+  @include hover {
+    z-index: 1;
+  }
+}

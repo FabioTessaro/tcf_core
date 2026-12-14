@@ -1,0 +1,16 @@
+@use "@/styles/abstracts" as *;
+
+// The footer: the paginator or Load more (10.01.5).
+
+.data-table-footer {
+  display: flex;
+  justify-content: center;
+
+  > * {
+    flex: 1;
+  }
+
+  .data-table[data-cards] & {
+    padding: var(--space-3) 0;
+  }
+}

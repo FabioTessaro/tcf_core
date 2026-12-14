@@ -1,0 +1,34 @@
+@use "@/styles/abstracts" as *;
+
+// Grid (02.04): 12 columns, gutter 24 on desktop; 8 columns, gutter 16 on
+// tablets; 4 columns, gutter 16 on phones. Row gap equals the gutter.
+// Breakpoints in em: spans collapse with text zoom too.
+
+.grid {
+  --grid-columns: 4;
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from("tablet") {
+    --grid-columns: 8;
+  }
+
+  @include from("desktop") {
+    --grid-columns: 12;
+
+    gap: var(--space-5);
+  }
+
+  &[data-auto-fit] {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--width-tile-min-phone), 100%), 1fr));
+
+    @include from("tablet") {
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--width-tile-min), 100%), 1fr));
+    }
+  }
+}

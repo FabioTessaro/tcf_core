@@ -1,0 +1,65 @@
+@use "@/styles/abstracts" as *;
+
+// Tag (03.17): 20 tall, 8 padding, 11 / 600; icon 14, leading, 4 from the
+// text. Cut: the tag role (caps, 700), 8 / 12 padding, the 10° cut on the
+// right end.
+
+.tag {
+  @include type-role("label-s");
+
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  max-width: 100%;
+  height: var(--size-tag);
+  padding: 0 var(--space-2);
+  background: var(--tag-fill);
+  color: var(--tag-ink);
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &[data-fill="neutral"] {
+    --tag-fill: var(--color-surface-2);
+    --tag-ink: var(--color-ink);
+  }
+
+  &[data-fill="accent"] {
+    --tag-fill: var(--color-accent-subtle);
+    --tag-ink: var(--color-accent);
+  }
+
+  &[data-fill="success"] {
+    --tag-fill: var(--color-success-bg);
+    --tag-ink: var(--color-success);
+  }
+
+  &[data-fill="warning"] {
+    --tag-fill: var(--color-warning-bg);
+    --tag-ink: var(--color-warning);
+  }
+
+  &[data-fill="danger"] {
+    --tag-fill: var(--color-danger-bg);
+    --tag-ink: var(--color-danger);
+  }
+
+  &[data-fill="contrast"] {
+    --tag-fill: var(--color-contrast);
+    --tag-ink: var(--color-on-contrast);
+  }
+
+  &[data-cut] {
+    @include type-role("tag");
+    @include cut(var(--size-tag));
+
+    --cut-fill: var(--tag-fill);
+
+    padding: 0 var(--space-3) 0 var(--space-2);
+  }
+}
+
+.tag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

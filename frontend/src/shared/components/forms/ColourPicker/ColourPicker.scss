@@ -1,0 +1,93 @@
+@use "@/styles/abstracts" as *;
+
+// Colour picker (05.24): the field 36 (44 on phones) with the colour's
+// preview leaning 10°; the compact trigger a swatch and a chevron; the
+// contrast hint under them.
+
+.colour-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 100%;
+
+  &[data-fluid] {
+    display: flex;
+  }
+}
+
+.colour-picker-preview {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--size-swatch-width);
+  height: var(--size-swatch-height);
+  margin-inline-end: var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--swatch-colour);
+  transform: skewX(-10deg);
+}
+
+.colour-picker-open {
+  @include focus-ring;
+  @include hit-area;
+
+  display: inline-flex;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.colour-picker-compact {
+  @include focus-ring;
+  @include hit-area;
+  @include state-transition(border-color, background-color);
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--density-control-height);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  .colour-picker-preview {
+    margin: 0;
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-invalid] {
+    border-color: var(--color-danger);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.colour-picker-contrast {
+  @include type-role("caption");
+
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  color: var(--color-success);
+
+  &[data-low] {
+    color: var(--color-warning);
+  }
+}

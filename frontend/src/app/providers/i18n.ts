@@ -3,7 +3,14 @@
 import { createI18n } from "vue-i18n";
 
 import { boot } from "@shared/frappe";
-import { defaultLanguage, languageOf, mergeLocales, type Messages } from "@shared/i18n";
+import {
+  defaultLanguage,
+  languageOf,
+  languages,
+  mergeLocales,
+  pluralRules,
+  type Messages,
+} from "@shared/i18n";
 import { locales as appLocales } from "virtual:portal-registry";
 
 const coreFiles = import.meta.glob<Messages>(
@@ -40,4 +47,5 @@ export const i18n = createI18n({
   locale: languageOf(boot.lang).code,
   fallbackLocale: defaultLanguage,
   messages: collectMessages(coreFiles, appLocales),
+  pluralRules: pluralRules(languages.map((language) => language.code)),
 });

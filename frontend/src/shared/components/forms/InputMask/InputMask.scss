@@ -1,0 +1,38 @@
+@use "@/styles/abstracts" as *;
+
+// Input mask (05.12): mono 14 (16 on phones); the empty slots "_" and the
+// separators still to come in the disabled ink, over the text so the two
+// line up. Slots appear in 120 (enter).
+
+.input-mask {
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.input-mask-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.input-mask-typed {
+  visibility: hidden;
+}
+
+.input-mask-slots {
+  color: var(--color-ink-disabled);
+}
+
+.input-mask-ghost-enter-active {
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+.input-mask-ghost-enter-from {
+  opacity: 0;
+}

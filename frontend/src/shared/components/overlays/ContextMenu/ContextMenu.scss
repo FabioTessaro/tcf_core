@@ -1,0 +1,4 @@
+.context-menu-target[data-pressing] {
+  background-color: var(--color-ripple);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}

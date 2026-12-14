@@ -1,0 +1,70 @@
+@use "@/styles/abstracts" as *;
+
+// Pick list (10.06): two lists of equal width with the stacked move
+// buttons (32) between them; phones: two tabs over one full-width list.
+
+.pick-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: stretch; // both lists as tall as the longer one
+
+  @include phone {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.pick-list-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-self: center;
+}
+
+.pick-list-tabs {
+  display: flex;
+  border-bottom: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.pick-list-tab {
+  @include type-role("navigation");
+  @include focus-ring(true);
+
+  display: inline-flex;
+  flex: 1;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-target-touch);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  &[aria-selected="true"] {
+    color: var(--color-accent);
+    box-shadow: inset 0 calc(-1 * var(--line-select)) 0 var(--color-accent);
+  }
+}
+
+.pick-list-tab-count {
+  @include type-role("mono-s");
+}
+
+.pick-list-ghost {
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  padding: var(--space-1) var(--space-3);
+  border: var(--line-hair) solid var(--color-accent);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
+  pointer-events: none;
+  translate: var(--space-3) calc(-1 * var(--space-2));
+
+  @include type-role("body-s");
+}

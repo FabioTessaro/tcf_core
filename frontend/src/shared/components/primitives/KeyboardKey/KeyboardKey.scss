@@ -1,0 +1,52 @@
+@use "@/styles/abstracts" as *;
+
+// Keyboard key (03.10): mono in a square frame, 1 px with a 2 px base;
+// S 18 and M 22 tall. Joiner "+", muted.
+
+.key,
+.key-combo {
+  @media not (any-pointer: fine) {
+    display: none;
+  }
+}
+
+.key {
+  @include type-role("mono-s");
+
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-key-m);
+  height: var(--size-key-m);
+  padding: 0 var(--space-1);
+  border: var(--line-hair) solid var(--color-key-line);
+  border-bottom-width: var(--line-select);
+  background: var(--color-surface);
+  color: var(--color-key-ink);
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &[data-size="s"],
+  [data-size="s"] > & {
+    min-width: var(--size-key-s);
+    height: var(--size-key-s);
+  }
+}
+
+.key-name {
+  @include visually-hidden;
+}
+
+.key-combo {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  vertical-align: middle;
+}
+
+.key-combo-joiner {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}

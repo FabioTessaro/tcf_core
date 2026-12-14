@@ -1,0 +1,264 @@
+@use "@/styles/abstracts" as *;
+
+// Gallery viewer (11.03.2): the dark backdrop (ink 92 %, phones 100 %);
+// the top bar 44 with the count in mono, the title 14 / 600 and the tools;
+// arrows 44 (secondary) 16 in; the strip's 40 × 30 thumbnails, the current
+// one ringed 2 px in accent. Open 200 (grows from the tile, script) with a
+// 160 fade; next image cross-fades in 200; reduced motion fades only.
+
+.gallery-viewer {
+  display: flex;
+  position: fixed;
+  z-index: var(--layer-dialog);
+  inset: 0;
+  flex-direction: column;
+  background: color-mix(
+    in srgb,
+    var(--color-viewer-backdrop) calc((1 - var(--viewer-pull, 0)) * 100%),
+    transparent
+  );
+  color: var(--color-viewer-ink);
+
+  &:focus {
+    outline: none;
+  }
+
+  // The bar's tools on the dark backdrop, whatever the theme.
+  :deep(.gallery-viewer-bar .button) {
+    --button-ink: var(--color-viewer-ink);
+    --button-tint: var(--color-viewer-tint);
+    --button-tint-pressed: var(--color-viewer-tint);
+  }
+
+  @include phone {
+    background: color-mix(
+      in srgb,
+      var(--color-viewer-backdrop-phone) calc((1 - var(--viewer-pull, 0)) * 100%),
+      transparent
+    );
+  }
+}
+
+.gallery-viewer-bar {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--size-viewer-bar);
+  padding-inline: var(--space-4) var(--space-2);
+
+  @include safe-area(null, top);
+
+  [data-pulling] > & {
+    opacity: calc(1 - var(--viewer-pull, 0) * 2);
+  }
+}
+
+.gallery-viewer-count {
+  @include type-role("mono-s");
+
+  color: var(--color-viewer-ink-muted);
+  white-space: nowrap;
+}
+
+.gallery-viewer-title {
+  @include type-role("body-strong");
+
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-viewer-tools {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.gallery-viewer-stage {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-2) calc(var(--space-4) * 2 + var(--size-control-l));
+  touch-action: none;
+  user-select: none;
+
+  &[data-zoomed] {
+    cursor: grab;
+  }
+
+  &[data-panning] {
+    cursor: grabbing;
+  }
+
+  @include phone {
+    padding: 0;
+  }
+}
+
+.gallery-viewer-frame {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  transition: translate var(--dur-moderate) var(--ease-standard);
+
+  [data-swiping] > & {
+    transition: none;
+  }
+}
+
+// Fit, never upscaled: the image's own size at most.
+.gallery-viewer-image {
+  grid-area: 1 / 1;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  -webkit-user-drag: none;
+
+  &:not([data-loaded]) {
+    visibility: hidden;
+  }
+
+  [data-panning] & {
+    will-change: transform;
+  }
+}
+
+.gallery-viewer-skeleton {
+  display: flex;
+  grid-area: 1 / 1;
+  max-width: 100%;
+}
+
+.gallery-viewer-failed {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-viewer-ink-muted);
+
+  @include type-role("body-s");
+}
+
+.gallery-viewer-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+
+  &[data-side="start"] {
+    left: var(--space-4);
+  }
+
+  &[data-side="end"] {
+    right: var(--space-4);
+  }
+}
+
+.gallery-viewer-zoom {
+  @include type-role("mono-s");
+
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 0 var(--space-2);
+  background: var(--color-surface-raised);
+  color: var(--color-ink-strong);
+}
+
+.gallery-viewer-strip {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  justify-content: safe center;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.gallery-viewer-thumb {
+  @include focus-ring;
+
+  flex: none;
+  width: var(--size-viewer-thumb-width);
+  height: var(--size-viewer-thumb-height);
+  padding: 0;
+  border: var(--line-select) solid transparent;
+  background: var(--color-skeleton-on-dark);
+  cursor: pointer;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &[aria-current="true"] {
+    border-color: var(--color-accent);
+  }
+}
+
+.gallery-viewer-info {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+
+  @include safe-area(var(--space-4), bottom);
+
+  [data-pulling] > & {
+    opacity: calc(1 - var(--viewer-pull, 0) * 2);
+  }
+}
+
+.gallery-viewer-info-title {
+  @include type-role("body-strong");
+}
+
+.gallery-viewer-info-caption {
+  @include type-role("caption");
+
+  color: var(--color-viewer-ink-muted);
+}
+
+// Open: fade 160 (the image grows from the tile, by script); close: fade 160.
+.gallery-viewer-enter-active,
+.gallery-viewer-leave-active {
+  transition: opacity var(--dur-base) linear;
+}
+
+.gallery-viewer-enter-from,
+.gallery-viewer-leave-to {
+  opacity: 0;
+}
+
+// The next image cross-fades in 200.
+.gallery-viewer-next-enter-active,
+.gallery-viewer-next-leave-active {
+  transition: opacity var(--dur-moderate) var(--ease-standard);
+}
+
+.gallery-viewer-next-enter-from,
+.gallery-viewer-next-leave-to {
+  opacity: 0;
+}
+
+@include reduced-motion {
+  .gallery-viewer-enter-active,
+  .gallery-viewer-leave-active,
+  .gallery-viewer-next-enter-active,
+  .gallery-viewer-next-leave-active {
+    transition: opacity var(--delay-reduced-fade) linear;
+  }
+}

@@ -1,1 +1,66 @@
-// Type roles applied to body, headings and links: with the typography system (guide 106).
+@use "../abstracts" as *;
+
+// Type roles and colours applied to the document, headings and links
+// (guide 105, 106).
+body {
+  @include type-role("body");
+
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+h1 {
+  @include type-role("page-title");
+
+  color: var(--color-ink-strong);
+}
+
+h2 {
+  @include type-role("section-title");
+
+  color: var(--color-ink-strong);
+}
+
+h3 {
+  @include type-role("panel-title");
+
+  color: var(--color-ink-strong);
+}
+
+h4,
+h5,
+h6 {
+  @include type-role("subsection");
+
+  color: var(--color-ink-strong);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: var(--line-hair);
+  text-underline-offset: 0.2em;
+}
+
+code,
+kbd,
+samp {
+  @include type-role("mono-s");
+}
+
+// While a modal layer is open the page does not scroll (useScrollLock); the
+// gutter stays, so nothing shifts sideways.
+html {
+  scrollbar-gutter: stable;
+
+  &[data-scroll-locked] {
+    overflow: hidden;
+  }
+}
+
+// While something is dragged (useDragSort marks the root), no text is
+// selected and the cursor says what is happening.
+:root[data-dragging],
+:root[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}

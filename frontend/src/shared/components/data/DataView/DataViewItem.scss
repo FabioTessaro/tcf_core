@@ -1,0 +1,171 @@
+@use "@/styles/abstracts" as *;
+
+// A data view's record (10.02.1). List: 60 tall, padding 12, a 44 square
+// thumbnail on surface-2, the title 14 / 600 over the mono code and the
+// status; the meta right-aligned (mono value over a muted name); a chevron.
+// Grid: a 1 px card with 64 of media (44 on phones) over the same text.
+// Hover (80): the row fills surface-2, the card's border darkens.
+
+.data-view-item {
+  display: flex;
+  position: relative;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: var(--size-list-item);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-quick) var(--ease-standard),
+    border-color var(--dur-quick) var(--ease-standard);
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-layout="grid"] {
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    padding: 0;
+    border: var(--line-hair) solid var(--color-line);
+
+    @include hover {
+      border-color: var(--color-line-strong);
+      background: var(--color-surface);
+    }
+  }
+}
+
+.data-view-item-media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: var(--size-list-thumb);
+  height: var(--size-list-thumb);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+
+  :deep(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .data-view-item[data-layout="grid"] & {
+    width: auto;
+    height: var(--size-card-media);
+
+    @include phone {
+      height: var(--size-card-media-phone);
+    }
+  }
+}
+
+.data-view-item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+
+  .data-view-item[data-layout="grid"] & {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+}
+
+.data-view-item-link {
+  @include type-role("body-strong");
+  @include focus-ring;
+
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+
+  // One link over the item.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: var(--focus-ring-width) solid var(--color-accent);
+      outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+  }
+}
+
+.data-view-item-code {
+  @include type-role("mono-s");
+
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// List: the code and the status share a line.
+.data-view-item[data-layout="list"] .data-view-item-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  justify-items: start;
+
+  .data-view-item-link {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  @include phone {
+    display: flex;
+  }
+}
+
+.data-view-item-status {
+  @include type-role("body-s");
+
+  display: inline-flex;
+  min-width: 0;
+}
+
+.data-view-item-meta {
+  @include type-role("body-s");
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: flex-end;
+  color: var(--color-ink-muted);
+  text-align: end;
+
+  @include phone {
+    display: none;
+  }
+
+  // The value: mono, in ink.
+  > :first-child {
+    @include type-role("mono-s");
+
+    color: var(--color-ink);
+  }
+}
+
+.data-view-item-chevron {
+  flex: none;
+  color: var(--color-ink-muted);
+}

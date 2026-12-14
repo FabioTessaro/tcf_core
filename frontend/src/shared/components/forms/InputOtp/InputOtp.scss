@@ -1,0 +1,163 @@
+@use "@/styles/abstracts" as *;
+
+// Input OTP (05.10): boxes 40 × 48 (44 × 52 on phones), 8 apart (6), mono
+// 20 (22); separator 10 × 2 (8 × 2). The active box: 2 px accent. Subtle:
+// underlined slots, the active one 2 px accent. Error: danger boxes;
+// verified: success. Verifying: a line loops under the boxes (1200, linear).
+
+.input-otp {
+  --otp-line: var(--color-line-strong);
+
+  display: inline-grid;
+  gap: var(--space-2);
+
+  &[data-invalid] {
+    --otp-line: var(--color-danger);
+  }
+
+  &[data-verified] {
+    --otp-line: var(--color-success);
+  }
+}
+
+.input-otp-boxes {
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+
+  @include phone {
+    gap: var(--offset-chip-gap);
+  }
+}
+
+.input-otp-box {
+  @include type-role("otp");
+  @include state-transition(border-color, background-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-otp-width);
+  height: var(--size-otp-height);
+  border: var(--line-hair) solid var(--otp-line);
+  background: var(--color-surface);
+  color: var(--color-ink-strong);
+
+  @include phone {
+    width: var(--size-otp-width-phone);
+    height: var(--size-otp-height-phone);
+  }
+
+  &[data-active] {
+    border-width: var(--line-select);
+    border-color: var(--color-accent);
+  }
+
+  .input-otp[data-invalid] &[data-active] {
+    border-color: var(--color-danger);
+  }
+
+  .input-otp[data-disabled] & {
+    border-color: var(--color-line);
+    background: var(--color-surface-2);
+    color: var(--color-ink-disabled);
+  }
+
+  .input-otp[data-variant="subtle"] & {
+    border-width: 0 0 var(--line-hair);
+    background: transparent;
+  }
+
+  .input-otp[data-variant="subtle"] &[data-active] {
+    border-bottom-width: var(--line-select);
+  }
+}
+
+.input-otp-separator {
+  width: var(--size-otp-separator);
+  height: var(--line-select);
+  background: var(--color-ink-muted);
+
+  @include phone {
+    width: var(--size-otp-separator-phone);
+  }
+}
+
+// The real input lies over the boxes, invisible: taps and the caret land on it.
+.input-otp-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  cursor: text;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.input-otp-boxes:has(.input-otp-input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.input-otp-progress {
+  position: relative;
+  height: var(--line-select);
+  overflow: hidden;
+  background: var(--color-surface-3);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: var(--color-accent);
+    animation: input-otp-run var(--delay-shimmer-loop) linear infinite;
+  }
+
+  @include reduced-motion {
+    &::after {
+      width: 100%;
+      animation: none;
+    }
+  }
+}
+
+@keyframes input-otp-run {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 250% 0;
+  }
+}
+
+.input-otp-status {
+  @include type-role("help");
+
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+  color: var(--color-ink-muted);
+
+  &:empty {
+    display: none;
+  }
+
+  .input-otp[data-verified] & {
+    color: var(--color-success);
+  }
+}

@@ -1,0 +1,203 @@
+@use "@/styles/abstracts" as *;
+
+// Bottom sheet (08.01): full width at the bottom over a graphite scrim; a
+// 32 × 4 handle (44 hit area), title 16 / 600 and a mono subtitle; 44 rows
+// (the content's); a sticky footer. Opens at the content's height up to
+// 50 %, snaps to 90 %; persistent sheets rest as a 64 px peek. In 280 slide
+// up (scrim 160), out 200 slide down, a step slides in from the right in
+// 280; reduced motion: a 120 ms fade.
+
+.sheet-layer {
+  display: flex;
+  position: fixed;
+  z-index: var(--layer-dialog);
+  inset: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &[data-persistent] {
+    pointer-events: none;
+
+    > .sheet {
+      pointer-events: auto;
+    }
+  }
+}
+
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.sheet {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 50dvh;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-2);
+  color: var(--color-ink);
+  transition:
+    transform var(--dur-moderate) var(--ease-standard),
+    max-height var(--dur-moderate) var(--ease-standard);
+
+  @include safe-area(null, bottom);
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-snap="full"] {
+    max-height: 90dvh;
+  }
+
+  &[data-snap="peek"] {
+    max-height: var(--size-bar-bottom-phone);
+    overflow: hidden;
+  }
+
+  &[data-dragging] {
+    transition: none;
+  }
+}
+
+.sheet-grip {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+// The handle: 32 × 4, centred, with a 44 px hit area (the grip row).
+.sheet-handle {
+  display: block;
+  width: var(--size-sheet-handle);
+  height: var(--line-track);
+  margin: var(--space-2) auto 0;
+  background: var(--color-line-strong);
+}
+
+.sheet-header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-target-touch);
+  padding: 0 var(--space-2) 0 var(--space-4);
+}
+
+.sheet-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-title {
+  @include type-role("panel-title");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.sheet-subtitle {
+  @include type-role("mono-s");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+// The close button: for screen readers only, unless the sheet holds a form;
+// it shows when it has keyboard focus.
+.sheet-close:not([data-visible], :focus-visible) {
+  @include visually-hidden;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-step {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+}
+
+.sheet-footer {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+}
+
+// --- Motion -----------------------------------------------------------------------
+
+// The layer's own transition only times the whole (Vue reads the root's).
+.sheet-enter-active {
+  transition: opacity var(--dur-slow) linear;
+}
+
+.sheet-leave-active {
+  transition: opacity var(--dur-moderate) linear;
+}
+
+.sheet-enter-active,
+.sheet-leave-active {
+  > .sheet {
+    transition: transform var(--dur-slow) var(--ease-enter);
+  }
+
+  > .sheet-scrim {
+    transition: opacity var(--dur-base) var(--ease-standard);
+  }
+}
+
+.sheet-leave-active > .sheet {
+  transition-duration: var(--dur-moderate);
+  transition-timing-function: var(--ease-exit);
+}
+
+.sheet-enter-from,
+.sheet-leave-to {
+  > .sheet {
+    transform: translateY(100%);
+  }
+
+  > .sheet-scrim {
+    opacity: 0;
+  }
+}
+
+.sheet-step-enter-active {
+  transition:
+    transform var(--dur-slow) var(--ease-enter),
+    opacity var(--dur-slow) var(--ease-enter);
+}
+
+.sheet-step-enter-from {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+@include reduced-motion {
+  .sheet-enter-active,
+  .sheet-leave-active {
+    > .sheet {
+      transition: opacity var(--delay-reduced-fade) linear;
+    }
+  }
+
+  .sheet-enter-from,
+  .sheet-leave-to {
+    > .sheet {
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  .sheet-step-enter-from {
+    transform: none;
+  }
+}

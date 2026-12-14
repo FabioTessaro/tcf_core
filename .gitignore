@@ -25,6 +25,7 @@ playwright-report/
 /tcf_core/www/portal.html
 /frontend/.cache/
 /frontend/src/icon-names.d.ts
+/frontend/src/assets/icons/material-symbols/generated/
 
 # Editors and environments
 .vscode/
@@ -33,3 +34,7 @@ playwright-report/
 .venv/
 *.swp
 .DS_Store
+
+# Design spec pack of the portal components: a local reference only, never
+# committed (docs/adr/0003-component-library.md)
+/docs/portal-components/

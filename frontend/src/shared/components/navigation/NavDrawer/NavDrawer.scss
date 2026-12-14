@@ -1,0 +1,127 @@
+@use "@/styles/abstracts" as *;
+
+// Navigation drawer: 85 % wide, at most 320, over a 45 % scrim; header 56;
+// rows 44. In 280 (slide), the scrim fades in 160; a swipe follows the
+// finger and settles in 200.
+
+.nav-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-drawer);
+  display: flex;
+
+  &[data-position="right"] {
+    justify-content: flex-end;
+  }
+}
+
+.nav-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.nav-drawer {
+  @include safe-area(null, top, bottom);
+
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(85%, var(--width-drawer-s));
+  height: 100%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-2);
+  transition: translate var(--dur-moderate) var(--ease-standard);
+
+  &[data-full] {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  &[data-dragging] {
+    transition: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &[data-position="left"] {
+    @include safe-area(null, left);
+  }
+
+  &[data-position="right"] {
+    @include safe-area(null, right);
+  }
+}
+
+.nav-drawer-header {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-bar-bottom);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.nav-drawer-head {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.nav-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.nav-drawer-footer {
+  flex: none;
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--line-hair) solid var(--color-line);
+}
+
+.nav-drawer-enter-active,
+.nav-drawer-leave-active {
+  transition: opacity var(--dur-base) var(--ease-standard);
+
+  .nav-drawer {
+    transition: translate var(--dur-slow) var(--ease-enter);
+  }
+}
+
+.nav-drawer-leave-active .nav-drawer {
+  transition-timing-function: var(--ease-exit);
+}
+
+.nav-drawer-enter-from,
+.nav-drawer-leave-to {
+  opacity: 0;
+
+  .nav-drawer[data-position="left"] {
+    translate: -100% 0;
+  }
+
+  .nav-drawer[data-position="right"] {
+    translate: 100% 0;
+  }
+}
+
+.nav-drawer-enter-from .nav-drawer-scrim,
+.nav-drawer-leave-to .nav-drawer-scrim {
+  opacity: 0;
+}
+
+@include reduced-motion {
+  .nav-drawer-enter-from .nav-drawer,
+  .nav-drawer-leave-to .nav-drawer {
+    translate: none;
+  }
+}

@@ -1,0 +1,35 @@
+@use "@/styles/abstracts" as *;
+
+// Spacer (02.09): flexible (grows from 0; at least 8 in a column) or fixed
+// at a spacing token, in the direction of its flex parent.
+
+.spacer {
+  display: block;
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: 0;
+
+  // In a column it keeps at least 8 px; in a row a height of 8 is below any
+  // row's height and changes nothing.
+  min-height: var(--space-2);
+
+  &[data-size] {
+    flex: 0 0 var(--spacer-size);
+  }
+
+  &[data-size="4"] {
+    --spacer-size: var(--space-4);
+  }
+
+  &[data-size="5"] {
+    --spacer-size: var(--space-5);
+  }
+
+  &[data-size="6"] {
+    --spacer-size: var(--space-6);
+
+    @include phone {
+      --spacer-size: var(--space-5);
+    }
+  }
+}

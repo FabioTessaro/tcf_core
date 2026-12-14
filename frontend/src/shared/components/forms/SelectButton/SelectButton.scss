@@ -1,0 +1,181 @@
+@use "@/styles/abstracts" as *;
+
+// Select button (05.18): heights 28 · 36 · 44 (44 on phones), segments 14
+// padding (equal widths on phones), one shared 1 px line. Chosen: default
+// accent-subtle with an accent line; contrast an ink fill; subtle no box,
+// accent text over a 2 px underline. The selection slides in 160 (200 on
+// phones); labels change colour at the midpoint.
+
+.select-button {
+  --segment-height: var(--density-control-height);
+  --segment-time: var(--dur-base);
+
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+
+  &[data-size="s"] {
+    --segment-height: var(--size-control-s);
+  }
+
+  &[data-size="l"] {
+    --segment-height: var(--size-control-l);
+  }
+
+  @include phone {
+    --segment-height: var(--size-control-l);
+    --segment-time: var(--dur-moderate);
+  }
+
+  &[data-fluid] {
+    display: flex;
+    width: 100%;
+  }
+}
+
+.select-button-option {
+  @include type-role("button");
+  @include focus-ring;
+  @include hit-area(after);
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--segment-height);
+  margin-inline-start: calc(-1 * var(--line-hair));
+  padding: 0 var(--offset-radio-card-x);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: transparent;
+  color: var(--color-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--dur-instant) linear calc(var(--segment-time) / 2),
+    background-color var(--dur-fast) var(--ease-standard);
+
+  &:first-of-type {
+    margin-inline-start: 0;
+  }
+
+  .select-button[data-size="s"] & {
+    @include type-role("button-s");
+  }
+
+  .select-button[data-fluid] & {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  &:focus-visible {
+    z-index: 2;
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[data-on] {
+    z-index: 1;
+    background: transparent;
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  .select-button[data-invalid] & {
+    border-color: var(--color-danger);
+  }
+}
+
+// The chosen segment's fill: the sliding indicator for single, each
+// segment's own for multiple.
+.select-button-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  height: 100%;
+  box-sizing: border-box;
+  pointer-events: none;
+
+  .select-button[data-ready] & {
+    transition:
+      translate var(--segment-time) var(--ease-standard),
+      width var(--segment-time) var(--ease-standard);
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// --- Looks ------------------------------------------------------------------------
+
+.select-button[data-look="default"] {
+  .select-button-indicator {
+    border: var(--line-hair) solid var(--color-accent);
+    background: var(--color-accent-subtle);
+  }
+
+  .select-button-option[data-on] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .select-button-option[aria-pressed="true"] {
+    background: var(--color-accent-subtle);
+  }
+}
+
+.select-button[data-look="contrast"] {
+  .select-button-indicator {
+    background: var(--color-ink-strong);
+  }
+
+  .select-button-option[data-on] {
+    border-color: var(--color-ink-strong);
+    color: var(--color-surface);
+  }
+
+  .select-button-option[aria-pressed="true"] {
+    background: var(--color-ink-strong);
+  }
+}
+
+.select-button[data-look="subtle"] {
+  .select-button-option {
+    border-color: transparent;
+    color: var(--color-ink-muted);
+
+    @include hover {
+      background: none;
+      color: var(--color-ink);
+    }
+  }
+
+  .select-button-indicator {
+    border-bottom: var(--line-select) solid var(--color-accent);
+  }
+
+  .select-button-option[data-on] {
+    color: var(--color-accent);
+  }
+
+  .select-button-option[aria-pressed="true"] {
+    box-shadow: inset 0 calc(-1 * var(--line-select)) 0 var(--color-accent);
+  }
+}
+
+// The indicator sits under the labels.
+.select-button-option > * {
+  position: relative;
+  z-index: 1;
+}

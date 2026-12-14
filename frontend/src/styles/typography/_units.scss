@@ -1,0 +1,7 @@
+@use "sass:math";
+
+// Type sizes are written in px, as in the specification, and emitted in rem
+// (16 px root) so they scale with the user's browser font size. Emits no CSS.
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}

@@ -1,8 +1,9 @@
 // The single global style entry, imported once by src/app/main.ts (guide 105).
 @use "tailwind";
+@use "themes/scales";
 @use "themes/light";
 @use "themes/dark";
 @use "base/reset";
-@use "base/elements";
 @use "typography";
+@use "base/elements";
 @use "vendor/third-party-overrides";

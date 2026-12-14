@@ -1,6 +1,698 @@
-// The only place for raw non-typographic values: palette, radii, shadows,
-// spacing (FE-STY-002). Placeholders until the design system is defined.
-$surface-light: #fff;
-$on-surface-light: #1a1a1a;
-$surface-dark: #121212;
-$on-surface-dark: #ececec;
+// The only place for raw non-typographic values: palette, shadows, spacing,
+// sizes, lines, motion, stacking and breakpoints (FE-STY-002). Typographic
+// values live in typography/ (guide 106). This file emits no CSS: the themes
+// (_light.scss, _dark.scss) and the scales (_scales.scss) turn these maps into
+// custom properties, and the Tailwind preset maps its utilities to those.
+
+// Values from the portal component specification (Rev 0.1), section 01 · Common.
+// Units: rem for size and space (16 px root), px for lines, rings and shadows,
+// em for breakpoints (docs/adr/0003-component-library.md).
+
+// --- Colour roles (01.01): one map per theme, same keys (FE-STY-006) ---------
+// Surfaces, ink (text and icons), lines, accent, status, scrim.
+
+$color-light: (
+  "bg": #f1f2f2,
+  "surface": #fff,
+  "surface-2": #e6e7e8,
+  "surface-3": #d1d3d4,
+  "surface-raised": #fff,
+  "ink-strong": #161718,
+  "ink": #2a2b2d,
+  "ink-muted": #5e6164,
+  "ink-disabled": #a7a9ac,
+  "line": #d1d3d4,
+  "line-strong": #8e9195,
+  "accent": #2450d6,
+  "accent-hover": #1e44b6,
+  "accent-pressed": #193a9b,
+  "accent-subtle": #e9eefb,
+  "on-accent": #fff,
+  "success": #017a3c,
+  "success-bg": #e3f3ea,
+  "warning": #8a6400,
+  "warning-bg": #fdf3d6,
+  "danger": #b81c25,
+  "danger-hover": #9e1720,
+  "danger-pressed": #85131b,
+  "danger-bg": #fbe6e7,
+  "on-danger": #fff,
+  "info": #2450d6,
+  "info-bg": #e9eefb,
+  "scrim": rgb(22 23 24 / 45%),
+  // Touch ripple band (01.13.3): on surfaces and rows; on accent, ink and
+  // danger fills.
+  "ripple": rgb(22 23 24 / 8%),
+  "ripple-on-fill": rgb(255 255 255 / 12%),
+  // Contrast fills (01.07): ink tiles and tags, white text on them.
+  "contrast": #2a2b2d,
+  "on-contrast": #fff,
+  // Text on a fill the app chooses (an avatar's division colour): white in
+  // both themes, so such fills are mid to dark tones.
+  "on-custom": #fff,
+  // Loading placeholders (03.14) and the wash of a blocked region (03.04).
+  "skeleton": #e6e7e8,
+  "skeleton-shimmer": #f1f2f2,
+  // On dark surfaces (viewers) whatever the theme.
+  "skeleton-on-dark": #3a3c3f,
+  "skeleton-on-dark-shimmer": #46484c,
+  // Media (11): the image viewer's backdrop, ink at 92 % (phones 100 %),
+  // the text on it and the tint of its buttons; the compare divider and handle, white on any photo.
+  "viewer-backdrop": rgb(22 23 24 / 92%),
+  "viewer-backdrop-phone": #161718,
+  "viewer-ink": #f1f2f2,
+  "viewer-ink-muted": #a7a9ac,
+  "viewer-tint": rgb(255 255 255 / 12%),
+  "compare-handle": #fff,
+  "compare-handle-ink": #2a2b2d,
+  "wash": rgb(255 255 255 / 72%),
+  // Keyboard keys (03.10): frame and text.
+  "key-line": #8e9195,
+  "key-ink": #2a2b2d,
+  // Solid warning buttons (04.01.2): yellow with dark text in both themes;
+  // text on solid success buttons.
+  "warning-fill": #f3bb19,
+  "on-warning": #161718,
+  "on-success": #fff,
+);
+$color-dark: (
+  "bg": #161718,
+  "surface": #1f2022,
+  "surface-2": #2a2b2e,
+  "surface-3": #3a3c3f,
+  // Raised and overlay surfaces step one tone lighter in dark mode (01.08).
+  "surface-raised": #2a2b2e,
+  "ink-strong": #f1f2f2,
+  "ink": #e0e1e2,
+  "ink-muted": #a7a9ac,
+  "ink-disabled": #5a5d60,
+  "line": #3a3c3f,
+  "line-strong": #75787c,
+  "accent": #7ea2ff,
+  "accent-hover": #98b5ff,
+  "accent-pressed": #b2c7ff,
+  "accent-subtle": #253259,
+  "on-accent": #0e1530,
+  "success": #3fcb7e,
+  "success-bg": #16301f,
+  "warning": #f3bb19,
+  "warning-bg": #3a2f12,
+  "danger": #ff6b70,
+  "danger-hover": #ff8a8e,
+  "danger-pressed": #ffa8ab,
+  "danger-bg": #3a1a1c,
+  "on-danger": #3a1a1c,
+  "info": #7ea2ff,
+  "info-bg": #253259,
+  "scrim": rgb(22 23 24 / 45%),
+  "ripple": rgb(255 255 255 / 12%),
+  "ripple-on-fill": rgb(22 23 24 / 12%),
+  "contrast": #e0e1e2,
+  "on-contrast": #161718,
+  "on-custom": #fff,
+  "skeleton": #3a3c3f,
+  "skeleton-shimmer": #46484c,
+  "skeleton-on-dark": #3a3c3f,
+  "skeleton-on-dark-shimmer": #46484c,
+  // Media (11): the image viewer's backdrop, ink at 92 % (phones 100 %),
+  // the text on it and the tint of its buttons; the compare divider and handle, white on any photo.
+  "viewer-backdrop": rgb(22 23 24 / 92%),
+  "viewer-backdrop-phone": #161718,
+  "viewer-ink": #f1f2f2,
+  "viewer-ink-muted": #a7a9ac,
+  "viewer-tint": rgb(255 255 255 / 12%),
+  "compare-handle": #fff,
+  "compare-handle-ink": #2a2b2d,
+  "wash": rgb(31 32 34 / 72%),
+  "key-line": #3a3c3f,
+  "key-ink": #a7a9ac,
+  "warning-fill": #f3bb19,
+  "on-warning": #161718,
+  "on-success": #161718,
+);
+
+// --- Shadows (01.08): graphite in light, deeper in dark ----------------------
+
+$shadow-light: (
+  "1": (
+    0 1px 2px rgb(22 23 24 / 8%),
+    0 4px 12px rgb(22 23 24 / 8%),
+  ),
+  // Level 1 for things stacked close together (toasts 8 apart): a shorter
+  // blur, so the shadows do not pile up in the gaps and dim the page.
+  "1-stacked": (
+    0 1px 2px rgb(22 23 24 / 8%),
+    0 2px 5px rgb(22 23 24 / 8%),
+  ),
+  "2": (
+    0 2px 4px rgb(22 23 24 / 10%),
+    0 16px 40px rgb(22 23 24 / 16%),
+  ),
+);
+$shadow-dark: (
+  "1": (
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 6px 16px rgb(0 0 0 / 40%),
+  ),
+  "1-stacked": (
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 2px 6px rgb(0 0 0 / 40%),
+  ),
+  "2": (
+    0 2px 4px rgb(0 0 0 / 50%),
+    0 18px 44px rgb(0 0 0 / 55%),
+  ),
+);
+
+// --- Spacing (01.03): 4 px grid, rem ------------------------------------------
+
+$space: (
+  "0": 0,
+  "1": 0.25rem,
+  "2": 0.5rem,
+  "3": 0.75rem,
+  "4": 1rem,
+  "5": 1.5rem,
+  "6": 2rem,
+  "7": 3rem,
+  "8": 4rem,
+);
+
+// --- Sizes (01.04) -------------------------------------------------------------
+
+// Control heights. Density remaps the default (m) height only (see $density).
+$control-height: (
+  "xs": 1.5rem,
+  "s": 1.75rem,
+  "m": 2.25rem,
+  "l": 2.75rem,
+  "xl": 3.5rem,
+);
+
+// Icon boxes (01.09): 14 in tags (03.17), 16 dense, 18, 20 default, 24 navigation, 32 feature
+// tiles, 48 empty states.
+$icon-size: (
+  "xs": 0.875rem,
+  "s": 1rem,
+  "m": 1.125rem,
+  "l": 1.25rem,
+  "xl": 1.5rem,
+  "2xl": 2rem,
+  "3xl": 3rem,
+);
+
+// Icon weight by size (01.09): 400 up to 16 px, 300 up to 24 px, 200 from 32 px;
+// grade per theme: −25 on dark backgrounds.
+$icon-weight: (
+  "dense": 400,
+  "default": 300,
+  "large": 200,
+);
+$icon-grade: (
+  "light": 0,
+  "dark": -25,
+);
+
+// Hit areas: 44 px on touch, 24 px with a pointer (WCAG 2.2), 8 px between.
+$target: (
+  "touch": 2.75rem,
+  "pointer": 1.5rem,
+  "gap": 0.5rem,
+);
+
+// Widths of floating and framing elements.
+$width: (
+  "menu-min": 11.25rem,
+  "menu-max": 17.5rem,
+  // Submenu tiers (07.08): 160–240.
+  "tier-min": 10rem,
+  "tier-max": 15rem,
+  // Vertical tabs (06.09.2): 140–220 wide.
+  "tabs-vertical-min": 8.75rem,
+  "tabs-vertical-max": 13.75rem,
+  "popover-min": 15rem,
+  "popover-max": 22.5rem,
+  "dialog-s": 25rem,
+  "dialog-m": 35rem,
+  "dialog-l": 50rem,
+  "dialog-xl": 65rem,
+  // Drawers (08.05): 320 · 400 · 560 (01.04 lists 320 · 480; the component
+  // page is the later, more specific value).
+  "drawer-s": 20rem,
+  "drawer-m": 25rem,
+  "drawer-l": 35rem,
+  // Side bars (07.07.3): resizable 200–400.
+  "sidebar-min": 12.5rem,
+  "sidebar-max": 25rem,
+  // Command menu (07.02): 420 inline, 560 as a dialog.
+  "command-inline": 26.25rem,
+  "command": 35rem,
+  // Mega menu (07.04.2): the vertical category list, 150 wide.
+  "mega-category": 9.375rem,
+  // Toasts (09.02): 320, between 280 and 400.
+  "toast": 20rem,
+  "toast-min": 17.5rem,
+  "toast-max": 25rem,
+  // Tooltips (08.07): wrap at 240, 200 on phones.
+  "tooltip-max": 15rem,
+  "tooltip-max-phone": 12.5rem,
+  // Confirm popups (08.03): 200–320.
+  "confirm-min": 12.5rem,
+  "confirm-max": 20rem,
+  // Confirm dialogs (08.02): 320–400.
+  "confirm-dialog-min": 20rem,
+  "confirm-dialog-max": 25rem,
+  // Select menus (05.19): at most 360; cascade columns 140–200 (05.20).
+  "select-max": 22.5rem,
+  "cascade-column-min": 8.75rem,
+  "cascade-column-max": 12.5rem,
+  // Tree select panel (05.21): the field's width, at most 400.
+  "tree-select-max": 25rem,
+  // Data table (10.01.4): the column chooser 190; cards below 600 (10.01.9).
+  "data-table-columns": 11.875rem,
+  "data-table-auto-column": 7.5rem,
+  "data-table-cards": 37.5rem,
+  // Tree table (10.09.3): the tree column at least 140 (two levels).
+  "tree-table-column": 8.75rem,
+  // Data view grid (10.02.1): cards at least 140, so 3–6 columns on desktop.
+  "data-card-min": 8.75rem,
+  // Gallery (11.03.1): tiles at least 140 wide, auto-filling the row.
+  "gallery-tile-min": 8.75rem,
+  // Organisation chart nodes (10.04.1): 110–160 wide.
+  "org-node-min": 6.875rem,
+  "org-node-max": 10rem,
+  // Radio cards side by side (05.15): at least 200 each.
+  "radio-card-min": 12.5rem,
+  // Side bar 240 and its rail (07.07.2: 48; 01.04 and 02.06 list 56, the
+  // component page is the later, more specific value).
+  "sidebar": 15rem,
+  "rail": 3rem,
+  "field-min": 7.5rem,
+  "content-max": 90rem,
+  // Containers (02.03): S and M; L is content-max.
+  "container-s": 45rem,
+  "container-m": 67.5rem,
+  // Reading measures (02.02): text and forms.
+  "measure-text": 40rem,
+  "measure-form": 30rem,
+  // Auto-fit grid tiles (02.04): desktop and phone minimum.
+  "tile-min": 15rem,
+  "tile-min-phone": 10rem,
+  // Split panes (02.10): the fixed pane, and the fluid pane's minimum.
+  "pane-s": 17.5rem,
+  "pane-m": 20rem,
+  "pane-l": 22.5rem,
+  "pane-fluid-min": 25rem,
+);
+
+// Sizes of the small elements (03): avatars, badges, chips, keys, tags,
+// status marks, spinners, progress heads, skeleton lines, bars.
+$avatar-size: (
+  "xs": 1.25rem,
+  "s": 1.5rem,
+  "m": 2rem,
+  "l": 2.5rem,
+  "xl": 3.5rem,
+);
+$element-size: (
+  "badge-dot": 0.5rem,
+  "badge-count": 1.125rem,
+  "chip": 1.5rem,
+  "chip-phone": 2rem,
+  "chip-remove": 1.25rem,
+  "key-s": 1.125rem,
+  "key-m": 1.375rem,
+  "tag": 1.25rem,
+  "status-bar-height": 0.6875rem,
+  "status-dot": 0.4375rem,
+  "spinner-s": 1rem,
+  "spinner-m": 1.5rem,
+  "spinner-l": 2.5rem,
+  "progress-head": 0.75rem,
+  "skeleton-line": 0.5rem,
+  "skeleton-title": 0.625rem,
+  "bar-bottom": 3.5rem,
+  "bar-bottom-phone": 4rem,
+  // The bottom sheet's handle (08.01): 32 wide, 4 tall (--line-track).
+  "sheet-handle": 2rem,
+  // Button minimum widths (04.01.1): 56 · 64 · 80.
+  "button-min-s": 3.5rem,
+  "button-min-m": 4rem,
+  "button-min-l": 5rem,
+  // Form fields (05): float-inside and ifta heights (48 · 52, phones 52 · 56),
+  // the input's minimum width (80), a side label's minimum (96), the
+  // check box and radio circle (18).
+  "field-float": 3rem,
+  "field-float-phone": 3.25rem,
+  "field-ifta": 3.25rem,
+  "field-ifta-phone": 3.5rem,
+  "field-input-min": 5rem,
+  "field-label-side": 6rem,
+  "check": 1.125rem,
+  // Toggle switch (05.16): track 36 × 20, thumb 16 (phones 44 × 24, 20).
+  "switch-width": 2.25rem,
+  "switch-height": 1.25rem,
+  "switch-thumb": 1rem,
+  "switch-width-phone": 2.75rem,
+  "switch-height-phone": 1.5rem,
+  "switch-thumb-phone": 1.25rem,
+  // Input OTP (05.10): boxes 40 × 48 (phones 44 × 52), separator 10 (8).
+  "otp-width": 2.5rem,
+  "otp-height": 3rem,
+  "otp-width-phone": 2.75rem,
+  "otp-height-phone": 3.25rem,
+  "otp-separator": 0.625rem,
+  "otp-separator-phone": 0.5rem,
+  // Slider (05.25): the slanted thumb 10 × 20 (phones 12 × 24).
+  "slider-thumb-width": 0.625rem,
+  "slider-thumb-height": 1.25rem,
+  "slider-thumb-width-phone": 0.75rem,
+  "slider-thumb-height-phone": 1.5rem,
+  // Date picker (05.23): day cells 30 (phones 40) in 32 columns; the time
+  // columns' rows (32).
+  "day-cell": 1.875rem,
+  "day-cell-phone": 2.5rem,
+  "day-column": 2rem,
+  // Colour picker (05.24): swatches 24 × 20 (phones 36 × 32), the
+  // saturation area 210 × 110 (phones full width × 160), the hue bar 12 (20).
+  "swatch-width": 1.5rem,
+  "swatch-height": 1.25rem,
+  "swatch-width-phone": 2.25rem,
+  "swatch-height-phone": 2rem,
+  "colour-area-width": 13.125rem,
+  "colour-area-height": 6.875rem,
+  "colour-area-height-phone": 10rem,
+  "hue-bar": 0.75rem,
+  "hue-bar-phone": 1.25rem,
+  // File upload (05.27): the drop zone (128), file rows (44, phones 56),
+  // the row's progress bar (88), previews (88, phones 72), thumbnails (80),
+  // the thumbnail's remove square (22).
+  "drop-zone": 8rem,
+  "file-row": 2.75rem,
+  "file-row-phone": 3.5rem,
+  "file-progress": 5.5rem,
+  "preview": 5.5rem,
+  "preview-phone": 4.5rem,
+  "thumbnail": 5rem,
+  "thumbnail-remove": 1.375rem,
+  // Option rows in menus and lists (05.19, 05.22): 32, rich 44 (phones 44, 56).
+  "option": 2rem,
+  "option-rich": 2.75rem,
+  "option-rich-phone": 3.5rem,
+  // Inplace (03.09): the display row (32).
+  "inplace": 2rem,
+  // The stat card (06.02.1): one height, so its right edge can take the cut.
+  "stat-card": 7.5rem,
+  // Trees (10.08, 05.21): rows 30, indent 18 per level (tree select 20).
+  "tree-row": 1.875rem,
+  "tree-indent": 1.125rem,
+  "tree-select-indent": 1.25rem,
+  // Meter group (03.11): the bar 8 (compact 4, --line-track).
+  "meter": 0.5rem,
+  // Timeline (10.07): the slanted marker 10 × 14.
+  "timeline-marker-width": 0.625rem,
+  "timeline-marker-height": 0.875rem,
+  // Data view (10.02.1): list items 60 with a 44 thumb; card media 64 (phones 44).
+  "list-item": 3.75rem,
+  "list-thumb": 2.75rem,
+  "card-media": 4rem,
+  "card-media-phone": 2.75rem,
+  "data-grid-gap": 0.625rem,
+  // Data table (10.01): header 34; rows 28 · 36 · 44 by density; cells
+  // padded 10; the selection column 38, expand and lock columns 34; row
+  // action icons 26; the in-cell bar 6; the filter row
+  // 36; the empty state's icon 26; the frozen edge's shadow 6.
+  "data-table-header": 2.125rem,
+  "data-table-row-compact": 1.75rem,
+  "data-table-row": 2.25rem,
+  "data-table-row-comfortable": 2.75rem,
+  "data-table-cell-pad": 0.625rem,
+  "data-table-select": 2.375rem,
+  "data-table-toggle": 2.125rem,
+  "data-table-action": 1.625rem,
+  "data-table-bar": 0.375rem,
+  "data-table-filter-row": 2.25rem,
+  "data-table-edge": 0.375rem,
+  // Tree table (10.09): indent 18 per level (inline on phones 14); phone
+  // rows 48 (title and subtitle); the breadcrumb panel 26.
+  "tree-table-indent": 1.125rem,
+  "tree-table-indent-phone": 0.875rem,
+  "tree-table-row-phone": 3rem,
+  "tree-table-crumbs": 1.625rem,
+  // Activity feed (10.07.3): a comment's side padding 10.
+  "feed-comment-pad": 0.625rem,
+  // Organisation chart (10.04): the collapse toggle 20; level gaps 40,
+  // and 62 where the toggle sits between the levels.
+  "org-toggle": 1.25rem,
+  "org-level-gap": 2.5rem,
+  "org-level-gap-toggle": 3.875rem,
+  // The chart's canvas: 480 tall unless the page gives a height; the
+  // stacked-children indent 24 (the spine sits in its middle).
+  "org-canvas": 30rem,
+  "org-stack-indent": 1.5rem,
+  // Carousel (11.01): slanted indicators 8 (hit 24, phones 44), thumbnails
+  // at least 40 wide; on phones the next slide peeks in by 16.
+  "carousel-indicator": 0.5rem,
+  "carousel-thumb": 2.5rem,
+  "carousel-peek": 1rem,
+  // Compare (11.02): the handle 32 (phones 44).
+  "compare-handle": 2rem,
+  "compare-handle-phone": 2.75rem,
+  // Gallery (11.03): mixed-ratio rows 140 tall; the viewer's top bar 44,
+  // its strip of 40 × 30 thumbnails.
+  "gallery-row": 8.75rem,
+  "viewer-bar": 2.75rem,
+  "viewer-thumb-width": 2.5rem,
+  "viewer-thumb-height": 1.875rem,
+);
+
+// Small gaps and offsets off the 4 px grid: the chip's inner gap (03.05),
+// the overlay badge's offsets past the corner (03.03).
+$element-offset: (
+  "chip-gap": 0.375rem,
+  "badge-count": 7px,
+  "badge-dot": 4px,
+  // The tooltip's arrow (08.07): 5 px deep.
+  "tooltip-arrow": 5px,
+  // Buttons (04.01.1): the small icon-to-label gap, the large padding.
+  "button-gap-s": 0.375rem,
+  "button-padding-l": 1.25rem,
+  // Fields (05.02, 05.05): the float label's notch (4 each side), the icon's
+  // gap to the text (8) and to the edge (12).
+  "field-notch": 4px,
+  // Slider (05.25): the thumb's halo (6, phones 10) and ticks (5, phones 6).
+  "slider-halo": 6px,
+  "slider-halo-phone": 10px,
+  "slider-tick": 5px,
+  "slider-tick-phone": 6px,
+  // Checkbox and radio (05.14, 05.15): box to label 10 (phones 12); the
+  // selected radio's 5 px ring; check groups 8 apart.
+  "check-gap": 0.625rem,
+  // A label to its control (05.01): 6.
+  "label-gap": 0.375rem,
+  "radio-selected": 5px,
+  // Radio cards: padding 12 × 14 (phones 14 × 16).
+  "radio-card-x": 0.875rem,
+  "radio-card-y-phone": 0.875rem,
+  // Rating (05.26): stars 2 apart (phones 4).
+  "rating-gap": 2px,
+);
+
+// --- Density (01.03): default 36 / 40; compact and comfortable on opt-in ------
+// Phones always use comfortable control heights, whatever the density (01.04).
+
+$density: (
+  "compact": (
+    "control-height": 1.75rem,
+    "control-padding-x": 0.5rem,
+    "row-height": 2rem,
+    "item-height": 1.75rem,
+    "card-padding": 0.75rem,
+    "form-gap": 0.75rem,
+  ),
+  "default": (
+    "control-height": 2.25rem,
+    "control-padding-x": 0.75rem,
+    "row-height": 2.5rem,
+    "item-height": 2.25rem,
+    "card-padding": 1rem,
+    "form-gap": 1rem,
+  ),
+  "comfortable": (
+    "control-height": 2.75rem,
+    "control-padding-x": 1.25rem,
+    "row-height": 3rem,
+    "item-height": 2.75rem,
+    "card-padding": 1.5rem,
+    "form-gap": 1.5rem,
+  ),
+);
+
+// --- Lines (01.05) and focus ring (01.11): px ------------------------------------
+
+$line: (
+  "hair": 1px,
+  "mark": 1.5px,
+  "select": 2px,
+  "severity": 3px,
+  "track": 4px,
+);
+$focus-ring: (
+  "width": 2px,
+  "offset": 2px,
+  "offset-inset": -2px,
+);
+
+// --- Colour model (05.24) -----------------------------------------------------------
+
+// Not theme colours: the colour space drawn by the colour picker's area (to
+// black downwards, from white to the hue across) and its hue bar. The same
+// in every theme.
+$colour-model: (
+  "black": #000,
+  "white": #fff,
+  "hues": (
+    #f00,
+    #ff0,
+    #0f0,
+    #0ff,
+    #00f,
+    #f0f,
+    #f00,
+  ),
+);
+
+// --- Corners and the 10° cut (01.06) --------------------------------------------
+
+// Square everywhere; the cut offset is height × tan 10°.
+$radius: 0;
+
+// The one round control: the radio button (05.15), so it is never taken
+// for a checkbox.
+$radius-round: 50%;
+$cut-slope: 0.1763;
+
+// --- Motion (01.13.1): ms ----------------------------------------------------------
+
+// Phones are one step longer only for things that travel across the screen.
+$duration-desktop: (
+  "instant": 0ms,
+  "quick": 80ms,
+  "fast": 120ms,
+  "base": 160ms,
+  "moderate": 200ms,
+  "slow": 280ms,
+  "long": 400ms,
+);
+$duration-mobile: (
+  "instant": 0ms,
+  "quick": 80ms,
+  "fast": 120ms,
+  "base": 200ms,
+  "moderate": 240ms,
+  "slow": 280ms,
+  "long": 400ms,
+);
+$easing: (
+  "standard": cubic-bezier(0.2, 0, 0, 1),
+  "enter": cubic-bezier(0, 0, 0, 1),
+  "exit": cubic-bezier(0.3, 0, 1, 1),
+  // The spinner's fill and drain (03.15): symmetric, so both read as one flow.
+  "spinner": cubic-bezier(0.45, 0, 0.55, 1),
+);
+
+// Delays, holds and loops.
+$delay: (
+  "tooltip": 400ms,
+  "tooltip-touch": 500ms,
+  "spinner": 300ms,
+  "table-overlay": 200ms,
+  "press-hold": 100ms,
+  "ripple-min": 100ms,
+  // The ripple (01.13.3): slower than the other state changes so a quick
+  // tap still shows it. The band spreads, stays at least ripple-hold from
+  // the press, then fades. A mouse click gets a shorter one: it is clicked
+  // far more often, and the pointer already shows where.
+  "ripple-spread": 450ms,
+  "ripple-hold": 300ms,
+  "ripple-fade": 300ms,
+  "ripple-spread-mouse": 300ms,
+  "ripple-hold-mouse": 150ms,
+  "ripple-fade-mouse": 200ms,
+  "success-hold": 1200ms,
+  "scrollbar-hide": 800ms,
+  "stagger": 30ms,
+  // Spinner (03.15): one fill-and-drain loop; each slash starts 180 after
+  // the one before.
+  "spinner-loop": 1800ms,
+  "spinner-step": 180ms,
+  "shimmer-loop": 1200ms,
+  "progress-loop": 1400ms,
+  "block": 200ms,
+  "reduced-fade": 100ms,
+  // Tooltips (08.07): hide after leaving; a long-press shows one this long.
+  "tooltip-hide": 100ms,
+  "tooltip-hold": 1500ms,
+  // Hover-to-open of a speed dial in a desktop toolbar (04.02.2).
+  "speed-dial-hover": 200ms,
+  // Fields (05): a held stepper repeats after 400 every 60 (phones 80); the
+  // key filter's hint shows 2 s and its paste notice 4 s; search fields
+  // wait 300 after typing; a verified code holds 800; "Copied" 1.5 s.
+  "stepper-repeat": 400ms,
+  "stepper-interval": 60ms,
+  "stepper-interval-phone": 80ms,
+  "key-filter-hint": 2000ms,
+  "paste-notice": 4000ms,
+  "search": 300ms,
+  "verified-hold": 800ms,
+  "copied": 1500ms,
+  // Menus (07.03, 07.08): a submenu opens after 200 on its row and closes
+  // 300 after leaving it (hover intent); a long-press on touch is 500.
+  "menu-open": 200ms,
+  "menu-close": 300ms,
+  // Mega menu hover open (07.04.1, optional): 150 in; out as menu-close.
+  "mega-open": 150ms,
+  "long-press": 500ms,
+  // Command menu (07.02): the deep search runs after a 600 ms pause.
+  "deep-search": 600ms,
+  // Carousel (11.01): autoplay moves every 5 s; with reduced motion slides
+  // cross-fade in 120.
+  "carousel-autoplay": 5000ms,
+  "reduced-crossfade": 120ms,
+);
+
+// Travel distances: px.
+$distance: (
+  "s": 4px,
+  "m": 8px,
+  "l": 16px,
+);
+
+// --- Stacking (01.08): one fixed place per floating layer --------------------------
+
+$layer: (
+  "sticky": 100,
+  "menu": 200,
+  "drawer": 300,
+  "dialog": 400,
+  "toast": 500,
+  "tooltip": 600,
+);
+
+// --- Breakpoints (01.04): em, so layouts reflow on text zoom -----------------------
+// Phone ≤ 640 px, tablet 641–1024, desktop 1025–1440, wide > 1440.
+
+$breakpoint: (
+  "tablet": 40.0625em,
+  "desktop": 64.0625em,
+  "wide": 90.0625em,
+);
+
+// Container widths at which a component changes layout (container queries;
+// rem, since they cannot read custom properties either): a split stacks
+// below 720 px of its container (02.10); an interactive timeline event puts
+// its date under the title below 240 px.
+$container-breakpoint: (
+  "split-stack": 45rem,
+  "timeline-stack": 15rem,
+);

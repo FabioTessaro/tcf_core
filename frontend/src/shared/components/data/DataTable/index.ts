@@ -1,0 +1,33 @@
+export { default as DataTable } from "./DataTable.vue";
+export {
+  cellValue,
+  filterRows,
+  nextSort,
+  sortRows,
+  testCondition,
+  testFilter,
+} from "./table-model";
+export type {
+  Aggregate,
+  CardRole,
+  CardsMode,
+  CellStyle,
+  CellTone,
+  ColumnFilter,
+  ColumnLayout,
+  ColumnType,
+  DataTableColumn,
+  DataTableFilters,
+  DataTableKey,
+  DataTableProps,
+  DataTableQuery,
+  DataTableRecord,
+  DataTableSort,
+  Density,
+  FilterCondition,
+  FilterOperator,
+  FilterType,
+  Lines,
+  SelectionMode,
+  TableBaseProps,
+} from "./DataTable.types";

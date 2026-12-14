@@ -1,0 +1,93 @@
+@use "@/styles/abstracts" as *;
+
+// Spinner (03.15). A dim track (opacity 0.22) under each slash; the lit slash
+// over it is revealed from the bottom (clip-path), held, then hidden from the
+// bottom up, so the light runs out over the top. Each slash starts one
+// --delay-spinner-step after the one on its left; the gap at the end of the
+// loop is the beat before it starts again.
+
+.spinner {
+  display: inline-flex;
+  flex: none;
+  width: var(--size-spinner-m);
+  height: var(--size-spinner-m);
+  color: var(--color-accent);
+  vertical-align: middle;
+  animation: spinner-appear 0ms linear var(--delay-spinner) both;
+
+  &[data-size="s"] {
+    width: var(--size-spinner-s);
+    height: var(--size-spinner-s);
+  }
+
+  &[data-size="l"] {
+    width: var(--size-spinner-l);
+    height: var(--size-spinner-l);
+  }
+
+  &[data-tone="current"] {
+    color: inherit;
+  }
+
+  &[data-immediate] {
+    animation: none;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: currentcolor;
+  }
+
+  .spinner-track {
+    opacity: 0.22;
+  }
+
+  .spinner-lit {
+    animation: spinner-fill var(--delay-spinner-loop) var(--ease-spinner) infinite backwards;
+  }
+
+  [data-slash="1"] {
+    animation-delay: var(--delay-spinner-step);
+  }
+
+  [data-slash="2"] {
+    animation-delay: calc(2 * var(--delay-spinner-step));
+  }
+
+  @include reduced-motion {
+    .spinner-track {
+      opacity: 0.55;
+    }
+
+    .spinner-lit {
+      display: none;
+    }
+  }
+}
+
+@keyframes spinner-appear {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes spinner-fill {
+  0% {
+    clip-path: inset(100% 0 0);
+  }
+
+  16%,
+  52% {
+    clip-path: inset(0);
+  }
+
+  68%,
+  100% {
+    clip-path: inset(0 0 100%);
+  }
+}

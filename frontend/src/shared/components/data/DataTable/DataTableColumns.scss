@@ -1,0 +1,56 @@
+@use "@/styles/abstracts" as *;
+
+// The column chooser (10.01.4): a list 190 wide, rows 28: handle, checkbox,
+// a lock for locked columns; Reset and Done at the foot.
+
+.data-table-columns {
+  display: flex;
+  flex-direction: column;
+  width: var(--width-data-table-columns);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.data-table-columns-row {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--size-control-s);
+
+  &[data-dragged] {
+    opacity: 0.5;
+  }
+
+  &[data-drop="before"] {
+    box-shadow: inset 0 var(--line-select) 0 var(--color-accent);
+  }
+
+  &[data-drop="after"] {
+    box-shadow: inset 0 calc(-1 * var(--line-select)) 0 var(--color-accent);
+  }
+}
+
+.data-table-columns-handle {
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-ink-muted);
+  cursor: grab;
+  touch-action: none;
+
+  &[data-disabled] {
+    color: var(--color-ink-disabled);
+    cursor: default;
+  }
+}
+
+.data-table-columns-lock {
+  margin-inline-start: auto;
+  color: var(--color-ink-muted);
+}
+
+.data-table-columns-foot {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}

@@ -1,0 +1,85 @@
+@use "@/styles/abstracts" as *;
+
+// Title bar (07.09): 44 high (plus the safe area on top), padding 4 (12
+// without a leading button), a hairline below; the title 16 / 600 on one
+// line; selection bars on the contrast fill (swap 160, cross-fade).
+
+.title-bar {
+  display: flex;
+  position: sticky;
+  z-index: var(--layer-sticky);
+  top: 0;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: env(safe-area-inset-top) var(--space-1) 0 var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &[data-leading] {
+    padding-left: var(--space-1);
+  }
+
+  &[data-variant="selection"] {
+    border-bottom-color: transparent;
+    background: var(--color-contrast);
+    color: var(--color-on-contrast);
+
+    :deep(.button) {
+      --button-ink: var(--color-on-contrast);
+      --button-tint: var(--color-ripple-on-fill);
+    }
+  }
+}
+
+.title-bar-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 var(--space-1);
+}
+
+.title-bar-heading {
+  @include type-role("bar-title");
+
+  margin: 0;
+  color: inherit;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title-bar-subtitle {
+  color: var(--color-ink-muted);
+  font-weight: inherit;
+
+  .title-bar[data-variant="selection"] & {
+    color: inherit;
+  }
+}
+
+.title-bar-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.title-bar-search {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title-bar-field {
+  @include type-role("input");
+  @include focus-ring(true);
+
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-control-m);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}

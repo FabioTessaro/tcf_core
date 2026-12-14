@@ -1,0 +1,8 @@
+// Logo: sized by its height (--logo-height, by default the control height);
+// the width follows the mark's proportions.
+
+.logo {
+  display: block;
+  width: auto;
+  height: var(--logo-height, var(--size-control-m));
+}

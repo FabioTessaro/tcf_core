@@ -1,0 +1,35 @@
+@use "@/styles/abstracts" as *;
+
+// Center (02.02): at most 640 (text) or 480 (forms); 16 on each side; 8
+// between the items inside.
+
+.center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 var(--space-4);
+
+  &[data-axis="both"] {
+    align-items: center;
+    min-height: 100%;
+  }
+}
+
+.center-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--width-measure-text);
+
+  &[data-measure="form"] {
+    max-width: var(--width-measure-form);
+  }
+
+  &[data-measure="content"] {
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+  }
+}

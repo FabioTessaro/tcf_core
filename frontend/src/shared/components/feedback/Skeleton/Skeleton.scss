@@ -1,0 +1,33 @@
+@use "@/styles/abstracts" as *;
+
+// Skeleton (03.14): the placeholder appears after --delay-spinner (300 ms);
+// content fades in over 160 ms.
+
+.skeleton-placeholder {
+  animation: skeleton-appear 0ms linear var(--delay-spinner) both;
+}
+
+.skeleton-slow {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.skeleton-content-enter-active {
+  transition: opacity var(--dur-base) var(--ease-enter);
+}
+
+.skeleton-content-enter-from {
+  opacity: 0;
+}
+
+@keyframes skeleton-appear {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,106 @@
+@use "@/styles/abstracts" as *;
+
+// The sort control (10.02.2): 28 tall with a 1 px strong line, "Sort" muted,
+// the field in ink, the direction arrow accent, a chevron. The choices are
+// option rows (32; 44 on phones); the chosen one accent-subtle with accent
+// text and a 2 px accent edge; a line between the two groups.
+
+.data-view-sort-trigger {
+  @include type-role("body-s");
+  @include focus-ring;
+  @include state-transition(border-color);
+
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-s);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  &[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+}
+
+.data-view-sort-word {
+  color: var(--color-ink-muted);
+}
+
+.data-view-sort-order {
+  color: var(--color-accent);
+}
+
+.data-view-sort-chevron {
+  margin-inline-start: var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+// Edge to edge inside the popover's padding.
+.data-view-sort-menu {
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-4));
+}
+
+.data-view-sort-group {
+  display: flex;
+  flex-direction: column;
+
+  & + & {
+    border-top: var(--line-hair) solid var(--color-line);
+  }
+}
+
+.data-view-sort-option {
+  @include type-role("menu-item");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-option);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+
+  @include phone {
+    min-height: var(--size-control-l);
+    padding-inline: var(--space-4); // in line with the sheet's title
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  &[aria-checked="true"] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}

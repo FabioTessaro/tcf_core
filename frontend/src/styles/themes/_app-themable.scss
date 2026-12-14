@@ -1,3 +1,10 @@
 // Tokens apps may override in their app-scoped styles (FE-STY-005), scoped
-// under the app root. None yet.
-$app-themable: ();
+// under the app root: the accent family only. A division portal swaps its
+// accent; neutrals and status never change (specification 01.01).
+$app-themable: (
+  "--color-accent",
+  "--color-accent-hover",
+  "--color-accent-pressed",
+  "--color-accent-subtle",
+  "--color-on-accent"
+);

@@ -1,0 +1,106 @@
+@use "@/styles/abstracts" as *;
+
+// Progress bar (03.12): a 4 px bar on a surface-3 track; the fill ends in a
+// 2 × 12 slash leaning forward; label 12, value mono.
+
+.progress {
+  --progress-fill: var(--color-accent);
+
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+
+  &[data-tone="success"] {
+    --progress-fill: var(--color-success);
+  }
+
+  &[data-tone="danger"] {
+    --progress-fill: var(--color-danger);
+  }
+}
+
+.progress-header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.progress-label {
+  @include type-role("caption");
+
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-time {
+  @include type-role("caption");
+
+  color: var(--color-ink-muted);
+}
+
+.progress-value {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-strong);
+}
+
+.progress-track {
+  position: relative;
+  height: var(--line-track);
+  background: var(--color-surface-3);
+
+  &[data-indeterminate] {
+    overflow: hidden;
+  }
+}
+
+.progress-fill {
+  display: block;
+  position: relative;
+  width: calc(var(--progress) * 100%);
+  height: 100%;
+  background: var(--progress-fill);
+  transition: width var(--dur-moderate) var(--ease-standard);
+
+  // The head: the brand slash, 2 × 12, leaning forward.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--line-select) / 2);
+    width: var(--line-select);
+    height: var(--size-progress-head);
+    background: var(--progress-fill);
+    transform: translateY(-50%) skewX(-10deg);
+  }
+}
+
+// Indeterminate: a slanted segment, a third of the track, slides across.
+.progress-segment {
+  @include slanted(var(--line-track));
+
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 33%;
+  background: var(--progress-fill);
+  animation: progress-slide var(--delay-progress-loop) var(--ease-standard) infinite;
+
+  @include reduced-motion {
+    left: 33%;
+    animation: none;
+  }
+}
+
+@keyframes progress-slide {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 300% 0;
+  }
+}

@@ -1,0 +1,160 @@
+@use "@/styles/abstracts" as *;
+
+// The data table (10.01.1–8): the frame, the toolbar and selection bar, the
+// header row, group rows, the loading and empty states, the footer. Rows
+// and cells are styled by DataTableRow; the header cells' contents by
+// DataTableHeaderCell.
+
+.data-table {
+  --data-table-row-height: var(--size-data-table-row);
+
+  // Three 26 icons, the 4 gaps between them, the cell's 4 padding on the left
+  // and 12 on the right.
+  --data-table-actions-width: calc(
+    3 * var(--size-data-table-action) + 3 * var(--space-1) + var(--space-3)
+  );
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: var(--line-hair) solid var(--color-line);
+
+  // Cells mode: a drag selects a range of cells, never the text in them.
+  &[data-cells] :deep(.data-table-row > td) {
+    user-select: none;
+  }
+
+  &[data-density="compact"] {
+    --data-table-row-height: var(--size-data-table-row-compact);
+  }
+
+  &[data-density="comfortable"] {
+    --data-table-row-height: var(--size-data-table-row-comfortable);
+  }
+
+  &[data-cards] {
+    background: none;
+    border: 0;
+  }
+}
+
+.data-table-sr {
+  @include visually-hidden;
+}
+
+// --- The scroll area and the table ---------------------------------------------------------
+
+.data-table-scroll {
+  position: relative;
+  overflow-x: auto;
+
+  &[data-scrolls] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.data-table-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+
+  @include type-role("cell");
+}
+
+// The rows fade 0.6 → 1 after a re-sort (160).
+.data-table[data-sorting] tbody {
+  animation: data-table-sort var(--dur-base) var(--ease-standard);
+}
+
+@keyframes data-table-sort {
+  from {
+    opacity: 0.6;
+  }
+}
+
+// --- Group rows (30, a strong top rule) -------------------------------------------------
+
+.data-table-group > th,
+.data-table-group > td {
+  height: var(--size-control-m);
+  padding: 0 var(--size-data-table-cell-pad);
+  background: var(--color-surface);
+  border-top: var(--line-hair) solid var(--color-line-strong);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.data-table-group > th {
+  text-align: start;
+}
+
+.data-table-group-toggle {
+  @include type-role("body-s-strong");
+  @include focus-ring(true);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0;
+  color: var(--color-ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.data-table-group-count {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+}
+
+.data-table-group-total {
+  @include type-role("mono-s");
+
+  color: var(--color-ink-muted);
+  text-align: end;
+}
+
+.data-table-chevron {
+  transition: rotate var(--dur-moderate) var(--ease-standard);
+
+  &[data-open] {
+    rotate: 90deg;
+  }
+
+  &:dir(rtl):not([data-open]) {
+    rotate: 180deg;
+  }
+}
+
+// --- Loading and empty (10.01.8) -------------------------------------------------------
+
+.data-table-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  animation: data-table-fade var(--dur-base) var(--ease-enter);
+}
+
+.data-table-overlay-card {
+  @include type-role("body-s");
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+@keyframes data-table-fade {
+  from {
+    opacity: 0;
+  }
+}

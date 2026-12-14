@@ -1,0 +1,101 @@
+@use "@/styles/abstracts" as *;
+
+// Chip (03.05): 24 tall, 8 padding, 12 / 500, surface-2 (hover surface-3),
+// 6 between its parts; 32 tall, 12 padding, 8 gap on phones. A selected
+// filter: accent-subtle, a 1 px accent line and a check.
+
+.chip {
+  @include type-role("chip");
+  @include state-transition;
+  @include focus-ring;
+
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  gap: var(--offset-chip-gap);
+  align-items: center;
+  max-width: 100%;
+  height: var(--size-chip);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid transparent;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  white-space: nowrap;
+  vertical-align: middle;
+
+  @include phone {
+    gap: var(--space-2);
+    height: var(--size-chip-phone);
+    padding: 0 var(--space-3);
+  }
+
+  &[data-kind="value"]:has(.chip-remove) {
+    padding-right: 0;
+  }
+
+  &[data-kind="filter"] {
+    cursor: pointer;
+
+    @include hover {
+      background: var(--color-surface-3);
+    }
+
+    @include pressed {
+      background: var(--color-surface-3);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-accent);
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+    }
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: default;
+  }
+}
+
+.chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// The ×: a 20 px area at the chip's end; 44 px on touch.
+.chip-remove {
+  @include state-transition;
+  @include focus-ring($inset: true);
+  @include hit-area(after);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--size-chip-remove);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include phone {
+    width: var(--size-chip);
+  }
+
+  @include hover {
+    background: var(--color-surface-3);
+    color: var(--color-ink);
+  }
+
+  @include pressed {
+    background: var(--color-surface-3);
+  }
+
+  &:disabled {
+    color: var(--color-ink-disabled);
+    cursor: default;
+  }
+}

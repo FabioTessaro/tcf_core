@@ -1,0 +1,23 @@
+@use "noto-sans";
+@use "noto-sans-mono";
+
+// The registered typefaces, keyed by the face a role asks for: "sans" for
+// text, "mono" for identifiers and numbers. Emits no CSS.
+$typefaces: (
+  "sans": (
+    "name": noto-sans.$name,
+    "families": noto-sans.$families,
+    "profiles": noto-sans.$profiles,
+    "faces": noto-sans.$faces,
+    "weight": noto-sans.$weight,
+    "stretch": noto-sans.$stretch,
+  ),
+  "mono": (
+    "name": noto-sans-mono.$name,
+    "families": noto-sans-mono.$families,
+    "profiles": noto-sans-mono.$profiles,
+    "faces": noto-sans-mono.$faces,
+    "weight": noto-sans-mono.$weight,
+    "stretch": noto-sans-mono.$stretch,
+  ),
+);

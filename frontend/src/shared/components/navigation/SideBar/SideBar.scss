@@ -1,0 +1,404 @@
+@use "@/styles/abstracts" as *;
+
+// Side bar (07.07): 240 wide (resizable 200–400) or a 48 rail with 20
+// icons; the surface with a 1 px edge; floating 8 from the edges with the
+// menu shadow; inset on the shell. Header and footer 44 (phones 56). Rows
+// 30 · 13 with an 18 icon (phones 44 · 14), children indented 26 per level
+// (phones 20); the current row on accent-subtle with a 2 px accent edge;
+// group labels 10 / 700 caps. The edge rail: 4 to hit, 2 accent on hover.
+// Width 200 (labels fade first); groups 200; hover 80; actions fade 80.
+
+.side-bar {
+  --side-bar-width: var(--width-sidebar);
+
+  display: flex;
+  position: relative;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--side-bar-width);
+  height: 100%;
+  min-height: 0;
+  border-right: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition:
+    width var(--dur-moderate) var(--ease-standard),
+    margin var(--dur-moderate) var(--ease-standard),
+    translate var(--dur-moderate) var(--ease-standard);
+
+  &[data-side="right"] {
+    border-right: 0;
+    border-left: var(--line-hair) solid var(--color-line);
+  }
+
+  &[data-variant="floating"] {
+    height: calc(100% - 2 * var(--space-2));
+    margin: var(--space-2);
+    border: var(--line-hair) solid var(--color-line);
+    box-shadow: var(--shadow-1);
+  }
+
+  &[data-variant="inset"] {
+    border: 0;
+    background: var(--color-bg);
+  }
+
+  &[data-rail] {
+    width: var(--width-rail);
+  }
+
+  // Push: the width goes to 0 and the page reflows.
+  &[data-offcanvas] {
+    width: 0;
+    overflow: hidden;
+    border-width: 0;
+    visibility: hidden;
+    transition:
+      width var(--dur-moderate) var(--ease-standard),
+      visibility 0s var(--dur-moderate);
+  }
+
+  // Slide: the bar keeps its width and moves out; the page moves with it.
+  &[data-mode="slide"][data-offcanvas] {
+    width: var(--side-bar-width);
+    margin-left: calc(-1 * var(--side-bar-width));
+  }
+
+  &[data-mode="slide"][data-side="right"][data-offcanvas] {
+    margin-right: calc(-1 * var(--side-bar-width));
+    margin-left: 0;
+  }
+
+  // Overlay: over the page, closed it sits off the edge.
+  &[data-mode="overlay"] {
+    position: fixed;
+    z-index: var(--layer-drawer);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--side-bar-width);
+    box-shadow: var(--shadow-1);
+
+    &[data-side="right"] {
+      right: 0;
+      left: auto;
+    }
+
+    &[data-offcanvas] {
+      translate: -100% 0;
+      box-shadow: none;
+    }
+
+    &[data-side="right"][data-offcanvas] {
+      translate: 100% 0;
+    }
+  }
+
+  &[data-resizing] {
+    transition: none;
+    user-select: none;
+  }
+}
+
+.side-bar-backdrop {
+  position: fixed;
+  z-index: var(--layer-drawer);
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.side-bar-header {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-2) 0 var(--space-3);
+
+  .side-bar[data-rail] & {
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-1);
+  }
+}
+
+.side-bar-brand {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+
+  .side-bar[data-rail] & {
+    flex: none;
+    justify-content: center;
+  }
+}
+
+.side-bar-toggle {
+  flex: none;
+}
+
+.side-bar-top {
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+
+  .side-bar[data-rail] & {
+    padding: var(--space-2) var(--space-1);
+  }
+}
+
+.side-bar-nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-1) 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.side-bar-section + .side-bar-section {
+  margin-top: var(--space-2);
+}
+
+.side-bar-between {
+  padding: var(--space-2) var(--space-3);
+}
+
+.side-bar-bottom {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: var(--line-hair) solid var(--color-line);
+}
+
+.side-bar-heading {
+  @include type-role("overline");
+
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.side-bar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-bar-entry {
+  display: block;
+}
+
+.side-bar-item {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+
+.side-bar-row {
+  --side-bar-indent: calc(var(--space-5) + var(--space-1) / 2);
+
+  @include type-role("navigation");
+  @include state-transition(background-color, color);
+  @include focus-ring(true);
+
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--size-control-s) + var(--space-1) / 2);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  [data-phone] & {
+    --side-bar-indent: var(--space-5);
+
+    min-height: var(--size-control-l);
+  }
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+
+  [data-level="2"] & {
+    padding-left: calc(var(--space-3) + var(--side-bar-indent));
+  }
+
+  [data-level="3"] & {
+    padding-left: calc(var(--space-3) + 2 * var(--side-bar-indent));
+  }
+
+  .side-bar[data-rail] & {
+    justify-content: center;
+    min-height: var(--size-control-m);
+    padding: var(--space-1);
+  }
+
+  &[aria-current="page"],
+  &[data-current] {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.side-bar-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .side-bar-row[aria-current="page"] &,
+  .side-bar-row[data-current] &,
+  .side-bar-row[data-holds-current] & {
+    color: var(--color-accent);
+  }
+}
+
+.side-bar-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-bar-rail-badge {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+}
+
+.side-bar-chevron {
+  @include state-transition(rotate);
+
+  flex: none;
+  color: var(--color-ink-muted);
+  transition-duration: var(--dur-moderate);
+
+  .side-bar-row[aria-expanded="true"] & {
+    rotate: 180deg;
+  }
+}
+
+.side-bar-actions {
+  @include state-transition(opacity);
+
+  display: flex;
+  position: absolute;
+  right: var(--space-1);
+  opacity: 0;
+
+  .side-bar-item:hover &,
+  .side-bar-item:focus-within & {
+    opacity: 1;
+  }
+}
+
+.side-bar-children {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-moderate) var(--ease-standard),
+    visibility 0s var(--dur-moderate);
+
+  > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.side-bar-footer {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-3);
+  border-top: var(--line-hair) solid var(--color-line);
+
+  .side-bar[data-rail] & {
+    justify-content: center;
+    padding: var(--space-1);
+  }
+}
+
+.side-bar-edge {
+  @include focus-ring(true);
+
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--space-1) / 2);
+  bottom: 0;
+  width: var(--space-1);
+  cursor: col-resize;
+  touch-action: none;
+
+  &[aria-hidden="true"] {
+    cursor: pointer;
+  }
+
+  .side-bar[data-side="right"] & {
+    right: auto;
+    left: calc(-1 * var(--space-1) / 2);
+  }
+
+  &::after {
+    @include state-transition(background-color);
+
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--line-select);
+    background: transparent;
+    translate: -50% 0;
+  }
+
+  @include hover {
+    &::after {
+      background: var(--color-accent);
+    }
+  }
+
+  &:focus-visible::after,
+  .side-bar[data-resizing] &::after {
+    background: var(--color-accent);
+  }
+}

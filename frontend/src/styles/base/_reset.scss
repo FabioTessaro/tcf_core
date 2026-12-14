@@ -1,3 +1,5 @@
+@use "../abstracts" as *;
+
 // Minimal reset.
 *,
 *::before,
@@ -5,8 +7,31 @@
   box-sizing: border-box;
 }
 
-body {
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote {
   margin: 0;
-  background: var(--color-surface);
-  color: var(--color-on-surface);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  @include type-inherit;
+
+  color: inherit;
 }

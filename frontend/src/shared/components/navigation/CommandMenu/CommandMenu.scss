@@ -1,0 +1,297 @@
+@use "@/styles/abstracts" as *;
+
+// Command menu (07.02): a dialog 560 wide, 12 % from the top over the scrim,
+// on surface-raised with the dialog shadow; the field 44 (phones 48) with an
+// 18 search icon and a hairline below; rows 32 (phones 44) with an 18 icon,
+// a caption and key chips, at most eight, then it scrolls; the active row
+// on surface-2 with a 2 px accent edge; group labels 10 / 700 caps; key
+// hints in a footer. Inline: 420 in a bordered panel. Phones: the full
+// screen. In 160 (fade + 8 px down), out 120.
+
+.command-trigger {
+  @include type-role("body-s");
+  @include state-transition(border-color);
+  @include focus-ring(true);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: var(--width-menu-min);
+  height: var(--size-option);
+  padding: 0 var(--space-2);
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+
+  @include hover {
+    border-color: var(--color-line-strong);
+  }
+}
+
+.command-trigger-label {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.command-trigger-keys {
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.command-layer {
+  display: grid;
+  position: fixed;
+  z-index: var(--layer-dialog);
+  inset: 0;
+  grid-template-rows: 12% minmax(0, 1fr);
+  justify-items: center;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.command-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.command {
+  display: flex;
+  position: relative;
+  grid-row: 2;
+  align-self: start;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--width-command);
+  max-height: 100%;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-2);
+
+  &[data-inline] {
+    max-width: var(--width-command-inline);
+    background: var(--color-surface);
+    box-shadow: none;
+  }
+
+  &[data-phone]:not([data-inline]) {
+    @include safe-area(null, top, bottom);
+
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.command-field {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-3);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.command-field-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.command-field-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.command-trail {
+  @include type-role("caption");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.command-input {
+  @include type-role("input");
+
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-ink);
+
+  &::placeholder {
+    color: var(--color-ink-muted);
+  }
+}
+
+.command-list {
+  flex: 1 1 auto;
+  max-height: calc(8 * var(--size-option) + 3 * var(--size-control-s));
+  padding: var(--space-1) 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  .command[data-phone] & {
+    max-height: none;
+  }
+}
+
+// A nested page slides in from the right (160); results never animate.
+.command-list[data-paged] {
+  animation: command-page var(--dur-base) var(--ease-enter);
+}
+
+@keyframes command-page {
+  from {
+    opacity: 0;
+    translate: var(--distance-l) 0;
+  }
+}
+
+.command-heading {
+  @include type-role("overline");
+
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+.command-row {
+  @include type-role("menu-item");
+
+  display: flex;
+  position: relative;
+  gap: var(--space-2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-option);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+
+  @include phone {
+    min-height: var(--size-control-l);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--color-surface-2);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: var(--line-select);
+      background: var(--color-accent);
+    }
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
+  }
+
+  &[data-deep] {
+    color: var(--color-accent);
+  }
+}
+
+.command-row-icon {
+  flex: none;
+  color: var(--color-ink-muted);
+
+  .command-row[data-deep] & {
+    color: inherit;
+  }
+}
+
+.command-row-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.command-row-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.command-row-description {
+  @include type-role("caption");
+
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.command-row-keys {
+  flex: none;
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.command-empty {
+  @include type-role("body-s");
+
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.command[data-phone] .command-field {
+  min-height: calc(var(--size-control-l) + var(--space-1));
+}
+
+.command-hints {
+  @include type-role("caption");
+
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--line-hair) solid var(--color-line);
+  color: var(--color-ink-muted);
+
+  span {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+  }
+}
+
+.command-enter-active {
+  transition: opacity var(--dur-base) var(--ease-enter);
+
+  .command {
+    transition: translate var(--dur-base) var(--ease-enter);
+  }
+}
+
+.command-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-exit);
+}
+
+.command-enter-from,
+.command-leave-to {
+  opacity: 0;
+}
+
+.command-enter-from .command {
+  translate: 0 calc(-1 * var(--distance-m));
+}
