@@ -110,7 +110,9 @@ language would still need:
   (`assets/fonts/noto-sans/`, `_noto-sans-cjk.scss`) but no script uses
   them. Enabling one needs its script rules (`styles/typography/scripts/`:
   line height, `line-break`, `word-break`, no italics or capitals, guide
-  106), its entry in the scripts registry and `languages.ts`, and a visual
+  106), the CJK face after Noto Sans Mono in the mono typeface's families
+  (as the Typography "Scripts" story previews it), its entry in the scripts
+  registry and `languages.ts`, and a visual
   pass of components with fixed widths, truncation and the uppercase roles.
 
 ## Consequences

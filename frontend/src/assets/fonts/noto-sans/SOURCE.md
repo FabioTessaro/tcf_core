@@ -49,8 +49,12 @@ Sans typeface.
 - Slices: Google's numbered unicode-range slices, kept as served and named
   after their number (`noto-sans-jp-0.woff2` is Google's `.0` slice); the
   ranges are in the typeface file. The `latin`, `latin-ext`, `cyrillic` and
-  `vietnamese` slices are left out: Latin text falls back to Noto Sans, the
-  next family in the script's stack.
+  `vietnamese` slices are left out (Noto Sans and Noto Sans Mono cover
+  them). One numbered slice per family still holds basic Latin, figures and
+  punctuation with the CJK punctuation, so with the script face first in a
+  sans stack, Latin letters in Chinese or Japanese text come from the CJK
+  face (designed to sit with its ideographs); mono stacks list the CJK face
+  after Noto Sans Mono.
 
 To refresh: request the same URLs with a current browser user agent, download
 the numbered slices, and regenerate `_noto-sans-cjk.scss` from the
