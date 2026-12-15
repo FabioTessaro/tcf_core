@@ -698,6 +698,10 @@
         "reload": "Reload"
       },
       "network": "The server cannot be reached. Check your connection and try again."
+    },
+    "language": {
+      "label": "Language",
+      "current": "Language: {name}"
     }
   }
 }

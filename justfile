@@ -95,9 +95,11 @@ generate: (_fe "generate")
     # Error catalog: catalog JSON, code union and portal messages (guide 31, CT-ERR-008).
     out="{{ root }}/frontend/src/shared/frappe/generated"
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.errors_export {{ app }} "$out"
+    # API types of each feature's schemas.py (guide 31, FE-STR-008).
+    types=$(PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.schemas_export {{ app }} "{{ root }}/frontend")
     # The checkout's own Prettier: outside a development bench apps/{{ app }} is, until
     # the end of this recipe, the copy above, made without node_modules.
-    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out"
+    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" $types
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate

@@ -1,9 +1,29 @@
 {
-  "//": "GENERATED \u2014 do not edit; source: tcf_core/audit/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
+  "//": "GENERATED \u2014 do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
   "codes": {
     "core.audit.immutable": {
       "status": 403,
       "message": "Audit events cannot be changed or deleted.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.auth.account_locked": {
+      "status": 423,
+      "message": "Too many failed attempts. Try again in {minutes} minutes.",
+      "params": {
+        "minutes": "integer"
+      },
+      "deprecated": false
+    },
+    "core.auth.invalid_credentials": {
+      "status": 401,
+      "message": "Email or password is incorrect.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.auth.password_expired": {
+      "status": 403,
+      "message": "Your password has expired. We sent you an email to choose a new one.",
       "params": {},
       "deprecated": false
     },
@@ -104,6 +124,7 @@
   },
   "generic": {
     "core": "Something went wrong. Try again later.",
+    "core.auth": "Signing in did not work. Try again.",
     "core.field": "This value is not valid."
   }
 }

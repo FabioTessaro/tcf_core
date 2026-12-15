@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 23:17+0000\n"
-"PO-Revision-Date: 2026-12-14 23:17+0000\n"
+"POT-Creation-Date: 2026-12-15 21:45+0000\n"
+"PO-Revision-Date: 2026-12-15 21:45+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -78,6 +78,10 @@ msgstr ""
 #. Label of the ref_doctype (Link) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:108
 msgid "Document type"
+msgstr ""
+
+#: tcf_core/auth/errors.py:20
+msgid "Email or password is incorrect."
 msgstr ""
 
 #: tcf_core/sdk/errors.py:146
@@ -199,6 +203,10 @@ msgstr ""
 msgid "Settings of the core app, changed by administrators at runtime (DOM-SET-001)."
 msgstr ""
 
+#: tcf_core/auth/errors.py:16
+msgid "Signing in did not work. Try again."
+msgstr ""
+
 #: tcf_core/sdk/errors.py:192
 msgid "Some values are not valid."
 msgstr ""
@@ -245,6 +253,11 @@ msgstr ""
 #. Label of the timestamp (Datetime) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:57
 msgid "Timestamp (UTC)"
+msgstr ""
+
+#: tcf_core/auth/errors.py:22
+#, python-brace-format
+msgid "Too many failed attempts. Try again in {minutes} minutes."
 msgstr ""
 
 #: tcf_core/sdk/errors.py:194
@@ -299,6 +312,10 @@ msgstr ""
 
 #: tcf_core/sdk/errors.py:189
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: tcf_core/auth/errors.py:25
+msgid "Your password has expired. We sent you an email to choose a new one."
 msgstr ""
 
 #: tcf_core/sdk/errors.py:190

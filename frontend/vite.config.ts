@@ -34,6 +34,9 @@ export default defineConfig({
   build: {
     outDir: path.join(coreFrontend, "..", coreApp, "public", "frontend"),
     emptyOutDir: true,
+    // Fonts are always files: the portal's CSP allows fonts from 'self' only
+    // (FE-COMP-012, tcf_core_shared/requests.py), never data: URLs.
+    assetsInlineLimit: (file: string) => (/\.woff2?$/.test(file) ? false : undefined),
   },
   server: {
     // Development (FE-COMP-011): hot reload here, everything else from the bench.

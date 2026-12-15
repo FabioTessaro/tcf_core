@@ -30,6 +30,14 @@ $roles: (
         "tracking": -0.01em,
       )
     ),
+  // The sign-in pages' motto ("Built to the same tolerance."): display, larger.
+  "hero": -role(
+      (
+        "weight": 250,
+        "stretch": 87.5%,
+        "tracking": -0.015em,
+      )
+    ),
   "kpi": -role(
       (
         "weight": 300,
