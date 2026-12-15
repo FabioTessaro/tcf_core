@@ -1,10 +1,10 @@
-// The language of the sign-in pages (FE-I18N, 12.01): guests choose it from
-// the language menu. The portal offers the site's enabled languages it has
-// strings for (the registry of shared/i18n). A choice switches the strings
-// at once and is kept in Frappe's `preferred_language` cookie, which Frappe
-// reads for guests: the next visit and the emails sent from these pages
-// (the reset link) use it. Signed-in users change their account's language
-// instead (the user menu).
+// The portal's language, chosen from the language menu (FE-I18N). The
+// portal offers the site's enabled languages it has strings for (the
+// registry of shared/i18n). A choice switches the strings at once, then is
+// kept: guests in Frappe's `preferred_language` cookie (read by Frappe for
+// guests: the next visit and the emails of the sign-in pages use it);
+// signed-in users on their account (SAVE, the account feature), which
+// Frappe, Desk and emails follow.
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
@@ -33,15 +33,26 @@ export function remember(code: string, doc: Document = document): void {
   doc.cookie = `${COOKIE}=${encodeURIComponent(code)}; path=/; max-age=${YEAR}; SameSite=Lax${secure}`;
 }
 
-export function useGuestLanguage() {
+/**
+ * The language menu's model. SAVE keeps a choice (default: the guest cookie);
+ * when it fails, the previous language comes back and the error is rethrown.
+ */
+export function useLanguage(save: (code: string) => Promise<void> | void = remember) {
   const { locale } = useI18n({ useScope: "global" });
   const options = offered(boot.available_languages);
+  const show = (code: string) => {
+    locale.value = code;
+    applyLanguage(code);
+  };
   const current = computed({
     get: () => locale.value,
     set: (code: string) => {
-      locale.value = code;
-      applyLanguage(code);
-      remember(code);
+      const previous = locale.value;
+      show(code);
+      void Promise.resolve(save(code)).catch((error: unknown) => {
+        show(previous);
+        throw error;
+      });
     },
   });
   return { options, current };

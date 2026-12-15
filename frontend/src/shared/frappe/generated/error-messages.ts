@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/launcher/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -8,6 +8,10 @@ export const errorMessages: Record<string, Messages> = {
     errors: {
       core: {
         _generic: "Something went wrong. Try again later.",
+        account: {
+          _generic: "Your account could not be updated. Try again.",
+          language_unavailable: "This language is not available.",
+        },
         audit: {
           immutable: "Audit events cannot be changed or deleted.",
         },
@@ -30,6 +34,10 @@ export const errorMessages: Record<string, Messages> = {
         },
         forbidden: "You are not allowed to do this.",
         internal: "Something went wrong. Try again later.",
+        launcher: {
+          _generic: "The apps could not be loaded. Try again.",
+          app_unavailable: "This app is not available.",
+        },
         not_found: "This record does not exist or you cannot see it.",
         rate_limited: "Too many requests. Try again in {retry_after} seconds.",
         session_expired: "Your session has expired. Sign in again.",

@@ -7,16 +7,16 @@
 // Follows the theme. Moving between the pages, the card's content slides:
 // forward from the right, back to sign in from the left (instant with
 // reduced motion: the durations are 0). The language menu sits in the top
-// right corner (language.ts).
+// right corner (providers/language.ts).
 import { LanguageMenu } from "@shared/components/navigation";
-import { Logo } from "@shared/components/primitives";
+import { Logo, TrianglePattern } from "@shared/components/primitives";
+
+import { useLanguage } from "../../providers/language";
 
 import AuthBrand from "./AuthBrand.vue";
 import AuthMeta from "./AuthMeta.vue";
-import TrianglePattern from "./TrianglePattern.vue";
-import { useGuestLanguage } from "./language";
 
-const { options, current } = useGuestLanguage();
+const { options, current } = useLanguage();
 </script>
 
 <template>

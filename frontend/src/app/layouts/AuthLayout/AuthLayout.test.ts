@@ -8,8 +8,7 @@ import { render } from "@tests/utils/render";
 import en from "@/platform/auth/locales/en.json";
 
 import AuthLayout from "./AuthLayout.vue";
-import { COOKIE, offered, remember } from "./language";
-import { triangles } from "./triangles";
+import { COOKIE, offered, remember } from "../../providers/language";
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
@@ -64,23 +63,5 @@ describe("guest language (12.01)", () => {
   it("keeps the choice in Frappe's preferred_language cookie", () => {
     remember("en");
     expect(document.cookie).toContain(`${COOKIE}=en`);
-  });
-});
-
-describe("triangles", () => {
-  const options = { columns: 4, rows: 3, cell: 10, seed: 7, min: 0.02, max: 0.1 };
-
-  it("covers the grid with two triangles per cell, the same every time", () => {
-    const shapes = triangles(options);
-    expect(shapes).toHaveLength(24);
-    expect(triangles(options)).toEqual(shapes);
-    expect(triangles({ ...options, seed: 8 })).not.toEqual(shapes);
-  });
-
-  it("keeps shades within the range", () => {
-    for (const { shade } of triangles(options)) {
-      expect(shade).toBeGreaterThanOrEqual(0.02);
-      expect(shade).toBeLessThanOrEqual(0.1);
-    }
   });
 });
