@@ -22,6 +22,10 @@ class Bare(BaseModel):
     flag: bool
 
 
+class Holder(BaseModel):
+    items: list[Bare]
+
+
 class TestSchemasExport(TestCase):
     def test_ct_gen_001_models_become_interfaces_with_the_header(self) -> None:
         ts = _types_ts("GENERATED — do not edit; source: x; generator: y", [Sample, Bare])
@@ -39,6 +43,10 @@ class TestSchemasExport(TestCase):
             out = Path(folder) / "src/platform/auth/api/auth.api.types.ts"
             self.assertIn(out, written)
             self.assertIn("export interface LoginIn {", out.read_text())
+
+    def test_ct_gen_001_nested_models_keep_their_names(self) -> None:
+        ts = _types_ts("h", [Bare, Holder])
+        self.assertIn("export interface Holder {\n  items: Bare[];\n}", ts)
 
     def test_ct_gen_004_output_is_deterministic(self) -> None:
         self.assertEqual(_types_ts("h", [Sample, Bare]), _types_ts("h", [Bare, Sample]))

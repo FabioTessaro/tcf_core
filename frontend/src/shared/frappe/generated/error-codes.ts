@@ -1,7 +1,8 @@
-// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/launcher/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
+  | "core.account.language_unavailable"
   | "core.audit.immutable"
   | "core.auth.account_locked"
   | "core.auth.invalid_credentials"
@@ -16,6 +17,7 @@ export type ErrorCode =
   | "core.field.too_small"
   | "core.forbidden"
   | "core.internal"
+  | "core.launcher.app_unavailable"
   | "core.not_found"
   | "core.rate_limited"
   | "core.session_expired"
@@ -23,6 +25,7 @@ export type ErrorCode =
 
 /** The params of each code. */
 export interface ErrorParams {
+  "core.account.language_unavailable": Record<string, never>;
   "core.audit.immutable": Record<string, never>;
   "core.auth.account_locked": { minutes: number };
   "core.auth.invalid_credentials": Record<string, never>;
@@ -37,6 +40,7 @@ export interface ErrorParams {
   "core.field.too_small": { limit: number };
   "core.forbidden": Record<string, never>;
   "core.internal": Record<string, never>;
+  "core.launcher.app_unavailable": Record<string, never>;
   "core.not_found": Record<string, never>;
   "core.rate_limited": { retry_after: number };
   "core.session_expired": Record<string, never>;

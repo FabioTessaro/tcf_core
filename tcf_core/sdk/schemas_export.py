@@ -66,6 +66,9 @@ def _types_ts(header: str, models: list[type[BaseModel]]) -> str:
 
 
 def _ts_type(spec: dict[str, Any]) -> str:
+    if "$ref" in spec:
+        # Another model of the same schemas.py, exported under its own name.
+        return str(spec["$ref"]).rsplit("/", 1)[-1]
     if "anyOf" in spec:
         return " | ".join(sorted({_ts_type(s) for s in spec["anyOf"]}))
     if "enum" in spec:

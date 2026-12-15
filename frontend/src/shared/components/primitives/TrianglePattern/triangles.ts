@@ -1,4 +1,4 @@
-// The low-poly pattern of the sign-in pages: a jittered grid split into
+// The brand's low-poly pattern: a jittered grid split into
 // triangles, each with its own faint shade. Seeded, so the same pattern draws
 // on every visit and in every test (no Math.random).
 

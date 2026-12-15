@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 21:45+0000\n"
-"PO-Revision-Date: 2026-12-15 21:45+0000\n"
+"POT-Creation-Date: 2026-12-15 22:59+0000\n"
+"PO-Revision-Date: 2026-12-15 22:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -238,8 +238,20 @@ msgstr ""
 msgid "Tamper-evident record of what happened (guide 302). Never changed or deleted (SEC-AUD-007)."
 msgstr ""
 
+#: tcf_core/launcher/errors.py:10
+msgid "The apps could not be loaded. Try again."
+msgstr ""
+
+#: tcf_core/launcher/errors.py:12
+msgid "This app is not available."
+msgstr ""
+
 #: tcf_core/sdk/errors.py:215
 msgid "This field is required."
+msgstr ""
+
+#: tcf_core/account/errors.py:12
+msgid "This language is not available."
 msgstr ""
 
 #: tcf_core/sdk/errors.py:188
@@ -312,6 +324,10 @@ msgstr ""
 
 #: tcf_core/sdk/errors.py:189
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: tcf_core/account/errors.py:10
+msgid "Your account could not be updated. Try again."
 msgstr ""
 
 #: tcf_core/auth/errors.py:25

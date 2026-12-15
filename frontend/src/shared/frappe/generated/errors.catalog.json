@@ -1,6 +1,12 @@
 {
-  "//": "GENERATED \u2014 do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
+  "//": "GENERATED \u2014 do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/launcher/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
   "codes": {
+    "core.account.language_unavailable": {
+      "status": 422,
+      "message": "This language is not available.",
+      "params": {},
+      "deprecated": false
+    },
     "core.audit.immutable": {
       "status": 403,
       "message": "Audit events cannot be changed or deleted.",
@@ -95,6 +101,12 @@
       "params": {},
       "deprecated": false
     },
+    "core.launcher.app_unavailable": {
+      "status": 422,
+      "message": "This app is not available.",
+      "params": {},
+      "deprecated": false
+    },
     "core.not_found": {
       "status": 404,
       "message": "This record does not exist or you cannot see it.",
@@ -124,7 +136,9 @@
   },
   "generic": {
     "core": "Something went wrong. Try again later.",
+    "core.account": "Your account could not be updated. Try again.",
     "core.auth": "Signing in did not work. Try again.",
-    "core.field": "This value is not valid."
+    "core.field": "This value is not valid.",
+    "core.launcher": "The apps could not be loaded. Try again."
   }
 }

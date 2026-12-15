@@ -10,3 +10,4 @@ export * from "./KeyboardKey";
 export * from "./Logo";
 export * from "./Spinner";
 export * from "./Tag";
+export * from "./TrianglePattern";

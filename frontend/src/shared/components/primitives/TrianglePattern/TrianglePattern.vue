@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// The low-poly pattern (private part of AuthLayout): decorative, drawn in
-// currentColor at faint opacities, covering its box.
+// The brand's low-poly pattern (the sign-in pages, the launcher's cover):
+// decorative, drawn in currentColor at faint opacities, covering its
+// positioned parent. Seeded: the same pattern everywhere.
 import { triangles } from "./triangles";
 
 const columns = 16;
