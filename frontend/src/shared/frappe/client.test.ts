@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "../../../tests/mocks/server";
 
 import { call } from "./call";
-import { onBuildChange, onSessionExpired, request, resetClient } from "./client";
+import { newTraceId, onBuildChange, onSessionExpired, request, resetClient } from "./client";
 import { boot } from "./session";
 import { AppError, NetworkError } from "./types";
 
@@ -101,5 +101,19 @@ describe("call (guide 104)", () => {
       ),
     );
     await expect(call("x.y.api.write", { n: 1 }, { write: true })).resolves.toEqual({ n: 1 });
+  });
+});
+
+describe("newTraceId", () => {
+  it("is a UUID v4, also outside a secure context (no randomUUID)", () => {
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+    expect(newTraceId()).toMatch(uuid);
+    const original = crypto.randomUUID;
+    Object.defineProperty(crypto, "randomUUID", { value: undefined, configurable: true });
+    try {
+      expect(newTraceId()).toMatch(uuid);
+    } finally {
+      Object.defineProperty(crypto, "randomUUID", { value: original, configurable: true });
+    }
   });
 });

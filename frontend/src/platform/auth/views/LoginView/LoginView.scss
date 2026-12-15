@@ -1,0 +1,33 @@
+@use "@/styles/abstracts" as *;
+
+// Sign in (12.01.1): the title and its intro, then the form.
+
+.login-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.login-view-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.login-view-title {
+  @include type-role("page-title");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.login-view-intro {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.login-view-forgot {
+  align-self: flex-end;
+}

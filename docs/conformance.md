@@ -15,13 +15,13 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | SYS-DEP-002 | Core does not refuse to install an app outside its `core_sdk_version` range | The install check exists |
 | CT-BOOT-001 | Boot data has no `parties`, `capabilities` or portal-safe `settings` | The party model, capabilities and branding settings exist |
 | CT-REG-001, 002 | No app-list method; the launcher view is blank | The launcher is built |
-| FE-SHELL-002, 003 | The guard checks the session only (no roles or party types); `internalRedirect` exists but no login view uses it yet | The auth views and the app routes exist |
+| FE-SHELL-002 | The guard checks the session only (no roles or party types) | The app routes exist |
 | FE-CLI-005, FE-CACHE-005 | No read retries; no `resource.ts`, `realtime.ts`, `permissions.ts`; no `ConnectionBanner` (the client raises `NetworkError`) | Their first user |
 | SEC-AUD-001, 002 | Captured: login, failed login, logout, business actions (`sdk.audit`), Core Settings, deploys. Not yet: data changes on audited doctypes (`doc_events["*"]`), other configuration changes (roles, permissions, Party membership, …), MFA, API key, session expiry and permission-denial events, reads of controlled data | The first business doctype; each event source as it is built |
 | SEC-AUD-005, 006, 011, 020 | No archive copy or signed checkpoints, no daily verification job (`audit.service.verify` exists), no Auditor reports, no anomaly alerts | The audit-archive storage class, the security incident doctype, the Auditor reports |
 | SEC-MOD-020 | Integration service accounts are guarded like other Website Users; the integration router does not exist | The integration router exists |
 | DOM-SET-002 | No lint rule forbids `get_single_value` outside `*/public/settings.py` | The custom lint check exists |
-| CT-GEN-001, guide 31 | No API types or role constants exporters; error messages of other apps are not exported yet | The schemas they read exist; the second app with error codes |
+| CT-GEN-001, guide 31 | No role constants exporter; error messages of other apps are not exported yet | The first app role constant the portal needs; the second app with error codes |
 | FE-STR-002 | No check covers the slice layout | The structure contract test exists |
 | TST-STR-004, TST-E2E-001 | The mandatory core journeys (guide 404) have no specs | The views they exercise exist |
 | TST-STR-001 | Accessibility runs in component tests only: the e2e spec has no axe scan, and `tests/integration/` is empty | The views and journeys exist |
@@ -62,6 +62,8 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | SEC-AUD-003, 004, 007, DEL-CD-003 | `tcf_core/audit/` (Audit Event, Audit Stream, hash chain written in the caller's transaction, immutable controller and permissions, Auditor role); `tcf_core/sdk/audit.py` (`audit`, `configuration_change`, `record_deploy`) |
 | DOM-SET-001, 002, 006 | Core Settings in `tcf_core_shared/`; `tcf_core/sdk/settings.py`, `tcf_core/public/settings.py`; changes audited |
 | FE-SDK-001…003, FE-STR-006, FE-I18N-001, TST-CT-001, DEL-TOOL-004 | Frontend sdk boundaries and version, re-export files only at boundaries, portal-only keys, contract tests, pinned tool versions (already in place, recorded 2026-12-14) |
+| BE-API-022, FE-SHELL-003 | `tcf_core/auth/` (login, logout and password-reset request: same answer either way, audited); `src/platform/auth/` (sign-in and forgot-password views, `internalRedirect` from `src/shared/utils/redirect.ts`) |
+| FE-STR-008, CT-GEN-001 (API types) | `tcf_core/sdk/schemas_export.py`: each feature's `schemas.py` to `api/<feature>.api.types.ts` (`just generate`) |
 
 ## Recorded deviations
 

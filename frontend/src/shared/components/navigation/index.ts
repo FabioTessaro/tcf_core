@@ -6,6 +6,7 @@ export * from "./BottomNav";
 export * from "./Breadcrumb";
 export * from "./ButtonGroup";
 export * from "./CommandMenu";
+export * from "./LanguageMenu";
 export * from "./MegaMenu";
 export * from "./MenuBar";
 export * from "./NavDrawer";

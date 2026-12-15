@@ -1,8 +1,11 @@
-// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
   | "core.audit.immutable"
+  | "core.auth.account_locked"
+  | "core.auth.invalid_credentials"
+  | "core.auth.password_expired"
   | "core.conflict"
   | "core.field.invalid_choice"
   | "core.field.invalid_format"
@@ -21,6 +24,9 @@ export type ErrorCode =
 /** The params of each code. */
 export interface ErrorParams {
   "core.audit.immutable": Record<string, never>;
+  "core.auth.account_locked": { minutes: number };
+  "core.auth.invalid_credentials": Record<string, never>;
+  "core.auth.password_expired": Record<string, never>;
   "core.conflict": Record<string, never>;
   "core.field.invalid_choice": Record<string, never>;
   "core.field.invalid_format": Record<string, never>;

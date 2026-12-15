@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -10,6 +10,12 @@ export const errorMessages: Record<string, Messages> = {
         _generic: "Something went wrong. Try again later.",
         audit: {
           immutable: "Audit events cannot be changed or deleted.",
+        },
+        auth: {
+          _generic: "Signing in did not work. Try again.",
+          account_locked: "Too many failed attempts. Try again in {minutes} minutes.",
+          invalid_credentials: "Email or password is incorrect.",
+          password_expired: "Your password has expired. We sent you an email to choose a new one.",
         },
         conflict: "Someone else changed this record. Reload it and try again.",
         field: {
