@@ -4,6 +4,7 @@ export {
   addMonths,
   addYears,
   dateParts,
+  dateHint,
   datePattern,
   daysInMonth,
   formatDate,

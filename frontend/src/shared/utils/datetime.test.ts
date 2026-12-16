@@ -4,6 +4,7 @@ import {
   addDays,
   addMonths,
   addYears,
+  dateHint,
   dateParts,
   datePattern,
   daysInMonth,
@@ -114,12 +115,33 @@ describe("datetime: dates", () => {
     expect(datePattern("it")).toBe(italian);
     expect(datePattern("en-US").order).toEqual(["month", "day", "year"]);
     expect(datePattern("de-DE").separator).toBe(".");
-    // A bare language takes the portal's default: dd/mm/yyyy.
+    // A bare language keeps its own order; month first (en) takes dd/mm/yyyy.
     expect(datePattern("en")).toMatchObject({
       hint: "dd/mm/yyyy",
       order: ["day", "month", "year"],
     });
-    expect(datePattern("de").separator).toBe("/");
+    expect(datePattern("de")).toMatchObject({ template: "{day}.{month}.{year}", separator: "." });
+    expect(datePattern("ja").order).toEqual(["year", "month", "day"]);
+    expect(datePattern("zh").template).toBe("{year}/{month}/{day}");
+  });
+
+  it("writes the hint in the language's letters", () => {
+    expect(dateHint(datePattern("it"), { day: "gg", month: "mm", year: "aaaa" })).toBe(
+      "gg/mm/aaaa",
+    );
+    expect(dateHint(datePattern("de"), { day: "TT", month: "MM", year: "JJJJ" })).toBe(
+      "TT.MM.JJJJ",
+    );
+    expect(dateHint(datePattern("ja"), { day: "dd", month: "mm", year: "yyyy" })).toBe(
+      "yyyy/mm/dd",
+    );
+  });
+
+  it("keeps a bare language on a 24-hour clock and weeks from Monday", () => {
+    for (const language of ["en", "ja", "zh"]) {
+      expect(uses12Hours(language), language).toBe(false);
+      expect(weekStart(language), language).toBe(1);
+    }
   });
 
   it("reads typed dates in the locale's order", () => {

@@ -1,0 +1,39 @@
+{
+  "tcf_core": {
+    "auth": {
+      "brand": {
+        "kicker": "Portail",
+        "motto": "Fabriqué selon la même tolérance.",
+        "lead": "Votre travail, vos outils, votre équipe. Ici.",
+        "build": "Build {build}",
+        "place": "Italia"
+      },
+      "fields": {
+        "email": "Adresse e-mail",
+        "password": "Mot de passe",
+        "email_required": "Saisissez votre adresse e-mail.",
+        "email_invalid": "Saisissez une adresse comme nom{'@'}example.com.",
+        "password_required": "Saisissez votre mot de passe."
+      },
+      "login": {
+        "title": "Connexion",
+        "intro": "Utilisez votre adresse e-mail professionnelle et votre mot de passe.",
+        "forgot": "Mot de passe oublié ?",
+        "submit": "Se connecter",
+        "submitting": "Connexion…"
+      },
+      "forgot_password": {
+        "title": "Mot de passe oublié",
+        "intro": "Saisissez votre adresse e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+        "submit": "Envoyer le lien",
+        "submitting": "Envoi…",
+        "back": "Retour à la connexion",
+        "sent_title": "Consultez vos e-mails",
+        "sent_text": "Si {email} correspond à un compte, un lien pour choisir un nouveau mot de passe est en route. Cela peut prendre quelques minutes : vérifiez aussi vos courriers indésirables.",
+        "resend": "Renvoyer",
+        "resend_in": "Renvoyer · {time}",
+        "resent": "Renvoyé."
+      }
+    }
+  }
+}

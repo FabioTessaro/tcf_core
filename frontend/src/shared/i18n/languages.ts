@@ -8,7 +8,16 @@ export interface Language {
   dir: "ltr" | "rtl";
 }
 
-export const languages: readonly Language[] = [{ code: "en", script: "latin", dir: "ltr" }];
+// The same set as the apps' .po files (BE-I18N-004; tcf_core/account/constants.py).
+export const languages: readonly Language[] = [
+  { code: "en", script: "latin", dir: "ltr" },
+  { code: "it", script: "latin", dir: "ltr" },
+  { code: "de", script: "latin", dir: "ltr" },
+  { code: "es", script: "latin", dir: "ltr" },
+  { code: "fr", script: "latin", dir: "ltr" },
+  { code: "ja", script: "japanese", dir: "ltr" },
+  { code: "zh", script: "chinese-simplified", dir: "ltr" },
+];
 
 export const defaultLanguage = "en";
 

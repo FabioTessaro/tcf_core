@@ -6,6 +6,7 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import { render } from "@tests/utils/render";
 
 import en from "@/platform/auth/locales/en.json";
+import { languages } from "@shared/i18n";
 
 import AuthLayout from "./AuthLayout.vue";
 import { COOKIE, offered, remember } from "../../providers/language";
@@ -52,12 +53,21 @@ describe("guest language (12.01)", () => {
   it("offers the site's languages the portal has strings for", () => {
     expect(
       offered([
-        { code: "de", name: "Deutsch" },
         { code: "en", name: "English" },
+        { code: "it", name: "Italiano" },
+        { code: "zh-TW", name: "繁體中文" },
       ]),
-    ).toEqual([{ code: "en", name: "English" }]);
+    ).toEqual([
+      { code: "en", name: "English" },
+      { code: "it", name: "Italiano" },
+    ]);
     // Without boot data: the registered languages, named in themselves.
-    expect(offered(undefined)).toEqual([{ code: "en", name: "English" }]);
+    expect(offered(undefined)).toEqual(
+      languages.map(({ code }) => ({
+        code,
+        name: new Intl.DisplayNames([code], { type: "language" }).of(code),
+      })),
+    );
   });
 
   it("keeps the choice in Frappe's preferred_language cookie", () => {

@@ -1,0 +1,39 @@
+{
+  "tcf_core": {
+    "auth": {
+      "brand": {
+        "kicker": "门户",
+        "motto": "同一公差，精工打造。",
+        "lead": "您的工作、工具与团队，尽在这里。",
+        "build": "版本 {build}",
+        "place": "Italia"
+      },
+      "fields": {
+        "email": "电子邮箱",
+        "password": "密码",
+        "email_required": "请输入您的电子邮箱。",
+        "email_invalid": "请输入类似 name{'@'}example.com 的电子邮箱。",
+        "password_required": "请输入密码。"
+      },
+      "login": {
+        "title": "登录",
+        "intro": "请使用您的工作邮箱和密码。",
+        "forgot": "忘记密码？",
+        "submit": "登录",
+        "submitting": "正在登录…"
+      },
+      "forgot_password": {
+        "title": "忘记密码",
+        "intro": "请输入您的电子邮箱，我们将向您发送用于设置新密码的链接。",
+        "submit": "发送链接",
+        "submitting": "正在发送…",
+        "back": "返回登录",
+        "sent_title": "请查收邮件",
+        "sent_text": "如果 {email} 对应某个账户，我们会向其发送用于设置新密码的链接。邮件可能需要几分钟才能送达，也请检查垃圾邮件文件夹。",
+        "resend": "重新发送",
+        "resend_in": "重新发送 · {time}",
+        "resent": "已重新发送。"
+      }
+    }
+  }
+}

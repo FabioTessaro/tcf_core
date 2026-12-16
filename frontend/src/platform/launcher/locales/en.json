@@ -5,8 +5,6 @@
       "kicker": "Portal",
       "heading": "Your apps",
       "greeting": "Welcome back, {name}.",
-      "count": "No apps | One app | {count} apps",
-      "open": "Open {app}",
       "sections": {
         "recent": "Recent",
         "all": "All apps"
