@@ -16,7 +16,9 @@
       "error": "Non è stato possibile caricare le app.",
       "retry": "Riprova",
       "not_found": {
-        "title": "Pagina non trovata"
+        "title": "Pagina non trovata",
+        "text": "Questa pagina non esiste oppure non hai accesso.",
+        "back": "Torna alle tue app"
       }
     }
   }

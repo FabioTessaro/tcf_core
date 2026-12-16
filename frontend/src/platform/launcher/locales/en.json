@@ -16,7 +16,9 @@
       "error": "The apps could not be loaded.",
       "retry": "Try again",
       "not_found": {
-        "title": "Page not found"
+        "title": "Page not found",
+        "text": "This page doesn’t exist, or you don’t have access to it.",
+        "back": "Back to your apps"
       }
     }
   }

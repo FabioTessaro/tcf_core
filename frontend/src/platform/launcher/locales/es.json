@@ -16,7 +16,9 @@
       "error": "No se han podido cargar las aplicaciones.",
       "retry": "Reintentar",
       "not_found": {
-        "title": "Página no encontrada"
+        "title": "Página no encontrada",
+        "text": "Esta página no existe o no tienes acceso a ella.",
+        "back": "Volver a tus aplicaciones"
       }
     }
   }

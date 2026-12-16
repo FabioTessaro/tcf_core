@@ -1,0 +1,33 @@
+@use "@/styles/abstracts" as *;
+
+// As the launcher's empty state: centred, muted, under a dashed line; the
+// way back is a plain link (base styles).
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-8) var(--space-5);
+  border: var(--line-hair) dashed var(--color-line-strong);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.not-found-title {
+  @include type-role("section-title");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.not-found-text {
+  @include type-role("body");
+
+  max-width: var(--size-launcher-list);
+  margin: 0;
+}
+
+.not-found-back {
+  @include type-role("body");
+}

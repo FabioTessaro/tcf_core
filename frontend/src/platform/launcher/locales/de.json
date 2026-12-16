@@ -16,7 +16,9 @@
       "error": "Die Apps konnten nicht geladen werden.",
       "retry": "Erneut versuchen",
       "not_found": {
-        "title": "Seite nicht gefunden"
+        "title": "Seite nicht gefunden",
+        "text": "Diese Seite gibt es nicht, oder Sie haben keinen Zugriff darauf.",
+        "back": "Zurück zu Ihren Apps"
       }
     }
   }

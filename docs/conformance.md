@@ -1,6 +1,6 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 1.9.0
+This repository **targets** Platform Architecture Guide 1.10.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
@@ -15,7 +15,6 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | SYS-DEP-002 | Core does not refuse to install an app outside its `core_sdk_version` range | The install check exists |
 | CT-BOOT-001 | Boot data has no `parties`, `capabilities` or portal-safe `settings` | The party model, capabilities and branding settings exist |
 | CT-REG-002 | The app list filters by role only: entries with `party_types` or `requires_capabilities` are hidden (fail closed), as the party model and capabilities do not exist | The party model and capabilities exist |
-| FE-SHELL-002 | The guard checks the session only (no roles or party types) | The app routes exist |
 | FE-CLI-005, FE-CACHE-005 | No read retries; no `resource.ts`, `realtime.ts`, `permissions.ts`; no `ConnectionBanner` (the client raises `NetworkError`) | Their first user |
 | SEC-AUD-001, 002 | Captured: login, failed login, logout, business actions (`sdk.audit`), Core Settings, deploys. Not yet: data changes on audited doctypes (`doc_events["*"]`), other configuration changes (roles, permissions, Party membership, …), MFA, API key, session expiry and permission-denial events, reads of controlled data | The first business doctype; each event source as it is built |
 | SEC-AUD-005, 006, 011, 020 | No archive copy or signed checkpoints, no daily verification job (`audit.service.verify` exists), no Auditor reports, no anomaly alerts | The audit-archive storage class, the security incident doctype, the Auditor reports |
@@ -23,8 +22,7 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | DOM-SET-002 | No lint rule forbids `get_single_value` outside `*/public/settings.py` | The custom lint check exists |
 | CT-GEN-001, guide 31 | No role constants exporter; error messages of other apps are not exported yet | The first app role constant the portal needs; the second app with error codes |
 | FE-STR-002 | No check covers the slice layout | The structure contract test exists |
-| TST-STR-004, TST-E2E-001 | The mandatory core journeys (guide 404) have no specs | The views they exercise exist |
-| TST-STR-001 | Accessibility runs in component tests only: the e2e spec has no axe scan, and `tests/integration/` is empty | The views and journeys exist |
+| TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, the connection-lost banner, an external user sees only their party's records (only the closed generic API is checked), the public website's portal button, an upload waiting for its antivirus scan | Their apps, the `ConnectionBanner`, the party model, the website and file uploads exist |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
 | FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate (open decision 7) and have no native-speaker review | Weblate runs and the translations are reviewed there |
 
@@ -68,6 +66,8 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | FE-SDK-001…003, FE-STR-006, FE-I18N-001, TST-CT-001, DEL-TOOL-004 | Frontend sdk boundaries and version, re-export files only at boundaries, portal-only keys, contract tests, pinned tool versions (already in place, recorded 2026-12-14) |
 | BE-API-022, FE-SHELL-003 | `tcf_core/auth/` (login, logout and password-reset request: same answer either way, audited); `src/platform/auth/` (sign-in and forgot-password views, `internalRedirect` from `src/shared/utils/redirect.ts`) |
 | FE-STR-008, CT-GEN-001 (API types) | `tcf_core/sdk/schemas_export.py`: each feature's `schemas.py` to `api/<feature>.api.types.ts` (`just generate`) |
+| FE-SHELL-002, 006 | `src/app/router/guards.ts`: login wall, then the roles of every matched route; routes for party types stay closed (fail closed, as the launcher). A blocked route shows the not-found view at the same address |
+| TST-STR-001, TST-E2E-001, TST-DATA-002, 004, 006, BE-DATA-005 | Integration tests in `tests/integration/` (`login-wall`, `role-guard`, `registry`, `errors`) with `tests/utils/portal.ts`; e2e in `tests/e2e/` (`global-setup.ts`, `fixtures/`, `pages/`, specs: guest to login and back, session expiry, chunk reload and build prompt, external user and the generic API, launcher, sign out, language, forgot password), each page scanned with axe, desktop and mobile; `just test-e2e` seeds the full test site (`tcf_core.sdk.testing.run_seeds`, `tcf_core/account/seed.py`) and serves it for the run |
 
 ## Recorded deviations
 

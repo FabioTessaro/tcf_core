@@ -58,7 +58,9 @@ watch(
       :aria-hidden="props.decorative ? 'true' : undefined"
     >
       <Icon v-if="props.icon" :name="props.icon" :size="iconSizes[props.size]" />
-      <span v-else class="avatar-initials" aria-hidden="true">{{ initials }}</span>
+      <!-- Drawn by CSS, never text: a button or link holding a decorative avatar
+           keeps its visible text inside its name (WCAG 2.5.3). -->
+      <span v-else class="avatar-initials" :data-initials="initials" aria-hidden="true" />
       <img
         v-if="props.src && !failed"
         class="avatar-photo"

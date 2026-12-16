@@ -16,7 +16,9 @@
       "error": "Impossible de charger les applications.",
       "retry": "Réessayer",
       "not_found": {
-        "title": "Page introuvable"
+        "title": "Page introuvable",
+        "text": "Cette page n’existe pas, ou vous n’y avez pas accès.",
+        "back": "Retour à vos applications"
       }
     }
   }

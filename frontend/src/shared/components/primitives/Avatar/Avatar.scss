@@ -26,6 +26,11 @@
   }
 }
 
+// The initials are generated content (Avatar.vue): never text of the page.
+.avatar-initials::before {
+  content: attr(data-initials);
+}
+
 .avatar-tile {
   display: inline-flex;
   position: relative;
