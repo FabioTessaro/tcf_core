@@ -74,7 +74,7 @@ export interface DataViewProps<T extends DataViewRecord> {
   layout?: DataViewLayout;
   /** Offer the grid layout (default true); false: a list only, no toggle. */
   grid?: boolean;
-  /** Remember the layout (and sort) under this key across visits. */
+  /** Remember the layout (and sort) on the account under this key: `<app>.<feature>.<name>` (FE-SDK-004). */
   persistKey?: string;
   /** Fields to sort by; none: no sort control. */
   sortFields?: readonly DataViewSortField[];

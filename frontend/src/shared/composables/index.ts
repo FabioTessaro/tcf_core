@@ -68,16 +68,17 @@ export { useMediaQuery } from "./useMediaQuery";
 export { useOverflow } from "./useOverflow";
 export type { Overflow, OverflowOptions } from "./useOverflow";
 export {
-  localPersistence,
-  persistedKey,
-  readPersisted,
-  registerPersistenceSource,
-  resetPersistence,
-  setPersistenceScope,
-  usePersistedState,
-  writePersisted,
-} from "./usePersistedState";
-export type { PersistedStateOptions, PersistenceSource } from "./usePersistedState";
+  flushPreferences,
+  forgetDevicePreferences,
+  isPreferenceKey,
+  readPreference,
+  resetPreferences,
+  SAVE_DELAY,
+  startAccountPreferences,
+  usePreference,
+  writePreference,
+} from "./usePreference";
+export type { PreferenceOptions, PreferenceScope, SavePreferences } from "./usePreference";
 export { detectPlatform, usePlatform } from "./usePlatform";
 export type { Platform } from "./usePlatform";
 export { usePointerDrag } from "./usePointerDrag";

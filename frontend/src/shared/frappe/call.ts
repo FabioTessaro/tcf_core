@@ -2,7 +2,7 @@
 // Reads use GET; writes (`write: true`) use POST and are never retried (FE-CLI-005).
 import { request, type RequestOptions } from "./client";
 
-export interface CallOptions extends Pick<RequestOptions, "traceId" | "signal"> {
+export interface CallOptions extends Pick<RequestOptions, "traceId" | "signal" | "keepalive"> {
   write?: boolean;
 }
 
@@ -16,6 +16,7 @@ export async function call<T = unknown>(
     data,
     traceId: options.traceId,
     signal: options.signal,
+    keepalive: options.keepalive,
   });
   return body.message as T;
 }

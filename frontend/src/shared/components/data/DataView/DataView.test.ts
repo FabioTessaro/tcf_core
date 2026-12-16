@@ -110,7 +110,7 @@ describe("DataView (10.02)", () => {
 
   it("switches and remembers the layout", async () => {
     const first = render(DataView, {
-      props: { items: parts, title: "Parts", persistKey: "parts" },
+      props: { items: parts, title: "Parts", persistKey: "tcf_core.tests.parts" },
       slots,
       global,
     });
@@ -121,7 +121,7 @@ describe("DataView (10.02)", () => {
     expect(first.emitted("update:layout")?.[0]).toEqual(["grid"]);
     first.unmount();
     const second = render(DataView, {
-      props: { items: parts, title: "Parts", persistKey: "parts" },
+      props: { items: parts, title: "Parts", persistKey: "tcf_core.tests.parts" },
       slots,
       global,
     });

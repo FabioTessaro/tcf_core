@@ -17,7 +17,7 @@
 // others open as a sheet from a button.
 import { computed, getCurrentInstance, onMounted, ref } from "vue";
 
-import { usePersistedState, usePhone, useTexts } from "@shared/composables";
+import { usePhone, usePreference, useTexts } from "@shared/composables";
 import { tokenPx } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -59,11 +59,9 @@ const isSizes = (value: unknown): value is number[] =>
   value.length === props.panes.length &&
   value.every((item) => typeof item === "number" && item >= 0);
 
-const sizes = usePersistedState(
-  props.persist ? `splitter:${props.persist}` : undefined,
-  defaults(),
-  { validate: isSizes },
-);
+const sizes = usePreference(props.persist ? `${props.persist}.sizes` : undefined, defaults(), {
+  validate: isSizes,
+});
 /** Sizes before a collapse, to restore. */
 const before = ref<number[] | null>(null);
 

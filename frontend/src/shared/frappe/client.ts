@@ -15,6 +15,8 @@ export interface RequestOptions {
   /** The user action this request belongs to; a new trace otherwise. */
   traceId?: string;
   signal?: AbortSignal;
+  /** Let the request finish after the page is closed (preferences saved on leaving). */
+  keepalive?: boolean;
 }
 
 type Listener<T> = (value: T) => void;
@@ -112,6 +114,7 @@ export async function request<T = unknown>(path: string, options: RequestOptions
       body,
       credentials: "same-origin",
       signal: options.signal,
+      keepalive: options.keepalive,
     });
   } catch (cause) {
     if (cause instanceof DOMException && cause.name === "AbortError") throw cause;

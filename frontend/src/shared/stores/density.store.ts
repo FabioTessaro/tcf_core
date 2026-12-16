@@ -1,32 +1,30 @@
-// Density (01.03): compact, default or comfortable, kept in local storage and
-// set on the root as data-density (absent for the default), which switches
-// the density tokens and, on desktop, the compact type sizes. Phones always
-// use comfortable control heights.
+// Density (01.03): compact, default or comfortable, kept on this device only
+// (FE-SDK-004): compact suits a large monitor, not every device of the same
+// person. Set on the root as data-density (absent for the default), which
+// switches the density tokens and, on desktop, the compact type sizes. Phones
+// always use comfortable control heights.
 import { defineStore } from "pinia";
-import { ref, watchEffect } from "vue";
+import { watchEffect } from "vue";
 
-import { storageKeys } from "@shared/constants";
+import { usePreference } from "@shared/composables";
 
 export const densities = ["compact", "default", "comfortable"] as const;
 export type Density = (typeof densities)[number];
 
-function stored(): Density {
-  const value = localStorage.getItem(storageKeys.density);
-  return densities.find((d) => d === value) ?? "default";
-}
+export const DENSITY_KEY = "tcf_core.appearance.density";
+
+const isDensity = (value: unknown): value is Density => densities.some((d) => d === value);
 
 export const useDensityStore = defineStore("density", () => {
-  const density = ref<Density>(stored());
+  const density = usePreference<Density>(DENSITY_KEY, "default", {
+    scope: "device",
+    validate: isDensity,
+  });
 
   watchEffect(() => {
     const root = document.documentElement;
-    if (density.value === "default") {
-      delete root.dataset.density;
-      localStorage.removeItem(storageKeys.density);
-    } else {
-      root.dataset.density = density.value;
-      localStorage.setItem(storageKeys.density, density.value);
-    }
+    if (density.value === "default") delete root.dataset.density;
+    else root.dataset.density = density.value;
   });
 
   function setDensity(value: Density): void {

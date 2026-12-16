@@ -256,6 +256,10 @@ msgstr "Dieses Feld ist erforderlich."
 msgid "This language is not available."
 msgstr "Diese Sprache ist nicht verfügbar."
 
+#: tcf_core/account/errors.py:13
+msgid "Your settings could not be saved."
+msgstr "Ihre Einstellungen konnten nicht gespeichert werden."
+
 #: tcf_core/sdk/errors.py:188
 msgid "This record does not exist or you cannot see it."
 msgstr "Dieser Datensatz existiert nicht, oder Sie dürfen ihn nicht sehen."

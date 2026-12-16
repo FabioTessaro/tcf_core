@@ -97,7 +97,7 @@ export function daysInMonth(year: number, month: number): number {
  * weekday). A bare language ("de", "ja") keeps its own date order (de
  * dd.mm.yyyy, ja yyyy/mm/dd), except month first (bare "en" is the US
  * order), where the portal's dd/mm/yyyy holds; its clock is 24-hour and its
- * weeks start on Monday. Guide candidate.
+ * weeks start on Monday (FE-I18N-010).
  */
 export function hasRegion(locale: string): boolean {
   try {

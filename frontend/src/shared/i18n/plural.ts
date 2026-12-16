@@ -1,5 +1,4 @@
-// Plural forms per language (guide candidate: 108 does not say how plurals
-// are chosen). A message lists its forms with "|" in CLDR order, exactly the
+// Plural forms per language (FE-I18N-008). A message lists its forms with "|" in CLDR order, exactly the
 // categories the language has: zero, one, two, few, many, other (English:
 // "{count} file | {count} files"; French and Italian: one | many | other;
 // Polish: one | few | many | other; Japanese: other). The category comes

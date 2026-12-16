@@ -34,7 +34,7 @@ import {
   useDismiss,
   useFocusTrap,
   useLongPress,
-  usePersistedState,
+  usePreference,
   usePhone,
   useTexts,
 } from "@shared/composables";
@@ -90,11 +90,11 @@ const root = ref<HTMLElement>();
 const toggleButton = ref<{ $el: HTMLElement }>();
 useF6Region(root);
 
-const key = (name: string) => (props.persist ? `sidebar:${props.persist}:${name}` : undefined);
+const key = (name: string) => (props.persist ? `${props.persist}.${name}` : undefined);
 
 // --- Collapsed, remembered ---------------------------------------------------------
 
-const stored = usePersistedState(key("collapsed"), props.collapsed ?? false, {
+const stored = usePreference(key("collapsed"), props.collapsed ?? false, {
   validate: (value): value is boolean => typeof value === "boolean",
 });
 watch(
@@ -194,7 +194,7 @@ const MIN = () => tokenPx("--width-sidebar-min", 200);
 const MAX = () => tokenPx("--width-sidebar-max", 400);
 const DEFAULT = () => tokenPx("--width-sidebar", 240);
 const STEP = 8;
-const width = usePersistedState<number | null>(key("width"), null, {
+const width = usePreference<number | null>(key("width"), null, {
   validate: (value): value is number | null => value === null || typeof value === "number",
 });
 const clampWidth = (value: number) =>
@@ -261,7 +261,7 @@ const style = computed(() =>
 
 // --- Open groups: the current page's parents start open; remembered ---------------
 
-const savedGroups = usePersistedState<string[]>(key("groups"), [], {
+const savedGroups = usePreference<string[]>(key("groups"), [], {
   validate: (value): value is string[] =>
     Array.isArray(value) && value.every((entry) => typeof entry === "string"),
 });

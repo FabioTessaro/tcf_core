@@ -4,7 +4,7 @@ import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
 import { phoneQuery } from "@shared/constants";
-import { resetPersistence } from "@shared/composables";
+import { resetPreferences } from "@shared/composables";
 import { fakeMatchMedia, renderTemplate } from "@tests/utils/render";
 import { tk } from "@tests/utils/texts";
 
@@ -13,7 +13,7 @@ import Splitter from "./Splitter.vue";
 enableAutoUnmount(afterEach);
 afterEach(() => {
   vi.unstubAllGlobals();
-  resetPersistence();
+  resetPreferences();
   localStorage.clear();
   document.body.innerHTML = "";
 });
@@ -116,10 +116,12 @@ describe("Splitter (06.07)", () => {
   });
 
   it("remembers the sizes", async () => {
-    const { gutter } = mount('persist="parts"');
+    const { gutter } = mount('persist="tcf_core.tests.parts"');
     key(gutter.element, "End");
     await nextTick();
-    expect(JSON.parse(localStorage.getItem("portal:layout:splitter:parts") ?? "[]")[0]).toBe(70);
+    expect(
+      JSON.parse(localStorage.getItem("portal:pref:tcf_core.tests.parts.sizes") ?? "[]")[0],
+    ).toBe(70);
   });
 
   it("phones: no splitter; panes stack", () => {

@@ -256,6 +256,10 @@ msgstr "此项为必填项。"
 msgid "This language is not available."
 msgstr "此语言不可用。"
 
+#: tcf_core/account/errors.py:13
+msgid "Your settings could not be saved."
+msgstr "无法保存您的设置。"
+
 #: tcf_core/sdk/errors.py:188
 msgid "This record does not exist or you cannot see it."
 msgstr "此记录不存在，或您无权查看。"

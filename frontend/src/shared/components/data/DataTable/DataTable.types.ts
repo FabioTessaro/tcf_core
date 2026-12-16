@@ -226,7 +226,7 @@ export interface TableBaseProps<T extends DataTableRecord> {
   /** Columns can be resized and moved by dragging. */
   resizable?: boolean;
   reorderable?: boolean;
-  /** Remember the column layout and sort under this key. */
+  /** Remember the column layout and sort on the account under this key: `<app>.<feature>.<name>` (FE-SDK-004). */
   persistKey?: string;
   /** Scroll inside the table (header and pinned rows stick): a CSS height. */
   scrollHeight?: string;

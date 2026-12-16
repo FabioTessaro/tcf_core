@@ -1,9 +1,12 @@
 """The user's own account: preferences a user may change themselves."""
 
+from typing import Any
+
 import frappe
 
 from tcf_core.account.errors import AccountErrors
 from tcf_core.audit import service as audit
+from tcf_core.sdk import preferences
 
 
 def set_language(user: str, code: str) -> None:
@@ -26,3 +29,12 @@ def set_language(user: str, code: str) -> None:
         user=user,
         data={"from": previous or None, "to": code},
     )
+
+
+def set_preferences(user: str, values: dict[str, Any]) -> None:
+    """Store VALUES as USER's preferences (FE-SDK-004); a refused key or value changes
+    nothing. Not audited: a preference changes how the portal looks for one person."""
+    try:
+        preferences.set_many(values, user=user)
+    except preferences.PreferenceError:
+        raise AccountErrors.PREFERENCE_INVALID() from None

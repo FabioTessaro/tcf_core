@@ -256,6 +256,10 @@ msgstr "Este campo es obligatorio."
 msgid "This language is not available."
 msgstr "Este idioma no está disponible."
 
+#: tcf_core/account/errors.py:13
+msgid "Your settings could not be saved."
+msgstr "No se han podido guardar tus ajustes."
+
 #: tcf_core/sdk/errors.py:188
 msgid "This record does not exist or you cannot see it."
 msgstr "Este registro no existe o no tienes permiso para verlo."

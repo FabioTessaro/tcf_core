@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 22:59+0000\n"
-"PO-Revision-Date: 2026-12-15 22:59+0000\n"
+"POT-Creation-Date: 2026-12-16 23:29+0000\n"
+"PO-Revision-Date: 2026-12-16 23:29+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -336,6 +336,10 @@ msgstr ""
 
 #: tcf_core/sdk/errors.py:190
 msgid "Your session has expired. Sign in again."
+msgstr ""
+
+#: tcf_core/account/errors.py:13
+msgid "Your settings could not be saved."
 msgstr ""
 
 #. Option for the 'Category' (Select) field in DocType 'Audit Event'

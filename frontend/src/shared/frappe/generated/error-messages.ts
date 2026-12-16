@@ -11,6 +11,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "Ihr Konto konnte nicht aktualisiert werden. Versuchen Sie es erneut.",
           language_unavailable: "Diese Sprache ist nicht verfügbar.",
+          preference_invalid: "Ihre Einstellungen konnten nicht gespeichert werden.",
         },
         audit: {
           immutable: "Audit-Ereignisse können weder geändert noch gelöscht werden.",
@@ -55,6 +56,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "Your account could not be updated. Try again.",
           language_unavailable: "This language is not available.",
+          preference_invalid: "Your settings could not be saved.",
         },
         audit: {
           immutable: "Audit events cannot be changed or deleted.",
@@ -96,6 +98,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "No se ha podido actualizar tu cuenta. Inténtalo de nuevo.",
           language_unavailable: "Este idioma no está disponible.",
+          preference_invalid: "No se han podido guardar tus ajustes.",
         },
         audit: {
           immutable: "Los eventos de auditoría no se pueden modificar ni eliminar.",
@@ -141,6 +144,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "Votre compte n’a pas pu être mis à jour. Réessayez.",
           language_unavailable: "Cette langue n’est pas disponible.",
+          preference_invalid: "Vos paramètres n’ont pas pu être enregistrés.",
         },
         audit: {
           immutable: "Les événements d’audit ne peuvent être ni modifiés ni supprimés.",
@@ -184,6 +188,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "Non è stato possibile aggiornare il tuo account. Riprova.",
           language_unavailable: "Questa lingua non è disponibile.",
+          preference_invalid: "Non è stato possibile salvare le tue impostazioni.",
         },
         audit: {
           immutable: "Gli eventi di audit non possono essere modificati né eliminati.",
@@ -226,6 +231,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "アカウントを更新できませんでした。もう一度お試しください。",
           language_unavailable: "この言語は利用できません。",
+          preference_invalid: "設定を保存できませんでした。",
         },
         audit: {
           immutable: "監査イベントは変更も削除もできません。",
@@ -269,6 +275,7 @@ export const errorMessages: Record<string, Messages> = {
         account: {
           _generic: "无法更新您的账户。请重试。",
           language_unavailable: "此语言不可用。",
+          preference_invalid: "无法保存您的设置。",
         },
         audit: {
           immutable: "审计事件不能修改或删除。",

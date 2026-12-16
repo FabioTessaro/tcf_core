@@ -256,6 +256,10 @@ msgstr "この項目は必須です。"
 msgid "This language is not available."
 msgstr "この言語は利用できません。"
 
+#: tcf_core/account/errors.py:13
+msgid "Your settings could not be saved."
+msgstr "設定を保存できませんでした。"
+
 #: tcf_core/sdk/errors.py:188
 msgid "This record does not exist or you cannot see it."
 msgstr "このレコードは存在しないか、閲覧する権限がありません。"

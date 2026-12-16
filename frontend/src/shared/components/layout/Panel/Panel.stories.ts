@@ -46,9 +46,9 @@ export const Default: Story = {
   }),
 };
 
-/** Remembers whether it is collapsed (usePersistedState, local storage for now). */
+/** Remembers whether it is collapsed (usePreference: on the account; in Storybook on this device). */
 export const Persisted: Story = {
-  args: { persist: "story-revisions", actions: [] },
+  args: { persist: "tcf_core.stories.revisions", actions: [] },
   render: Default.render,
 };
 

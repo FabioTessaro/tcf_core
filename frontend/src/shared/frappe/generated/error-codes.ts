@@ -3,6 +3,7 @@
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
   | "core.account.language_unavailable"
+  | "core.account.preference_invalid"
   | "core.audit.immutable"
   | "core.auth.account_locked"
   | "core.auth.invalid_credentials"
@@ -26,6 +27,7 @@ export type ErrorCode =
 /** The params of each code. */
 export interface ErrorParams {
   "core.account.language_unavailable": Record<string, never>;
+  "core.account.preference_invalid": Record<string, never>;
   "core.audit.immutable": Record<string, never>;
   "core.auth.account_locked": { minutes: number };
   "core.auth.invalid_credentials": Record<string, never>;

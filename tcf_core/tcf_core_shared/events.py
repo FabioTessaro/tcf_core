@@ -2,7 +2,7 @@
 
 from frappe.model.document import Document
 
-from tcf_core.public.settings import settings
+from tcf_core.interface.settings import settings
 from tcf_core.sdk.audit import configuration_change
 
 

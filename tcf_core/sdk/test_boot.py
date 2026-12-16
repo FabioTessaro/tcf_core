@@ -40,7 +40,9 @@ class TestBoot(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
         full_name = frappe.db.get_value("User", "Administrator", "full_name")
         self.assertEqual(session["full_name"], full_name)
         self.assertIn("System Manager", session["roles"])
-        self.assertEqual(data["app_boot"], {})
+        # Core's own part: the user's preferences (FE-SDK-004).
+        self.assertEqual(set(data["app_boot"]), {"tcf_core"})
+        self.assertIsInstance(data["app_boot"]["tcf_core"]["preferences"], dict)
 
     def test_ct_boot_001_apps_add_data_through_portal_boot(self) -> None:
         hooks = {"portal_boot": ["tcf_core.sdk.test_boot.portal_boot"]}

@@ -7,6 +7,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils.password import check_password
 
 from tcf_core.account import seed
+from tcf_core.sdk import preferences
 
 
 class TestAccountSeed(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
@@ -25,12 +26,14 @@ class TestAccountSeed(IntegrationTestCase):  # type: ignore[misc]  # Frappe is u
             seed.seed()
             email = seed.INTERNAL[0]
             frappe.db.set_value("User", email, {"enabled": 0, "language": "it"})
+            preferences.set("tcf_core.appearance.theme", "dark", user=email)
             seed.seed()
         values = frappe.db.get_value(
             "User", email, ["enabled", "language", "simultaneous_sessions"], as_dict=True
         )
         self.assertEqual((values.enabled, values.language), (1, "en"))
         self.assertEqual(values.simultaneous_sessions, seed.SESSIONS)
+        self.assertEqual(preferences.all_for(email), {})
 
     def test_be_data_005_never_on_a_site_without_allow_tests(self) -> None:
         with (

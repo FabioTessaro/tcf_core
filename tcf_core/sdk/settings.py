@@ -1,6 +1,6 @@
 """Base of the typed settings accessors (guide 24, DOM-SET-002).
 
-An app declares its accessor once, in `<app>/public/settings.py`:
+An app declares its accessor once, in `<app>/interface/settings.py`:
 
     settings = SettingsAccessor("HR Settings", HRSettings)
 

@@ -19,7 +19,7 @@ export interface SplitterProps {
   panes: readonly SplitterPane[];
   /** Panes side by side (default) or stacked top to bottom. */
   orientation?: "horizontal" | "vertical";
-  /** Remember the sizes under this key (per user and page). */
+  /** Remember the sizes on the account under this key: `<app>.<feature>.<name>` (FE-SDK-004). */
   persist?: string;
   /**
    * Phones: no splitter. Stack the panes (default), or show the first and

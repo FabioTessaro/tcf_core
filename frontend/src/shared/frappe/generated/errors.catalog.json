@@ -7,6 +7,12 @@
       "params": {},
       "deprecated": false
     },
+    "core.account.preference_invalid": {
+      "status": 422,
+      "message": "Your settings could not be saved.",
+      "params": {},
+      "deprecated": false
+    },
     "core.audit.immutable": {
       "status": 403,
       "message": "Audit events cannot be changed or deleted.",
