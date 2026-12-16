@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import importlib
 from collections.abc import Iterable
+from pathlib import Path
 
 import frappe
 
@@ -37,3 +39,33 @@ def make_user(
     if website_user and user.user_type != "Website User":
         user.db_set("user_type", "Website User")
     return email
+
+
+def is_test_site() -> bool:
+    """Seeds run only here (BE-DATA-005): a site in developer mode or with allow_tests."""
+    return bool(frappe.conf.get("developer_mode") or frappe.conf.get("allow_tests"))
+
+
+def seed_modules(app: str) -> list[str]:
+    """The seed modules of APP's features: `<app>/<feature>/seed.py`, by feature name."""
+    root = Path(frappe.get_app_path(app))
+    return [f"{app}.{path.parent.name}.seed" for path in sorted(root.glob("*/seed.py"))]
+
+
+def run_seeds() -> list[str]:
+    """Run every installed app's feature seeds and commit (TST-DATA-006); the modules run.
+
+    Each feature's `seed.py` has `seed()`, which is idempotent (BE-DATA-005). The e2e setup
+    calls this before Playwright (TST-DATA-004):
+
+        bench --site <test site> execute tcf_core.sdk.testing.run_seeds
+    """
+    if not is_test_site():
+        raise RuntimeError("seeds run only on a site with developer_mode or allow_tests")
+    done = []
+    for app in frappe.get_installed_apps():
+        for module in seed_modules(app):
+            importlib.import_module(module).seed()
+            done.append(module)
+    frappe.db.commit()  # nosemgrep: a bench command, not a request
+    return done

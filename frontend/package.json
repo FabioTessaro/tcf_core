@@ -16,7 +16,7 @@
     "generate": "node scripts/portal.ts generate",
     "storybook": "storybook dev --port 6006 --host 0.0.0.0 --no-open --ci",
     "build-storybook": "storybook build --output-dir .cache/storybook",
-    "e2e": "playwright test"
+    "e2e": "playwright test --tsconfig tsconfig.playwright.json"
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.0",

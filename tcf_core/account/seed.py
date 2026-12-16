@@ -1,0 +1,44 @@
+"""Synthetic accounts for the end-to-end tests (BE-DATA-005, TST-DATA-002).
+
+Test sites only (`allow_tests`), never the development site: run_seeds may run in
+developer mode, these accounts may not. Running it again resets the accounts the specs
+change (language, enabled), so every run starts the same (TST-DATA-004). The specs
+sign in with these addresses and E2E_PASSWORD (frontend/tests/e2e/fixtures/users.ts).
+"""
+
+from __future__ import annotations
+
+import frappe
+from frappe.utils.password import update_password
+
+from tcf_core.sdk.testing import make_user
+
+# Synthetic, test sites only; the specs default to the same value.
+E2E_PASSWORD = "Tolerance-Lathe-42-Granite"  # noqa: S105  # gitleaks:allow (synthetic, test sites only)
+
+# Internal users (System User) and external users (Website User), by role in the specs.
+INTERNAL = ("e2e.employee@example.com", "e2e.signin@example.com", "e2e.language@example.com")
+EXTERNAL = ("e2e.external@example.com",)
+
+# Each spec project (desktop, mobile) keeps its own sessions of the same accounts:
+# more than Frappe's default of two at once.
+SESSIONS = 20
+
+
+def seed() -> None:
+    if not frappe.conf.get("allow_tests"):
+        return
+    for email in INTERNAL:
+        _account(make_user(email, first_name="E2E"))
+    for email in EXTERNAL:
+        _account(make_user(email, website_user=True, first_name="E2E"))
+
+
+def _account(email: str) -> None:
+    frappe.db.set_value(
+        "User",
+        email,
+        {"enabled": 1, "language": "en", "simultaneous_sessions": SESSIONS},
+        update_modified=False,
+    )
+    update_password(email, E2E_PASSWORD)
