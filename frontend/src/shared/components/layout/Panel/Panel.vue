@@ -10,7 +10,7 @@
 // scrolls, and extra actions move into "more".
 import { computed, getCurrentInstance, watch } from "vue";
 
-import { usePersistedState, usePhone, useTexts } from "@shared/composables";
+import { usePhone, usePreference, useTexts } from "@shared/composables";
 import { formatNumber } from "@shared/utils";
 
 import { Button } from "../../primitives/Button";
@@ -49,8 +49,8 @@ const number = (value: number) => formatNumber(value, locale.value);
 const uid = `panel-${getCurrentInstance()?.uid ?? 0}`;
 const phone = usePhone();
 
-const state = usePersistedState(
-  props.persist ? `panel:${props.persist}` : undefined,
+const state = usePreference(
+  props.persist ? `${props.persist}.collapsed` : undefined,
   props.collapsed ?? false,
   { validate: (value): value is boolean => typeof value === "boolean" },
 );

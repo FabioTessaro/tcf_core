@@ -29,7 +29,7 @@ export interface PanelProps {
   subtle?: boolean;
   /** The title's heading level (default 2). */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
-  /** Remember the collapsed state under this key (per user). */
+  /** Remember the collapsed state on the account under this key: `<app>.<feature>.<name>` (FE-SDK-004). */
   persist?: string;
   /** Replaces built-in texts (FE-I18N-005): keys under `common`, e.g. { "badge…": "…" }. */
   texts?: TextOverrides<"badge" | "button" | "loading" | "menu">;

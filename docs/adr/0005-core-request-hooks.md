@@ -54,6 +54,13 @@ also Frappe's static asset folder.
 - Guide candidates: a place for request hooks in guide 200; the collision of
   `<app>/public/` (backend surface) with Frappe's asset folder.
 
+## Update (guide 2.0.0)
+
+Both guide candidates became rules. Request hooks are BE-STR-007. The backend
+surface moved to `<app>/interface/` and `<app>/public/` holds static files only
+(BE-STR-008), so core's settings accessor is now
+`tcf_core/interface/settings.py` and is no longer served as a static file.
+
 ## Review
 
 When the integration router exists: service accounts must then reach only it.

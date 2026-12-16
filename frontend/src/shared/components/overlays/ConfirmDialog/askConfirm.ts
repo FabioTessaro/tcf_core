@@ -1,34 +1,37 @@
 // Ask a confirm dialog from code (through the dialog host). With a
 // rememberKey and "Don't ask again today" ticked, the same question is not
-// asked again on this device until the day changes: it resolves as
-// confirmed at once.
-import { openDialog } from "@shared/composables";
+// asked again on this device, for this user, until the day changes: it
+// resolves as confirmed at once. A device preference (FE-SDK-004) that only
+// skips this dialog, never a permission check or a server-side step
+// (FE-SDK-005).
+import {
+  forgetDevicePreferences,
+  openDialog,
+  readPreference,
+  writePreference,
+} from "@shared/composables";
 
 import type { ConfirmDialogProps, ConfirmResult } from "./ConfirmDialog.types";
 import ConfirmDialog from "./ConfirmDialog.vue";
 
-const storagePrefix = "tcf.confirm.";
+const prefix = "tcf_core.confirm.";
+const key = (rememberKey: string) => prefix + rememberKey.toLowerCase();
 
 const todayStamp = () => new Date().toLocaleDateString("sv");
 
-function remembered(key: string): boolean {
-  try {
-    return window.localStorage.getItem(storagePrefix + key) === todayStamp();
-  } catch {
-    return false;
-  }
+function remembered(rememberKey: string): boolean {
+  return readPreference<string>(key(rememberKey), { scope: "device" }) === todayStamp();
 }
 
-function remember(key: string): void {
-  try {
-    window.localStorage.setItem(storagePrefix + key, todayStamp());
-  } catch {
-    // Storage off (private mode): the question is asked again.
-  }
+function remember(rememberKey: string): void {
+  writePreference(key(rememberKey), todayStamp(), { scope: "device" });
 }
 
 export interface AskConfirmOptions extends Omit<ConfirmDialogProps, "open"> {
-  /** Names the question for "Don't ask again today" (shown only with a key). */
+  /**
+   * Names the question for "Don't ask again today" (shown only with a key):
+   * lower case letters, digits and dashes.
+   */
   rememberKey?: string;
 }
 
@@ -45,10 +48,5 @@ export async function askConfirm(options: AskConfirmOptions): Promise<ConfirmRes
 
 /** Forget every "Don't ask again today" (tests, sign-out). */
 export function forgetConfirms(): void {
-  try {
-    const keys = Object.keys(window.localStorage).filter((key) => key.startsWith(storagePrefix));
-    for (const key of keys) window.localStorage.removeItem(key);
-  } catch {
-    // Nothing stored.
-  }
+  forgetDevicePreferences(prefix);
 }

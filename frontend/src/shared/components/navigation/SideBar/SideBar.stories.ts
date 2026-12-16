@@ -96,7 +96,7 @@ const render: Story["render"] = (args) => ({
 });
 
 /** Expanded; Ctrl/⌘+B or the footer button collapses it to the rail (flyouts for groups). Resizable and remembered. */
-export const Default: Story = { args: { persist: "story-sidebar" }, render };
+export const Default: Story = { args: { persist: "tcf_core.stories.sidebar" }, render };
 
 export const Floating: Story = { args: { variant: "floating" }, render };
 

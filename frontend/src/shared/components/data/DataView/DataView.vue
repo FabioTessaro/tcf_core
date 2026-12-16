@@ -26,7 +26,7 @@
 // item and the count loaded is announced. Items fade in (160).
 import { computed, nextTick, onMounted, onScopeDispose, provide, ref, watch } from "vue";
 
-import { announce, useFieldId, usePersistedState, usePhone, useTexts } from "@shared/composables";
+import { announce, useFieldId, usePhone, usePreference, useTexts } from "@shared/composables";
 import { formatNumber } from "@shared/utils";
 
 import { SkeletonShape } from "../../feedback/SkeletonShape";
@@ -88,8 +88,8 @@ const number = (value: number) => formatNumber(value, locale.value);
 // --- Layout -------------------------------------------------------------------------
 
 const isLayout = (value: unknown): value is DataViewLayout => value === "list" || value === "grid";
-const remembered = usePersistedState<DataViewLayout>(
-  props.persistKey ? `data-view:${props.persistKey}:layout` : undefined,
+const remembered = usePreference<DataViewLayout>(
+  props.persistKey ? `${props.persistKey}.layout` : undefined,
   "list",
   { validate: isLayout },
 );
@@ -121,8 +121,8 @@ const firstSort = (): DataViewSort | undefined => {
   const first = props.sortFields[0];
   return first ? { field: first.value, order: first.order ?? "asc" } : undefined;
 };
-const rememberedSort = usePersistedState<DataViewSort | undefined>(
-  props.persistKey ? `data-view:${props.persistKey}:sort` : undefined,
+const rememberedSort = usePreference<DataViewSort | undefined>(
+  props.persistKey ? `${props.persistKey}.sort` : undefined,
   undefined,
   { validate: isSort },
 );

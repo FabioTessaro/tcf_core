@@ -47,7 +47,7 @@ export interface SideBarProps {
   backdrop?: boolean;
   /** Drag the edge rail to resize, 200–400 (clicking it toggles). */
   resizable?: boolean;
-  /** Remembers collapsed, width and open groups under this key. */
+  /** Remembers collapsed, width and open groups on the account under this key: `<app>.<feature>.<name>` (FE-SDK-004). */
   persist?: string;
   /** Ctrl/⌘+B toggles it (one bar per page should own it). */
   shortcut?: boolean;

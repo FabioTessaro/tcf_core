@@ -10,3 +10,4 @@ class AccountErrors(ErrorCatalog):
     generic = N_("Your account could not be updated. Try again.")
 
     LANGUAGE_UNAVAILABLE = ErrorCode(422, N_("This language is not available."))
+    PREFERENCE_INVALID = ErrorCode(422, N_("Your settings could not be saved."))

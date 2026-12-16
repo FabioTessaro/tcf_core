@@ -8,6 +8,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from tcf_core.launcher import api, service
+from tcf_core.sdk import preferences
 from tcf_core.sdk.api import registry
 from tcf_core.sdk.testing import make_user
 
@@ -83,7 +84,7 @@ class TestRecentApps(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
         self.user = make_user("launcher-recent@example.com", roles=["Website Manager"])
 
     def tearDown(self) -> None:
-        frappe.defaults.clear_user_default(service.RECENT_KEY, user=self.user)
+        preferences.set(service.RECENT_KEY, None, user=self.user)
 
     def _open(self, app_id: str) -> Any:
         with self.set_user(self.user), hooks(MANY + ENTRIES):

@@ -33,6 +33,9 @@ before_request = ["tcf_core.tcf_core_shared.requests.before_request"]
 auth_hooks = ["tcf_core.tcf_core_shared.requests.guard"]
 after_request = ["tcf_core.tcf_core_shared.requests.after_request"]
 
+# Core's part of the portal's boot data: the user's preferences (CT-BOOT-001, FE-SDK-004).
+portal_boot = ["tcf_core.account.queries.portal_boot"]
+
 doc_events = {
     # Login, failed login and logout, from Frappe's authentication log (SEC-AUD-001).
     "Activity Log": {"after_insert": "tcf_core.audit.events.on_activity_log"},

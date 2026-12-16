@@ -5,7 +5,7 @@ import json
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from tcf_core.public.settings import settings
+from tcf_core.interface.settings import settings
 
 
 class TestCoreSettings(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped

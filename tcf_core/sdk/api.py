@@ -153,7 +153,7 @@ def _check_session(roles: frozenset[str]) -> None:
 
 
 def _limit(tier: Tier) -> int:
-    from tcf_core.public.settings import settings  # the sdk is imported by settings' module
+    from tcf_core.interface.settings import settings  # the sdk is imported by settings' module
 
     limit: int = getattr(settings(), f"rate_limit_{tier}")
     return limit

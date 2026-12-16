@@ -53,4 +53,4 @@ export const Vertical: Story = {
 };
 
 /** Remembers the sizes. */
-export const Persisted: Story = { args: { persist: "story-splitter" }, render };
+export const Persisted: Story = { args: { persist: "tcf_core.stories.splitter" }, render };

@@ -1,28 +1,21 @@
 """The launcher's apps and the user's recent ones.
 
-Recent apps are a preference of the user's account, kept as a user default (Frappe's
-per-user key-value store) under RECENT_KEY: a JSON list of app ids, newest first, at most
-RECENT_MAX. Not audited: which app a user opens is a convenience, not a change of data or
-configuration. Where user preferences live is not in the guide: guide candidate.
+Recent apps are a preference of the user's account (FE-SDK-004), kept through
+`sdk.preferences` under RECENT_KEY: a list of app ids, newest first, at most RECENT_MAX. The
+launcher writes it on the server, because only an app the user may see is recorded. Not
+audited: which app a user opens is a convenience, not a change of data or configuration.
 """
 
-import json
-
-import frappe
-
 from tcf_core.launcher.errors import LauncherErrors
+from tcf_core.sdk import preferences
 from tcf_core.sdk.apps import PortalApp, apps_for
 
-RECENT_KEY = "tcf_core_launcher_recent"
+RECENT_KEY = "tcf_core.launcher.recent"
 RECENT_MAX = 4
 
 
 def _stored(user: str) -> list[str]:
-    raw = frappe.defaults.get_user_default(RECENT_KEY, user=user)
-    try:
-        value = json.loads(raw) if raw else []
-    except TypeError, ValueError:
-        return []
+    value = preferences.get(RECENT_KEY, [], user=user)
     return [i for i in value if isinstance(i, str)] if isinstance(value, list) else []
 
 
@@ -45,4 +38,4 @@ def record_opened(user: str, roles: list[str], app_id: str) -> None:
     if app_id not in {app.id for app in apps_for(roles)}:
         raise LauncherErrors.APP_UNAVAILABLE()
     ids = [app_id, *(i for i in _stored(user) if i != app_id)][:RECENT_MAX]
-    frappe.defaults.set_user_default(RECENT_KEY, json.dumps(ids), user=user)
+    preferences.set(RECENT_KEY, ids, user=user)

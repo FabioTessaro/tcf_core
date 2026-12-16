@@ -245,7 +245,7 @@ export const SortingAndColumns: Story = {
     resizable: true,
     reorderable: true,
     columnChooser: true,
-    persistKey: "story-parts",
+    persistKey: "tcf_core.stories.parts-table",
     columns: columns.map((column) =>
       column.key === "code"
         ? { ...column, locked: true }

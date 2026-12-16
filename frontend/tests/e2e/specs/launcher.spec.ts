@@ -1,7 +1,8 @@
 // The launcher (guide 404, CT-REG-002): with no app installed it shows its
 // empty state ("exactly the allowed apps" waits for the first app,
 // docs/conformance.md); the user menu signs out; a language chosen there is
-// kept on the account (User.language) and survives a reload.
+// kept on the account (User.language) and survives a reload; the theme is a
+// preference kept on the account, so another device gets it (FE-SDK-004).
 import { expect, test } from "@playwright/test";
 
 import { expectAccessible } from "../fixtures/axe";
@@ -63,5 +64,28 @@ test.describe("language", () => {
     await expect(german).toBeVisible();
     await launcher.chooseLanguage("English");
     await expect(launcher.heading()).toBeVisible();
+  });
+});
+
+test.describe("account preferences", () => {
+  test.use(as("language"));
+  test.skip(({ isMobile }) => isMobile, "runs once, on desktop");
+
+  test("FE-SDK-004 the theme follows the account to another device", async ({ page }) => {
+    const launcher = new LauncherPage(page);
+    const user = strings.common.shell.user;
+    await launcher.goto();
+    await launcher.userMenu().click();
+    const saved = page.waitForResponse((r) => r.url().includes("account.api.set_preferences"));
+    await page.getByRole("menuitemradio", { name: user.dark }).click();
+    expect((await saved).ok()).toBe(true);
+    // Another device: nothing in local storage, the theme comes from the account.
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await launcher.userMenu().click();
+    const reset = page.waitForResponse((r) => r.url().includes("account.api.set_preferences"));
+    await page.getByRole("menuitemradio", { name: user.auto }).click();
+    expect((await reset).ok()).toBe(true);
   });
 });

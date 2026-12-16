@@ -10,9 +10,15 @@ import { installClient } from "./client";
 import { installErrorHandler } from "./error-handler";
 import { i18n } from "./i18n";
 import { pinia } from "./pinia";
+import { installPreferences } from "./preferences";
 
-/** Install the providers in order: state, appearance, strings, routes, error handling, client. */
+/**
+ * Install the providers in order: preferences, state, appearance, strings,
+ * routes, error handling, client.
+ */
 export function installProviders(app: App): void {
+  // Before anything reads one: the theme, then every remembered layout.
+  installPreferences();
   const router = createPortalRouter(manifests);
   app.use(pinia);
   // Theme and density set their root attributes as soon as they exist.

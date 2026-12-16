@@ -2,7 +2,7 @@
 
 Test sites only (`allow_tests`), never the development site: run_seeds may run in
 developer mode, these accounts may not. Running it again resets the accounts the specs
-change (language, enabled), so every run starts the same (TST-DATA-004). The specs
+change (language, enabled, preferences), so every run starts the same (TST-DATA-004). The specs
 sign in with these addresses and E2E_PASSWORD (frontend/tests/e2e/fixtures/users.ts).
 """
 
@@ -11,6 +11,7 @@ from __future__ import annotations
 import frappe
 from frappe.utils.password import update_password
 
+from tcf_core.sdk import preferences
 from tcf_core.sdk.testing import make_user
 
 # Synthetic, test sites only; the specs default to the same value.
@@ -42,3 +43,4 @@ def _account(email: str) -> None:
         update_modified=False,
     )
     update_password(email, E2E_PASSWORD)
+    preferences.set_many(dict.fromkeys(preferences.all_for(email)), user=email)

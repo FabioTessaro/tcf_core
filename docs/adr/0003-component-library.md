@@ -226,10 +226,11 @@ screens go.
   its add-ons' ids, which describe the control, and a checkbox add-on turns
   the control off.
 - "Don't ask again today" in the confirm dialog (08.02) is kept in local
-  storage on the device (`tcf.confirm.<key>`, the date it was ticked), not on
-  the server: it only spares a question, never a permission. Feature code
-  calls `askConfirm({ …, rememberKey })`; `forgetConfirms()` clears them at
-  sign-out. **Guide candidate.**
+  on the device, per user (a device preference `tcf_core.confirm.<key>`, the
+  date it was ticked), not on the server: it only spares a question, never a
+  permission (FE-SDK-005, guide 2.0.0). Feature code calls
+  `askConfirm({ …, rememberKey })`; `forgetConfirms()` clears them at
+  sign-out.
 - `HotkeysHelp` (03.08) is mounted once, next to the dialog host, and opens
   with `?`; it lists every hotkey registered with `useHotkeys`.
 - Deviations from the specification: on phones the cascade select's
@@ -275,11 +276,10 @@ screens go.
   momentum, keyboard and assistive-technology behaviour for free. Phones
   were native already.
 - Remembered layout state (panel collapsed, splitter sizes, side bar
-  collapsed, width and open groups) goes through `usePersistedState`, keyed
-  `portal:layout:<user>:<key>`. Sources are pluggable
-  (`registerPersistenceSource`); for now only local storage is registered.
-  The intended order is a server-side user preference, then local storage,
-  then the default.
+  collapsed, width and open groups, table and view layouts and sorts) goes
+  through `usePreference` (FE-SDK-004, guide 2.0.0): on the account, read
+  from the boot data and saved in batches; without an account (a guest,
+  Storybook) on the device. The `persist` keys are `<app>.<feature>.<name>`.
 - The context menu is built both ways: menus on targets (`ContextMenu`) and a
   page-wide host (`PageMenuHost`, mounted in `App.vue` and the preview) that
   stays off until an app calls `enablePageMenu`. Shift+right-click, text

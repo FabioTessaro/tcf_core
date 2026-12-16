@@ -28,7 +28,7 @@ import {
   announce,
   useDragSort,
   useFieldId,
-  usePersistedState,
+  usePreference,
   usePhone,
   usePullToRefresh,
   useTexts,
@@ -136,8 +136,8 @@ export function useTable(options: TableEngineOptions) {
 
   // --- Layout (remembered) ----------------------------------------------------------------
 
-  const layout = usePersistedState<ColumnLayout>(
-    props.persistKey ? `data-table:${props.persistKey}:layout` : undefined,
+  const layout = usePreference<ColumnLayout>(
+    props.persistKey ? `${props.persistKey}.columns` : undefined,
     defaultLayout(props.columns),
     { validate: isLayout },
   );
@@ -195,8 +195,8 @@ export function useTable(options: TableEngineOptions) {
     value.every(
       (item) => item && typeof item === "object" && typeof Reflect.get(item, "field") === "string",
     );
-  const rememberedSort = usePersistedState<DataTableSort[]>(
-    props.persistKey ? `data-table:${props.persistKey}:sort` : undefined,
+  const rememberedSort = usePreference<DataTableSort[]>(
+    props.persistKey ? `${props.persistKey}.sort` : undefined,
     [...(props.sort ?? [])],
     { validate: isSorts },
   );

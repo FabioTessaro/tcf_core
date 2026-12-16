@@ -2,11 +2,22 @@
 // to the backend (FE-STR-008).
 import { call } from "@shared/frappe";
 
-import type { LanguageIn } from "./account.api.types";
+import type { LanguageIn, PreferencesIn } from "./account.api.types";
 
 const api = "tcf_core.account.api";
 
 /** Make CODE the language of the current user's account. */
 export async function setLanguage(data: LanguageIn): Promise<void> {
   await call(`${api}.set_language`, { ...data }, { write: true });
+}
+
+/**
+ * Store preferences on the current user's account; null removes one
+ * (FE-SDK-004). KEEPALIVE lets the request finish as the page closes.
+ */
+export async function setPreferences(
+  values: PreferencesIn["values"],
+  { keepalive = false } = {},
+): Promise<void> {
+  await call(`${api}.set_preferences`, { values }, { write: true, keepalive });
 }

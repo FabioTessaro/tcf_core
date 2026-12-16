@@ -84,7 +84,7 @@ export const Default: Story = {};
 export const Grid: Story = { args: { layout: "grid" } };
 
 /** The layout is remembered: switch, then reload the story. */
-export const Remembered: Story = { args: { persistKey: "storybook-parts" } };
+export const Remembered: Story = { args: { persistKey: "tcf_core.stories.parts-view" } };
 
 /** Focus moves to the first new item. */
 export const LoadMore: Story = { args: { paging: "load-more" } };

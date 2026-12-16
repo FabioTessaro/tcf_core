@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
-import { resetHotkeys, resetPersistence } from "@shared/composables";
+import { resetHotkeys, resetPreferences } from "@shared/composables";
 import { phoneQuery } from "@shared/constants";
 import { fakeMatchMedia, render, renderTemplate } from "@tests/utils/render";
 import { tk } from "@tests/utils/texts";
@@ -15,7 +15,7 @@ enableAutoUnmount(afterEach);
 afterEach(() => {
   vi.unstubAllGlobals();
   resetHotkeys();
-  resetPersistence();
+  resetPreferences();
   localStorage.clear();
   document.body.innerHTML = "";
 });
@@ -89,7 +89,7 @@ describe("SideBar (07.07)", () => {
   });
 
   it("Ctrl+B collapses it to a rail with icon links and flyouts; remembered", async () => {
-    const wrapper = mount({ persist: "parts" });
+    const wrapper = mount({ persist: "tcf_core.tests.parts" });
     key("b", { ctrlKey: true }, window);
     await tick();
     expect(wrapper.emitted("update:collapsed")?.[0]).toEqual([true]);
@@ -102,7 +102,7 @@ describe("SideBar (07.07)", () => {
     await tick();
     expect(document.querySelector('[role="menu"]')?.getAttribute("aria-label")).toBe("Parts");
     const stored = Object.keys(localStorage).find((name) =>
-      name.endsWith("sidebar:parts:collapsed"),
+      name.endsWith("tcf_core.tests.parts.collapsed"),
     );
     expect(stored && localStorage.getItem(stored)).toBe("true");
   });

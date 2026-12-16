@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { nextTick } from "vue";
 
-import { resetPersistence } from "@shared/composables";
+import { resetPreferences } from "@shared/composables";
 import { render } from "@tests/utils/render";
 import { tk } from "@tests/utils/texts";
 
@@ -11,7 +11,7 @@ import Panel from "./Panel.vue";
 
 enableAutoUnmount(afterEach);
 afterEach(() => {
-  resetPersistence();
+  resetPreferences();
   localStorage.clear();
   document.body.innerHTML = "";
 });
@@ -58,7 +58,7 @@ describe("Panel (06.05)", () => {
         title: "Attachments",
         collapsible: true,
         summary: "3 files",
-        persist: "part:attachments",
+        persist: "tcf_core.tests.attachments",
       },
       slots: { default: "<p>file.pdf</p>" },
     });
@@ -70,6 +70,6 @@ describe("Panel (06.05)", () => {
     expect(toggle.text()).toContain("3 files");
     expect(wrapper.emitted("update:collapsed")?.[0]).toEqual([true]);
     await nextTick();
-    expect(localStorage.getItem("portal:layout:panel:part:attachments")).toBe("true");
+    expect(localStorage.getItem("portal:pref:tcf_core.tests.attachments.collapsed")).toBe("true");
   });
 });
