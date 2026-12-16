@@ -1,0 +1,25 @@
+{
+  "tcf_core": {
+    "launcher": {
+      "title": "Aplicaciones",
+      "kicker": "Portal",
+      "heading": "Tus aplicaciones",
+      "greeting": "Hola de nuevo, {name}.",
+      "sections": {
+        "recent": "Recientes",
+        "all": "Todas las aplicaciones"
+      },
+      "empty": {
+        "title": "Aún no hay aplicaciones",
+        "text": "Aquí aparecerán las aplicaciones que puedes usar. Si esperabas alguna, pregunta a tu administrador."
+      },
+      "error": "No se han podido cargar las aplicaciones.",
+      "retry": "Reintentar",
+      "not_found": {
+        "title": "Página no encontrada",
+        "text": "Esta página no existe o no tienes acceso a ella.",
+        "back": "Volver a tus aplicaciones"
+      }
+    }
+  }
+}

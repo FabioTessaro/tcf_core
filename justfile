@@ -92,6 +92,14 @@ generate: (_fe "generate")
     # Babel ends the file with a blank line, which the end-of-file-fixer hook removes.
     sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$a/$pot"
     [[ "$a/$pot" -ef "{{ root }}/$pot" ]] || cp "$a/$pot" "{{ root }}/$pot"
+    # Error catalog: catalog JSON, code union and portal messages (guide 31, CT-ERR-008).
+    out="{{ root }}/frontend/src/shared/frappe/generated"
+    PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.errors_export {{ app }} "$out"
+    # API types of each feature's schemas.py (guide 31, FE-STR-008).
+    types=$(PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.schemas_export {{ app }} "{{ root }}/frontend")
+    # The checkout's own Prettier: outside a development bench apps/{{ app }} is, until
+    # the end of this recipe, the copy above, made without node_modules.
+    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" $types
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate
@@ -155,14 +163,33 @@ test-backend site="minimal":
     bench --site "$s" set-config allow_tests true
     bench --site "$s" run-tests --app {{ app }}
 
-# End-to-end specs of this app (Playwright, through the core app's configuration)
+# The test site gets its own server on E2E_PORT (default 8001) for the run: `bench serve`
+# answers for the default site whatever the host. E2E_BASE_URL runs the specs elsewhere.
+# The portal must be built (`just build`).
+# End-to-end specs (Playwright, core's configuration) on the seeded full test site (TST-E2E-001)
 test-e2e:
     #!/usr/bin/env bash
     set -euo pipefail
     specs=frontend/tests/e2e/specs
     if [[ -z "$(find "$specs" -name '*.spec.ts' 2>/dev/null)" ]]; then echo "inactive: end-to-end tests — no spec in $specs yet"; exit 0; fi
+    [[ "{{ in_dev_bench }}" == true ]] || { echo "outside a development bench end-to-end tests run at level 2 (platform repository)" >&2; exit 1; }
+    cd "{{ bench }}"
+    s=$(cd sites && find . -maxdepth 1 -type d -name "test.*" -printf '%f\n' | head -n 1)
+    [[ -n "$s" ]] || { echo "no test.<site> in {{ bench }} (./initialize.sh creates it)" >&2; exit 1; }
+    bench --site "$s" execute {{ core }}.sdk.testing.run_seeds
+    url="${E2E_BASE_URL:-}"
+    if [[ -z "$url" ]]; then
+      port="${E2E_PORT:-8001}"
+      # Its own process group: bench starts the server as a child, stopped with it.
+      setsid bench --site "$s" serve --port "$port" --noreload >/dev/null 2>&1 &
+      server=$!
+      trap 'kill -- "-$server" 2>/dev/null || true' EXIT
+      url="http://$s:$port"
+      for _ in $(seq 60); do curl -fsS -o /dev/null "$url/api/method/ping" 2>/dev/null && break; sleep 1; done
+      curl -fsS -o /dev/null "$url/api/method/ping" || { echo "the test site's server did not start on port $port" >&2; exit 1; }
+    fi
     cd "{{ core_frontend }}"
-    PORTAL_APPS_DIR="{{ apps }}" yarn playwright test --project "{{ app }}-*"
+    E2E_BASE_URL="$url" PORTAL_APPS_DIR="{{ apps }}" yarn e2e --project "{{ app }}-*"
 
 # Schema and error-catalog diff against the last release tag (BE-API-032)
 api-diff:

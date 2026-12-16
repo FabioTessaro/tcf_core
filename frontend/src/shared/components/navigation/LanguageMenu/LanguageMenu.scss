@@ -1,0 +1,12 @@
+@use "@/styles/abstracts" as *;
+
+// Language menu: the trigger carries the code in capitals, on the surface,
+// so it reads on any background (a pattern, a photo).
+
+.language-menu {
+  display: inline-flex;
+}
+
+.language-menu-trigger {
+  background: var(--color-surface);
+}

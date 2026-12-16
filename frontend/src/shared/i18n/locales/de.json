@@ -1,0 +1,720 @@
+{
+  "common": {
+    "loading": "Wird geladen…",
+    "brand": "TCF",
+    "avatar": {
+      "presence": {
+        "available": "Verfügbar",
+        "busy": "Beschäftigt",
+        "away": "Abwesend",
+        "offline": "Offline"
+      }
+    },
+    "badge": {
+      "overflow": "{max}+"
+    },
+    "chip": {
+      "remove": "{label} entfernen"
+    },
+    "keys": {
+      "short": {
+        "control": "Strg",
+        "alt": "Alt",
+        "shift": "Umschalt",
+        "escape": "Esc",
+        "enter": "Eingabe",
+        "tab": "Tab",
+        "space": "Leertaste",
+        "backspace": "Rücktaste",
+        "delete": "Entf",
+        "up": "↑",
+        "down": "↓",
+        "left": "←",
+        "right": "→",
+        "command": "⌘",
+        "option": "⌥",
+        "macShift": "⇧"
+      },
+      "name": {
+        "control": "Steuerung",
+        "alt": "Alt",
+        "shift": "Umschalttaste",
+        "escape": "Escape",
+        "enter": "Eingabetaste",
+        "tab": "Tabulatortaste",
+        "space": "Leertaste",
+        "backspace": "Rücktaste",
+        "delete": "Entfernen",
+        "up": "Pfeil nach oben",
+        "down": "Pfeil nach unten",
+        "left": "Pfeil nach links",
+        "right": "Pfeil nach rechts",
+        "command": "Befehlstaste",
+        "option": "Wahltaste"
+      }
+    },
+    "progress": {
+      "done": "{label}: abgeschlossen"
+    },
+    "skeleton": {
+      "slow": "Das dauert länger als üblich."
+    },
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "button": {
+      "badge": "{label}, {badge}",
+      "working": "Wird ausgeführt…"
+    },
+    "dialog": {
+      "maximise": "Maximieren",
+      "restore": "Wiederherstellen",
+      "move": "Dialog verschieben",
+      "moveHint": "Mit den Pfeiltasten verschieben, Pos1 setzt ihn zurück.",
+      "discard": {
+        "title": "Änderungen verwerfen?",
+        "message": "Ihre Änderungen sind nicht gespeichert.",
+        "keep": "Weiter bearbeiten",
+        "confirm": "Verwerfen"
+      }
+    },
+    "severity": {
+      "info": "Info:",
+      "success": "Erfolg:",
+      "warning": "Warnung:",
+      "danger": "Fehler:",
+      "help": "Hilfe:"
+    },
+    "message": {
+      "fields": "{list}."
+    },
+    "toast": {
+      "region": "Benachrichtigungen",
+      "more": "+{count} weitere",
+      "showAll": "Alle anzeigen",
+      "showFewer": "Weniger anzeigen"
+    },
+    "scrollTop": "Nach oben",
+    "form": {
+      "optional": "(optional)",
+      "info": "Über {label}",
+      "clear": "{label} leeren",
+      "clearAll": "Alle leeren",
+      "counter": "{count} / {max}",
+      "remaining": "Noch {count} Zeichen",
+      "summary": "Prüfen Sie {count} Feld: | Prüfen Sie {count} Felder:",
+      "readonly": "schreibgeschützt",
+      "number": {
+        "increment": "{label} erhöhen",
+        "decrement": "{label} verringern",
+        "min": "Muss mindestens {min} sein.",
+        "max": "Darf höchstens {max} sein.",
+        "invalid": "Geben Sie eine Zahl ein."
+      },
+      "password": {
+        "show": "Passwort anzeigen",
+        "capsLock": "Feststelltaste ist aktiv",
+        "strength": "Stärke: {level}",
+        "levels": {
+          "weak": "Schwach",
+          "fair": "Mittel",
+          "good": "Gut",
+          "strong": "Stark"
+        },
+        "met": "erfüllt",
+        "unmet": "offen",
+        "match": "Die Passwörter stimmen überein.",
+        "mismatch": "Die Passwörter stimmen nicht überein."
+      },
+      "otp": {
+        "verifying": "Code wird geprüft…",
+        "verified": "Code akzeptiert"
+      },
+      "tags": {
+        "added": "{value} hinzugefügt",
+        "removed": "{value} entfernt",
+        "more": "+{count}",
+        "duplicate": "{value} ist bereits vorhanden",
+        "list": "{label}: Werte"
+      },
+      "mask": {
+        "incomplete": "{label} ist unvollständig.",
+        "format": "Format {pattern}"
+      },
+      "keyFilter": {
+        "integer": "Nur 0–9",
+        "decimal": "Nur Zahlen",
+        "alpha": "Nur Buchstaben",
+        "alphanumeric": "Nur Buchstaben und Ziffern",
+        "hex": "Nur 0–9 und A–F",
+        "custom": "Hier nicht zulässig",
+        "removed": "{count} unzulässiges Zeichen entfernt. | {count} unzulässige Zeichen entfernt."
+      },
+      "select": {
+        "placeholder": "Auswählen…",
+        "filter": "Filtern",
+        "noMatches": "Keine Treffer",
+        "create": "„{value}“ erstellen",
+        "more": "+{count}",
+        "loading": "Optionen werden geladen…",
+        "done": "Fertig",
+        "selected": "{count} ausgewählt"
+      },
+      "cascade": {
+        "back": "Zurück",
+        "separator": "/"
+      },
+      "listbox": {
+        "selected": "{count} ausgewählt",
+        "clear": "Leeren",
+        "noMatches": "Keine Treffer für „{query}“."
+      },
+      "date": {
+        "open": "Datum auswählen",
+        "openTime": "Uhrzeit auswählen",
+        "previousMonth": "Vorheriger Monat",
+        "nextMonth": "Nächster Monat",
+        "previousYear": "Vorherige Jahre",
+        "nextYear": "Nächste Jahre",
+        "chooseMonth": "Monat und Jahr auswählen",
+        "invalid": "Verwenden Sie das Format {pattern}.",
+        "daysInMonth": "{month} hat {days} Tage.",
+        "before": "Wählen Sie den {date} oder später.",
+        "after": "Wählen Sie den {date} oder früher.",
+        "unavailable": "Der {date} kann nicht ausgewählt werden.",
+        "rangeOrder": "Das Ende liegt vor dem Beginn.",
+        "timeInvalid": "Geben Sie eine Uhrzeit wie {example} ein.",
+        "selected": "Ausgewählt",
+        "today": "Heute",
+        "now": "Jetzt",
+        "done": "Fertig",
+        "hours": "Stunden",
+        "hoursShort": "Std.",
+        "minutes": "Minuten",
+        "minutesShort": "Min.",
+        "period": "AM oder PM",
+        "start": "Beginn",
+        "end": "Ende",
+        "range": "{start} – {end}",
+        "time": "Uhrzeit",
+        "letters": {
+          "day": "TT",
+          "month": "MM",
+          "year": "JJJJ"
+        }
+      },
+      "colour": {
+        "open": "Farbe auswählen",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "format": "Format",
+        "area": "Sättigung und Helligkeit",
+        "hue": "Farbton",
+        "value": "Sättigung {saturation} %, Helligkeit {brightness} %",
+        "invalid": "Verwenden Sie 6 Hexadezimalziffern.",
+        "contrastLow": "{ratio} : 1 auf Weiß – zu hell für Text",
+        "contrastOk": "{ratio} : 1 auf Weiß",
+        "swatches": "Vorgegebene Farben",
+        "custom": "Eigene Farbe {hex}",
+        "red": "Rot",
+        "green": "Grün",
+        "blue": "Blau"
+      },
+      "slider": {
+        "minimum": "Minimum",
+        "maximum": "Maximum"
+      },
+      "rating": {
+        "star": "{count} Stern | {count} Sterne",
+        "clear": "Bewertung löschen",
+        "words": {
+          "1": "Schlecht",
+          "2": "Mittelmäßig",
+          "3": "Gut",
+          "4": "Sehr gut",
+          "5": "Ausgezeichnet"
+        },
+        "averageNoCount": "{value} von 5",
+        "average": "{value} von 5, {count} Bewertung | {value} von 5, {count} Bewertungen"
+      },
+      "file": {
+        "browse": "Durchsuchen",
+        "none": "Keine Datei ausgewählt",
+        "drop": "Dateien hier ablegen oder",
+        "dropLink": "durchsuchen",
+        "release": "Zum Hochladen loslassen",
+        "remove": "{name} entfernen",
+        "retry": "Wiederholen",
+        "retryFile": "{name} erneut versuchen",
+        "progress": "{name}, {percent} %",
+        "uploaded": "{name} hochgeladen",
+        "failed": "{name} fehlgeschlagen: {reason}",
+        "tooLarge": "Datei ist größer als {max}",
+        "wrongType": "Dieser Dateityp wird nicht akzeptiert",
+        "tooMany": "Höchstens {max} Dateien",
+        "sizeOf": "{done} von {total}",
+        "replace": "Ersetzen",
+        "open": "Öffnen",
+        "add": "Hinzufügen",
+        "addFiles": "Dateien hinzufügen",
+        "addFile": "Datei hinzufügen",
+        "camera": "Foto aufnehmen",
+        "library": "Fotomediathek",
+        "files": "Dateien durchsuchen",
+        "photo": "Foto {index}: {name}",
+        "removePhoto": "Foto {index} entfernen",
+        "count": "{count} / {max}",
+        "pickedUp": "{name} aufgenommen, Position {position} von {total}. Mit den Pfeiltasten verschieben, mit der Leertaste ablegen.",
+        "moved": "{name}, Position {position} von {total}",
+        "dropped": "{name} an Position {position} abgelegt"
+      },
+      "inplace": {
+        "edit": "{label} bearbeiten, {value}",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "empty": "Leer",
+        "saving": "Wird gespeichert…"
+      },
+      "switch": {
+        "saving": "Wird gespeichert…"
+      },
+      "treeSelect": {
+        "apply": "Übernehmen"
+      }
+    },
+    "confirm": {
+      "typeToConfirm": "Geben Sie zur Bestätigung {text} ein.",
+      "dontAsk": "Heute nicht mehr fragen"
+    },
+    "hotkeys": {
+      "title": "Tastenkombinationen",
+      "filter": "Tastenkombinationen filtern",
+      "noMatches": "Keine Tastenkombination passt zu „{query}“.",
+      "then": "dann",
+      "row": "{label}, {keys}",
+      "groups": {
+        "global": "Allgemein"
+      },
+      "open": "Diese Liste"
+    },
+    "menu": {
+      "back": "Zurück zu {label}",
+      "filter": "{label} filtern",
+      "filterPlaceholder": "Filtern",
+      "noMatches": "Nichts passt zu „{query}“.",
+      "more": "Mehr",
+      "moreLabel": "Mehr: {label}"
+    },
+    "contextMenu": {
+      "label": "Seitenmenü",
+      "thisPage": "Diese Seite",
+      "anywhere": "Überall"
+    },
+    "scroll": {
+      "back": "Zurückblättern",
+      "forward": "Weiterblättern"
+    },
+    "accordion": {
+      "errors": "{count} Fehler | {count} Fehler"
+    },
+    "fieldSet": {
+      "fields": "{count} Feld | {count} Felder",
+      "enable": "{label} aktivieren"
+    },
+    "tabs": {
+      "back": "Zurück zu {label}",
+      "close": "{label} schließen",
+      "more": "Weitere Tabs: {label}"
+    },
+    "selection": {
+      "count": "{count} ausgewählt | {count} ausgewählt",
+      "clear": "Auswahl aufheben",
+      "cleared": "Auswahl aufgehoben"
+    },
+    "stepper": {
+      "announce": "Schritt {n} von {total}, {label}",
+      "counter": "Schritt {n} von {total}",
+      "next": "Weiter",
+      "back": "Zurück",
+      "finish": "Abschließen",
+      "edit": "Bearbeiten",
+      "completed": "abgeschlossen",
+      "errors": "{count} Fehler | {count} Fehler",
+      "optional": "optional",
+      "optionalNote": "Optional"
+    },
+    "splitter": {
+      "resize": "Größe von {label} ändern",
+      "size": "{label}: {percent} %",
+      "restore": "{label} anzeigen"
+    },
+    "breadcrumb": {
+      "label": "Brotkrumennavigation",
+      "more": "Ausgeblendete Ebenen anzeigen",
+      "siblings": "Weitere Seiten neben {label}"
+    },
+    "menuBar": {
+      "open": "Menü öffnen",
+      "drawer": "Menü"
+    },
+    "titleBar": {
+      "back": "Zurück",
+      "done": "Fertig"
+    },
+    "sideBar": {
+      "collapse": "Seitenleiste einklappen",
+      "expand": "Seitenleiste ausklappen",
+      "toggle": "Seitenleiste ein- oder ausblenden",
+      "resize": "Größe der Seitenleiste ändern",
+      "group": "Navigation",
+      "nextRegion": "Nächster Bereich",
+      "prevRegion": "Vorheriger Bereich",
+      "action": "{action}: {label}"
+    },
+    "command": {
+      "label": "Befehlsmenü",
+      "placeholder": "Befehl eingeben oder suchen…",
+      "trigger": "Suchen oder springen zu…",
+      "recent": "Zuletzt verwendet",
+      "actions": "Aktionen",
+      "matches": "Schnelle Treffer",
+      "more": "Tiefensuche",
+      "deeper": "Überall nach „{query}“ suchen",
+      "searching": "Suche läuft…",
+      "results": "{count} Ergebnis | {count} Ergebnisse",
+      "empty": "Nichts passt zu „{query}“.",
+      "failed": "Die Suche ist fehlgeschlagen. Versuchen Sie es erneut.",
+      "move": "Navigieren",
+      "open": "Öffnen"
+    },
+    "pageShell": {
+      "skip": "Zum Inhalt springen",
+      "main": "Inhalt",
+      "detail": "Details"
+    },
+    "paginator": {
+      "label": "Seitennavigation",
+      "range": "{from}–{to} von {total}",
+      "matches": "{count} von {total} passen",
+      "clearFilters": "Leeren",
+      "selectAll": "Alle {total} auswählen",
+      "rows": "Zeilen",
+      "rowsLabel": "Zeilen pro Seite",
+      "goTo": "Gehe zu",
+      "goToLabel": "Gehe zu Seite, 1 bis {count}",
+      "goToTitle": "Gehe zu Seite",
+      "goToAction": "Los",
+      "ofCount": "von {count}",
+      "first": "Erste Seite",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "last": "Letzte Seite",
+      "previousText": "Zurück",
+      "nextText": "Weiter",
+      "page": "Seite {page}",
+      "pageOf": "Seite {page} von {count}",
+      "pageOfGo": "Seite {page} von {count}, gehe zu Seite",
+      "loadMore": "Mehr laden",
+      "loadMoreCount": "{shown} von {total}",
+      "loaded": "{count} weitere geladen"
+    },
+    "virtualScroller": {
+      "position": "{index} von {total}"
+    },
+    "tree": {
+      "filter": "Filtern",
+      "clearFilter": "Filter löschen",
+      "matchesNone": "Keine Treffer",
+      "matches": "{count} Treffer | {count} Treffer",
+      "noMatches": "Nichts passt zu „{query}“",
+      "failed": "Fehlgeschlagen",
+      "retry": "Wiederholen",
+      "loading": "Wird geladen…",
+      "moved": "{node} verschoben",
+      "movedInto": "{node} unter {parent} verschoben"
+    },
+    "meter": {
+      "other": "Sonstige",
+      "ofMax": "{value} von {max}",
+      "tooltip": "{label}: {value} ({share} %)",
+      "share": "{share} %"
+    },
+    "timeline": {
+      "earlier": "{count} früheren anzeigen | {count} frühere anzeigen",
+      "state": {
+        "done": "erledigt",
+        "current": "aktuell",
+        "upcoming": "bevorstehend",
+        "failed": "fehlgeschlagen"
+      }
+    },
+    "feed": {
+      "system": "System",
+      "new": "Neue Aktivität: {entry}",
+      "refresh": "Aktualisieren",
+      "refreshing": "Wird aktualisiert…",
+      "earlier": "Früher",
+      "empty": "Noch keine Aktivitäten.",
+      "comment": "Kommentar",
+      "commentPlaceholder": "Kommentar hinzufügen…",
+      "send": "Kommentar senden"
+    },
+    "orderList": {
+      "edit": "Bearbeiten",
+      "done": "Fertig",
+      "dragHint": "Gedrückt halten und ziehen, um die Reihenfolge zu ändern",
+      "filter": "Filtern",
+      "filtered": "Filter löschen, um die Reihenfolge zu ändern",
+      "help": "Mit den Pfeiltasten durch die Liste, mit der Leertaste auswählen, mit Strg und einer Pfeiltaste den Eintrag verschieben.",
+      "move": "Verschieben",
+      "top": "Ganz nach oben",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "bottom": "Ganz nach unten",
+      "moved": "{item} an Position {position} von {count} verschoben",
+      "movedBlock": "{count} Einträge an Position {position} von {total} verschoben"
+    },
+    "pickList": {
+      "available": "Verfügbar",
+      "selected": "Ausgewählt",
+      "selectAll": "Alle in {list} auswählen",
+      "filter": "{list} filtern",
+      "moveSelected": "Ausgewählte nach {list} verschieben",
+      "moveAll": "Alle nach {list} verschieben",
+      "moved": "{count} Eintrag nach {list} verschoben | {count} Einträge nach {list} verschoben",
+      "items": "{count} Einträge",
+      "tapAdd": "Tippen Sie auf einen Eintrag, um ihn zu {list} hinzuzufügen.",
+      "tapRemove": "Tippen Sie auf einen Eintrag oder wischen Sie ihn nach links, um ihn zurück nach {list} zu verschieben."
+    },
+    "dataView": {
+      "layout": "Layout",
+      "list": "Liste",
+      "grid": "Raster",
+      "showList": "Als Liste anzeigen",
+      "showGrid": "Als Raster anzeigen",
+      "sort": "Sortieren",
+      "sortBy": "Sortieren nach",
+      "order": "Reihenfolge",
+      "ascending": "Aufsteigend",
+      "descending": "Absteigend",
+      "sortLabel": "Sortierung: {field}, {order}",
+      "sorted": "Sortiert nach {field}, {order}",
+      "loadingPage": "Seite {page} wird geladen…",
+      "loading": "Wird geladen…",
+      "loadingMore": "Weitere werden geladen…",
+      "page": "Seite {page} von {count}",
+      "empty": "Nichts anzuzeigen"
+    },
+    "orgChart": {
+      "hidden": "{count} Person ausgeblendet | {count} Personen ausgeblendet",
+      "more": "Weitere Ebenen",
+      "zoom": "Zoom",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "An Ansicht anpassen",
+      "zoomLevel": "{value} %",
+      "help": "Ziehen Sie die Fläche, um sie zu verschieben; zoomen Sie mit Strg + Mausrad oder den Schaltflächen. Mit den Pfeiltasten wechseln Sie zwischen Knoten, Eingabe wählt aus, die Leertaste öffnet oder schließt eine Ebene.",
+      "teamOf": "Team · {count}"
+    },
+    "dataTable": {
+      "selectRow": "{name} auswählen",
+      "selectPage": "Seite auswählen",
+      "selected": "{count} ausgewählt",
+      "selectAll": "Alle {total}",
+      "allSelected": "Alle {total} ausgewählt",
+      "clearSelection": "Auswahl aufheben",
+      "selectionCountNone": "Keine Zeilen ausgewählt",
+      "selectionCount": "{count} Zeile ausgewählt | {count} Zeilen ausgewählt",
+      "selectUnit": "Auswählen",
+      "rows": "Zeilen",
+      "cells": "Zellen",
+      "sortAscending": "{column} aufsteigend",
+      "sortDescending": "{column} absteigend",
+      "sortedBy": "Sortiert nach {columns}",
+      "sortCleared": "Sortierung aufgehoben",
+      "filterColumn": "{column} filtern",
+      "filterActive": "{column} filtern, aktiv",
+      "any": "Beliebig",
+      "contains": "Enthält…",
+      "clear": "Leeren",
+      "apply": "Anwenden",
+      "addCondition": "Bedingung hinzufügen",
+      "removeCondition": "Bedingung entfernen",
+      "condition": "Bedingung {index}",
+      "join": "Bedingungen verknüpfen",
+      "and": "Und",
+      "or": "Oder",
+      "operatorLabel": "{column}: Bedingung",
+      "valueLabel": "{column}: Wert",
+      "toLabel": "{column}: bis",
+      "days": "Tagen",
+      "operator": {
+        "contains": "Enthält",
+        "notContains": "Enthält nicht",
+        "startsWith": "Beginnt mit",
+        "endsWith": "Endet mit",
+        "equals": "Ist gleich",
+        "empty": "Ist leer",
+        "notEmpty": "Ist nicht leer",
+        "number": {
+          "equals": "=",
+          "notEquals": "≠",
+          "lt": "<",
+          "gt": ">",
+          "between": "Zwischen",
+          "empty": "Ist leer",
+          "notEmpty": "Ist nicht leer"
+        },
+        "date": {
+          "before": "Vor",
+          "after": "Nach",
+          "between": "Zwischen",
+          "lastDays": "In den letzten",
+          "empty": "Ist leer",
+          "notEmpty": "Ist nicht leer"
+        }
+      },
+      "activeFilters": "Aktive Filter",
+      "clearAll": "Alle löschen",
+      "matchCount": "{count} von {total}",
+      "chip": "{column}: {value}",
+      "resultsNone": "Keine Ergebnisse",
+      "results": "{count} Ergebnis | {count} Ergebnisse",
+      "groupBy": "Nach {column} gruppieren",
+      "ungroup": "Gruppierung aufheben",
+      "groupLabel": "{value}, {count} Zeilen",
+      "groupToggle": "{value} ein- oder ausblenden",
+      "details": "Details zu {name}",
+      "columns": "Spalten",
+      "columnsCount": "Spalten · {shown} von {total}",
+      "reset": "Zurücksetzen",
+      "done": "Fertig",
+      "columnMoved": "{column} an Position {position} verschoben",
+      "columnResized": "{column} {width} px",
+      "width": "{width} px",
+      "more": "Weitere Aktionen für {name}",
+      "locked": "Gesperrt: {reason}",
+      "unlockRow": "Zeile entsperren. Gesperrt: {reason}",
+      "unlock": "Entsperren",
+      "unlockQuestion": "{name} zum Bearbeiten entsperren?",
+      "unlocked": "{name} zum Bearbeiten entsperrt",
+      "relock": "Zeile sperren",
+      "edit": "Zeile bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "loading": "{label} werden geladen…",
+      "emptyTitle": "Keine {label}",
+      "emptyFiltered": "Keine Treffer",
+      "clearFilters": "Filter löschen",
+      "yes": "Ja",
+      "no": "Nein",
+      "sortAndFilter": "Sortieren und filtern",
+      "sort": "Sortieren",
+      "filter": "Filtern",
+      "show": "{count} anzeigen",
+      "showResults": "Ergebnisse anzeigen",
+      "textAsc": "A–Z",
+      "textDesc": "Z–A",
+      "numberAsc": "niedrigste zuerst",
+      "numberDesc": "höchste zuerst",
+      "dateAsc": "älteste zuerst",
+      "dateDesc": "neueste zuerst",
+      "sortOption": "{column} · {order}",
+      "copied": "{count} Zelle kopiert | {count} Zellen kopiert",
+      "total": "Σ {value}",
+      "selectionMode": "Auswahlmodus",
+      "exitSelection": "Auswahl beenden",
+      "actions": "Aktionen",
+      "detailsColumn": "Details",
+      "lockColumn": "Sperre",
+      "refresh": "Aktualisieren",
+      "refreshing": "Wird aktualisiert…"
+    },
+    "treeTable": {
+      "expand": "{name} ausklappen",
+      "collapse": "{name} einklappen",
+      "expandAll": "Ausklappen",
+      "collapseAll": "Einklappen",
+      "openToLevel": "Öffnen bis Ebene",
+      "level": "Ebene {level}",
+      "show": "Anzeigen",
+      "withPath": "Mit Pfad",
+      "matchesOnly": "Nur Treffer",
+      "addChild": "Untereintrag hinzufügen",
+      "indent": "Einrücken",
+      "outdent": "Ausrücken",
+      "delete": "Löschen",
+      "total": "Gesamt · {count} {label}",
+      "totalShort": "Gesamt",
+      "items": "{count} Eintrag | {count} Einträge",
+      "path": "Pfad",
+      "back": "Zurück"
+    },
+    "carousel": {
+      "name": "Karussell",
+      "slide": "Folie",
+      "slideOf": "{index} von {count}",
+      "position": "{index} / {count}",
+      "show": "Folie {index} anzeigen",
+      "previous": "Vorherige Folie",
+      "next": "Nächste Folie",
+      "pause": "Pause",
+      "play": "Abspielen",
+      "open": "{title} öffnen",
+      "announce": "Folie {index} von {count}: {title}",
+      "announceUntitled": "Folie {index} von {count}"
+    },
+    "compare": {
+      "name": "{before} und {after} vergleichen",
+      "value": "{value} %",
+      "showFull": "{label} vollständig anzeigen",
+      "blend": "{before} und {after} überblenden",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "zoom": "{value} %"
+    },
+    "gallery": {
+      "open": "{title} öffnen",
+      "select": "{title} auswählen",
+      "selected": "{count} ausgewählt",
+      "selectedCountNone": "Keine Bilder ausgewählt",
+      "selectedCount": "{count} Bild ausgewählt | {count} Bilder ausgewählt",
+      "image": "Bild {index}",
+      "failed": "Das Bild konnte nicht geladen werden",
+      "done": "Fertig"
+    },
+    "viewer": {
+      "count": "{index} / {count}",
+      "announce": "Bild {index} von {count}: {title}",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "zoom": "{value} %",
+      "download": "Herunterladen",
+      "close": "Schließen",
+      "show": "Bild {index} anzeigen",
+      "swipe": "Wischen für das nächste",
+      "thumbnails": "Bilder"
+    },
+    "shell": {
+      "update": {
+        "summary": "Eine neue Version ist verfügbar",
+        "detail": "Laden Sie die Seite neu, um sie zu verwenden. Speichern Sie vorher Ihre Arbeit.",
+        "reload": "Neu laden"
+      },
+      "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "user": {
+        "menu": "{name}, Kontomenü",
+        "theme": "Design",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "auto": "Automatisch",
+        "sign_out": "Abmelden"
+      }
+    },
+    "language": {
+      "label": "Sprache",
+      "current": "Sprache: {name}"
+    }
+  }
+}

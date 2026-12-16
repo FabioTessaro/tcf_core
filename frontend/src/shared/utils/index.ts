@@ -4,6 +4,7 @@ export {
   addMonths,
   addYears,
   dateParts,
+  dateHint,
   datePattern,
   daysInMonth,
   formatDate,
@@ -60,3 +61,4 @@ export type { KeyFilter, KeyFilterPreset } from "./keyFilter";
 export { contrastRatio, hexToRgb, hsvToRgb, normaliseHex, rgbToHex, rgbToHsv } from "./colour";
 export type { Hsv, Rgb } from "./colour";
 export { acceptsFile, formatBytes, isPreviewableImage } from "./files";
+export { internalRedirect } from "./redirect";

@@ -1,0 +1,39 @@
+{
+  "tcf_core": {
+    "auth": {
+      "brand": {
+        "kicker": "Portal",
+        "motto": "Fabricado con la misma tolerancia.",
+        "lead": "Tu trabajo, tus herramientas, tu equipo. Aquí.",
+        "build": "Compilación {build}",
+        "place": "Italia"
+      },
+      "fields": {
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "email_required": "Introduce tu correo electrónico.",
+        "email_invalid": "Introduce un correo como nombre{'@'}example.com.",
+        "password_required": "Introduce tu contraseña."
+      },
+      "login": {
+        "title": "Iniciar sesión",
+        "intro": "Usa tu correo electrónico y tu contraseña del trabajo.",
+        "forgot": "¿Has olvidado tu contraseña?",
+        "submit": "Iniciar sesión",
+        "submitting": "Iniciando sesión…"
+      },
+      "forgot_password": {
+        "title": "Recuperar la contraseña",
+        "intro": "Introduce tu correo electrónico y te enviaremos un enlace para elegir una nueva contraseña.",
+        "submit": "Enviar enlace",
+        "submitting": "Enviando…",
+        "back": "Volver a iniciar sesión",
+        "sent_title": "Revisa tu correo",
+        "sent_text": "Si {email} pertenece a una cuenta, te llegará un enlace para elegir una nueva contraseña. Puede tardar unos minutos: revisa también la carpeta de correo no deseado.",
+        "resend": "Volver a enviar",
+        "resend_in": "Volver a enviar · {time}",
+        "resent": "Enviado de nuevo."
+      }
+    }
+  }
+}

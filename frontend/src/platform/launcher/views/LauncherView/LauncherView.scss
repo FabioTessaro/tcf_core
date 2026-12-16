@@ -1,0 +1,293 @@
+@use "@/styles/abstracts" as *;
+
+// The launcher (portal root).
+
+// Desktop and tablet: the header is a band on bg with the pattern on
+// surface-2 past a line leaning 10° (as the sign-in cover); the apps are
+// wide tiles of at least 240 on surface with shadow 1, the icon beside the
+// name. In each tile's top left corner an accent tab carries the number,
+// its right edge slanted at 10°; under the pointer it runs the tile's whole
+// width. The icon and name are centred in the space under the tab; the
+// tile keeps its height.
+
+// Phones: a plain header; the apps an index list, each entry under a line,
+// numbered in mono accent, the icon bare.
+
+// Rows and tiles ripple when pressed (v-ripple), with no pressed fill: on a
+// surface this large the fill would hide the band. Enter on a link opens
+// it at once, so the keyboard needs none.
+
+.launcher-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+// --- Header ---------------------------------------------------------------------
+
+.launcher-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-7) var(--space-6);
+  overflow: hidden;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-bg);
+}
+
+.launcher-head-art {
+  position: absolute;
+  inset: 0 -50% 0 55%;
+  overflow: hidden;
+  border-left: var(--line-mark) solid var(--color-accent);
+  background: var(--color-surface-2);
+  transform: skewX(-10deg);
+  transform-origin: bottom left;
+}
+
+.launcher-head-art-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink-strong);
+  transform: skewX(10deg);
+  transform-origin: bottom left;
+}
+
+.launcher-head-words {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.launcher-kicker {
+  @include type-role("overline");
+
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.launcher-slash {
+  color: var(--color-accent);
+}
+
+.launcher-title {
+  @include type-role("display");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.launcher-greeting {
+  @include type-role("body");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+// --- Placeholder and empty state -------------------------------------------------
+
+.launcher-placeholder {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--size-launcher-list);
+}
+
+.launcher-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-8) var(--space-5);
+  border: var(--line-hair) dashed var(--color-line-strong);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.launcher-empty-title {
+  @include type-role("section-title");
+
+  margin: 0;
+  color: var(--color-ink-strong);
+}
+
+.launcher-empty-text {
+  @include type-role("body");
+
+  max-width: var(--size-launcher-list);
+  margin: 0;
+}
+
+// --- Sections: Recent, then All apps -------------------------------------------------
+
+.launcher-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.launcher-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.launcher-section-title {
+  @include type-role("overline");
+
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+// --- Tiles (desktop and tablet) ------------------------------------------------------
+
+.launcher-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-launcher-card), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.launcher-app {
+  @include state-transition(border-color, color);
+  @include focus-ring;
+
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  height: 100%;
+
+  // Centred in the space under the tab: half its height moves from the
+  // bottom padding to the top, so the tile keeps its height.
+  padding: calc(var(--space-6) + var(--size-launcher-tab-height) / 2) var(--space-5)
+    calc(var(--space-6) - var(--size-launcher-tab-height) / 2);
+  overflow: hidden;
+  border: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+
+  @include hover {
+    border-color: var(--color-line-strong);
+
+    .launcher-app-icon {
+      color: var(--color-accent);
+    }
+
+    .launcher-app-index {
+      width: calc(100% + var(--size-launcher-tab-height) * var(--cut-slope));
+    }
+  }
+}
+
+// The tab: the number on accent, the right edge leaning 10°.
+.launcher-app-index {
+  @include type-role("mono-s");
+  @include state-transition(width);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: var(--size-launcher-tab);
+  height: var(--size-launcher-tab-height);
+  padding-left: var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--size-launcher-tab-height) * var(--cut-slope)) 100%,
+    0 100%
+  );
+}
+
+.launcher-app-icon {
+  @include state-transition(color);
+
+  display: flex;
+  color: var(--color-ink-strong);
+}
+
+.launcher-app-title {
+  @include type-role("panel-title");
+
+  flex: 1;
+  min-width: 0;
+}
+
+.launcher-app-go {
+  display: none;
+}
+
+// --- Index list (phones) --------------------------------------------------------------
+
+@include phone {
+  .launcher-head {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .launcher-head-art {
+    display: none;
+  }
+
+  .launcher-title {
+    @include type-role("page-title");
+  }
+
+  .launcher-apps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .launcher-apps li {
+    border-top: var(--line-hair) solid var(--color-line-strong);
+  }
+
+  .launcher-app {
+    @include state-transition(background-color);
+    @include focus-ring($inset: true);
+
+    min-height: var(--size-option-rich-phone);
+    padding: var(--space-3) var(--space-1);
+    border: 0;
+    background: none;
+    box-shadow: none;
+
+    @include hover {
+      background: var(--color-surface-2);
+
+      .launcher-app-index {
+        width: auto;
+      }
+    }
+  }
+
+  .launcher-app-index {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+    color: var(--color-accent);
+    clip-path: none;
+  }
+
+  .launcher-app-icon {
+    color: var(--color-ink-muted);
+  }
+
+  .launcher-app-go {
+    display: block;
+    color: var(--color-ink-muted);
+  }
+}

@@ -92,10 +92,12 @@ export function daysInMonth(year: number, month: number): number {
 }
 
 /**
- * Whether LOCALE names a region ("en-GB", "it-IT", "en-US"). Only a regional
- * locale brings its own conventions (date order, 12- or 24-hour clock, first
- * weekday); a bare language ("en") takes the portal's defaults: dd/mm/yyyy,
- * a 24-hour clock, weeks from Monday. Guide candidate.
+ * Whether LOCALE names a region ("en-GB", "it-IT", "en-US"). A regional
+ * locale brings all its conventions (date order, 12- or 24-hour clock, first
+ * weekday). A bare language ("de", "ja") keeps its own date order (de
+ * dd.mm.yyyy, ja yyyy/mm/dd), except month first (bare "en" is the US
+ * order), where the portal's dd/mm/yyyy holds; its clock is 24-hour and its
+ * weeks start on Monday. Guide candidate.
  */
 export function hasRegion(locale: string): boolean {
   try {
@@ -162,8 +164,10 @@ export interface DatePattern {
   display: string;
   /** Luxon format without padding, for typing: "d/M/yyyy". */
   parse: string;
-  /** The hint shown to users: "dd/mm/yyyy". */
+  /** The hint in English letters: "dd/mm/yyyy" (dateHint writes the language's). */
   hint: string;
+  /** The hint's layout: "{day}/{month}/{year}". */
+  template: string;
   /** Order of the parts. */
   order: ("day" | "month" | "year")[];
   separator: string;
@@ -176,13 +180,21 @@ const defaultPattern: DatePattern = {
   display: "dd'/'MM'/'yyyy",
   parse: "d'/'M'/'yyyy",
   hint: "dd/mm/yyyy",
+  template: "{day}/{month}/{year}",
   order: ["day", "month", "year"],
   separator: "/",
 };
 
-/** How LOCALE writes a short numeric date (dd/mm/yyyy when it names no region). */
+/**
+ * How LOCALE writes a short numeric date; a bare language whose order is
+ * month first (en) writes dd/mm/yyyy (see hasRegion).
+ */
 export function datePattern(locale: string): DatePattern {
-  if (!hasRegion(locale)) return defaultPattern;
+  const own = localePattern(locale);
+  return !hasRegion(locale) && own.order[0] === "month" ? defaultPattern : own;
+}
+
+function localePattern(locale: string): DatePattern {
   const known = patterns.get(locale);
   if (known) return known;
   const parts = new Intl.DateTimeFormat(locale, {
@@ -196,39 +208,59 @@ export function datePattern(locale: string): DatePattern {
   const display: string[] = [];
   const parse: string[] = [];
   const hint: string[] = [];
+  const template: string[] = [];
   for (const part of parts) {
     if (part.type === "day") {
       order.push("day");
       display.push("dd");
       parse.push("d");
       hint.push("dd");
+      template.push("{day}");
     } else if (part.type === "month") {
       order.push("month");
       display.push("MM");
       parse.push("M");
       hint.push("mm");
+      template.push("{month}");
     } else if (part.type === "year") {
       order.push("year");
       display.push("yyyy");
       parse.push("yyyy");
       hint.push("yyyy");
+      template.push("{year}");
     } else if (part.type === "literal") {
       separator = part.value.trim() || part.value;
       // Luxon formats: literal text is quoted.
       display.push(`'${part.value}'`);
       parse.push(`'${part.value}'`);
       hint.push(part.value);
+      template.push(part.value);
     }
   }
   const pattern = {
     display: display.join(""),
     parse: parse.join(""),
     hint: hint.join(""),
+    template: template.join(""),
     order,
     separator,
   };
   patterns.set(locale, pattern);
   return pattern;
+}
+
+/**
+ * PATTERN's hint in the language's letters for day, month and year (LETTERS):
+ * "gg/mm/aaaa" in Italian, "TT.MM.JJJJ" in German.
+ */
+export function dateHint(
+  pattern: DatePattern,
+  letters: { day: string; month: string; year: string },
+): string {
+  return pattern.template
+    .replace("{day}", letters.day)
+    .replace("{month}", letters.month)
+    .replace("{year}", letters.year);
 }
 
 /** A date as the locale writes it: "28/11/2026". */

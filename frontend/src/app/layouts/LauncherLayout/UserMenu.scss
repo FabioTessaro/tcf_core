@@ -1,0 +1,52 @@
+@use "@/styles/abstracts" as *;
+
+// The trigger: the avatar and first name, a fill on hover (a text button);
+// the menu's header: the full name over the email.
+
+.user-menu-trigger {
+  @include state-transition(background-color);
+  @include focus-ring;
+
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-control-s);
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.user-menu-name {
+  @include type-role("body-s-strong");
+}
+
+.user-menu-head {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--line-hair) solid var(--color-line);
+}
+
+.user-menu-full {
+  @include type-role("body-strong");
+
+  color: var(--color-ink-strong);
+}
+
+.user-menu-email {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}
+
+@include phone {
+  .user-menu-name {
+    @include visually-hidden;
+  }
+}

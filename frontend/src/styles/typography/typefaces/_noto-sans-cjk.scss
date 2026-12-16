@@ -1,8 +1,8 @@
 // Typeface: Noto Sans for Chinese and Japanese (guide 107), variable weight
-// 250–700. Bundled ahead of use: no language in shared/i18n/languages.ts has
-// these scripts yet, so the faces are declared but no role names the
-// families, and the browser loads nothing. Merged into noto-sans.$families
-// and noto-sans.$faces; the sources are described in
+// 250–700. Japanese (ja) and simplified Chinese (zh) use it; traditional
+// Chinese is bundled ahead of use: no language in shared/i18n/languages.ts
+// has that script, so the browser never loads its slices. Merged into
+// noto-sans.$families and noto-sans.$faces; the sources are described in
 // assets/fonts/noto-sans/SOURCE.md. Generated from Google's stylesheet: keep
 // the slices as served when refreshing.
 

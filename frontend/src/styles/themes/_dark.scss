@@ -4,7 +4,9 @@
 
 // The dark theme: data-theme="dark" on the root (the theme store), or the
 // system preference while no theme is set yet (before the portal starts).
-// Defines the same tokens as the light theme (FE-STY-006).
+// Defines the same tokens as the light theme (FE-STY-006). On any other
+// element it makes a dark island whatever the theme: the brand panels of the
+// sign-in pages.
 
 @mixin -tokens {
   color-scheme: dark;
@@ -25,7 +27,8 @@
   --icon-grade: #{map.get(tokens.$icon-grade, "dark")};
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   @include -tokens;
 }
 

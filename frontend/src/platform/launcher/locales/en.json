@@ -2,7 +2,24 @@
   "tcf_core": {
     "launcher": {
       "title": "Apps",
-      "not_found": { "title": "Page not found" }
+      "kicker": "Portal",
+      "heading": "Your apps",
+      "greeting": "Welcome back, {name}.",
+      "sections": {
+        "recent": "Recent",
+        "all": "All apps"
+      },
+      "empty": {
+        "title": "No apps yet",
+        "text": "The apps you can use will appear here. If you expected one, ask your administrator."
+      },
+      "error": "The apps could not be loaded.",
+      "retry": "Try again",
+      "not_found": {
+        "title": "Page not found",
+        "text": "This page doesn’t exist, or you don’t have access to it.",
+        "back": "Back to your apps"
+      }
     }
   }
 }

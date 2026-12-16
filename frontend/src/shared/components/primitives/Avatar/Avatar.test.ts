@@ -9,7 +9,7 @@ import Avatar from "./Avatar.vue";
 describe("Avatar (03.02)", () => {
   it("shows the initials of the first and last names, named by the full name", async () => {
     const wrapper = render(Avatar, { props: { name: "anna maria weber" } });
-    expect(wrapper.get(".avatar-initials").text()).toBe("AW");
+    expect(wrapper.get(".avatar-initials").attributes("data-initials")).toBe("AW");
     const tile = wrapper.get(".avatar-tile");
     expect(tile.attributes("role")).toBe("img");
     expect(tile.attributes("aria-label")).toBe("anna maria weber");
@@ -18,7 +18,7 @@ describe("Avatar (03.02)", () => {
 
   it("shows one letter below 24 px", () => {
     const wrapper = render(Avatar, { props: { name: "Anna Weber", size: "xs" } });
-    expect(wrapper.get(".avatar-initials").text()).toBe("A");
+    expect(wrapper.get(".avatar-initials").attributes("data-initials")).toBe("A");
   });
 
   it("is decorative next to a visible name", () => {
@@ -39,7 +39,7 @@ describe("Avatar (03.02)", () => {
     await wrapper.setProps({ src: "/missing.jpg" });
     await wrapper.get("img").trigger("error");
     expect(wrapper.find("img").exists()).toBe(false);
-    expect(wrapper.get(".avatar-initials").text()).toBe("AW");
+    expect(wrapper.get(".avatar-initials").attributes("data-initials")).toBe("AW");
   });
 
   it("shows an icon for teams and suppliers", () => {

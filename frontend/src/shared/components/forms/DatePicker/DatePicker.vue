@@ -12,6 +12,7 @@ import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vu
 
 import { useFieldControl, usePhone, useTexts } from "@shared/composables";
 import {
+  dateHint,
   datePattern,
   formatDate,
   formatTime,
@@ -86,6 +87,14 @@ const zone = computed(() => props.zone ?? localZone());
 const hasDate = computed(() => props.mode !== "time");
 const hasTime = computed(() => props.mode === "time" || props.mode === "datetime");
 const pattern = computed(() => datePattern(locale.value));
+// The format hint in the language's letters ("gg/mm/aaaa").
+const hint = computed(() =>
+  dateHint(pattern.value, {
+    day: t("common.form.date.letters.day"),
+    month: t("common.form.date.letters.month"),
+    year: t("common.form.date.letters.year"),
+  }),
+);
 const timeHint = computed(() =>
   uses12Hours(locale.value) ? `h:mm ${meridiems(locale.value)[0]}` : "hh:mm",
 );
@@ -164,7 +173,7 @@ function readDate(text: string): { value: IsoDate | null } | { error: string } {
   if (result === null) return { value: null };
   if ("error" in result) {
     if (result.error === "format")
-      return { error: t("common.form.date.invalid", { pattern: pattern.value.hint }) };
+      return { error: t("common.form.date.invalid", { pattern: hint.value }) };
     const month = monthNames(locale.value, "long").at(result.month - 1) ?? "";
     return { error: t("common.form.date.daysInMonth", { month, days: result.days }) };
   }
@@ -214,7 +223,7 @@ function commitTyped(): void {
     found.end = t("common.form.date.rangeOrder");
   }
   if (props.mode === "datetime" && !parts.start && parts.time && !found.start) {
-    found.start = t("common.form.date.invalid", { pattern: pattern.value.hint });
+    found.start = t("common.form.date.invalid", { pattern: hint.value });
   }
   errors.value = found;
   if (Object.keys(found).length) return;
@@ -381,7 +390,7 @@ const pickerTitle = computed(() => control.label.value || openLabel.value);
           inputmode="numeric"
           autocomplete="off"
           :value="texts.start"
-          :placeholder="placeholderShown ? pattern.hint : undefined"
+          :placeholder="placeholderShown ? hint : undefined"
           :disabled="control.disabled.value"
           :readonly="control.readonly.value"
           :required="control.required.value"
@@ -406,7 +415,7 @@ const pickerTitle = computed(() => control.label.value || openLabel.value);
             inputmode="numeric"
             autocomplete="off"
             :value="texts.end"
-            :placeholder="placeholderShown ? pattern.hint : undefined"
+            :placeholder="placeholderShown ? hint : undefined"
             :disabled="control.disabled.value"
             :readonly="control.readonly.value"
             :aria-label="`${control.label.value} ${t('common.form.date.end')}`"

@@ -1,6 +1,6 @@
 # tcf_core
 
-Targets Platform Architecture Guide 1.8.0.
+Targets Platform Architecture Guide 1.10.0.
 
 The core of the TCF systems
 
@@ -31,7 +31,9 @@ just test-backend          # Frappe tests on the minimal test site
 ```
 
 The portal is served at `/portal` of the development site once built
-(`just build`); `just dev` starts the Vite dev server with hot reload.
+(`just build`). `just dev` starts the Vite dev server with hot reload: open
+the portal at <http://localhost:5173/portal>. Its pages still come from the
+bench (login wall, boot data); everything else is proxied to it.
 
 Shared tool configuration (`ruff.toml`, `mypy.ini`, `.pre-commit-config.yaml`,
 …) comes from the platform repository at the commit pinned in the `justfile`:

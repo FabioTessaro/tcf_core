@@ -9,6 +9,7 @@ $min-size: rem(11);
 $sizes: (
   "default": (
     "display": rem(40) rem(48),
+    "hero": rem(72) rem(76),
     "kpi": rem(32) rem(36),
     "page-title": rem(28) rem(36),
     "section-title": rem(22) rem(28),
@@ -54,6 +55,7 @@ $sizes: (
   ),
   "compact": (
     "display": rem(32) rem(40),
+    "hero": rem(64) rem(68),
     "kpi": rem(28) rem(32),
     "page-title": rem(24) rem(32),
     "section-title": rem(20) rem(26),

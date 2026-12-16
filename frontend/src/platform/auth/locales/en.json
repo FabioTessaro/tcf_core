@@ -1,8 +1,39 @@
 {
   "tcf_core": {
     "auth": {
-      "login": { "title": "Sign in" },
-      "reset_password": { "title": "Reset password" }
+      "brand": {
+        "kicker": "Portal",
+        "motto": "Built to the same tolerance.",
+        "lead": "Your work, your tools, your team. Here.",
+        "build": "Build {build}",
+        "place": "Italia"
+      },
+      "fields": {
+        "email": "Email",
+        "password": "Password",
+        "email_required": "Enter your email.",
+        "email_invalid": "Enter an email like name{'@'}example.com.",
+        "password_required": "Enter your password."
+      },
+      "login": {
+        "title": "Sign in",
+        "intro": "Use your work email and password.",
+        "forgot": "Forgot password?",
+        "submit": "Sign in",
+        "submitting": "Signing in…"
+      },
+      "forgot_password": {
+        "title": "Forgot password",
+        "intro": "Enter your email: we will send you a link to choose a new password.",
+        "submit": "Send link",
+        "submitting": "Sending…",
+        "back": "Back to sign in",
+        "sent_title": "Check your email",
+        "sent_text": "If {email} belongs to an account, a link to choose a new password is on its way. It can take a few minutes: check your spam folder too.",
+        "resend": "Send again",
+        "resend_in": "Send again · {time}",
+        "resent": "Sent again."
+      }
     }
   }
 }

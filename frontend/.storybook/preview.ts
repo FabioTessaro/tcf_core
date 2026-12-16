@@ -1,5 +1,6 @@
 // Every story renders as in the portal: the global styles, Pinia, the core
-// strings, the theme and density stores driven by the toolbar, the hosts of
+// strings in every registered language (the toolbar's language switch), the
+// theme and density stores driven by the toolbar, the hosts of
 // dialogs, tooltips and toasts, and an in-memory router so links with `to`
 // render and navigate without leaving the story.
 import "../src/styles/main.scss";
@@ -9,8 +10,14 @@ import { createPinia } from "pinia";
 import { createI18n } from "vue-i18n";
 import { createMemoryHistory, createRouter } from "vue-router";
 
-import en from "../src/shared/i18n/locales/en.json";
-import { applyLanguage, pluralRules } from "../src/shared/i18n";
+import {
+  applyLanguage,
+  defaultLanguage,
+  languages,
+  mergeLocales,
+  pluralRules,
+  type Messages,
+} from "../src/shared/i18n";
 import {
   densities,
   themePreferences,
@@ -25,12 +32,31 @@ import { DialogHost, HotkeysHelp, TooltipHost } from "../src/shared/components/o
 import { PageMenuHost } from "../src/shared/components/overlays";
 
 const pinia = createPinia();
+
+// The core common strings and core features' strings, by language.
+const files = import.meta.glob<Messages>(
+  ["../src/shared/i18n/locales/*.json", "../src/platform/*/locales/*.json"],
+  { eager: true, import: "default" },
+);
+const codes = languages.map((language) => language.code);
+const messages = Object.fromEntries(
+  codes.map((code) => [
+    code,
+    mergeLocales(
+      ...Object.entries(files)
+        .filter(([file]) => file.endsWith(`/${code}.json`))
+        .map(([, content]) => content),
+    ),
+  ]),
+);
 const i18n = createI18n({
   legacy: false,
-  locale: "en",
-  messages: { en },
-  pluralRules: pluralRules(["en"]),
+  locale: defaultLanguage,
+  fallbackLocale: defaultLanguage,
+  messages,
+  pluralRules: pluralRules(codes),
 });
+const languageNames = new Intl.DisplayNames([defaultLanguage], { type: "language" });
 
 // Any path matches one empty route: stories show where a link goes in the
 // address only (the current route is what `current` props are fed from).
@@ -44,7 +70,7 @@ setup((app) => {
   app.use(i18n);
   app.use(router);
 });
-applyLanguage("en");
+applyLanguage(defaultLanguage);
 
 // Viewports at each device class (01.04): a width inside each range.
 const px = (em: string) => Math.round(parseFloat(em) * 16);
@@ -69,12 +95,27 @@ const preview: Preview = {
       description: "Density",
       toolbar: { title: "Density", icon: "component", items: [...densities], dynamicTitle: true },
     },
+    language: {
+      description: "Language",
+      toolbar: {
+        title: "Language",
+        icon: "globe",
+        items: codes.map((code) => ({
+          value: code,
+          title: `${languageNames.of(code) ?? code} (${code})`,
+        })),
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "light", density: "default" },
+  initialGlobals: { theme: "light", density: "default", language: defaultLanguage },
   decorators: [
     (story, context) => {
       useThemeStore(pinia).setPreference(context.globals.theme as ThemePreference);
       useDensityStore(pinia).setDensity(context.globals.density as Density);
+      const language = (context.globals.language as string | undefined) ?? defaultLanguage;
+      i18n.global.locale.value = language;
+      applyLanguage(language);
       return story();
     },
     // The app's hosts for layers opened from code, as in App.vue.

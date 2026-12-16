@@ -418,6 +418,15 @@ $element-size: (
   "card-media": 4rem,
   "card-media-phone": 2.75rem,
   "data-grid-gap": 0.625rem,
+  // Sign-in pages (12.01): the form card (440).
+  "auth-card": 27.5rem,
+  // Launcher: the content (1200), the list (720), tiles (at least 240) and
+  // the numbered tab of a tile (40 × 24).
+  "launcher-content": 75rem,
+  "launcher-list": 45rem,
+  "launcher-card": 15rem,
+  "launcher-tab": 2.5rem,
+  "launcher-tab-height": 1.5rem,
   // Data table (10.01): header 34; rows 28 · 36 · 44 by density; cells
   // padded 10; the selection column 38, expand and lock columns 34; row
   // action icons 26; the in-cell bar 6; the filter row

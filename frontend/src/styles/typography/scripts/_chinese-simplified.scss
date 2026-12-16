@@ -1,0 +1,33 @@
+// Script: Chinese (simplified). Typeface-independent rules, desktop and mobile (guide 106).
+// Emits no CSS. Han and kana are taller and denser than Latin, so lines get
+// more leading; there is no italic or letter case, so neither is synthesised
+// nor applied; line-break strict keeps closing punctuation off the start of a line.
+// Words are not separated by spaces: the browser breaks between characters.
+
+$name: "chinese-simplified";
+$rules: (
+  "desktop": (
+    // Multiplier on the role's line height.
+    "line-height-factor": 1.15,
+    // Added to the role's letter spacing.
+    "letter-spacing": 0em,
+    "word-break": normal,
+    "line-break": strict,
+    "hyphens": manual,
+    "italics": false,
+    "capitalisation": false,
+    "figures": normal,
+    "punctuation": none,
+  ),
+  "mobile": (
+    "line-height-factor": 1.15,
+    "letter-spacing": 0em,
+    "word-break": normal,
+    "line-break": strict,
+    "hyphens": manual,
+    "italics": false,
+    "capitalisation": false,
+    "figures": normal,
+    "punctuation": none,
+  ),
+);

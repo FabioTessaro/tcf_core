@@ -1,0 +1,12 @@
+"""Error codes of the user's own account (guide 30)."""
+
+from frappe.utils.translations import N_
+
+from tcf_core.sdk.errors import ErrorCatalog, ErrorCode
+
+
+class AccountErrors(ErrorCatalog):
+    namespace = "core.account"
+    generic = N_("Your account could not be updated. Try again.")
+
+    LANGUAGE_UNAVAILABLE = ErrorCode(422, N_("This language is not available."))

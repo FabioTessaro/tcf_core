@@ -17,3 +17,25 @@ core_sdk_version = "0.1.0"
 website_route_rules = [
     {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
 ]
+
+# Install: the Auditor role, Frappe's login lockout and password policy, then the portal's
+# languages (patches are not run on a new site, so the same code runs here).
+after_install = [
+    "tcf_core.audit.patches.create_auditor_role.execute",
+    "tcf_core.auth.patches.apply_security_settings.execute",
+    "tcf_core.account.patches.enable_portal_languages.execute",
+]
+
+# Trace id and request guard (SYS-LIFE-001, SEC-MOD-020); response headers, error envelope
+# for Frappe's own errors (CT-BOOT-003, SEC-BASE-007, CT-ERR-001). ADR 0005.
+before_request = ["tcf_core.tcf_core_shared.requests.before_request"]
+# The guard again once API keys and tokens are authenticated (service accounts).
+auth_hooks = ["tcf_core.tcf_core_shared.requests.guard"]
+after_request = ["tcf_core.tcf_core_shared.requests.after_request"]
+
+doc_events = {
+    # Login, failed login and logout, from Frappe's authentication log (SEC-AUD-001).
+    "Activity Log": {"after_insert": "tcf_core.audit.events.on_activity_log"},
+    # Settings cache and configuration audit (DOM-SET-002, DOM-SET-006).
+    "Core Settings": {"on_update": "tcf_core.tcf_core_shared.events.on_core_settings_update"},
+}

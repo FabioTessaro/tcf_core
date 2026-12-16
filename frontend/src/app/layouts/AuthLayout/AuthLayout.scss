@@ -1,0 +1,170 @@
+@use "@/styles/abstracts" as *;
+
+// The sign-in layout (12.01). Colours follow the theme: the brand column on
+// bg; the pattern field on surface-2, the pattern in ink-strong at 2–8 %;
+// the form card on surface with a line border, an accent top edge and
+// shadow 2. The 10° line is the brand's cut angle: a box skewed by 10° from
+// one edge, whose border is the line and whose clipped content is the
+// pattern, skewed back upright.
+
+.auth-layout {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+// The language menu: top right, over the pattern (phones: level with the logo).
+.auth-language {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1;
+}
+
+.auth-logo {
+  --logo-height: var(--size-control-l);
+
+  align-self: flex-start;
+}
+
+// The build under the card exists for phones only.
+.auth-meta-phone {
+  display: none;
+}
+
+.auth-brand-column {
+  display: flex;
+  flex: 0 0 50%;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-7) var(--space-8);
+}
+
+.auth-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7) var(--space-6);
+  overflow: hidden;
+}
+
+// Desktop: the field starts at a line leaning 10° from the vertical.
+.auth-art {
+  position: absolute;
+  inset: 0 -50% 0 0;
+  overflow: hidden;
+  border-left: var(--line-mark) solid var(--color-accent);
+  background: var(--color-surface-2);
+  transform: skewX(-10deg);
+  transform-origin: bottom left;
+}
+
+.auth-art-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink-strong);
+  transform: skewX(10deg);
+  transform-origin: bottom left;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--size-auth-card);
+  padding: var(--space-6);
+  border: var(--line-hair) solid var(--color-line);
+  border-top: var(--line-track) solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-2);
+}
+
+// Page changes in the card: out with a fade, in with a short slide.
+.auth-forward-leave-active,
+.auth-back-leave-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-exit),
+    transform var(--dur-fast) var(--ease-exit);
+}
+
+.auth-forward-enter-active,
+.auth-back-enter-active {
+  transition:
+    opacity var(--dur-moderate) var(--ease-enter),
+    transform var(--dur-moderate) var(--ease-enter);
+}
+
+.auth-forward-enter-from {
+  opacity: 0;
+  transform: translateX(var(--space-5));
+}
+
+.auth-back-enter-from {
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--space-5)));
+}
+
+.auth-forward-leave-to,
+.auth-back-leave-to {
+  opacity: 0;
+}
+
+// Phones: the brand as a header (logo, kicker, motto), then the card on a
+// page split across: flat bg above, the pattern below a line rising 10°
+// to the right, passing behind the card's upper part.
+@include phone {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-language {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+
+  .auth-brand-column {
+    flex: none;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-2);
+  }
+
+  .auth-brand-column :deep(.auth-brand-lead),
+  .auth-brand-column :deep(.auth-brand-meta) {
+    display: none;
+  }
+
+  .auth-main {
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .auth-meta-phone {
+    position: relative;
+    display: flex;
+    padding-inline: var(--space-1);
+  }
+
+  .auth-art {
+    inset: calc(2 * var(--space-8)) 0 -50%;
+    border-top: var(--line-mark) solid var(--color-accent);
+    border-left: 0;
+    transform: skewY(-10deg);
+    transform-origin: top left;
+  }
+
+  .auth-art-fill {
+    transform: skewY(10deg);
+    transform-origin: top left;
+  }
+
+  .auth-card {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+}

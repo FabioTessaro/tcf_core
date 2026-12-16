@@ -195,7 +195,12 @@
         "start": "Start",
         "end": "End",
         "range": "{start} – {end}",
-        "time": "time"
+        "time": "time",
+        "letters": {
+          "day": "dd",
+          "month": "mm",
+          "year": "yyyy"
+        }
       },
       "colour": {
         "open": "Choose colour",
@@ -690,6 +695,26 @@
       "show": "Show image {index}",
       "swipe": "Swipe for the next",
       "thumbnails": "Images"
+    },
+    "shell": {
+      "update": {
+        "summary": "A new version is available",
+        "detail": "Reload to use it. Save your work first.",
+        "reload": "Reload"
+      },
+      "network": "The server cannot be reached. Check your connection and try again.",
+      "user": {
+        "menu": "{name}, account menu",
+        "theme": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "Auto",
+        "sign_out": "Sign out"
+      }
+    },
+    "language": {
+      "label": "Language",
+      "current": "Language: {name}"
     }
   }
 }

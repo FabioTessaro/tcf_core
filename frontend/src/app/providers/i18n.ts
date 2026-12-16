@@ -2,7 +2,7 @@
 // app's locale files, merged per language (FE-I18N-002, 003).
 import { createI18n } from "vue-i18n";
 
-import { boot } from "@shared/frappe";
+import { boot, errorMessages } from "@shared/frappe";
 import {
   defaultLanguage,
   languageOf,
@@ -46,6 +46,10 @@ export const i18n = createI18n({
   legacy: false,
   locale: languageOf(boot.lang).code,
   fallbackLocale: defaultLanguage,
-  messages: collectMessages(coreFiles, appLocales),
+  // Error messages are generated from the catalogs, by language (FE-I18N-006).
+  messages: collectMessages(coreFiles, [
+    ...appLocales,
+    ...Object.entries(errorMessages).map(([lang, messages]) => ({ lang, messages })),
+  ]),
   pluralRules: pluralRules(languages.map((language) => language.code)),
 });

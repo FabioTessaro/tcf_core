@@ -12,6 +12,7 @@ import { breakpoints } from "./src/shared/constants/breakpoints";
 /** The type roles of src/styles/typography/_roles.scss. */
 export const typeRoles = [
   "display",
+  "hero",
   "kpi",
   "page-title",
   "section-title",

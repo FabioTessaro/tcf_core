@@ -1,23 +1,26 @@
 // Mount a component with the portal's providers (guide 401): a fresh Pinia
-// and the core strings in English. Feature apps reuse it through @tests.
+// and the core strings and error messages in English, plus a feature's own (MESSAGES). Feature
+// apps reuse it through @tests.
 import { mount, type ComponentMountingOptions } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { defineComponent, type Component } from "vue";
 import { createI18n } from "vue-i18n";
 
-import { pluralRules } from "@shared/i18n";
+import { errorMessages } from "@shared/frappe";
+import { mergeLocales, pluralRules, type Messages } from "@shared/i18n";
 import en from "@shared/i18n/locales/en.json";
 
 export function render<C extends Component>(
   component: C,
   options: ComponentMountingOptions<C> = {},
+  messages: Messages = {},
 ) {
   const pinia = createPinia();
   setActivePinia(pinia);
   const i18n = createI18n({
     legacy: false,
     locale: "en",
-    messages: { en },
+    messages: { en: mergeLocales(en, errorMessages.en ?? {}, messages) },
     pluralRules: pluralRules(["en"]),
   });
   return mount(component, {
