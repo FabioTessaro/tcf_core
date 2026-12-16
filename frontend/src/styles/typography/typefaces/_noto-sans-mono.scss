@@ -3,9 +3,30 @@
 // (FE-FONT-002); sources in assets/fonts/noto-sans-mono/SOURCE.md.
 
 $name: "noto-sans-mono";
+
+// Han and kana come from the script's Noto Sans face (proportional: Noto
+// Sans Mono has none), so identifiers keep their Latin letters monospaced.
 $families: (
   "latin": (
     "Noto Sans Mono",
+    ui-monospace,
+    monospace,
+  ),
+  "japanese": (
+    "Noto Sans Mono",
+    "Noto Sans JP",
+    ui-monospace,
+    monospace,
+  ),
+  "chinese-simplified": (
+    "Noto Sans Mono",
+    "Noto Sans SC",
+    ui-monospace,
+    monospace,
+  ),
+  "chinese-traditional": (
+    "Noto Sans Mono",
+    "Noto Sans TC",
     ui-monospace,
     monospace,
   ),

@@ -1,0 +1,720 @@
+{
+  "common": {
+    "loading": "正在加载…",
+    "brand": "TCF",
+    "avatar": {
+      "presence": {
+        "available": "有空",
+        "busy": "忙碌",
+        "away": "离开",
+        "offline": "离线"
+      }
+    },
+    "badge": {
+      "overflow": "{max}+"
+    },
+    "chip": {
+      "remove": "移除{label}"
+    },
+    "keys": {
+      "short": {
+        "control": "Ctrl",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Esc",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "空格",
+        "backspace": "Backspace",
+        "delete": "Del",
+        "up": "↑",
+        "down": "↓",
+        "left": "←",
+        "right": "→",
+        "command": "⌘",
+        "option": "⌥",
+        "macShift": "⇧"
+      },
+      "name": {
+        "control": "Ctrl 键",
+        "alt": "Alt 键",
+        "shift": "Shift 键",
+        "escape": "Esc 键",
+        "enter": "Enter 键",
+        "tab": "Tab 键",
+        "space": "空格键",
+        "backspace": "退格键",
+        "delete": "Delete 键",
+        "up": "上箭头键",
+        "down": "下箭头键",
+        "left": "左箭头键",
+        "right": "右箭头键",
+        "command": "Command 键",
+        "option": "Option 键"
+      }
+    },
+    "progress": {
+      "done": "{label}：已完成"
+    },
+    "skeleton": {
+      "slow": "所需时间比平时长。"
+    },
+    "close": "关闭",
+    "cancel": "取消",
+    "button": {
+      "badge": "{label}，{badge}",
+      "working": "正在处理…"
+    },
+    "dialog": {
+      "maximise": "最大化",
+      "restore": "还原",
+      "move": "移动对话框",
+      "moveHint": "使用方向键移动，按 Home 键复位。",
+      "discard": {
+        "title": "放弃更改？",
+        "message": "您的编辑尚未保存。",
+        "keep": "继续编辑",
+        "confirm": "放弃"
+      }
+    },
+    "severity": {
+      "info": "信息：",
+      "success": "成功：",
+      "warning": "警告：",
+      "danger": "错误：",
+      "help": "帮助："
+    },
+    "message": {
+      "fields": "{list}。"
+    },
+    "toast": {
+      "region": "通知",
+      "more": "还有 {count} 条",
+      "showAll": "全部显示",
+      "showFewer": "收起"
+    },
+    "scrollTop": "返回顶部",
+    "form": {
+      "optional": "（可选）",
+      "info": "关于{label}",
+      "clear": "清除{label}",
+      "clearAll": "全部清除",
+      "counter": "{count} / {max}",
+      "remaining": "还可输入 {count} 个字符",
+      "summary": "请检查 {count} 个字段：",
+      "readonly": "只读",
+      "number": {
+        "increment": "增加{label}",
+        "decrement": "减少{label}",
+        "min": "不能小于 {min}。",
+        "max": "不能大于 {max}。",
+        "invalid": "请输入数字。"
+      },
+      "password": {
+        "show": "显示密码",
+        "capsLock": "大写锁定已打开",
+        "strength": "强度：{level}",
+        "levels": {
+          "weak": "弱",
+          "fair": "一般",
+          "good": "良好",
+          "strong": "强"
+        },
+        "met": "已满足",
+        "unmet": "未满足",
+        "match": "两次输入的密码一致。",
+        "mismatch": "两次输入的密码不一致。"
+      },
+      "otp": {
+        "verifying": "正在验证代码…",
+        "verified": "代码已通过验证"
+      },
+      "tags": {
+        "added": "已添加{value}",
+        "removed": "已移除{value}",
+        "more": "+{count}",
+        "duplicate": "{value}已存在",
+        "list": "{label}：值"
+      },
+      "mask": {
+        "incomplete": "{label}不完整。",
+        "format": "格式：{pattern}"
+      },
+      "keyFilter": {
+        "integer": "仅限 0–9",
+        "decimal": "仅限数字",
+        "alpha": "仅限字母",
+        "alphanumeric": "仅限字母和数字",
+        "hex": "仅限 0–9 和 A–F",
+        "custom": "此处不允许",
+        "removed": "已删除 {count} 个不允许的字符。"
+      },
+      "select": {
+        "placeholder": "请选择…",
+        "filter": "筛选",
+        "noMatches": "无匹配项",
+        "create": "创建“{value}”",
+        "more": "+{count}",
+        "loading": "正在加载选项…",
+        "done": "完成",
+        "selected": "已选 {count} 项"
+      },
+      "cascade": {
+        "back": "返回",
+        "separator": "/"
+      },
+      "listbox": {
+        "selected": "已选 {count} 项",
+        "clear": "清除",
+        "noMatches": "没有与“{query}”匹配的项。"
+      },
+      "date": {
+        "open": "选择日期",
+        "openTime": "选择时间",
+        "previousMonth": "上个月",
+        "nextMonth": "下个月",
+        "previousYear": "前几年",
+        "nextYear": "后几年",
+        "chooseMonth": "选择年月",
+        "invalid": "请使用 {pattern} 格式。",
+        "daysInMonth": "{month}有 {days} 天。",
+        "before": "请选择 {date} 或之后的日期。",
+        "after": "请选择 {date} 或之前的日期。",
+        "unavailable": "不能选择 {date}。",
+        "rangeOrder": "结束日期早于开始日期。",
+        "timeInvalid": "请输入类似 {example} 的时间。",
+        "selected": "已选择",
+        "today": "今天",
+        "now": "现在",
+        "done": "完成",
+        "hours": "小时",
+        "hoursShort": "时",
+        "minutes": "分钟",
+        "minutesShort": "分",
+        "period": "上午或下午",
+        "start": "开始",
+        "end": "结束",
+        "range": "{start} – {end}",
+        "time": "时间",
+        "letters": {
+          "day": "dd",
+          "month": "mm",
+          "year": "yyyy"
+        }
+      },
+      "colour": {
+        "open": "选择颜色",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "format": "格式",
+        "area": "饱和度和亮度",
+        "hue": "色相",
+        "value": "饱和度 {saturation}%，亮度 {brightness}%",
+        "invalid": "请使用 6 位十六进制数字。",
+        "contrastLow": "白底对比度 {ratio} : 1 — 对文字而言太浅",
+        "contrastOk": "白底对比度 {ratio} : 1",
+        "swatches": "预设颜色",
+        "custom": "自定义颜色 {hex}",
+        "red": "红",
+        "green": "绿",
+        "blue": "蓝"
+      },
+      "slider": {
+        "minimum": "最小值",
+        "maximum": "最大值"
+      },
+      "rating": {
+        "star": "{count} 星",
+        "clear": "清除评分",
+        "words": {
+          "1": "差",
+          "2": "一般",
+          "3": "好",
+          "4": "很好",
+          "5": "极好"
+        },
+        "averageNoCount": "{value} 分（满分 5 分）",
+        "average": "{value} 分（满分 5 分），{count} 条评价"
+      },
+      "file": {
+        "browse": "浏览",
+        "none": "未选择文件",
+        "drop": "将文件拖放到此处，或",
+        "dropLink": "浏览",
+        "release": "松开即可上传",
+        "remove": "移除{name}",
+        "retry": "重试",
+        "retryFile": "重试{name}",
+        "progress": "{name}，{percent}%",
+        "uploaded": "{name}已上传",
+        "failed": "{name}上传失败：{reason}",
+        "tooLarge": "文件超过 {max}",
+        "wrongType": "不接受此文件类型",
+        "tooMany": "最多 {max} 个文件",
+        "sizeOf": "{done} / {total}",
+        "replace": "替换",
+        "open": "打开",
+        "add": "添加",
+        "addFiles": "添加文件",
+        "addFile": "添加文件",
+        "camera": "拍照",
+        "library": "照片图库",
+        "files": "浏览文件",
+        "photo": "照片 {index}：{name}",
+        "removePhoto": "移除照片 {index}",
+        "count": "{count} / {max}",
+        "pickedUp": "已拿起{name}，位置 {position} / {total}。使用方向键移动，按空格键放下。",
+        "moved": "{name}，位置 {position} / {total}",
+        "dropped": "{name}已放到位置 {position}"
+      },
+      "inplace": {
+        "edit": "编辑{label}，{value}",
+        "save": "保存",
+        "cancel": "取消",
+        "empty": "空",
+        "saving": "正在保存…"
+      },
+      "switch": {
+        "saving": "正在保存…"
+      },
+      "treeSelect": {
+        "apply": "应用"
+      }
+    },
+    "confirm": {
+      "typeToConfirm": "请输入 {text} 以确认。",
+      "dontAsk": "今天不再询问"
+    },
+    "hotkeys": {
+      "title": "键盘快捷键",
+      "filter": "筛选快捷键",
+      "noMatches": "没有与“{query}”匹配的快捷键。",
+      "then": "然后",
+      "row": "{label}，{keys}",
+      "groups": {
+        "global": "全局"
+      },
+      "open": "此列表"
+    },
+    "menu": {
+      "back": "返回{label}",
+      "filter": "筛选{label}",
+      "filterPlaceholder": "筛选",
+      "noMatches": "没有与“{query}”匹配的项。",
+      "more": "更多",
+      "moreLabel": "更多：{label}"
+    },
+    "contextMenu": {
+      "label": "页面菜单",
+      "thisPage": "此页面",
+      "anywhere": "任意位置"
+    },
+    "scroll": {
+      "back": "向前滚动",
+      "forward": "向后滚动"
+    },
+    "accordion": {
+      "errors": "{count} 个错误"
+    },
+    "fieldSet": {
+      "fields": "{count} 个字段",
+      "enable": "启用{label}"
+    },
+    "tabs": {
+      "back": "返回{label}",
+      "close": "关闭{label}",
+      "more": "更多标签页：{label}"
+    },
+    "selection": {
+      "count": "已选 {count} 项",
+      "clear": "清除选择",
+      "cleared": "已清除选择"
+    },
+    "stepper": {
+      "announce": "第 {n} 步，共 {total} 步，{label}",
+      "counter": "第 {n} 步，共 {total} 步",
+      "next": "下一步",
+      "back": "上一步",
+      "finish": "完成",
+      "edit": "编辑",
+      "completed": "已完成",
+      "errors": "{count} 个错误",
+      "optional": "可选",
+      "optionalNote": "可选"
+    },
+    "splitter": {
+      "resize": "调整{label}大小",
+      "size": "{label}：{percent}%",
+      "restore": "显示{label}"
+    },
+    "breadcrumb": {
+      "label": "面包屑导航",
+      "more": "显示隐藏的层级",
+      "siblings": "与{label}同级的其他页面"
+    },
+    "menuBar": {
+      "open": "打开菜单",
+      "drawer": "菜单"
+    },
+    "titleBar": {
+      "back": "返回",
+      "done": "完成"
+    },
+    "sideBar": {
+      "collapse": "收起侧边栏",
+      "expand": "展开侧边栏",
+      "toggle": "显示或隐藏侧边栏",
+      "resize": "调整侧边栏大小",
+      "group": "导航",
+      "nextRegion": "下一区域",
+      "prevRegion": "上一区域",
+      "action": "{action}：{label}"
+    },
+    "command": {
+      "label": "命令菜单",
+      "placeholder": "输入命令或搜索…",
+      "trigger": "搜索或跳转到…",
+      "recent": "最近",
+      "actions": "操作",
+      "matches": "快速匹配",
+      "more": "深度搜索",
+      "deeper": "在所有位置搜索“{query}”",
+      "searching": "正在搜索…",
+      "results": "{count} 个结果",
+      "empty": "没有与“{query}”匹配的项。",
+      "failed": "搜索失败。请重试。",
+      "move": "移动",
+      "open": "打开"
+    },
+    "pageShell": {
+      "skip": "跳到内容",
+      "main": "内容",
+      "detail": "详细信息"
+    },
+    "paginator": {
+      "label": "分页",
+      "range": "第 {from}–{to} 项，共 {total} 项",
+      "matches": "{total} 项中有 {count} 项匹配",
+      "clearFilters": "清除",
+      "selectAll": "选择全部 {total} 项",
+      "rows": "行数",
+      "rowsLabel": "每页行数",
+      "goTo": "转到",
+      "goToLabel": "转到页码，1 到 {count}",
+      "goToTitle": "转到页面",
+      "goToAction": "转到",
+      "ofCount": "/ {count}",
+      "first": "第一页",
+      "previous": "上一页",
+      "next": "下一页",
+      "last": "最后一页",
+      "previousText": "上一页",
+      "nextText": "下一页",
+      "page": "第 {page} 页",
+      "pageOf": "第 {page} 页，共 {count} 页",
+      "pageOfGo": "第 {page} 页，共 {count} 页，转到页面",
+      "loadMore": "加载更多",
+      "loadMoreCount": "{shown} / {total}",
+      "loaded": "又加载了 {count} 项"
+    },
+    "virtualScroller": {
+      "position": "{index} / {total}"
+    },
+    "tree": {
+      "filter": "筛选",
+      "clearFilter": "清除筛选",
+      "matchesNone": "无匹配项",
+      "matches": "{count} 个匹配项",
+      "noMatches": "没有与“{query}”匹配的项",
+      "failed": "失败",
+      "retry": "重试",
+      "loading": "正在加载…",
+      "moved": "已移动{node}",
+      "movedInto": "已将{node}移到{parent}下"
+    },
+    "meter": {
+      "other": "其他",
+      "ofMax": "{value} / {max}",
+      "tooltip": "{label}：{value}（{share}%）",
+      "share": "{share}%"
+    },
+    "timeline": {
+      "earlier": "显示更早的 {count} 项",
+      "state": {
+        "done": "已完成",
+        "current": "进行中",
+        "upcoming": "即将开始",
+        "failed": "失败"
+      }
+    },
+    "feed": {
+      "system": "系统",
+      "new": "新动态：{entry}",
+      "refresh": "刷新",
+      "refreshing": "正在刷新…",
+      "earlier": "更早",
+      "empty": "暂无动态。",
+      "comment": "评论",
+      "commentPlaceholder": "添加评论…",
+      "send": "发送评论"
+    },
+    "orderList": {
+      "edit": "编辑",
+      "done": "完成",
+      "dragHint": "按住并拖动以重新排序",
+      "filter": "筛选",
+      "filtered": "清除筛选后才能重新排序",
+      "help": "使用方向键在列表中移动，按空格键选择，按 Ctrl 和方向键移动项目。",
+      "move": "移动",
+      "top": "移到顶部",
+      "up": "上移",
+      "down": "下移",
+      "bottom": "移到底部",
+      "moved": "已将{item}移到第 {position} 位，共 {count} 位",
+      "movedBlock": "已将 {count} 个项目移到第 {position} 位，共 {total} 位"
+    },
+    "pickList": {
+      "available": "可选",
+      "selected": "已选",
+      "selectAll": "选择{list}中的全部项",
+      "filter": "筛选{list}",
+      "moveSelected": "将所选项移到{list}",
+      "moveAll": "全部移到{list}",
+      "moved": "已将 {count} 个项目移到{list}",
+      "items": "{count} 个项目",
+      "tapAdd": "点按项目即可将其添加到{list}。",
+      "tapRemove": "点按项目或将其向左滑动，即可将其移回{list}。"
+    },
+    "dataView": {
+      "layout": "布局",
+      "list": "列表",
+      "grid": "网格",
+      "showList": "以列表显示",
+      "showGrid": "以网格显示",
+      "sort": "排序",
+      "sortBy": "排序依据",
+      "order": "顺序",
+      "ascending": "升序",
+      "descending": "降序",
+      "sortLabel": "排序：{field}，{order}",
+      "sorted": "已按{field}{order}排序",
+      "loadingPage": "正在加载第 {page} 页…",
+      "loading": "正在加载…",
+      "loadingMore": "正在加载更多…",
+      "page": "第 {page} 页，共 {count} 页",
+      "empty": "没有可显示的内容"
+    },
+    "orgChart": {
+      "hidden": "已隐藏 {count} 人",
+      "more": "更多层级",
+      "zoom": "缩放",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适合视图",
+      "zoomLevel": "{value}%",
+      "help": "拖动画布可平移，按 Ctrl 并滚动滚轮或使用按钮可缩放。方向键在节点间移动，Enter 键选择，空格键展开或收起层级。",
+      "teamOf": "团队 · {count}"
+    },
+    "dataTable": {
+      "selectRow": "选择{name}",
+      "selectPage": "选择本页",
+      "selected": "已选 {count} 项",
+      "selectAll": "全部 {total} 项",
+      "allSelected": "已选择全部 {total} 项",
+      "clearSelection": "清除选择",
+      "selectionCountNone": "未选择任何行",
+      "selectionCount": "已选择 {count} 行",
+      "selectUnit": "选择",
+      "rows": "行",
+      "cells": "单元格",
+      "sortAscending": "{column}升序",
+      "sortDescending": "{column}降序",
+      "sortedBy": "已按{columns}排序",
+      "sortCleared": "已清除排序",
+      "filterColumn": "筛选{column}",
+      "filterActive": "筛选{column}，已启用",
+      "any": "任意",
+      "contains": "包含…",
+      "clear": "清除",
+      "apply": "应用",
+      "addCondition": "添加条件",
+      "removeCondition": "删除条件",
+      "condition": "条件 {index}",
+      "join": "条件组合方式",
+      "and": "且",
+      "or": "或",
+      "operatorLabel": "{column}：条件",
+      "valueLabel": "{column}：值",
+      "toLabel": "{column}：至",
+      "days": "天",
+      "operator": {
+        "contains": "包含",
+        "notContains": "不包含",
+        "startsWith": "开头是",
+        "endsWith": "结尾是",
+        "equals": "等于",
+        "empty": "为空",
+        "notEmpty": "不为空",
+        "number": {
+          "equals": "=",
+          "notEquals": "≠",
+          "lt": "<",
+          "gt": ">",
+          "between": "介于",
+          "empty": "为空",
+          "notEmpty": "不为空"
+        },
+        "date": {
+          "before": "早于",
+          "after": "晚于",
+          "between": "介于",
+          "lastDays": "最近",
+          "empty": "为空",
+          "notEmpty": "不为空"
+        }
+      },
+      "activeFilters": "已启用的筛选",
+      "clearAll": "全部清除",
+      "matchCount": "{count} / {total}",
+      "chip": "{column}：{value}",
+      "resultsNone": "无结果",
+      "results": "{count} 个结果",
+      "groupBy": "按{column}分组",
+      "ungroup": "取消分组",
+      "groupLabel": "{value}，{count} 行",
+      "groupToggle": "显示或隐藏{value}",
+      "details": "{name}的详细信息",
+      "columns": "列",
+      "columnsCount": "列 · {shown} / {total}",
+      "reset": "重置",
+      "done": "完成",
+      "columnMoved": "已将{column}移到第 {position} 位",
+      "columnResized": "{column} {width} px",
+      "width": "{width} px",
+      "more": "{name}的更多操作",
+      "locked": "已锁定：{reason}",
+      "unlockRow": "解锁行。已锁定：{reason}",
+      "unlock": "解锁",
+      "unlockQuestion": "解锁{name}以进行编辑？",
+      "unlocked": "已解锁{name}，可以编辑",
+      "relock": "锁定行",
+      "edit": "编辑行",
+      "save": "保存",
+      "cancel": "取消",
+      "loading": "正在加载{label}…",
+      "emptyTitle": "没有{label}",
+      "emptyFiltered": "无匹配项",
+      "clearFilters": "清除筛选",
+      "yes": "是",
+      "no": "否",
+      "sortAndFilter": "排序和筛选",
+      "sort": "排序",
+      "filter": "筛选",
+      "show": "显示 {count} 项",
+      "showResults": "显示结果",
+      "textAsc": "A–Z",
+      "textDesc": "Z–A",
+      "numberAsc": "从小到大",
+      "numberDesc": "从大到小",
+      "dateAsc": "从旧到新",
+      "dateDesc": "从新到旧",
+      "sortOption": "{column} · {order}",
+      "copied": "已复制 {count} 个单元格",
+      "total": "Σ {value}",
+      "selectionMode": "选择模式",
+      "exitSelection": "退出选择",
+      "actions": "操作",
+      "detailsColumn": "详细信息",
+      "lockColumn": "锁定",
+      "refresh": "刷新",
+      "refreshing": "正在刷新…"
+    },
+    "treeTable": {
+      "expand": "展开{name}",
+      "collapse": "收起{name}",
+      "expandAll": "展开",
+      "collapseAll": "收起",
+      "openToLevel": "展开到层级",
+      "level": "第 {level} 级",
+      "show": "显示",
+      "withPath": "含路径",
+      "matchesOnly": "仅匹配项",
+      "addChild": "添加子项",
+      "indent": "增加缩进",
+      "outdent": "减少缩进",
+      "delete": "删除",
+      "total": "合计 · {count} {label}",
+      "totalShort": "合计",
+      "items": "{count} 项",
+      "path": "路径",
+      "back": "返回"
+    },
+    "carousel": {
+      "name": "轮播",
+      "slide": "幻灯片",
+      "slideOf": "{index} / {count}",
+      "position": "{index} / {count}",
+      "show": "显示第 {index} 张幻灯片",
+      "previous": "上一张幻灯片",
+      "next": "下一张幻灯片",
+      "pause": "暂停",
+      "play": "播放",
+      "open": "打开{title}",
+      "announce": "第 {index} 张幻灯片，共 {count} 张：{title}",
+      "announceUntitled": "第 {index} 张幻灯片，共 {count} 张"
+    },
+    "compare": {
+      "name": "比较{before}和{after}",
+      "value": "{value}%",
+      "showFull": "完整显示{label}",
+      "blend": "叠加{before}和{after}",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "zoom": "{value}%"
+    },
+    "gallery": {
+      "open": "打开{title}",
+      "select": "选择{title}",
+      "selected": "已选 {count} 项",
+      "selectedCountNone": "未选择任何图片",
+      "selectedCount": "已选择 {count} 张图片",
+      "image": "图片 {index}",
+      "failed": "无法加载图片",
+      "done": "完成"
+    },
+    "viewer": {
+      "count": "{index} / {count}",
+      "announce": "第 {index} 张图片，共 {count} 张：{title}",
+      "previous": "上一张图片",
+      "next": "下一张图片",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "zoom": "{value}%",
+      "download": "下载",
+      "close": "关闭",
+      "show": "显示第 {index} 张图片",
+      "swipe": "滑动查看下一张",
+      "thumbnails": "图片"
+    },
+    "shell": {
+      "update": {
+        "summary": "有新版本可用",
+        "detail": "重新加载页面即可使用新版本。请先保存您的工作。",
+        "reload": "重新加载"
+      },
+      "network": "无法连接到服务器。请检查网络连接后重试。",
+      "user": {
+        "menu": "{name}，账户菜单",
+        "theme": "主题",
+        "light": "浅色",
+        "dark": "深色",
+        "auto": "自动",
+        "sign_out": "退出登录"
+      }
+    },
+    "language": {
+      "label": "语言",
+      "current": "语言：{name}"
+    }
+  }
+}

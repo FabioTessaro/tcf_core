@@ -1,0 +1,23 @@
+{
+  "tcf_core": {
+    "launcher": {
+      "title": "App",
+      "kicker": "Portale",
+      "heading": "Le tue app",
+      "greeting": "Ciao, {name}.",
+      "sections": {
+        "recent": "Recenti",
+        "all": "Tutte le app"
+      },
+      "empty": {
+        "title": "Ancora nessuna app",
+        "text": "Qui compariranno le app che puoi usare. Se ne aspettavi una, chiedi al tuo amministratore."
+      },
+      "error": "Non è stato possibile caricare le app.",
+      "retry": "Riprova",
+      "not_found": {
+        "title": "Pagina non trovata"
+      }
+    }
+  }
+}

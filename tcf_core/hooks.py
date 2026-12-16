@@ -18,11 +18,12 @@ website_route_rules = [
     {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
 ]
 
-# Install: the Auditor role, then Frappe's login lockout and password policy (patches are
-# not run on a new site, so the same code runs here).
+# Install: the Auditor role, Frappe's login lockout and password policy, then the portal's
+# languages (patches are not run on a new site, so the same code runs here).
 after_install = [
     "tcf_core.audit.patches.create_auditor_role.execute",
     "tcf_core.auth.patches.apply_security_settings.execute",
+    "tcf_core.account.patches.enable_portal_languages.execute",
 ]
 
 # Trace id and request guard (SYS-LIFE-001, SEC-MOD-020); response headers, error envelope

@@ -195,7 +195,12 @@
         "start": "Start",
         "end": "End",
         "range": "{start} – {end}",
-        "time": "time"
+        "time": "time",
+        "letters": {
+          "day": "dd",
+          "month": "mm",
+          "year": "yyyy"
+        }
       },
       "colour": {
         "open": "Choose colour",

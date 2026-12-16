@@ -1,0 +1,23 @@
+{
+  "tcf_core": {
+    "launcher": {
+      "title": "Apps",
+      "kicker": "Portal",
+      "heading": "Ihre Apps",
+      "greeting": "Willkommen zurück, {name}.",
+      "sections": {
+        "recent": "Zuletzt verwendet",
+        "all": "Alle Apps"
+      },
+      "empty": {
+        "title": "Noch keine Apps",
+        "text": "Hier erscheinen die Apps, die Sie verwenden können. Fehlt eine, wenden Sie sich an Ihre Administration."
+      },
+      "error": "Die Apps konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "not_found": {
+        "title": "Seite nicht gefunden"
+      }
+    }
+  }
+}

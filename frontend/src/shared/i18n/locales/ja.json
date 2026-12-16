@@ -1,0 +1,720 @@
+{
+  "common": {
+    "loading": "読み込んでいます…",
+    "brand": "TCF",
+    "avatar": {
+      "presence": {
+        "available": "連絡可能",
+        "busy": "取り込み中",
+        "away": "離席中",
+        "offline": "オフライン"
+      }
+    },
+    "badge": {
+      "overflow": "{max}+"
+    },
+    "chip": {
+      "remove": "{label}を削除"
+    },
+    "keys": {
+      "short": {
+        "control": "Ctrl",
+        "alt": "Alt",
+        "shift": "Shift",
+        "escape": "Esc",
+        "enter": "Enter",
+        "tab": "Tab",
+        "space": "Space",
+        "backspace": "Backspace",
+        "delete": "Del",
+        "up": "↑",
+        "down": "↓",
+        "left": "←",
+        "right": "→",
+        "command": "⌘",
+        "option": "⌥",
+        "macShift": "⇧"
+      },
+      "name": {
+        "control": "Ctrl キー",
+        "alt": "Alt キー",
+        "shift": "Shift キー",
+        "escape": "Esc キー",
+        "enter": "Enter キー",
+        "tab": "Tab キー",
+        "space": "スペースキー",
+        "backspace": "Backspace キー",
+        "delete": "Delete キー",
+        "up": "上矢印キー",
+        "down": "下矢印キー",
+        "left": "左矢印キー",
+        "right": "右矢印キー",
+        "command": "Command キー",
+        "option": "Option キー"
+      }
+    },
+    "progress": {
+      "done": "{label}：完了"
+    },
+    "skeleton": {
+      "slow": "いつもより時間がかかっています。"
+    },
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "button": {
+      "badge": "{label}、{badge}",
+      "working": "処理しています…"
+    },
+    "dialog": {
+      "maximise": "最大化",
+      "restore": "元のサイズに戻す",
+      "move": "ダイアログを移動",
+      "moveHint": "矢印キーで移動し、Home キーで元の位置に戻します。",
+      "discard": {
+        "title": "変更を破棄しますか？",
+        "message": "編集内容は保存されていません。",
+        "keep": "編集を続ける",
+        "confirm": "破棄"
+      }
+    },
+    "severity": {
+      "info": "情報：",
+      "success": "成功：",
+      "warning": "警告：",
+      "danger": "エラー：",
+      "help": "ヘルプ："
+    },
+    "message": {
+      "fields": "{list}。"
+    },
+    "toast": {
+      "region": "通知",
+      "more": "ほか {count} 件",
+      "showAll": "すべて表示",
+      "showFewer": "表示を減らす"
+    },
+    "scrollTop": "ページの先頭へ",
+    "form": {
+      "optional": "（任意）",
+      "info": "{label}について",
+      "clear": "{label}をクリア",
+      "clearAll": "すべてクリア",
+      "counter": "{count} / {max}",
+      "remaining": "残り {count} 文字",
+      "summary": "{count} 件の項目を確認してください：",
+      "readonly": "読み取り専用",
+      "number": {
+        "increment": "{label}を増やす",
+        "decrement": "{label}を減らす",
+        "min": "{min} 以上にしてください。",
+        "max": "{max} 以下にしてください。",
+        "invalid": "数値を入力してください。"
+      },
+      "password": {
+        "show": "パスワードを表示",
+        "capsLock": "Caps Lock がオンです",
+        "strength": "強度：{level}",
+        "levels": {
+          "weak": "弱い",
+          "fair": "普通",
+          "good": "良い",
+          "strong": "強い"
+        },
+        "met": "達成",
+        "unmet": "未達成",
+        "match": "パスワードが一致しています。",
+        "mismatch": "パスワードが一致しません。"
+      },
+      "otp": {
+        "verifying": "コードを確認しています…",
+        "verified": "コードを確認しました"
+      },
+      "tags": {
+        "added": "{value}を追加しました",
+        "removed": "{value}を削除しました",
+        "more": "+{count}",
+        "duplicate": "{value}はすでにあります",
+        "list": "{label}：値"
+      },
+      "mask": {
+        "incomplete": "{label}が不完全です。",
+        "format": "形式：{pattern}"
+      },
+      "keyFilter": {
+        "integer": "0～9 のみ",
+        "decimal": "数字のみ",
+        "alpha": "英字のみ",
+        "alphanumeric": "英数字のみ",
+        "hex": "0～9 と A～F のみ",
+        "custom": "ここでは使用できません",
+        "removed": "使用できない文字を {count} 文字削除しました。"
+      },
+      "select": {
+        "placeholder": "選択…",
+        "filter": "絞り込み",
+        "noMatches": "該当なし",
+        "create": "「{value}」を作成",
+        "more": "+{count}",
+        "loading": "選択肢を読み込んでいます…",
+        "done": "完了",
+        "selected": "{count} 件選択"
+      },
+      "cascade": {
+        "back": "戻る",
+        "separator": "/"
+      },
+      "listbox": {
+        "selected": "{count} 件選択",
+        "clear": "クリア",
+        "noMatches": "「{query}」に一致するものはありません。"
+      },
+      "date": {
+        "open": "日付を選択",
+        "openTime": "時刻を選択",
+        "previousMonth": "前の月",
+        "nextMonth": "次の月",
+        "previousYear": "前の年",
+        "nextYear": "次の年",
+        "chooseMonth": "年月を選択",
+        "invalid": "{pattern} の形式で入力してください。",
+        "daysInMonth": "{month}は {days} 日までです。",
+        "before": "{date} 以降の日付を選択してください。",
+        "after": "{date} 以前の日付を選択してください。",
+        "unavailable": "{date} は選択できません。",
+        "rangeOrder": "終了が開始より前になっています。",
+        "timeInvalid": "{example} のような形式で時刻を入力してください。",
+        "selected": "選択済み",
+        "today": "今日",
+        "now": "現在",
+        "done": "完了",
+        "hours": "時",
+        "hoursShort": "時",
+        "minutes": "分",
+        "minutesShort": "分",
+        "period": "午前または午後",
+        "start": "開始",
+        "end": "終了",
+        "range": "{start}～{end}",
+        "time": "時刻",
+        "letters": {
+          "day": "dd",
+          "month": "mm",
+          "year": "yyyy"
+        }
+      },
+      "colour": {
+        "open": "色を選択",
+        "hex": "HEX",
+        "rgb": "RGB",
+        "format": "形式",
+        "area": "彩度と明度",
+        "hue": "色相",
+        "value": "彩度 {saturation}%、明度 {brightness}%",
+        "invalid": "16 進数 6 桁で入力してください。",
+        "contrastLow": "白地で {ratio} : 1 — 文字色には明るすぎます",
+        "contrastOk": "白地で {ratio} : 1",
+        "swatches": "プリセットの色",
+        "custom": "カスタムカラー {hex}",
+        "red": "赤",
+        "green": "緑",
+        "blue": "青"
+      },
+      "slider": {
+        "minimum": "最小",
+        "maximum": "最大"
+      },
+      "rating": {
+        "star": "星 {count} 個",
+        "clear": "評価をクリア",
+        "words": {
+          "1": "悪い",
+          "2": "まあまあ",
+          "3": "良い",
+          "4": "とても良い",
+          "5": "最高"
+        },
+        "averageNoCount": "5 点中 {value} 点",
+        "average": "5 点中 {value} 点、レビュー {count} 件"
+      },
+      "file": {
+        "browse": "参照",
+        "none": "ファイルが選択されていません",
+        "drop": "ここにファイルをドロップするか、",
+        "dropLink": "参照してください",
+        "release": "離すとアップロードします",
+        "remove": "{name}を削除",
+        "retry": "再試行",
+        "retryFile": "{name}を再試行",
+        "progress": "{name}、{percent}%",
+        "uploaded": "{name}をアップロードしました",
+        "failed": "{name}のアップロードに失敗しました：{reason}",
+        "tooLarge": "ファイルが {max} を超えています",
+        "wrongType": "この種類のファイルは使用できません",
+        "tooMany": "最大 {max} 個のファイル",
+        "sizeOf": "{done} / {total}",
+        "replace": "置き換え",
+        "open": "開く",
+        "add": "追加",
+        "addFiles": "ファイルを追加",
+        "addFile": "ファイルを追加",
+        "camera": "写真を撮る",
+        "library": "フォトライブラリ",
+        "files": "ファイルを参照",
+        "photo": "写真 {index}：{name}",
+        "removePhoto": "写真 {index} を削除",
+        "count": "{count} / {max}",
+        "pickedUp": "{name}を選択しました。位置 {position} / {total}。矢印キーで移動し、スペースキーで配置します。",
+        "moved": "{name}、位置 {position} / {total}",
+        "dropped": "{name}を位置 {position} に配置しました"
+      },
+      "inplace": {
+        "edit": "{label}を編集、{value}",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "empty": "空",
+        "saving": "保存しています…"
+      },
+      "switch": {
+        "saving": "保存しています…"
+      },
+      "treeSelect": {
+        "apply": "適用"
+      }
+    },
+    "confirm": {
+      "typeToConfirm": "確認のため {text} と入力してください。",
+      "dontAsk": "今日はこれ以上確認しない"
+    },
+    "hotkeys": {
+      "title": "キーボードショートカット",
+      "filter": "ショートカットを絞り込む",
+      "noMatches": "「{query}」に一致するショートカットはありません。",
+      "then": "続けて",
+      "row": "{label}、{keys}",
+      "groups": {
+        "global": "全般"
+      },
+      "open": "この一覧"
+    },
+    "menu": {
+      "back": "{label}に戻る",
+      "filter": "{label}を絞り込む",
+      "filterPlaceholder": "絞り込み",
+      "noMatches": "「{query}」に一致するものはありません。",
+      "more": "その他",
+      "moreLabel": "その他：{label}"
+    },
+    "contextMenu": {
+      "label": "ページメニュー",
+      "thisPage": "このページ",
+      "anywhere": "どこでも"
+    },
+    "scroll": {
+      "back": "前へスクロール",
+      "forward": "次へスクロール"
+    },
+    "accordion": {
+      "errors": "エラー {count} 件"
+    },
+    "fieldSet": {
+      "fields": "{count} 項目",
+      "enable": "{label}を有効にする"
+    },
+    "tabs": {
+      "back": "{label}に戻る",
+      "close": "{label}を閉じる",
+      "more": "その他のタブ：{label}"
+    },
+    "selection": {
+      "count": "{count} 件選択",
+      "clear": "選択を解除",
+      "cleared": "選択を解除しました"
+    },
+    "stepper": {
+      "announce": "ステップ {n} / {total}、{label}",
+      "counter": "ステップ {n} / {total}",
+      "next": "次へ",
+      "back": "戻る",
+      "finish": "完了",
+      "edit": "編集",
+      "completed": "完了",
+      "errors": "エラー {count} 件",
+      "optional": "任意",
+      "optionalNote": "任意"
+    },
+    "splitter": {
+      "resize": "{label}のサイズを変更",
+      "size": "{label}：{percent}%",
+      "restore": "{label}を表示"
+    },
+    "breadcrumb": {
+      "label": "パンくずリスト",
+      "more": "非表示の階層を表示",
+      "siblings": "{label}と同じ階層のページ"
+    },
+    "menuBar": {
+      "open": "メニューを開く",
+      "drawer": "メニュー"
+    },
+    "titleBar": {
+      "back": "戻る",
+      "done": "完了"
+    },
+    "sideBar": {
+      "collapse": "サイドバーを折りたたむ",
+      "expand": "サイドバーを展開",
+      "toggle": "サイドバーの表示を切り替え",
+      "resize": "サイドバーのサイズを変更",
+      "group": "ナビゲーション",
+      "nextRegion": "次の領域",
+      "prevRegion": "前の領域",
+      "action": "{action}：{label}"
+    },
+    "command": {
+      "label": "コマンドメニュー",
+      "placeholder": "コマンドを入力または検索…",
+      "trigger": "検索または移動…",
+      "recent": "最近",
+      "actions": "操作",
+      "matches": "クイック検索結果",
+      "more": "詳細検索",
+      "deeper": "「{query}」をすべての場所で検索",
+      "searching": "検索しています…",
+      "results": "{count} 件の結果",
+      "empty": "「{query}」に一致するものはありません。",
+      "failed": "検索に失敗しました。もう一度お試しください。",
+      "move": "移動",
+      "open": "開く"
+    },
+    "pageShell": {
+      "skip": "コンテンツへスキップ",
+      "main": "コンテンツ",
+      "detail": "詳細"
+    },
+    "paginator": {
+      "label": "ページ送り",
+      "range": "{total} 件中 {from}～{to} 件",
+      "matches": "{total} 件中 {count} 件が一致",
+      "clearFilters": "クリア",
+      "selectAll": "{total} 件すべてを選択",
+      "rows": "行",
+      "rowsLabel": "1 ページあたりの行数",
+      "goTo": "移動",
+      "goToLabel": "ページへ移動（1～{count}）",
+      "goToTitle": "ページへ移動",
+      "goToAction": "移動",
+      "ofCount": "/ {count}",
+      "first": "最初のページ",
+      "previous": "前のページ",
+      "next": "次のページ",
+      "last": "最後のページ",
+      "previousText": "前へ",
+      "nextText": "次へ",
+      "page": "{page} ページ",
+      "pageOf": "{page} / {count} ページ",
+      "pageOfGo": "{page} / {count} ページ、ページへ移動",
+      "loadMore": "さらに読み込む",
+      "loadMoreCount": "{total} 件中 {shown} 件",
+      "loaded": "さらに {count} 件読み込みました"
+    },
+    "virtualScroller": {
+      "position": "{index} / {total}"
+    },
+    "tree": {
+      "filter": "絞り込み",
+      "clearFilter": "絞り込みをクリア",
+      "matchesNone": "該当なし",
+      "matches": "{count} 件が一致",
+      "noMatches": "「{query}」に一致するものはありません",
+      "failed": "失敗しました",
+      "retry": "再試行",
+      "loading": "読み込んでいます…",
+      "moved": "{node}を移動しました",
+      "movedInto": "{node}を{parent}の下に移動しました"
+    },
+    "meter": {
+      "other": "その他",
+      "ofMax": "{value} / {max}",
+      "tooltip": "{label}：{value}（{share}%）",
+      "share": "{share}%"
+    },
+    "timeline": {
+      "earlier": "以前の {count} 件を表示",
+      "state": {
+        "done": "完了",
+        "current": "進行中",
+        "upcoming": "予定",
+        "failed": "失敗"
+      }
+    },
+    "feed": {
+      "system": "システム",
+      "new": "新しいアクティビティ：{entry}",
+      "refresh": "更新",
+      "refreshing": "更新しています…",
+      "earlier": "以前",
+      "empty": "まだアクティビティはありません。",
+      "comment": "コメント",
+      "commentPlaceholder": "コメントを追加…",
+      "send": "コメントを送信"
+    },
+    "orderList": {
+      "edit": "編集",
+      "done": "完了",
+      "dragHint": "長押ししてドラッグすると並べ替えられます",
+      "filter": "絞り込み",
+      "filtered": "並べ替えるには絞り込みをクリアしてください",
+      "help": "矢印キーで一覧内を移動し、スペースキーで選択、Ctrl キーと矢印キーで項目を移動します。",
+      "move": "移動",
+      "top": "先頭へ移動",
+      "up": "上へ移動",
+      "down": "下へ移動",
+      "bottom": "末尾へ移動",
+      "moved": "{item}を {count} 件中 {position} 番目に移動しました",
+      "movedBlock": "{count} 件の項目を {total} 件中 {position} 番目に移動しました"
+    },
+    "pickList": {
+      "available": "選択可能",
+      "selected": "選択済み",
+      "selectAll": "{list}のすべてを選択",
+      "filter": "{list}を絞り込む",
+      "moveSelected": "選択した項目を{list}へ移動",
+      "moveAll": "すべてを{list}へ移動",
+      "moved": "{count} 件の項目を{list}へ移動しました",
+      "items": "{count} 件",
+      "tapAdd": "項目をタップすると{list}に追加されます。",
+      "tapRemove": "項目をタップするか左へスワイプすると、{list}に戻ります。"
+    },
+    "dataView": {
+      "layout": "レイアウト",
+      "list": "リスト",
+      "grid": "グリッド",
+      "showList": "リストで表示",
+      "showGrid": "グリッドで表示",
+      "sort": "並べ替え",
+      "sortBy": "並べ替えの基準",
+      "order": "順序",
+      "ascending": "昇順",
+      "descending": "降順",
+      "sortLabel": "並べ替え：{field}、{order}",
+      "sorted": "{field}、{order}で並べ替えました",
+      "loadingPage": "{page} ページを読み込んでいます…",
+      "loading": "読み込んでいます…",
+      "loadingMore": "さらに読み込んでいます…",
+      "page": "{page} / {count} ページ",
+      "empty": "表示するものはありません"
+    },
+    "orgChart": {
+      "hidden": "{count} 人を非表示",
+      "more": "その他の階層",
+      "zoom": "ズーム",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fit": "画面に合わせる",
+      "zoomLevel": "{value}%",
+      "help": "キャンバスをドラッグして移動し、Ctrl キー + ホイールまたはボタンで拡大・縮小します。矢印キーでノード間を移動し、Enter キーで選択、スペースキーで階層を開閉します。",
+      "teamOf": "チーム · {count}"
+    },
+    "dataTable": {
+      "selectRow": "{name}を選択",
+      "selectPage": "ページを選択",
+      "selected": "{count} 件選択",
+      "selectAll": "全 {total} 件",
+      "allSelected": "全 {total} 件を選択済み",
+      "clearSelection": "選択を解除",
+      "selectionCountNone": "行が選択されていません",
+      "selectionCount": "{count} 行を選択",
+      "selectUnit": "選択",
+      "rows": "行",
+      "cells": "セル",
+      "sortAscending": "{column}の昇順",
+      "sortDescending": "{column}の降順",
+      "sortedBy": "{columns}で並べ替え",
+      "sortCleared": "並べ替えを解除しました",
+      "filterColumn": "{column}を絞り込む",
+      "filterActive": "{column}を絞り込む（適用中）",
+      "any": "すべて",
+      "contains": "含む…",
+      "clear": "クリア",
+      "apply": "適用",
+      "addCondition": "条件を追加",
+      "removeCondition": "条件を削除",
+      "condition": "条件 {index}",
+      "join": "条件の結合",
+      "and": "かつ",
+      "or": "または",
+      "operatorLabel": "{column}：条件",
+      "valueLabel": "{column}：値",
+      "toLabel": "{column}：終了値",
+      "days": "日",
+      "operator": {
+        "contains": "次の値を含む",
+        "notContains": "次の値を含まない",
+        "startsWith": "次の値で始まる",
+        "endsWith": "次の値で終わる",
+        "equals": "次の値に等しい",
+        "empty": "空である",
+        "notEmpty": "空ではない",
+        "number": {
+          "equals": "=",
+          "notEquals": "≠",
+          "lt": "<",
+          "gt": ">",
+          "between": "次の範囲内",
+          "empty": "空である",
+          "notEmpty": "空ではない"
+        },
+        "date": {
+          "before": "次の日付より前",
+          "after": "次の日付より後",
+          "between": "次の期間内",
+          "lastDays": "過去",
+          "empty": "空である",
+          "notEmpty": "空ではない"
+        }
+      },
+      "activeFilters": "適用中の絞り込み",
+      "clearAll": "すべてクリア",
+      "matchCount": "{total} 件中 {count} 件",
+      "chip": "{column}：{value}",
+      "resultsNone": "結果なし",
+      "results": "{count} 件の結果",
+      "groupBy": "{column}でグループ化",
+      "ungroup": "グループ化を解除",
+      "groupLabel": "{value}、{count} 行",
+      "groupToggle": "{value}の表示を切り替え",
+      "details": "{name}の詳細",
+      "columns": "列",
+      "columnsCount": "列 · {total} 列中 {shown} 列",
+      "reset": "リセット",
+      "done": "完了",
+      "columnMoved": "{column}を {position} 番目に移動しました",
+      "columnResized": "{column} {width} px",
+      "width": "{width} px",
+      "more": "{name}のその他の操作",
+      "locked": "ロック中：{reason}",
+      "unlockRow": "行のロックを解除。ロック中：{reason}",
+      "unlock": "ロック解除",
+      "unlockQuestion": "{name}のロックを解除して編集しますか？",
+      "unlocked": "{name}のロックを解除しました",
+      "relock": "行をロック",
+      "edit": "行を編集",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "loading": "{label}を読み込んでいます…",
+      "emptyTitle": "{label}はありません",
+      "emptyFiltered": "該当なし",
+      "clearFilters": "絞り込みをクリア",
+      "yes": "はい",
+      "no": "いいえ",
+      "sortAndFilter": "並べ替えと絞り込み",
+      "sort": "並べ替え",
+      "filter": "絞り込み",
+      "show": "{count} 件を表示",
+      "showResults": "結果を表示",
+      "textAsc": "A→Z",
+      "textDesc": "Z→A",
+      "numberAsc": "小さい順",
+      "numberDesc": "大きい順",
+      "dateAsc": "古い順",
+      "dateDesc": "新しい順",
+      "sortOption": "{column} · {order}",
+      "copied": "{count} 個のセルをコピーしました",
+      "total": "Σ {value}",
+      "selectionMode": "選択モード",
+      "exitSelection": "選択を終了",
+      "actions": "操作",
+      "detailsColumn": "詳細",
+      "lockColumn": "ロック",
+      "refresh": "更新",
+      "refreshing": "更新しています…"
+    },
+    "treeTable": {
+      "expand": "{name}を展開",
+      "collapse": "{name}を折りたたむ",
+      "expandAll": "展開",
+      "collapseAll": "折りたたむ",
+      "openToLevel": "階層まで開く",
+      "level": "階層 {level}",
+      "show": "表示",
+      "withPath": "パス付き",
+      "matchesOnly": "一致のみ",
+      "addChild": "子項目を追加",
+      "indent": "インデントを増やす",
+      "outdent": "インデントを減らす",
+      "delete": "削除",
+      "total": "合計 · {count} {label}",
+      "totalShort": "合計",
+      "items": "{count} 件",
+      "path": "パス",
+      "back": "戻る"
+    },
+    "carousel": {
+      "name": "カルーセル",
+      "slide": "スライド",
+      "slideOf": "{index} / {count}",
+      "position": "{index} / {count}",
+      "show": "スライド {index} を表示",
+      "previous": "前のスライド",
+      "next": "次のスライド",
+      "pause": "一時停止",
+      "play": "再生",
+      "open": "{title}を開く",
+      "announce": "スライド {index} / {count}：{title}",
+      "announceUntitled": "スライド {index} / {count}"
+    },
+    "compare": {
+      "name": "{before}と{after}を比較",
+      "value": "{value}%",
+      "showFull": "{label}を全体表示",
+      "blend": "{before}と{after}を重ねて表示",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "zoom": "{value}%"
+    },
+    "gallery": {
+      "open": "{title}を開く",
+      "select": "{title}を選択",
+      "selected": "{count} 件選択",
+      "selectedCountNone": "画像が選択されていません",
+      "selectedCount": "{count} 枚の画像を選択",
+      "image": "画像 {index}",
+      "failed": "画像を読み込めませんでした",
+      "done": "完了"
+    },
+    "viewer": {
+      "count": "{index} / {count}",
+      "announce": "画像 {index} / {count}：{title}",
+      "previous": "前の画像",
+      "next": "次の画像",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "zoom": "{value}%",
+      "download": "ダウンロード",
+      "close": "閉じる",
+      "show": "画像 {index} を表示",
+      "swipe": "スワイプで次へ",
+      "thumbnails": "画像"
+    },
+    "shell": {
+      "update": {
+        "summary": "新しいバージョンがあります",
+        "detail": "再読み込みすると新しいバージョンになります。先に作業内容を保存してください。",
+        "reload": "再読み込み"
+      },
+      "network": "サーバーに接続できません。接続を確認して、もう一度お試しください。",
+      "user": {
+        "menu": "{name}、アカウントメニュー",
+        "theme": "テーマ",
+        "light": "ライト",
+        "dark": "ダーク",
+        "auto": "自動",
+        "sign_out": "ログアウト"
+      }
+    },
+    "language": {
+      "label": "言語",
+      "current": "言語：{name}"
+    }
+  }
+}

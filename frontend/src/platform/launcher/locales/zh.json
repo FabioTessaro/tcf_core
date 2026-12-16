@@ -1,0 +1,23 @@
+{
+  "tcf_core": {
+    "launcher": {
+      "title": "应用",
+      "kicker": "门户",
+      "heading": "我的应用",
+      "greeting": "欢迎回来，{name}。",
+      "sections": {
+        "recent": "最近使用",
+        "all": "全部应用"
+      },
+      "empty": {
+        "title": "暂无应用",
+        "text": "您可以使用的应用将显示在这里。如果缺少需要的应用，请联系管理员。"
+      },
+      "error": "无法加载应用。",
+      "retry": "重试",
+      "not_found": {
+        "title": "找不到页面"
+      }
+    }
+  }
+}

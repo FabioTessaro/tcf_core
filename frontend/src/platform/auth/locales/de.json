@@ -1,0 +1,39 @@
+{
+  "tcf_core": {
+    "auth": {
+      "brand": {
+        "kicker": "Portal",
+        "motto": "Nach derselben Toleranz gefertigt.",
+        "lead": "Ihre Arbeit, Ihre Werkzeuge, Ihr Team. Hier.",
+        "build": "Build {build}",
+        "place": "Italia"
+      },
+      "fields": {
+        "email": "E-Mail-Adresse",
+        "password": "Passwort",
+        "email_required": "Geben Sie Ihre E-Mail-Adresse ein.",
+        "email_invalid": "Geben Sie eine E-Mail-Adresse wie name{'@'}example.com ein.",
+        "password_required": "Geben Sie Ihr Passwort ein."
+      },
+      "login": {
+        "title": "Anmelden",
+        "intro": "Verwenden Sie Ihre geschäftliche E-Mail-Adresse und Ihr Passwort.",
+        "forgot": "Passwort vergessen?",
+        "submit": "Anmelden",
+        "submitting": "Anmeldung läuft…"
+      },
+      "forgot_password": {
+        "title": "Passwort vergessen",
+        "intro": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.",
+        "submit": "Link senden",
+        "submitting": "Wird gesendet…",
+        "back": "Zurück zur Anmeldung",
+        "sent_title": "Prüfen Sie Ihr Postfach",
+        "sent_text": "Wenn {email} zu einem Konto gehört, ist ein Link zum Festlegen eines neuen Passworts unterwegs. Das kann einige Minuten dauern. Sehen Sie auch im Spam-Ordner nach.",
+        "resend": "Erneut senden",
+        "resend_in": "Erneut senden · {time}",
+        "resent": "Erneut gesendet."
+      }
+    }
+  }
+}
