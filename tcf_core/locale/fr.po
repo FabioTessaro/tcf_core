@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 17:46+0000\n"
+"POT-Creation-Date: 2026-12-19 18:05+0000\n"
 "PO-Revision-Date: 2026-12-15 22:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -42,7 +42,7 @@ msgstr ""
 msgid "A level of the data classification scheme (guide 23). Referenced in code by code only (DOM-CLS-006)."
 msgstr ""
 
-#: tcf_core/party/errors.py:31
+#: tcf_core/party/errors.py:32
 msgid "A party cannot be its own parent, directly or through others."
 msgstr "Une partie ne peut pas être son propre parent, directement ou par l'intermédiaire d'autres."
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "Lowercase letters, digits and underscores, starting with a letter. Cannot be changed later."
 msgstr ""
 
-#: tcf_core/party/errors.py:39
+#: tcf_core/party/errors.py:41
 msgid "Members of a party cannot have Desk access."
 msgstr "Les membres d'une partie ne peuvent pas avoir accès au Desk."
 
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Not screened"
 msgstr ""
 
-#: tcf_core/party/errors.py:37
+#: tcf_core/party/errors.py:39
 msgid "Only website users can be members of a party."
 msgstr "Seuls les utilisateurs du site web peuvent être membres d'une partie."
 
@@ -606,7 +606,7 @@ msgstr "La date de fin ne peut pas précéder la date de début."
 msgid "The group or parent organisation."
 msgstr ""
 
-#: tcf_core/party/errors.py:35
+#: tcf_core/party/errors.py:37
 #, python-brace-format
 msgid "The party type {party_type} is not active."
 msgstr "Le type de partie {party_type} n'est pas actif."
@@ -645,7 +645,7 @@ msgstr "Ce mot de passe est trop facile à deviner. {hint}"
 msgid "This record does not exist or you cannot see it."
 msgstr "Cet enregistrement n’existe pas, ou vous n’avez pas l’autorisation de le consulter."
 
-#: tcf_core/party/errors.py:38
+#: tcf_core/party/errors.py:40
 msgid "This user is already a member of this party."
 msgstr "Cet utilisateur est déjà membre de cette partie."
 
@@ -829,7 +829,7 @@ msgstr ""
 msgid "system"
 msgstr ""
 
-#: tcf_core/party/errors.py:33
+#: tcf_core/party/errors.py:35
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr "{value} n'est pas un {identifier_type} valide."

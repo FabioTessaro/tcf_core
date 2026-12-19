@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 18:03+0000\n"
-"PO-Revision-Date: 2026-12-19 18:03+0000\n"
+"POT-Creation-Date: 2026-12-19 18:05+0000\n"
+"PO-Revision-Date: 2026-12-19 18:05+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -40,7 +40,7 @@ msgstr ""
 msgid "A level of the data classification scheme (guide 23). Referenced in code by code only (DOM-CLS-006)."
 msgstr ""
 
-#: tcf_core/party/errors.py:31
+#: tcf_core/party/errors.py:32
 msgid "A party cannot be its own parent, directly or through others."
 msgstr ""
 
@@ -346,7 +346,7 @@ msgstr ""
 msgid "Lowercase letters, digits and underscores, starting with a letter. Cannot be changed later."
 msgstr ""
 
-#: tcf_core/party/errors.py:39
+#: tcf_core/party/errors.py:41
 msgid "Members of a party cannot have Desk access."
 msgstr ""
 
@@ -360,7 +360,7 @@ msgstr ""
 msgid "Not screened"
 msgstr ""
 
-#: tcf_core/party/errors.py:37
+#: tcf_core/party/errors.py:39
 msgid "Only website users can be members of a party."
 msgstr ""
 
@@ -604,7 +604,7 @@ msgstr ""
 msgid "The group or parent organisation."
 msgstr ""
 
-#: tcf_core/party/errors.py:35
+#: tcf_core/party/errors.py:37
 #, python-brace-format
 msgid "The party type {party_type} is not active."
 msgstr ""
@@ -643,7 +643,7 @@ msgstr ""
 msgid "This record does not exist or you cannot see it."
 msgstr ""
 
-#: tcf_core/party/errors.py:38
+#: tcf_core/party/errors.py:40
 msgid "This user is already a member of this party."
 msgstr ""
 
@@ -827,7 +827,7 @@ msgstr ""
 msgid "system"
 msgstr ""
 
-#: tcf_core/party/errors.py:33
+#: tcf_core/party/errors.py:35
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr ""

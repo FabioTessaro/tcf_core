@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 17:46+0000\n"
+"POT-Creation-Date: 2026-12-19 18:05+0000\n"
 "PO-Revision-Date: 2026-12-15 22:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -42,7 +42,7 @@ msgstr ""
 msgid "A level of the data classification scheme (guide 23). Referenced in code by code only (DOM-CLS-006)."
 msgstr ""
 
-#: tcf_core/party/errors.py:31
+#: tcf_core/party/errors.py:32
 msgid "A party cannot be its own parent, directly or through others."
 msgstr "参与方不能直接或间接地成为自己的上级。"
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "Lowercase letters, digits and underscores, starting with a letter. Cannot be changed later."
 msgstr ""
 
-#: tcf_core/party/errors.py:39
+#: tcf_core/party/errors.py:41
 msgid "Members of a party cannot have Desk access."
 msgstr "参与方成员不能拥有 Desk 访问权限。"
 
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Not screened"
 msgstr ""
 
-#: tcf_core/party/errors.py:37
+#: tcf_core/party/errors.py:39
 msgid "Only website users can be members of a party."
 msgstr "只有网站用户才能成为参与方的成员。"
 
@@ -606,7 +606,7 @@ msgstr "结束日期不能早于开始日期。"
 msgid "The group or parent organisation."
 msgstr ""
 
-#: tcf_core/party/errors.py:35
+#: tcf_core/party/errors.py:37
 #, python-brace-format
 msgid "The party type {party_type} is not active."
 msgstr "参与方类型 {party_type} 未启用。"
@@ -645,7 +645,7 @@ msgstr "此密码太容易被猜到。{hint}"
 msgid "This record does not exist or you cannot see it."
 msgstr "此记录不存在，或您无权查看。"
 
-#: tcf_core/party/errors.py:38
+#: tcf_core/party/errors.py:40
 msgid "This user is already a member of this party."
 msgstr "该用户已是此参与方的成员。"
 
@@ -829,7 +829,7 @@ msgstr ""
 msgid "system"
 msgstr ""
 
-#: tcf_core/party/errors.py:33
+#: tcf_core/party/errors.py:35
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr "{value} 不是有效的 {identifier_type}。"
