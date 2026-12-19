@@ -28,9 +28,17 @@ export const errorMessages: Record<string, Messages> = {
             "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
         },
         classification: {
+          authorisation_duplicate:
+            "Dieser Benutzer hat in diesem Zeitraum bereits eine Berechtigung für diese Stufe.",
+          authorisation_not_needed:
+            "Die Klassifizierungsstufe {level} erfordert keine Berechtigung.",
+          below_default:
+            "{level} liegt unter der Mindestklassifizierung dieses Datensatzes, {minimum}.",
           code_immutable: "Ein Code kann nach dem Anlegen nicht mehr geändert werden.",
           code_invalid:
             "Verwenden Sie Kleinbuchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben.",
+          not_authorised: "Sie sind für die Klassifizierungsstufe {level} nicht berechtigt.",
+          validity_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
         },
         conflict:
           "Jemand anderes hat diesen Datensatz geändert. Laden Sie ihn neu und versuchen Sie es erneut.",
@@ -92,8 +100,15 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid: "This link has expired or was already used. Ask for a new one.",
         },
         classification: {
+          authorisation_duplicate:
+            "This user already holds an authorisation for this level in that period.",
+          authorisation_not_needed:
+            "The classification level {level} does not require an authorisation.",
+          below_default: "{level} is below this record's minimum classification, {minimum}.",
           code_immutable: "A code cannot be changed once it is created.",
           code_invalid: "Use lowercase letters, digits and underscores, starting with a letter.",
+          not_authorised: "You are not authorised for the classification level {level}.",
+          validity_invalid: "The end date cannot be before the start date.",
         },
         conflict: "Someone else changed this record. Reload it and try again.",
         field: {
@@ -154,8 +169,15 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid: "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
         },
         classification: {
+          authorisation_duplicate:
+            "Este usuario ya tiene una autorización para este nivel en ese periodo.",
+          authorisation_not_needed: "El nivel de clasificación {level} no requiere autorización.",
+          below_default:
+            "{level} es inferior a la clasificación mínima de este registro, {minimum}.",
           code_immutable: "Un código no se puede cambiar una vez creado.",
           code_invalid: "Usa letras minúsculas, dígitos y guiones bajos, empezando por una letra.",
+          not_authorised: "No tienes autorización para el nivel de clasificación {level}.",
+          validity_invalid: "La fecha de fin no puede ser anterior a la fecha de inicio.",
         },
         conflict:
           "Otra persona ha modificado este registro. Vuelve a cargarlo e inténtalo de nuevo.",
@@ -218,9 +240,17 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid: "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
         },
         classification: {
+          authorisation_duplicate:
+            "Cet utilisateur détient déjà une autorisation pour ce niveau sur cette période.",
+          authorisation_not_needed:
+            "Le niveau de classification {level} ne nécessite pas d'autorisation.",
+          below_default:
+            "{level} est inférieur à la classification minimale de cet enregistrement, {minimum}.",
           code_immutable: "Un code ne peut plus être modifié une fois créé.",
           code_invalid:
             "Utilisez des lettres minuscules, des chiffres et des tirets bas, en commençant par une lettre.",
+          not_authorised: "Vous n'êtes pas autorisé pour le niveau de classification {level}.",
+          validity_invalid: "La date de fin ne peut pas précéder la date de début.",
         },
         conflict: "Quelqu’un d’autre a modifié cet enregistrement. Rechargez-le et réessayez.",
         field: {
@@ -284,8 +314,16 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid: "Questo link è scaduto o è già stato usato. Richiedine uno nuovo.",
         },
         classification: {
+          authorisation_duplicate:
+            "Questo utente ha già un'autorizzazione per questo livello in quel periodo.",
+          authorisation_not_needed:
+            "Il livello di classificazione {level} non richiede un'autorizzazione.",
+          below_default:
+            "{level} è inferiore alla classificazione minima di questo record, {minimum}.",
           code_immutable: "Un codice non può essere modificato dopo la creazione.",
           code_invalid: "Usa lettere minuscole, cifre e trattini bassi, iniziando con una lettera.",
+          not_authorised: "Non sei autorizzato per il livello di classificazione {level}.",
+          validity_invalid: "La data di fine non può precedere la data di inizio.",
         },
         conflict: "Qualcun altro ha modificato questo record. Ricaricalo e riprova.",
         field: {
@@ -347,8 +385,13 @@ export const errorMessages: Record<string, Messages> = {
             "このリンクは有効期限が切れているか、すでに使用されています。新しいリンクをリクエストしてください。",
         },
         classification: {
+          authorisation_duplicate: "このユーザーはその期間、このレベルの権限を既に持っています。",
+          authorisation_not_needed: "分類レベル {level} には権限付与は不要です。",
+          below_default: "{level} はこのレコードの最低分類 {minimum} を下回っています。",
           code_immutable: "コードは作成後に変更できません。",
           code_invalid: "英小文字、数字、アンダースコアを使用し、英字で始めてください。",
+          not_authorised: "分類レベル {level} の権限がありません。",
+          validity_invalid: "終了日を開始日より前にすることはできません。",
         },
         conflict:
           "このレコードは他のユーザーによって変更されました。再読み込みしてからもう一度お試しください。",
@@ -408,8 +451,13 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid: "此链接已过期或已被使用。请重新申请一个。",
         },
         classification: {
+          authorisation_duplicate: "该用户在此期间已拥有此密级的授权。",
+          authorisation_not_needed: "密级 {level} 不需要授权。",
+          below_default: "{level} 低于此记录的最低密级 {minimum}。",
           code_immutable: "代码创建后无法更改。",
           code_invalid: "请使用小写字母、数字和下划线，并以字母开头。",
+          not_authorised: "您没有密级 {level} 的授权。",
+          validity_invalid: "结束日期不能早于开始日期。",
         },
         conflict: "此记录已被其他人更改。请重新加载后重试。",
         field: {
