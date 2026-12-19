@@ -1,0 +1,407 @@
+{
+  "//": "GENERATED — do not edit; the API contract of tcf_core; generator: tcf_core.sdk.contracts",
+  "errors": {
+    "codes": {
+      "core.account.language_unavailable": {
+        "deprecated": false,
+        "message": "This language is not available.",
+        "params": {},
+        "status": 422
+      },
+      "core.account.preference_invalid": {
+        "deprecated": false,
+        "message": "Your settings could not be saved.",
+        "params": {},
+        "status": 422
+      },
+      "core.audit.immutable": {
+        "deprecated": false,
+        "message": "Audit events cannot be changed or deleted.",
+        "params": {},
+        "status": 403
+      },
+      "core.auth.account_locked": {
+        "deprecated": false,
+        "message": "Too many failed attempts. Try again in {minutes} minutes.",
+        "params": {
+          "minutes": "integer"
+        },
+        "status": 423
+      },
+      "core.auth.invalid_credentials": {
+        "deprecated": false,
+        "message": "Email or password is incorrect.",
+        "params": {},
+        "status": 401
+      },
+      "core.auth.password_expired": {
+        "deprecated": false,
+        "message": "Your password has expired. We sent you an email to choose a new one.",
+        "params": {},
+        "status": 403
+      },
+      "core.auth.password_too_weak": {
+        "deprecated": false,
+        "message": "This password is too easy to guess. {hint}",
+        "params": {
+          "hint": "string"
+        },
+        "status": 422
+      },
+      "core.auth.reset_link_invalid": {
+        "deprecated": false,
+        "message": "This link has expired or was already used. Ask for a new one.",
+        "params": {},
+        "status": 410
+      },
+      "core.conflict": {
+        "deprecated": false,
+        "message": "Someone else changed this record. Reload it and try again.",
+        "params": {},
+        "status": 409
+      },
+      "core.field.invalid_choice": {
+        "deprecated": false,
+        "message": "Choose one of the options.",
+        "params": {},
+        "status": 422
+      },
+      "core.field.invalid_format": {
+        "deprecated": false,
+        "message": "This value is not valid.",
+        "params": {},
+        "status": 422
+      },
+      "core.field.required": {
+        "deprecated": false,
+        "message": "This field is required.",
+        "params": {},
+        "status": 422
+      },
+      "core.field.too_large": {
+        "deprecated": false,
+        "message": "Use a value of at most {limit}.",
+        "params": {
+          "limit": "number"
+        },
+        "status": 422
+      },
+      "core.field.too_long": {
+        "deprecated": false,
+        "message": "Use at most {limit} characters.",
+        "params": {
+          "limit": "integer"
+        },
+        "status": 422
+      },
+      "core.field.too_short": {
+        "deprecated": false,
+        "message": "Use at least {limit} characters.",
+        "params": {
+          "limit": "integer"
+        },
+        "status": 422
+      },
+      "core.field.too_small": {
+        "deprecated": false,
+        "message": "Use a value of at least {limit}.",
+        "params": {
+          "limit": "number"
+        },
+        "status": 422
+      },
+      "core.forbidden": {
+        "deprecated": false,
+        "message": "You are not allowed to do this.",
+        "params": {},
+        "status": 403
+      },
+      "core.internal": {
+        "deprecated": false,
+        "message": "Something went wrong. Try again later.",
+        "params": {},
+        "status": 500
+      },
+      "core.launcher.app_unavailable": {
+        "deprecated": false,
+        "message": "This app is not available.",
+        "params": {},
+        "status": 422
+      },
+      "core.not_found": {
+        "deprecated": false,
+        "message": "This record does not exist or you cannot see it.",
+        "params": {},
+        "status": 404
+      },
+      "core.rate_limited": {
+        "deprecated": false,
+        "message": "Too many requests. Try again in {retry_after} seconds.",
+        "params": {
+          "retry_after": "integer"
+        },
+        "status": 429
+      },
+      "core.session_expired": {
+        "deprecated": false,
+        "message": "Your session has expired. Sign in again.",
+        "params": {},
+        "status": 401
+      },
+      "core.validation_failed": {
+        "deprecated": false,
+        "message": "Some values are not valid.",
+        "params": {},
+        "status": 422
+      }
+    },
+    "generic": {
+      "core": "Something went wrong. Try again later.",
+      "core.account": "Your account could not be updated. Try again.",
+      "core.auth": "Signing in did not work. Try again.",
+      "core.field": "This value is not valid.",
+      "core.launcher": "The apps could not be loaded. Try again."
+    }
+  },
+  "integration": {},
+  "methods": {
+    "tcf_core.account.api.set_language": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Choose the language of your account.",
+        "properties": {
+          "code": {
+            "maxLength": 10,
+            "minLength": 2,
+            "pattern": "^[a-z]{2,3}(-[A-Za-z]{2,4})?$",
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": ["code"],
+        "title": "LanguageIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    },
+    "tcf_core.account.api.set_preferences": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Preferences to store on your account; a null value removes one (FE-SDK-004).",
+        "properties": {
+          "values": {
+            "additionalProperties": true,
+            "maxProperties": 50,
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": ["values"],
+        "title": "PreferencesIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    },
+    "tcf_core.auth.api.check_reset_key": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "A reset key, from the link in the email.",
+        "properties": {
+          "key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[0-9a-f]+$",
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": ["key"],
+        "title": "ResetKeyIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": {
+        "description": "The account a valid reset key belongs to, for the browser's password manager.",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": ["email"],
+        "title": "ResetKeyOut",
+        "type": "object"
+      },
+      "surface": "guest"
+    },
+    "tcf_core.auth.api.login": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Sign in with email and password.",
+        "properties": {
+          "email": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": ["email", "password"],
+        "title": "LoginIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "guest"
+    },
+    "tcf_core.auth.api.logout": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    },
+    "tcf_core.auth.api.request_password_reset": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Ask for a password reset link.",
+        "properties": {
+          "email": {
+            "maxLength": 140,
+            "minLength": 3,
+            "pattern": "^[^@\\s]+@[^@\\s]+$",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": ["email"],
+        "title": "PasswordResetIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "guest"
+    },
+    "tcf_core.auth.api.set_password": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "Choose a new password with a reset key.",
+        "properties": {
+          "key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[0-9a-f]+$",
+            "title": "Key",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": ["key", "password"],
+        "title": "SetPasswordIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "guest"
+    },
+    "tcf_core.launcher.api.list_apps": {
+      "deprecated_since": null,
+      "input": null,
+      "methods": ["GET", "POST"],
+      "output": {
+        "$defs": {
+          "AppOut": {
+            "additionalProperties": false,
+            "description": "An app the user may open from the launcher.",
+            "properties": {
+              "icon": {
+                "title": "Icon",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "route": {
+                "title": "Route",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              }
+            },
+            "required": ["id", "title", "icon", "route"],
+            "title": "AppOut",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The apps the user may open, and the ids of their recent ones.\n\nApps in declaration order; recent ids newest first, only apps still in the list.",
+        "properties": {
+          "apps": {
+            "items": {
+              "$ref": "#/$defs/AppOut"
+            },
+            "title": "Apps",
+            "type": "array"
+          },
+          "recent": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Recent",
+            "type": "array"
+          }
+        },
+        "required": ["apps", "recent"],
+        "title": "AppList",
+        "type": "object"
+      },
+      "surface": "portal"
+    },
+    "tcf_core.launcher.api.record_opened": {
+      "deprecated_since": null,
+      "input": {
+        "additionalProperties": false,
+        "description": "The user opened this app from the launcher.",
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": ["id"],
+        "title": "OpenedIn",
+        "type": "object"
+      },
+      "methods": ["POST"],
+      "output": null,
+      "surface": "portal"
+    }
+  }
+}
