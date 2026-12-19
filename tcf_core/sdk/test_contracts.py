@@ -66,9 +66,12 @@ class TestContracts(unittest.TestCase):
         return breaking_changes(self.old, new)
 
     def test_be_api_032_the_snapshot_holds_cores_methods_and_codes(self) -> None:
+        # The account's endpoints: framework, in every core app (the sign-in ones are the
+        # project's).
         found = snapshot("tcf_core")
-        self.assertEqual(found["methods"]["tcf_core.auth.api.login"]["surface"], "guest")
-        self.assertEqual(found["methods"]["tcf_core.auth.api.logout"]["methods"], ["POST"])
+        set_language = found["methods"]["tcf_core.account.api.set_language"]
+        self.assertEqual((set_language["surface"], set_language["methods"]), ("portal", ["POST"]))
+        self.assertEqual(set_language["input"]["required"], ["code"])
         self.assertIn("core.internal", found["errors"]["codes"])
         self.assertEqual(found["integration"], {})
 
