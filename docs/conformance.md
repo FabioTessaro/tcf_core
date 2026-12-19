@@ -1,6 +1,6 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 2.2.0
+This repository **targets** Platform Architecture Guide 2.3.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
