@@ -1,6 +1,6 @@
 # tcf_core
 
-Targets Platform Architecture Guide 2.4.0.
+Targets Platform Architecture Guide 2.5.0.
 
 The core of the TCF systems
 

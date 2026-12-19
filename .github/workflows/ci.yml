@@ -16,6 +16,6 @@ permissions:
 
 jobs:
   ci:
-    uses: FabioTessaro/tcf_platform/.github/workflows/ci-app.yml@24726827fb43f6c840a0dd0dc1896fff0db9cf26 # main
+    uses: FabioTessaro/tcf_platform/.github/workflows/ci-app.yml@4e266c024fd8b173872410461aa6e33a3528961e # main
     secrets:
       APPS_READ_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
