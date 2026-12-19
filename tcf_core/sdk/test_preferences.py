@@ -39,7 +39,7 @@ class TestPreferences(IntegrationTestCase):  # type: ignore[misc]  # Frappe is u
         self.assertEqual(preferences.all_for(self.user), {})
 
     def test_fe_sdk_004_keys_are_namespaced_by_app_and_feature(self) -> None:
-        for key in ("recent", "tcf_core.recent", "TCF.a.b", "tcf_core..b", "tcf_core.a.b c"):
+        for key in ("recent", "tcf_core.recent", "ABC.a.b", "tcf_core..b", "tcf_core.a.b c"):
             with self.subTest(key=key), self.assertRaises(preferences.PreferenceError):
                 preferences.set(key, 1, user=self.user)
 

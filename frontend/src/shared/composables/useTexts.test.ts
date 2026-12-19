@@ -30,7 +30,7 @@ const Owner = defineComponent({
     const { t } = useTexts(() => props.texts);
     return () =>
       h("div", [
-        h("span", { class: "own" }, t("common.carousel.show", { index: 3 })),
+        h("span", { class: "own" }, t("common.language.current", { name: "Italiano" })),
         h(Part),
         slots.default?.(),
       ]);
@@ -40,15 +40,15 @@ const Owner = defineComponent({
 describe("useTexts (FE-I18N-005)", () => {
   it("defaults come from the core common strings", () => {
     const wrapper = render(Owner);
-    expect(wrapper.get(".own").text()).toBe(tk("common.carousel.show", { index: 3 }));
+    expect(wrapper.get(".own").text()).toBe(tk("common.language.current", { name: "Italiano" }));
     expect(wrapper.get(".part").text()).toBe(tk("common.close"));
   });
 
   it("the texts prop replaces them, placeholders kept; private parts follow", () => {
     const wrapper = render(Owner, {
-      props: { texts: { "carousel.show": "Show photo {index}", close: "Done" } },
+      props: { texts: { "language.current": "Speaking {name}", close: "Done" } },
     });
-    expect(wrapper.get(".own").text()).toBe("Show photo 3");
+    expect(wrapper.get(".own").text()).toBe("Speaking Italiano");
     expect(wrapper.get(".part").text()).toBe("Done");
   });
 
@@ -57,12 +57,12 @@ describe("useTexts (FE-I18N-005)", () => {
       defineComponent({
         setup: () => () =>
           h(Owner, { texts: { close: "Done" } }, () => [
-            h(Owner, { class: "inner", texts: { "carousel.show": "Photo {index}" } }),
+            h(Owner, { class: "inner", texts: { "language.current": "In {name}" } }),
           ]),
       }),
     );
     const inner = wrapper.get(".inner");
-    expect(inner.get(".own").text()).toBe("Photo 3");
+    expect(inner.get(".own").text()).toBe("In Italiano");
     expect(inner.get(".part").text()).toBe("Done");
   });
 

@@ -38,7 +38,8 @@ def configuration_change(doc: Document, reason: str | None = None) -> str:
 def record_deploy(version: str, actor: str) -> str:
     """Record a platform deploy or rollback; every deploy calls it (DEL-CD-003, step 8):
 
-    bench --site all execute tcf_core.sdk.audit.record_deploy --kwargs "{'version': …, 'actor': …}"
+    bench --site all execute tcf_core.sdk.audit.record_deploy \\
+        --kwargs "{'version': …, 'actor': …}"
     """
     return service.record(
         "deployed", category="configuration", data={"version": version, "actor": actor}

@@ -111,7 +111,7 @@ def _decorator(
         method.__name__ = fn.__name__
         method.__qualname__ = fn.__qualname__
         method.__doc__ = fn.__doc__
-        method.tcf_api = surface  # type: ignore[attr-defined]  # read by the contract tests
+        method.platform_api = surface  # type: ignore[attr-defined]  # read by the contract tests
         registry[path] = surface
         methods = ["POST"] if write else ["GET", "POST"]
         whitelisted: Callable[..., Any] = frappe.whitelist(

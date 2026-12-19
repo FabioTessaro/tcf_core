@@ -134,10 +134,21 @@ export function iconStylesheet(names: string[], codepoints = readCodepoints()): 
 ${icons}`;
 }
 
-/** Generate the icon names, the subset font and its stylesheet. */
+/**
+ * Generate the icon names, the subset font and its stylesheet. A core app
+ * without its icon set yet (FE-ICON-001) gets the names only: no font, so
+ * icons don't show until the set is added.
+ */
 export async function writeIconAssets(): Promise<void> {
   writeIconNames();
   const names = iconUnion();
+  if (!existsSync(iconSourceFont) || !existsSync(iconCodepointsFile)) {
+    if (names.length)
+      console.warn(
+        `icons.json lists icons, but ${path.relative(coreFrontend, iconSourceDir)} has no Material Symbols font and code points yet (FE-ICON-001): no icon font is built`,
+      );
+    return;
+  }
   const codepoints = readCodepoints();
   const unknown = unknownIcons(names, codepoints);
   if (unknown.length)
@@ -165,10 +176,13 @@ export function writeSharedAssets(): { version: string; icons: string[]; brand: 
     copyFileSync(from, path.join(sharedAssetsDir, to));
   };
   for (const file of [iconFontFile, iconStylesheetFile])
-    copy(path.join(iconGeneratedDir, file), file);
-  const brand = readdirSync(brandDir)
-    .filter((file) => file.endsWith(".svg"))
-    .sort();
+    if (existsSync(path.join(iconGeneratedDir, file)))
+      copy(path.join(iconGeneratedDir, file), file);
+  const brand = existsSync(brandDir)
+    ? readdirSync(brandDir)
+        .filter((file) => file.endsWith(".svg"))
+        .sort()
+    : [];
   for (const file of brand) copy(path.join(brandDir, file), path.join("brand", file));
   const manifest = { version: hash.digest("hex").slice(0, 12), icons: iconUnion(), brand };
   writeIfChanged(

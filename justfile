@@ -230,7 +230,7 @@ dev:
 build:
     cd frontend && PORTAL_APPS_DIR="{{ apps }}" yarn build
 
-# Storybook of the shared components on port 6006, local only (ADR 0003)
+# Storybook of the shared components on port 6006, local only (guide 504)
 storybook:
     cd frontend && PORTAL_APPS_DIR="{{ apps }}" yarn storybook
 

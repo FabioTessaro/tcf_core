@@ -20,7 +20,7 @@ class SettingsAccessor[M: BaseModel]:
     def __init__(self, doctype: str, model: type[M]) -> None:
         self.doctype = doctype
         self.model = model
-        self._key = f"tcf_settings:{doctype}"
+        self._key = f"app_settings:{doctype}"
 
     def __call__(self) -> M:
         cached = frappe.cache.get_value(self._key)

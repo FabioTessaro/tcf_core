@@ -40,9 +40,9 @@ class TestSchemasExport(TestCase):
     def test_fe_str_008_core_features_go_to_the_platform_slice(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             written = export("tcf_core", Path(folder))
-            out = Path(folder) / "src/platform/auth/api/auth.api.types.ts"
+            out = Path(folder) / "src/platform/account/api/account.api.types.ts"
             self.assertIn(out, written)
-            self.assertIn("export interface LoginIn {", out.read_text())
+            self.assertIn("export interface LanguageIn {", out.read_text())
 
     def test_ct_gen_001_nested_models_keep_their_names(self) -> None:
         ts = _types_ts("h", [Bare, Holder])

@@ -50,7 +50,7 @@ export default defineConfig({
     strictPort: true,
     // All interfaces: the development container publishes the port (docker-compose.yml).
     host: "0.0.0.0",
-    // Besides localhost, the bench's site names ("tcf.local"), as on port 8000.
+    // Besides localhost, the bench's site names (the main and test sites), as on port 8000.
     allowedHosts: benchSites(),
     fs: {
       allow: [
