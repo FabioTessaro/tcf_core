@@ -696,6 +696,11 @@
       "swipe": "スワイプで次へ",
       "thumbnails": "画像"
     },
+    "connection": {
+      "lost": "サーバーとの接続が切れました。再接続を試みています…",
+      "retry": "今すぐ再試行",
+      "restored": "接続が回復しました"
+    },
     "shell": {
       "update": {
         "summary": "新しいバージョンがあります",

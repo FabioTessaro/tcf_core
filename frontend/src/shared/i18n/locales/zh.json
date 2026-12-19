@@ -696,6 +696,11 @@
       "swipe": "滑动查看下一张",
       "thumbnails": "图片"
     },
+    "connection": {
+      "lost": "与服务器的连接已断开。正在尝试重新连接…",
+      "retry": "立即重试",
+      "restored": "连接已恢复"
+    },
     "shell": {
       "update": {
         "summary": "有新版本可用",

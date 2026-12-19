@@ -1,0 +1,16 @@
+// Fixed at the top centre, above dialogs (--layer-toast), inside the safe area.
+.connection-banner {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top) + var(--space-3));
+  inset-inline: var(--space-3);
+  z-index: var(--layer-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  > :deep(*) {
+    inline-size: min(100%, 40rem);
+    pointer-events: auto;
+    box-shadow: var(--shadow-2);
+  }
+}

@@ -696,6 +696,11 @@
       "swipe": "Desliza para ver la siguiente",
       "thumbnails": "Imágenes"
     },
+    "connection": {
+      "lost": "Se ha perdido la conexión con el servidor. Intentando reconectar…",
+      "retry": "Reintentar ahora",
+      "restored": "Conexión restablecida"
+    },
     "shell": {
       "update": {
         "summary": "Hay una nueva versión disponible",
