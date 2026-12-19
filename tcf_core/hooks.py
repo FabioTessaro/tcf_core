@@ -18,13 +18,19 @@ website_route_rules = [
     {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
 ]
 
-# Install: the Auditor role, Frappe's login lockout and password policy, then the portal's
-# languages (patches are not run on a new site, so the same code runs here).
+# Install: the Auditor and Party Manager roles, the recommended classification levels (guide
+# 23), Frappe's login lockout and password policy, then the portal's languages (patches are
+# not run on a new site, so the same code runs here).
 after_install = [
     "tcf_core.audit.patches.create_auditor_role.execute",
+    "tcf_core.party.patches.create_party_manager_role.execute",
+    "tcf_core.classification.patches.install_recommended_levels.execute",
     "tcf_core.auth.patches.apply_security_settings.execute",
     "tcf_core.account.patches.enable_portal_languages.execute",
 ]
+
+# A site where two apps provide a capability and Core Settings chooses none fails (DOM-CAP-004).
+after_migrate = ["tcf_core.sdk.capabilities.after_migrate"]
 
 # Core refuses an app outside its core_sdk_version range (SYS-DEP-002).
 before_app_install = ["tcf_core.tcf_core_shared.install.before_app_install"]
@@ -39,9 +45,37 @@ after_request = ["tcf_core.tcf_core_shared.requests.after_request"]
 # Core's part of the portal's boot data: the user's preferences (CT-BOOT-001, FE-SDK-004).
 portal_boot = ["tcf_core.account.queries.portal_boot"]
 
+# Audit Events name the record they are about (a dynamic link), and must never block its deletion:
+# the deletion itself is recorded (SEC-AUD-001, 002).
+ignore_links_on_delete = ["Audit Event"]
+
 doc_events = {
     # Login, failed login and logout, from Frappe's authentication log (SEC-AUD-001).
     "Activity Log": {"after_insert": "tcf_core.audit.events.on_activity_log"},
     # Settings cache and configuration audit (DOM-SET-002, DOM-SET-006).
     "Core Settings": {"on_update": "tcf_core.tcf_core_shared.events.on_core_settings_update"},
+    # Parties are business data (SEC-AUD-002); membership and the catalogues are configuration
+    # (SEC-AUD-001).
+    "Party": {
+        "on_update": "tcf_core.party.events.on_party_update",
+        "on_trash": "tcf_core.party.events.on_party_trash",
+    },
+    "Party Member": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Party Type": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Identifier Type": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Classification Level": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    # Members of a party never get Desk access (SEC-MOD-003).
+    "User": {"validate": "tcf_core.party.events.on_user_validate"},
 }

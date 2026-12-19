@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/launcher/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -27,6 +27,11 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid:
             "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
         },
+        classification: {
+          code_immutable: "Ein Code kann nach dem Anlegen nicht mehr geändert werden.",
+          code_invalid:
+            "Verwenden Sie Kleinbuchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben.",
+        },
         conflict:
           "Jemand anderes hat diesen Datensatz geändert. Laden Sie ihn neu und versuchen Sie es erneut.",
         field: {
@@ -46,6 +51,20 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "Diese App ist nicht verfügbar.",
         },
         not_found: "Dieser Datensatz existiert nicht, oder Sie dürfen ihn nicht sehen.",
+        party: {
+          code_immutable: "Ein Code kann nach dem Anlegen nicht mehr geändert werden.",
+          code_invalid:
+            "Verwenden Sie Kleinbuchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben.",
+          identifier_invalid: "{value} ist keine gültige {identifier_type}.",
+          member_desk_access: "Mitglieder einer Partei dürfen keinen Desk-Zugriff haben.",
+          member_duplicate: "Dieser Benutzer ist bereits Mitglied dieser Partei.",
+          member_not_external: "Nur Website-Benutzer können Mitglieder einer Partei sein.",
+          parent_cycle:
+            "Eine Partei kann weder direkt noch über andere ihre eigene übergeordnete Partei sein.",
+          pattern_invalid: "Das Prüfmuster ist kein gültiger regulärer Ausdruck.",
+          type_inactive: "Der Parteityp {party_type} ist nicht aktiv.",
+          validity_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
+        },
         rate_limited: "Zu viele Anfragen. Versuchen Sie es in {retry_after} Sekunden erneut.",
         session_expired: "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
         validation_failed: "Einige Werte sind ungültig.",
@@ -72,6 +91,10 @@ export const errorMessages: Record<string, Messages> = {
           password_too_weak: "This password is too easy to guess. {hint}",
           reset_link_invalid: "This link has expired or was already used. Ask for a new one.",
         },
+        classification: {
+          code_immutable: "A code cannot be changed once it is created.",
+          code_invalid: "Use lowercase letters, digits and underscores, starting with a letter.",
+        },
         conflict: "Someone else changed this record. Reload it and try again.",
         field: {
           _generic: "This value is not valid.",
@@ -90,6 +113,18 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "This app is not available.",
         },
         not_found: "This record does not exist or you cannot see it.",
+        party: {
+          code_immutable: "A code cannot be changed once it is created.",
+          code_invalid: "Use lowercase letters, digits and underscores, starting with a letter.",
+          identifier_invalid: "{value} is not a valid {identifier_type}.",
+          member_desk_access: "Members of a party cannot have Desk access.",
+          member_duplicate: "This user is already a member of this party.",
+          member_not_external: "Only website users can be members of a party.",
+          parent_cycle: "A party cannot be its own parent, directly or through others.",
+          pattern_invalid: "The validation pattern is not a valid regular expression.",
+          type_inactive: "The party type {party_type} is not active.",
+          validity_invalid: "The end date cannot be before the start date.",
+        },
         rate_limited: "Too many requests. Try again in {retry_after} seconds.",
         session_expired: "Your session has expired. Sign in again.",
         validation_failed: "Some values are not valid.",
@@ -118,6 +153,10 @@ export const errorMessages: Record<string, Messages> = {
           password_too_weak: "Esta contraseña es demasiado fácil de adivinar. {hint}",
           reset_link_invalid: "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
         },
+        classification: {
+          code_immutable: "Un código no se puede cambiar una vez creado.",
+          code_invalid: "Usa letras minúsculas, dígitos y guiones bajos, empezando por una letra.",
+        },
         conflict:
           "Otra persona ha modificado este registro. Vuelve a cargarlo e inténtalo de nuevo.",
         field: {
@@ -137,6 +176,19 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "Esta aplicación no está disponible.",
         },
         not_found: "Este registro no existe o no tienes permiso para verlo.",
+        party: {
+          code_immutable: "Un código no se puede cambiar una vez creado.",
+          code_invalid: "Usa letras minúsculas, dígitos y guiones bajos, empezando por una letra.",
+          identifier_invalid: "{value} no es un {identifier_type} válido.",
+          member_desk_access: "Los miembros de una parte no pueden tener acceso al Desk.",
+          member_duplicate: "Este usuario ya es miembro de esta parte.",
+          member_not_external: "Solo los usuarios del sitio web pueden ser miembros de una parte.",
+          parent_cycle:
+            "Una parte no puede ser su propia matriz, ni directamente ni a través de otras.",
+          pattern_invalid: "El patrón de validación no es una expresión regular válida.",
+          type_inactive: "El tipo de parte {party_type} no está activo.",
+          validity_invalid: "La fecha de fin no puede ser anterior a la fecha de inicio.",
+        },
         rate_limited:
           "Demasiadas solicitudes. Inténtalo de nuevo dentro de {retry_after} segundos.",
         session_expired: "Tu sesión ha caducado. Vuelve a iniciar sesión.",
@@ -165,6 +217,11 @@ export const errorMessages: Record<string, Messages> = {
           password_too_weak: "Ce mot de passe est trop facile à deviner. {hint}",
           reset_link_invalid: "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
         },
+        classification: {
+          code_immutable: "Un code ne peut plus être modifié une fois créé.",
+          code_invalid:
+            "Utilisez des lettres minuscules, des chiffres et des tirets bas, en commençant par une lettre.",
+        },
         conflict: "Quelqu’un d’autre a modifié cet enregistrement. Rechargez-le et réessayez.",
         field: {
           _generic: "Cette valeur n’est pas valide.",
@@ -184,6 +241,21 @@ export const errorMessages: Record<string, Messages> = {
         },
         not_found:
           "Cet enregistrement n’existe pas, ou vous n’avez pas l’autorisation de le consulter.",
+        party: {
+          code_immutable: "Un code ne peut plus être modifié une fois créé.",
+          code_invalid:
+            "Utilisez des lettres minuscules, des chiffres et des tirets bas, en commençant par une lettre.",
+          identifier_invalid: "{value} n'est pas un {identifier_type} valide.",
+          member_desk_access: "Les membres d'une partie ne peuvent pas avoir accès au Desk.",
+          member_duplicate: "Cet utilisateur est déjà membre de cette partie.",
+          member_not_external:
+            "Seuls les utilisateurs du site web peuvent être membres d'une partie.",
+          parent_cycle:
+            "Une partie ne peut pas être son propre parent, directement ou par l'intermédiaire d'autres.",
+          pattern_invalid: "Le motif de validation n'est pas une expression régulière valide.",
+          type_inactive: "Le type de partie {party_type} n'est pas actif.",
+          validity_invalid: "La date de fin ne peut pas précéder la date de début.",
+        },
         rate_limited: "Trop de requêtes. Réessayez dans {retry_after} secondes.",
         session_expired: "Votre session a expiré. Reconnectez-vous.",
         validation_failed: "Certaines valeurs ne sont pas valides.",
@@ -211,6 +283,10 @@ export const errorMessages: Record<string, Messages> = {
           password_too_weak: "Questa password è troppo facile da indovinare. {hint}",
           reset_link_invalid: "Questo link è scaduto o è già stato usato. Richiedine uno nuovo.",
         },
+        classification: {
+          code_immutable: "Un codice non può essere modificato dopo la creazione.",
+          code_invalid: "Usa lettere minuscole, cifre e trattini bassi, iniziando con una lettera.",
+        },
         conflict: "Qualcun altro ha modificato questo record. Ricaricalo e riprova.",
         field: {
           _generic: "Questo valore non è valido.",
@@ -229,6 +305,19 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "Questa app non è disponibile.",
         },
         not_found: "Questo record non esiste oppure non hai l’autorizzazione per vederlo.",
+        party: {
+          code_immutable: "Un codice non può essere modificato dopo la creazione.",
+          code_invalid: "Usa lettere minuscole, cifre e trattini bassi, iniziando con una lettera.",
+          identifier_invalid: "{value} non è un {identifier_type} valido.",
+          member_desk_access: "I membri di una parte non possono avere accesso al Desk.",
+          member_duplicate: "Questo utente è già membro di questa parte.",
+          member_not_external: "Solo gli utenti del sito web possono essere membri di una parte.",
+          parent_cycle:
+            "Una parte non può essere padre di sé stessa, direttamente o tramite altre.",
+          pattern_invalid: "Il modello di convalida non è un'espressione regolare valida.",
+          type_inactive: "Il tipo di parte {party_type} non è attivo.",
+          validity_invalid: "La data di fine non può precedere la data di inizio.",
+        },
         rate_limited: "Troppe richieste. Riprova tra {retry_after} secondi.",
         session_expired: "La sessione è scaduta. Accedi di nuovo.",
         validation_failed: "Alcuni valori non sono validi.",
@@ -257,6 +346,10 @@ export const errorMessages: Record<string, Messages> = {
           reset_link_invalid:
             "このリンクは有効期限が切れているか、すでに使用されています。新しいリンクをリクエストしてください。",
         },
+        classification: {
+          code_immutable: "コードは作成後に変更できません。",
+          code_invalid: "英小文字、数字、アンダースコアを使用し、英字で始めてください。",
+        },
         conflict:
           "このレコードは他のユーザーによって変更されました。再読み込みしてからもう一度お試しください。",
         field: {
@@ -276,6 +369,18 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "このアプリは利用できません。",
         },
         not_found: "このレコードは存在しないか、閲覧する権限がありません。",
+        party: {
+          code_immutable: "コードは作成後に変更できません。",
+          code_invalid: "英小文字、数字、アンダースコアを使用し、英字で始めてください。",
+          identifier_invalid: "{value} は有効な {identifier_type} ではありません。",
+          member_desk_access: "パーティーのメンバーはデスクにアクセスできません。",
+          member_duplicate: "このユーザーは既にこのパーティーのメンバーです。",
+          member_not_external: "パーティーのメンバーになれるのはウェブサイトユーザーのみです。",
+          parent_cycle: "パーティーは、直接的にも間接的にも自身の親にはなれません。",
+          pattern_invalid: "検証パターンが有効な正規表現ではありません。",
+          type_inactive: "パーティー種別 {party_type} は有効ではありません。",
+          validity_invalid: "終了日を開始日より前にすることはできません。",
+        },
         rate_limited: "リクエストが多すぎます。{retry_after} 秒後にもう一度お試しください。",
         session_expired: "セッションの有効期限が切れました。もう一度ログインしてください。",
         validation_failed: "一部の値が無効です。",
@@ -302,6 +407,10 @@ export const errorMessages: Record<string, Messages> = {
           password_too_weak: "此密码太容易被猜到。{hint}",
           reset_link_invalid: "此链接已过期或已被使用。请重新申请一个。",
         },
+        classification: {
+          code_immutable: "代码创建后无法更改。",
+          code_invalid: "请使用小写字母、数字和下划线，并以字母开头。",
+        },
         conflict: "此记录已被其他人更改。请重新加载后重试。",
         field: {
           _generic: "此值无效。",
@@ -320,6 +429,18 @@ export const errorMessages: Record<string, Messages> = {
           app_unavailable: "此应用不可用。",
         },
         not_found: "此记录不存在，或您无权查看。",
+        party: {
+          code_immutable: "代码创建后无法更改。",
+          code_invalid: "请使用小写字母、数字和下划线，并以字母开头。",
+          identifier_invalid: "{value} 不是有效的 {identifier_type}。",
+          member_desk_access: "参与方成员不能拥有 Desk 访问权限。",
+          member_duplicate: "该用户已是此参与方的成员。",
+          member_not_external: "只有网站用户才能成为参与方的成员。",
+          parent_cycle: "参与方不能直接或间接地成为自己的上级。",
+          pattern_invalid: "验证模式不是有效的正则表达式。",
+          type_inactive: "参与方类型 {party_type} 未启用。",
+          validity_invalid: "结束日期不能早于开始日期。",
+        },
         rate_limited: "请求过多。请在 {retry_after} 秒后重试。",
         session_expired: "您的会话已过期。请重新登录。",
         validation_failed: "部分值无效。",
