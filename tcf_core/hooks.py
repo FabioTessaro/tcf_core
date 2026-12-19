@@ -18,19 +18,34 @@ website_route_rules = [
     {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
 ]
 
-# Install: the Auditor and Party Manager roles, the recommended classification levels (guide
-# 23), Frappe's login lockout and password policy, then the portal's languages (patches are
-# not run on a new site, so the same code runs here).
+# Install: the Auditor, Party Manager and Records Manager roles, the recommended classification
+# levels (guide 23), the default retention class (guide 304), the levels' storage classes,
+# Frappe's login lockout and password policy, then the portal's languages (patches are not run
+# on a new site, so the same code runs here). The File fields of stored objects come first.
 after_install = [
+    "tcf_core.files.setup.after_migrate",
     "tcf_core.audit.patches.create_auditor_role.execute",
     "tcf_core.party.patches.create_party_manager_role.execute",
+    "tcf_core.records.patches.create_records_manager_role.execute",
     "tcf_core.classification.patches.install_recommended_levels.execute",
+    "tcf_core.records.patches.install_default_retention_class.execute",
+    "tcf_core.classification.patches.restrict_storage_classes.execute",
     "tcf_core.auth.patches.apply_security_settings.execute",
     "tcf_core.account.patches.enable_portal_languages.execute",
 ]
 
 # A site where two apps provide a capability and Core Settings chooses none fails (DOM-CAP-004).
-after_migrate = ["tcf_core.sdk.capabilities.after_migrate"]
+# The File fields of stored objects are kept in step with the code (guide 208).
+after_migrate = ["tcf_core.files.setup.after_migrate", "tcf_core.sdk.capabilities.after_migrate"]
+
+# Files live in the object store, not on the server's disk (guide 208, BE-FILE-001): Frappe's
+# storage hooks, and its File class answering from the store.
+write_file = "tcf_core.files.storage.write_file"
+delete_file_data_content = "tcf_core.files.storage.delete_file_data_content"
+extend_doctype_class = {"File": ["tcf_core.files.file.StoredFile"]}
+
+# Core provides the antivirus of the reference deployment (ClamAV), where it is configured.
+provides_capabilities = {"virus_scanner": "tcf_core.interface.virus_scanner.ClamAV"}
 
 # Core refuses an app outside its core_sdk_version range (SYS-DEP-002).
 before_app_install = ["tcf_core.tcf_core_shared.install.before_app_install"]
@@ -59,6 +74,11 @@ doc_events = {
         "on_update": "tcf_core.classification.events.on_level_change",
         "on_trash": "tcf_core.classification.events.on_level_change",
     },
+    # Stored files: their object fields are core's, immutable files never change (guide 208).
+    "File": {
+        "validate": "tcf_core.files.events.on_file_validate",
+        "on_trash": "tcf_core.files.events.on_file_trash",
+    },
     # Members of a party never get Desk access (SEC-MOD-003); access changes are audited.
     "User": {
         "validate": [
@@ -69,17 +89,25 @@ doc_events = {
         "on_trash": "tcf_core.audit.events.on_user_trash",
     },
     # Classification on every classified doctype (DOM-CLS-002, 004); a no-op elsewhere.
+    # Records under legal hold are neither changed nor deleted (SEC-REC-004).
     # Changes of every app's doctypes, as data or configuration as their feature declares
     # (SEC-AUD-001, 002; `audit/changes.py`), in the transaction of the change (SEC-AUD-003).
+    # A record's files follow its classification and state (guide 208, `files/service.py`).
     "*": {
-        "validate": "tcf_core.sdk.classification.check_level",
+        "validate": [
+            "tcf_core.sdk.classification.check_level",
+            "tcf_core.records.service.guard",
+        ],
         "onload": "tcf_core.sdk.classification.record_read",
         "before_print": "tcf_core.sdk.classification.record_read",
-        "on_update": "tcf_core.audit.changes.on_change",
-        "on_update_after_submit": "tcf_core.audit.changes.on_change",
-        "on_submit": "tcf_core.audit.changes.on_submit",
+        "on_update": ["tcf_core.audit.changes.on_change", "tcf_core.files.service.follow"],
+        "on_update_after_submit": [
+            "tcf_core.audit.changes.on_change",
+            "tcf_core.files.service.follow",
+        ],
+        "on_submit": ["tcf_core.audit.changes.on_submit", "tcf_core.files.service.follow"],
         "on_cancel": "tcf_core.audit.changes.on_cancel",
-        "on_trash": "tcf_core.audit.changes.on_trash",
+        "on_trash": ["tcf_core.records.service.guard", "tcf_core.audit.changes.on_trash"],
         "after_rename": "tcf_core.audit.changes.after_rename",
     },
 }
@@ -92,10 +120,15 @@ permission_query_conditions = {"*": "tcf_core.sdk.classification.query_condition
 # The audit chains are verified every night; the outcome is logged (SEC-AUD-006). Every tick,
 # a heartbeat proves the scheduler and the workers run (SEC-OBS-007). Idempotency keys older
 # than a day are forgotten (BE-API-013).
+# Stored files: pending scans retried hourly; orphans and abandoned uploads removed, immutable
+# files of controlled levels read again, every day (guide 208, BE-FILE-004, 009).
 scheduler_events = {
     "all": ["tcf_core.health.checks.heartbeat"],
+    "hourly": ["tcf_core.files.jobs.retry_scans"],
     "daily": [
         "tcf_core.audit.jobs.verify_chains",
         "tcf_core.integration.router.purge_idempotency_keys",
+        "tcf_core.files.jobs.purge_orphans",
+        "tcf_core.files.jobs.reverify",
     ],
 }

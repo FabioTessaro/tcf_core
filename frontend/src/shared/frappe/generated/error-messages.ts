@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -52,6 +52,31 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "Verwenden Sie mindestens {limit} Zeichen.",
           too_small: "Verwenden Sie einen Wert von mindestens {limit}.",
         },
+        files: {
+          checksum_mismatch:
+            "Der Inhalt der Datei stimmt nicht mit dem Hochgeladenen überein. Laden Sie sie erneut hoch.",
+          class_not_allowed:
+            "Als {level} eingestufte Dateien können nicht in {storage_class} gespeichert werden.",
+          class_unknown: "Es gibt keine Speicherklasse {storage_class}.",
+          immutable:
+            "Diese Datei kann nicht geändert werden: Laden Sie stattdessen eine neue hoch.",
+          infected: "Die Datei enthält einen Virus und kann nicht geöffnet werden.",
+          large_file: "Laden Sie diese Datei in Teilen hoch.",
+          not_direct: "Laden Sie diese Datei in einer einzigen Anfrage hoch.",
+          not_scannable:
+            "Die Datei ist zu groß für die Virenprüfung und kann nicht geöffnet werden.",
+          policy_loosened:
+            "Die Einstellungen dürfen die Dateirichtlinie {policy} nur verschärfen, nicht lockern.",
+          policy_unknown: "Es gibt keine Dateirichtlinie {policy}.",
+          privacy_fixed: "Ob eine Datei öffentlich ist, hängt davon ab, wo sie angehängt ist.",
+          scan_pending: "Die Datei wird auf Viren geprüft. Versuchen Sie es gleich noch einmal.",
+          store_not_configured:
+            "Der Dateispeicher ist nicht verfügbar. Versuchen Sie es später erneut.",
+          too_large: "Die Datei ist zu groß: höchstens {limit}.",
+          transfer_incomplete: "Einige Teile der Datei wurden noch nicht hochgeladen.",
+          transfer_not_found: "Dieser Upload existiert nicht oder ist abgelaufen.",
+          type_not_allowed: "Dateien vom Typ {content_type} können hier nicht hinzugefügt werden.",
+        },
         forbidden: "Sie sind dazu nicht berechtigt.",
         integration: {
           idempotency_key_invalid: "Verwenden Sie einen Idempotency-Key mit höchstens 200 Zeichen.",
@@ -86,6 +111,18 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
         },
         rate_limited: "Zu viele Anfragen. Versuchen Sie es in {retry_after} Sekunden erneut.",
+        records: {
+          code_invalid:
+            "Verwenden Sie Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit einem Buchstaben.",
+          hold_active: "Heben Sie diese Sperre auf, bevor Sie sie löschen.",
+          hold_period_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
+          hold_released: "Eine aufgehobene Sperre kann nicht geändert werden.",
+          hold_scope_incomplete: "Geben Sie an, welche Datensätze diese Sperre umfasst.",
+          legal_hold:
+            "Dieser Datensatz unterliegt einer rechtlichen Sperre: Er kann weder geändert noch gelöscht werden.",
+          period_required:
+            "Geben Sie eine Aufbewahrungsfrist von mindestens einem Jahr oder Monat an oder bewahren Sie dauerhaft auf.",
+        },
         session_expired: "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
         validation_failed: "Einige Werte sind ungültig.",
       },
@@ -133,6 +170,25 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "Use at least {limit} characters.",
           too_small: "Use a value of at least {limit}.",
         },
+        files: {
+          checksum_mismatch: "The file's contents do not match what was uploaded. Upload it again.",
+          class_not_allowed: "Files classified {level} cannot be stored in {storage_class}.",
+          class_unknown: "There is no storage class {storage_class}.",
+          immutable: "This file cannot be changed: upload a new one instead.",
+          infected: "The file contains a virus and cannot be opened.",
+          large_file: "Upload this file in parts.",
+          not_direct: "Upload this file in one request.",
+          not_scannable: "The file is too large to be checked for viruses and cannot be opened.",
+          policy_loosened: "Settings may only tighten the file policy {policy}, not loosen it.",
+          policy_unknown: "There is no file policy {policy}.",
+          privacy_fixed: "Whether a file is public is decided by where it is attached.",
+          scan_pending: "The file is being checked for viruses. Try again shortly.",
+          store_not_configured: "File storage is not available. Try again later.",
+          too_large: "The file is too large: use at most {limit}.",
+          transfer_incomplete: "Some parts of the file have not been uploaded yet.",
+          transfer_not_found: "This upload does not exist or has expired.",
+          type_not_allowed: "Files of type {content_type} cannot be added here.",
+        },
         forbidden: "You are not allowed to do this.",
         integration: {
           idempotency_key_invalid: "Use an Idempotency-Key of at most 200 characters.",
@@ -162,6 +218,16 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "The end date cannot be before the start date.",
         },
         rate_limited: "Too many requests. Try again in {retry_after} seconds.",
+        records: {
+          code_invalid: "Use lowercase letters, digits and hyphens, starting with a letter.",
+          hold_active: "Release this hold before deleting it.",
+          hold_period_invalid: "The end date cannot be before the start date.",
+          hold_released: "A released hold cannot be changed.",
+          hold_scope_incomplete: "Say which records this hold covers.",
+          legal_hold: "This record is under legal hold: it cannot be changed or deleted.",
+          period_required:
+            "Give a retention period of at least one year or month, or keep it permanently.",
+        },
         session_expired: "Your session has expired. Sign in again.",
         validation_failed: "Some values are not valid.",
       },
@@ -212,6 +278,31 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "Usa al menos {limit} caracteres.",
           too_small: "Usa un valor de {limit} como mínimo.",
         },
+        files: {
+          checksum_mismatch:
+            "El contenido del archivo no coincide con lo que se subió. Súbelo de nuevo.",
+          class_not_allowed:
+            "Los archivos clasificados como {level} no se pueden almacenar en {storage_class}.",
+          class_unknown: "No existe la clase de almacenamiento {storage_class}.",
+          immutable: "Este archivo no se puede modificar: sube uno nuevo.",
+          infected: "El archivo contiene un virus y no se puede abrir.",
+          large_file: "Sube este archivo por partes.",
+          not_direct: "Sube este archivo en una sola solicitud.",
+          not_scannable:
+            "El archivo es demasiado grande para comprobar si tiene virus y no se puede abrir.",
+          policy_loosened:
+            "La configuración solo puede endurecer la política de archivos {policy}, no relajarla.",
+          policy_unknown: "No existe la política de archivos {policy}.",
+          privacy_fixed: "Que un archivo sea público depende de dónde está adjunto.",
+          scan_pending:
+            "Se está comprobando si el archivo tiene virus. Inténtalo de nuevo en breve.",
+          store_not_configured:
+            "El almacenamiento de archivos no está disponible. Inténtalo más tarde.",
+          too_large: "El archivo es demasiado grande: como máximo {limit}.",
+          transfer_incomplete: "Algunas partes del archivo aún no se han subido.",
+          transfer_not_found: "Esta subida no existe o ha caducado.",
+          type_not_allowed: "Aquí no se pueden añadir archivos de tipo {content_type}.",
+        },
         forbidden: "No tienes permiso para hacer esto.",
         integration: {
           idempotency_key_invalid: "Use una Idempotency-Key de 200 caracteres como máximo.",
@@ -244,6 +335,16 @@ export const errorMessages: Record<string, Messages> = {
         },
         rate_limited:
           "Demasiadas solicitudes. Inténtalo de nuevo dentro de {retry_after} segundos.",
+        records: {
+          code_invalid: "Usa letras minúsculas, dígitos y guiones, empezando por una letra.",
+          hold_active: "Levanta esta retención antes de eliminarla.",
+          hold_period_invalid: "La fecha de fin no puede ser anterior a la fecha de inicio.",
+          hold_released: "Una retención levantada no se puede modificar.",
+          hold_scope_incomplete: "Indica qué registros cubre esta retención.",
+          legal_hold: "Este registro está bajo retención legal: no se puede modificar ni eliminar.",
+          period_required:
+            "Indica un periodo de conservación de al menos un año o un mes, o consérvalo de forma permanente.",
+        },
         session_expired: "Tu sesión ha caducado. Vuelve a iniciar sesión.",
         validation_failed: "Algunos valores no son válidos.",
       },
@@ -294,6 +395,30 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "Utilisez au moins {limit} caractères.",
           too_small: "Utilisez une valeur d’au moins {limit}.",
         },
+        files: {
+          checksum_mismatch:
+            "Le contenu du fichier ne correspond pas à ce qui a été téléversé. Téléversez-le à nouveau.",
+          class_not_allowed:
+            "Les fichiers classés {level} ne peuvent pas être stockés dans {storage_class}.",
+          class_unknown: "La classe de stockage {storage_class} n'existe pas.",
+          immutable: "Ce fichier ne peut pas être modifié : téléversez-en un nouveau.",
+          infected: "Le fichier contient un virus et ne peut pas être ouvert.",
+          large_file: "Téléversez ce fichier en plusieurs parties.",
+          not_direct: "Téléversez ce fichier en une seule requête.",
+          not_scannable:
+            "Le fichier est trop volumineux pour être analysé et ne peut pas être ouvert.",
+          policy_loosened:
+            "Les paramètres peuvent seulement renforcer la règle de fichiers {policy}, pas l'assouplir.",
+          policy_unknown: "La règle de fichiers {policy} n'existe pas.",
+          privacy_fixed: "Le caractère public d'un fichier dépend de l'endroit où il est joint.",
+          scan_pending: "Le fichier est en cours d'analyse antivirus. Réessayez dans un instant.",
+          store_not_configured:
+            "Le stockage des fichiers n'est pas disponible. Réessayez plus tard.",
+          too_large: "Le fichier est trop volumineux : {limit} au maximum.",
+          transfer_incomplete: "Certaines parties du fichier n'ont pas encore été téléversées.",
+          transfer_not_found: "Ce téléversement n'existe pas ou a expiré.",
+          type_not_allowed: "Les fichiers de type {content_type} ne peuvent pas être ajoutés ici.",
+        },
         forbidden: "Vous n’avez pas l’autorisation d’effectuer cette action.",
         integration: {
           idempotency_key_invalid: "Utilisez une Idempotency-Key de 200 caractères au maximum.",
@@ -329,6 +454,18 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "La date de fin ne peut pas précéder la date de début.",
         },
         rate_limited: "Trop de requêtes. Réessayez dans {retry_after} secondes.",
+        records: {
+          code_invalid:
+            "Utilisez des lettres minuscules, des chiffres et des tirets, en commençant par une lettre.",
+          hold_active: "Levez ce gel avant de le supprimer.",
+          hold_period_invalid: "La date de fin ne peut pas précéder la date de début.",
+          hold_released: "Un gel levé ne peut pas être modifié.",
+          hold_scope_incomplete: "Indiquez les enregistrements couverts par ce gel.",
+          legal_hold:
+            "Cet enregistrement fait l'objet d'un gel juridique : il ne peut être ni modifié ni supprimé.",
+          period_required:
+            "Indiquez une durée de conservation d'au moins un an ou un mois, ou conservez-le de façon permanente.",
+        },
         session_expired: "Votre session a expiré. Reconnectez-vous.",
         validation_failed: "Certaines valeurs ne sont pas valides.",
       },
@@ -378,6 +515,29 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "Usa almeno {limit} caratteri.",
           too_small: "Usa un valore non inferiore a {limit}.",
         },
+        files: {
+          checksum_mismatch:
+            "Il contenuto del file non corrisponde a quanto caricato. Caricalo di nuovo.",
+          class_not_allowed:
+            "I file classificati {level} non possono essere archiviati in {storage_class}.",
+          class_unknown: "La classe di archiviazione {storage_class} non esiste.",
+          immutable: "Questo file non può essere modificato: caricane uno nuovo.",
+          infected: "Il file contiene un virus e non può essere aperto.",
+          large_file: "Carica questo file in più parti.",
+          not_direct: "Carica questo file in un'unica richiesta.",
+          not_scannable:
+            "Il file è troppo grande per il controllo antivirus e non può essere aperto.",
+          policy_loosened:
+            "Le impostazioni possono solo restringere la policy dei file {policy}, non allentarla.",
+          policy_unknown: "La policy dei file {policy} non esiste.",
+          privacy_fixed: "Se un file è pubblico dipende da dove è allegato.",
+          scan_pending: "È in corso il controllo antivirus del file. Riprova tra poco.",
+          store_not_configured: "L'archiviazione dei file non è disponibile. Riprova più tardi.",
+          too_large: "Il file è troppo grande: al massimo {limit}.",
+          transfer_incomplete: "Alcune parti del file non sono ancora state caricate.",
+          transfer_not_found: "Questo caricamento non esiste o è scaduto.",
+          type_not_allowed: "Qui non è possibile aggiungere file di tipo {content_type}.",
+        },
         forbidden: "Non hai l’autorizzazione per eseguire questa operazione.",
         integration: {
           idempotency_key_invalid: "Usa una Idempotency-Key di al massimo 200 caratteri.",
@@ -410,6 +570,17 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "La data di fine non può precedere la data di inizio.",
         },
         rate_limited: "Troppe richieste. Riprova tra {retry_after} secondi.",
+        records: {
+          code_invalid: "Usa lettere minuscole, cifre e trattini, iniziando con una lettera.",
+          hold_active: "Revoca questo blocco prima di eliminarlo.",
+          hold_period_invalid: "La data di fine non può precedere la data di inizio.",
+          hold_released: "Un blocco revocato non può essere modificato.",
+          hold_scope_incomplete: "Indica quali record copre questo blocco.",
+          legal_hold:
+            "Questo record è soggetto a blocco legale: non può essere modificato né eliminato.",
+          period_required:
+            "Indica un periodo di conservazione di almeno un anno o un mese, oppure conservalo per sempre.",
+        },
         session_expired: "La sessione è scaduta. Accedi di nuovo.",
         validation_failed: "Alcuni valori non sono validi.",
       },
@@ -458,6 +629,27 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "{limit} 文字以上で入力してください。",
           too_small: "{limit} 以上の値を入力してください。",
         },
+        files: {
+          checksum_mismatch:
+            "ファイルの内容がアップロードされたものと一致しません。もう一度アップロードしてください。",
+          class_not_allowed: "{level} に分類されたファイルは {storage_class} に保存できません。",
+          class_unknown: "ストレージクラス {storage_class} は存在しません。",
+          immutable: "このファイルは変更できません。新しいファイルをアップロードしてください。",
+          infected: "ファイルにウイルスが含まれているため、開けません。",
+          large_file: "このファイルは分割してアップロードしてください。",
+          not_direct: "このファイルは一度にアップロードしてください。",
+          not_scannable: "ファイルが大きすぎてウイルス検査ができないため、開けません。",
+          policy_loosened:
+            "設定ではファイルポリシー {policy} を厳しくすることしかできず、緩めることはできません。",
+          policy_unknown: "ファイルポリシー {policy} は存在しません。",
+          privacy_fixed: "ファイルを公開するかどうかは、添付先によって決まります。",
+          scan_pending: "ファイルのウイルス検査中です。しばらくしてからもう一度お試しください。",
+          store_not_configured: "ファイルストレージを利用できません。後でもう一度お試しください。",
+          too_large: "ファイルが大きすぎます。{limit} 以下にしてください。",
+          transfer_incomplete: "ファイルの一部がまだアップロードされていません。",
+          transfer_not_found: "このアップロードは存在しないか、期限切れです。",
+          type_not_allowed: "{content_type} 形式のファイルはここに追加できません。",
+        },
         forbidden: "この操作を行う権限がありません。",
         integration: {
           idempotency_key_invalid: "Idempotency-Key は 200 文字以内にしてください。",
@@ -489,6 +681,15 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "終了日を開始日より前にすることはできません。",
         },
         rate_limited: "リクエストが多すぎます。{retry_after} 秒後にもう一度お試しください。",
+        records: {
+          code_invalid: "英小文字、数字、ハイフンを使い、先頭は英字にしてください。",
+          hold_active: "削除する前に、この保全を解除してください。",
+          hold_period_invalid: "終了日を開始日より前にすることはできません。",
+          hold_released: "解除された保全は変更できません。",
+          hold_scope_incomplete: "この保全の対象となるレコードを指定してください。",
+          legal_hold: "このレコードは法的保全の対象です。変更も削除もできません。",
+          period_required: "保存期間を1年または1か月以上で指定するか、永久保存にしてください。",
+        },
         session_expired: "セッションの有効期限が切れました。もう一度ログインしてください。",
         validation_failed: "一部の値が無効です。",
       },
@@ -534,6 +735,25 @@ export const errorMessages: Record<string, Messages> = {
           too_short: "至少输入 {limit} 个字符。",
           too_small: "请输入不小于 {limit} 的值。",
         },
+        files: {
+          checksum_mismatch: "文件内容与上传的内容不一致。请重新上传。",
+          class_not_allowed: "密级为 {level} 的文件不能存储在 {storage_class} 中。",
+          class_unknown: "不存在存储类别 {storage_class}。",
+          immutable: "此文件无法更改：请上传新文件。",
+          infected: "文件包含病毒，无法打开。",
+          large_file: "请分段上传此文件。",
+          not_direct: "请一次性上传此文件。",
+          not_scannable: "文件过大，无法进行病毒检查，因此无法打开。",
+          policy_loosened: "设置只能收紧文件策略 {policy}，不能放宽。",
+          policy_unknown: "不存在文件策略 {policy}。",
+          privacy_fixed: "文件是否公开取决于其附加的位置。",
+          scan_pending: "正在检查文件是否含有病毒。请稍后重试。",
+          store_not_configured: "文件存储不可用。请稍后重试。",
+          too_large: "文件过大：最多 {limit}。",
+          transfer_incomplete: "文件的部分内容尚未上传。",
+          transfer_not_found: "此上传不存在或已过期。",
+          type_not_allowed: "此处不能添加 {content_type} 类型的文件。",
+        },
         forbidden: "您无权执行此操作。",
         integration: {
           idempotency_key_invalid: "请使用不超过 200 个字符的 Idempotency-Key。",
@@ -562,6 +782,15 @@ export const errorMessages: Record<string, Messages> = {
           validity_invalid: "结束日期不能早于开始日期。",
         },
         rate_limited: "请求过多。请在 {retry_after} 秒后重试。",
+        records: {
+          code_invalid: "请使用小写字母、数字和连字符，并以字母开头。",
+          hold_active: "请先解除此保全，再将其删除。",
+          hold_period_invalid: "结束日期不能早于开始日期。",
+          hold_released: "已解除的保全无法更改。",
+          hold_scope_incomplete: "请说明此保全涵盖哪些记录。",
+          legal_hold: "此记录处于法律保全状态：无法更改或删除。",
+          period_required: "请指定至少一年或一个月的保留期，或永久保留。",
+        },
         session_expired: "您的会话已过期。请重新登录。",
         validation_failed: "部分值无效。",
       },
