@@ -1,6 +1,6 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 2.4.0
+This repository **targets** Platform Architecture Guide 2.5.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
@@ -10,19 +10,23 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | Rule | What is missing | Closes when |
 |---|---|---|
 | BE-API-032, CT-ERR-003 | The exporter (`tcf_core/sdk/contracts.py`, `contracts.json`) and `just api-diff` exist, but the step stays inactive until a release tag holds `contracts.json` (ADR 0001) | The first release tag |
-| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal, guest and integration), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`, `party`, `capabilities`, `classification`, `pagination`; not realtime, jobs, files, esign, records (guide 202) | Each module exists as its first user needs it |
+| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal, guest and integration), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`, `party`, `capabilities`, `classification`, `pagination`, `files`, `records`; not realtime, jobs, esign (guide 202) | Each module exists as its first user needs it |
 | Guide 104 (client files) | No `realtime.ts` | `sdk.realtime` |
-| SEC-AUD-001 | Not yet captured: MFA events (open decision 4), reads through file downloads (with files), workflow and file-policy changes (with those features) | Each event source as it is built |
+| SEC-AUD-001 | Not yet captured: MFA events (open decision 4), workflow changes (with workflows), changes of Core Settings (single doctypes are not audited), file-policy tightening included | Each event source as it is built |
 | SEC-AUD-005, 006, 020 | No archive copy or signed checkpoints (key management: open decision 4); the daily check only logs; no anomaly alerts | The audit-archive storage class, key management, the security incident doctype |
 | BE-API-016 | No outbound webhooks: signing, retries, delivery log and replay | The first event an app sends to integration clients |
 | CT-GEN-001, guide 31 | Core's role constants and error messages are exported; other apps' (`interface/roles.py`, their catalogs) are not, and where their frontends receive them is not decided | The first feature app with roles or error codes the portal needs |
-| TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, an external user sees only their party's records (only the closed generic API is checked; no doctype is party scoped yet), a supplier-only app hidden from other users, the public website's portal button, an upload waiting for its antivirus scan | Their apps, the first party-scoped doctype, the website and file uploads exist |
-| DOM-CLS-001, 004, 005 | Files carry no classification, are not read through an audited download route and have no storage classes; Classification Level has no `allowed_storage_classes` or `default_retention_class` | File storage classes and retention classes |
-| Guide 22 (catalogue) | Only `party_screening` is defined (fallback: not screened); `competence_registry`, `approver_resolver`, `document_control`, `virus_scanner`, `semantic_search` are not | Each with its first consumer (DOM-CAP-001) |
+| TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, an external user sees only their party's records (only the closed generic API is checked; no doctype is party scoped yet), a supplier-only app hidden from other users, the public website's portal button, an upload waiting for its antivirus scan | Their apps, the first party-scoped doctype, the website and a portal screen that uploads files exist |
+| Guide 22 (catalogue) | Only `party_screening` (fallback: not screened) and `virus_scanner` (fallback: no scanner; core's ClamAV provider when the site configures it) are defined; `competence_registry`, `approver_resolver`, `document_control`, `semantic_search` are not | Each with its first consumer (DOM-CAP-001) |
 | DOM-PTY-010 | No app provides `party_screening` and nothing calls it yet | The first screening provider |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
 | FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate (open decision 7) and have no native-speaker review | Weblate runs and the translations are reviewed there |
-| SEC-OBS-003, 006, 007 | No staging or production deployment yet: `frappe.monitor` is not switched on, logs are not shipped to a central store, the deploy smoke test does not run the health checks; no checks of the object store, antivirus and search, which do not exist yet | The first deployment (reference deployment, guide 90); each service with its check |
+| BE-FILE-010, 021 | No previews or thumbnails: Frappe's thumbnail and image optimisation are turned off for stored files | The first app that needs previews (a job per format, inheriting classification and permissions) |
+| BE-FILE-012…015, 022 | No derivation pipeline, extractors or OCR (deep search, open decision 14) | Search (guide 209) |
+| SEC-REC-001 (doctypes), 002, 005, 007 | File policies and classification levels declare a retention class; doctypes do not declare one, nor the state at which a record is declared; deletion of declared records is not blocked; record metadata is not collected | The first feature app with business records |
+| SEC-REC-003 | Retention classes exist; no disposition job, disposition lists or disposition records | The first retention class whose period ends on a live site |
+| SEC-REC-006 | No exports in open formats (PDF/A, CSV/JSON) with metadata, signatures and audit trail | The first feature app with declared records |
+| SEC-OBS-003, 006, 007 | No staging or production deployment yet: `frappe.monitor` is not switched on, logs are not shipped to a central store, the deploy smoke test does not run the health checks; no check of search, which does not exist yet | The first deployment (reference deployment, guide 90); search with its check |
 
 ## Delegated
 
@@ -104,6 +108,9 @@ the rest.
 | CT-GEN-001 (role constants) | `tcf_core/sdk/roles_export.py`: `sdk/roles.py` to `src/shared/constants/roles.ts` (`just generate`) |
 | Guide 104 (`resource.ts`, `permissions.ts`) | `src/shared/frappe/resource.ts`: `useResource` and `useList` (list query, envelope, `loadMore`, latest request wins); `src/shared/frappe/permissions.ts`: `can`, `canAny` over the permissions documents carry (`sdk.api.permissions_of`) |
 | FE-STR-009, FE-SHELL-007…009, FE-STY-007 | Shared behaviour in `src/shared/composables/` and `src/shared/directives/`; `useBackClose`; `src/shared/components/navigation/f6-regions.ts`; `PageMenuHost` with `enablePageMenu`; density tokens in `src/styles/themes/` and the density store |
+| BE-FILE-001…009, 011, 020 | `files/`: SeaweedFS through its S3 API (`store.py`), Frappe's File kept as the record of each object (`file.py` extends it, `storage.py` the `write_file` hook) with object keys `<class>/<app>/<feature>/<uuid>`; policies are code (`sdk.files.FilePolicy`, each feature's `files.py`), tightened in Core Settings; core's endpoints for uploads and transfers in parts (`api.py`, `transfer.py`); antivirus through the `virus_scanner` capability (`scan.py`, `clamav.py`), external sources always scanned; the download route on Frappe's file URLs answers with a signed link of 5 minutes (`download.py`); SHA-256 of every object, verified after transfers and on read for controlled levels, re-verified by a job (`jobs.py`); orphans deleted after 24 h; storage classes and buckets configurable (`file_buckets`); `bench core-files setup` and `migrate`. On a development site without an object store, files stay on disk. Tests: `files/tests/`, `tests/contract/test_files.py` |
+| DOM-CLS-001, 004, 005 | Every file carries its record's classification (raised with it), is read through the download route, which records reads of external users, integration clients and levels with `audit_reads`; Classification Level's `allowed_storage_classes` and `default_retention_class` |
+| SEC-REC-001 (files), 004 | `records/`: Retention Class (core default: permanent, review), Legal Hold (a record, a doctype or a party) blocking changes and deletion of what it covers, files included; the `Records Manager` role; `sdk.records` |
 
 ## Recorded deviations
 
