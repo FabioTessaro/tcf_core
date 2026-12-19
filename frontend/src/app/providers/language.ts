@@ -8,12 +8,14 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
-import type { LanguageOption } from "@shared/components/navigation";
 import { boot, type Language } from "@shared/frappe";
 import { applyLanguage, languages as registry } from "@shared/i18n";
 
 export const COOKIE = "preferred_language";
 const YEAR = 60 * 60 * 24 * 365;
+
+/** A language to offer: its code and its name in that language ("Italiano"). */
+export type LanguageOption = Pick<Language, "code" | "name">;
 
 /** The languages to offer: enabled on the site (SITE) and known to the portal. */
 export function offered(site: readonly Language[] | undefined): LanguageOption[] {

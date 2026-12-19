@@ -4,7 +4,8 @@ A preference is what should follow a person to another device: recent apps, tabl
 layouts and sorts, panel sizes, the theme. Each is a small JSON value under a key namespaced
 by app and feature (`<app>.<feature>.<name>`), stored as one Frappe user default
 (`pref:<key>`). The portal reads them all once from the boot data and writes changes in
-batches through `tcf_core.account.api.set_preferences`; backend code uses `get` and `set`.
+batches through the account feature's `set_preferences` endpoint; backend code uses `get`
+and `set`.
 
 Preferences are not audited: they change how the portal looks for one person, not data or
 configuration. The portal language is not a preference: it is `User.language`

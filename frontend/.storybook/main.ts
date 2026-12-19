@@ -1,6 +1,6 @@
-// Storybook of the shared components (guide 504: only for shared components;
-// ADR 0003). Runs locally on port 6006 (`just storybook`), never published
-// with the portal. It reuses the portal's Vite configuration, without what
+// Storybook of the shared components (guide 504: only for shared components).
+// Runs locally on port 6006 (`just storybook`), never published with the
+// portal. It reuses the portal's Vite configuration, without what
 // only the portal build needs.
 import type { StorybookConfig } from "@storybook/vue3-vite";
 

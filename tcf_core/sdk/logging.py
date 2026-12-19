@@ -72,7 +72,7 @@ class JsonFormatter(logging.Formatter):
             "timestamp": datetime.fromtimestamp(record.created, UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,  # Frappe's name ends with "-<site>"; AppLogger's does not
-            **getattr(record, "tcf", {"event": record.getMessage()}),
+            **getattr(record, "platform_line", {"event": record.getMessage()}),
         }
         return json.dumps(line, default=str, ensure_ascii=False)
 
@@ -129,7 +129,7 @@ class AppLogger:
             "site": getattr(frappe.local, "site", None),
             **fields,
         }
-        logger.log(level, event, extra={"tcf": line})
+        logger.log(level, event, extra={"platform_line": line})
 
 
 def get_logger(name: str) -> AppLogger:
