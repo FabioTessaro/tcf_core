@@ -25,7 +25,7 @@ platform_repo := "https://github.com/FabioTessaro/tcf_platform"
 # Pinned platform commit: shared configuration, platform.lock and the CI
 # workflow come from it (DEL-TOOL-003). Renovate bumps it with the SHA in
 # .github/workflows/ci.yml.
-platform_ref := "324068fedf541e4601805be76889204d8078ad52"
+platform_ref := "24726827fb43f6c840a0dd0dc1896fff0db9cf26"
 
 # Python tools, the versions of the CI image of the pinned platform commit.
 # renovate: datasource=pypi depName=mypy
@@ -169,6 +169,8 @@ test-backend site="minimal":
       grep -q "\"$a\"" <<<"$installed" || bench --site "$s" install-app "$a"
     done
     bench --site "$s" set-config allow_tests true
+    # The buckets of the object store, when the site has one (BE-FILE-001).
+    bench --site "$s" core-files setup >/dev/null
     bench --site "$s" run-tests --app {{ app }}
 
 # The test site gets its own server on E2E_PORT (default 8001) for the run: `bench serve`
@@ -305,6 +307,17 @@ _bench: _platform
     bench set-config -g db_host "${CI_DB_HOST:-127.0.0.1}"
     bench set-config -g redis_cache "${CI_REDIS_CACHE:-redis://127.0.0.1:6379}"
     bench set-config -g redis_queue "${CI_REDIS_QUEUE:-redis://127.0.0.1:6379}"
+    # The object store and the virus scanner of the CI job, when it has them (BE-FILE-001, 007).
+    if [[ -n "${CI_SEAWEEDFS_ENDPOINT:-}" ]]; then
+      bench set-config -g seaweedfs_endpoint "$CI_SEAWEEDFS_ENDPOINT"
+      bench set-config -g seaweedfs_public_endpoint "$CI_SEAWEEDFS_ENDPOINT"
+      bench set-config -g seaweedfs_access_key "${CI_SEAWEEDFS_ACCESS_KEY:?CI_SEAWEEDFS_ACCESS_KEY is not set}"
+      bench set-config -g seaweedfs_secret_key "${CI_SEAWEEDFS_SECRET_KEY:?CI_SEAWEEDFS_SECRET_KEY is not set}"
+    fi
+    if [[ -n "${CI_CLAMAV_HOST:-}" ]]; then
+      bench set-config -g clamav_host "$CI_CLAMAV_HOST"
+      bench set-config -g clamav_port "${CI_CLAMAV_PORT:-3310}" --parse
+    fi
     for a in {{ core }} {{ required }}; do
       [[ "$a" != "{{ app }}" && ! -e "apps/$a" ]] || continue
       # Not in platform.lock yet (not conforming, FND-CONF-005): its main branch (501).
