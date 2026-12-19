@@ -12,7 +12,7 @@ from tcf_core.sdk.api import portal_api
 def list_apps() -> AppList:
     """The apps the current user may see, and their recent ones; never for guests
     (CT-REG-001)."""
-    apps = service.visible_apps(frappe.get_roles())
+    apps = service.visible_apps(frappe.session.user)
     return AppList(
         apps=[AppOut(id=a.id, title=a.title, icon=a.icon, route=a.route) for a in apps],
         recent=service.recent_ids(frappe.session.user, apps),
@@ -22,4 +22,4 @@ def list_apps() -> AppList:
 @portal_api(write=True)
 def record_opened(data: OpenedIn) -> None:
     """The current user opened an app from the launcher: it goes first in their recent apps."""
-    service.record_opened(frappe.session.user, frappe.get_roles(), data.id)
+    service.record_opened(frappe.session.user, data.id)

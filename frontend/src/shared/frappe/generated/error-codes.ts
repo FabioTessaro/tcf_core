@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/launcher/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
@@ -10,6 +10,8 @@ export type ErrorCode =
   | "core.auth.password_expired"
   | "core.auth.password_too_weak"
   | "core.auth.reset_link_invalid"
+  | "core.classification.code_immutable"
+  | "core.classification.code_invalid"
   | "core.conflict"
   | "core.field.invalid_choice"
   | "core.field.invalid_format"
@@ -22,6 +24,16 @@ export type ErrorCode =
   | "core.internal"
   | "core.launcher.app_unavailable"
   | "core.not_found"
+  | "core.party.code_immutable"
+  | "core.party.code_invalid"
+  | "core.party.identifier_invalid"
+  | "core.party.member_desk_access"
+  | "core.party.member_duplicate"
+  | "core.party.member_not_external"
+  | "core.party.parent_cycle"
+  | "core.party.pattern_invalid"
+  | "core.party.type_inactive"
+  | "core.party.validity_invalid"
   | "core.rate_limited"
   | "core.session_expired"
   | "core.validation_failed";
@@ -36,6 +48,8 @@ export interface ErrorParams {
   "core.auth.password_expired": Record<string, never>;
   "core.auth.password_too_weak": { hint: string };
   "core.auth.reset_link_invalid": Record<string, never>;
+  "core.classification.code_immutable": Record<string, never>;
+  "core.classification.code_invalid": Record<string, never>;
   "core.conflict": Record<string, never>;
   "core.field.invalid_choice": Record<string, never>;
   "core.field.invalid_format": Record<string, never>;
@@ -48,6 +62,16 @@ export interface ErrorParams {
   "core.internal": Record<string, never>;
   "core.launcher.app_unavailable": Record<string, never>;
   "core.not_found": Record<string, never>;
+  "core.party.code_immutable": Record<string, never>;
+  "core.party.code_invalid": Record<string, never>;
+  "core.party.identifier_invalid": { identifier_type: string; value: string };
+  "core.party.member_desk_access": Record<string, never>;
+  "core.party.member_duplicate": Record<string, never>;
+  "core.party.member_not_external": Record<string, never>;
+  "core.party.parent_cycle": Record<string, never>;
+  "core.party.pattern_invalid": Record<string, never>;
+  "core.party.type_inactive": { party_type: string };
+  "core.party.validity_invalid": Record<string, never>;
   "core.rate_limited": { retry_after: number };
   "core.session_expired": Record<string, never>;
   "core.validation_failed": Record<string, never>;

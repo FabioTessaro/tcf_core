@@ -8,7 +8,7 @@ audited: which app a user opens is a convenience, not a change of data or config
 
 from tcf_core.launcher.errors import LauncherErrors
 from tcf_core.sdk import preferences
-from tcf_core.sdk.apps import PortalApp, apps_for
+from tcf_core.sdk.apps import PortalApp, apps_for_user
 
 RECENT_KEY = "tcf_core.launcher.recent"
 RECENT_MAX = 4
@@ -19,9 +19,9 @@ def _stored(user: str) -> list[str]:
     return [i for i in value if isinstance(i, str)] if isinstance(value, list) else []
 
 
-def visible_apps(roles: list[str]) -> list[PortalApp]:
-    """The apps of ROLES (CT-REG-001)."""
-    return apps_for(roles)
+def visible_apps(user: str) -> list[PortalApp]:
+    """The apps USER may see: roles, parties and capabilities (CT-REG-001, CT-REG-002)."""
+    return apps_for_user(user)
 
 
 def recent_ids(user: str, apps: list[PortalApp]) -> list[str]:
@@ -30,12 +30,12 @@ def recent_ids(user: str, apps: list[PortalApp]) -> list[str]:
     return [i for i in _stored(user) if i in ids][:RECENT_MAX]
 
 
-def record_opened(user: str, roles: list[str], app_id: str) -> None:
+def record_opened(user: str, app_id: str) -> None:
     """USER opened APP_ID from the launcher: first among the recent apps.
 
     Only an app the user may see is recorded; others raise APP_UNAVAILABLE.
     """
-    if app_id not in {app.id for app in apps_for(roles)}:
+    if app_id not in {app.id for app in apps_for_user(user)}:
         raise LauncherErrors.APP_UNAVAILABLE()
     ids = [app_id, *(i for i in _stored(user) if i != app_id)][:RECENT_MAX]
     preferences.set(RECENT_KEY, ids, user=user)

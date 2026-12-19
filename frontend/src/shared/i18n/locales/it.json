@@ -696,6 +696,11 @@
       "swipe": "Scorri per la successiva",
       "thumbnails": "Immagini"
     },
+    "connection": {
+      "lost": "La connessione al server si è interrotta. Tentativo di riconnessione…",
+      "retry": "Riprova ora",
+      "restored": "Connessione ripristinata"
+    },
     "shell": {
       "update": {
         "summary": "È disponibile una nuova versione",

@@ -696,6 +696,11 @@
       "swipe": "Wischen für das nächste",
       "thumbnails": "Bilder"
     },
+    "connection": {
+      "lost": "Die Verbindung zum Server ist unterbrochen. Verbindung wird wiederhergestellt…",
+      "retry": "Jetzt versuchen",
+      "restored": "Verbindung wiederhergestellt"
+    },
     "shell": {
       "update": {
         "summary": "Eine neue Version ist verfügbar",

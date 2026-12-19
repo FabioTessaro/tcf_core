@@ -696,6 +696,11 @@
       "swipe": "Balayez pour la suivante",
       "thumbnails": "Images"
     },
+    "connection": {
+      "lost": "La connexion au serveur est perdue. Tentative de reconnexion…",
+      "retry": "Réessayer",
+      "restored": "Connexion rétablie"
+    },
     "shell": {
       "update": {
         "summary": "Une nouvelle version est disponible",

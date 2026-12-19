@@ -2,6 +2,7 @@
 // messages and toasts.
 // Imports primitives and the other middle categories.
 export * from "./BlockUI";
+export * from "./ConnectionBanner";
 export * from "./LifeBar";
 export * from "./Message";
 export * from "./ProgressBar";
