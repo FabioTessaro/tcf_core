@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
@@ -26,6 +26,12 @@ export type ErrorCode =
   | "core.field.too_short"
   | "core.field.too_small"
   | "core.forbidden"
+  | "core.integration.idempotency_key_invalid"
+  | "core.integration.idempotency_key_reused"
+  | "core.integration.scope_invalid"
+  | "core.integration.scope_missing"
+  | "core.integration.service_user_not_external"
+  | "core.integration.service_user_party"
   | "core.internal"
   | "core.launcher.app_unavailable"
   | "core.not_found"
@@ -69,6 +75,12 @@ export interface ErrorParams {
   "core.field.too_short": { limit: number };
   "core.field.too_small": { limit: number };
   "core.forbidden": Record<string, never>;
+  "core.integration.idempotency_key_invalid": Record<string, never>;
+  "core.integration.idempotency_key_reused": Record<string, never>;
+  "core.integration.scope_invalid": { scope: string };
+  "core.integration.scope_missing": { scope: string };
+  "core.integration.service_user_not_external": Record<string, never>;
+  "core.integration.service_user_party": Record<string, never>;
   "core.internal": Record<string, never>;
   "core.launcher.app_unavailable": Record<string, never>;
   "core.not_found": Record<string, never>;

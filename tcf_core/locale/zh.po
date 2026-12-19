@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 18:56+0000\n"
+"POT-Creation-Date: 2026-12-19 19:45+0000\n"
 "PO-Revision-Date: 2026-12-15 22:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -21,6 +21,12 @@ msgstr ""
 #. Description of the 'User' (Link) field in DocType 'Party Member'
 #: tcf_core/party/doctype/party_member/party_member.json:26
 msgid "A Website User (SEC-MOD-003)."
+msgstr ""
+
+#. Description of the 'Service account' (Link) field in DocType 'Integration
+#. Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:60
+msgid "A Website User, member of this party only, with an API key and secret (BE-API-011)."
 msgstr ""
 
 #: tcf_core/classification/errors.py:26 tcf_core/party/errors.py:26
@@ -70,6 +76,11 @@ msgid "An external identifier of a party."
 msgstr ""
 
 #. Description of a DocType
+#: tcf_core/integration/doctype/integration_client/integration_client.json:5
+msgid "An external system that calls the integration API through its service account (guide 204). Changes are audited as configuration."
+msgstr ""
+
+#. Description of a DocType
 #: tcf_core/party/doctype/party/party.json
 msgid "Any counterpart: supplier, customer, partner, … (guide 21, DOM-PTY-001)."
 msgstr ""
@@ -97,6 +108,7 @@ msgstr ""
 #: tcf_core/audit/doctype/audit_event/audit_event.json:218
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:51
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:89
+#: tcf_core/integration/doctype/integration_client/integration_client.json:106
 msgid "Auditor"
 msgstr ""
 
@@ -171,6 +183,16 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
+#. Label of the client (Link) field in DocType 'Integration Idempotency Key'
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:20
+msgid "Client"
+msgstr ""
+
+#. Label of the client_name (Data) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:23
+msgid "Client name"
+msgstr ""
+
 #. Label of the code (Data) field in DocType 'Classification Level'
 #. Label of the code (Data) field in DocType 'Identifier Type'
 #. Label of the code (Data) field in DocType 'Party Type'
@@ -217,6 +239,11 @@ msgstr ""
 #: tcf_core/auth/errors.py:25
 msgid "Email or password is incorrect."
 msgstr "电子邮箱或密码不正确。"
+
+#. Label of the enabled (Check) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:32
+msgid "Enabled"
+msgstr ""
 
 #: tcf_core/sdk/errors.py:148
 msgid "Error"
@@ -290,6 +317,12 @@ msgstr ""
 msgid "IP address"
 msgstr ""
 
+#. Label of the idempotency_key (Data) field in DocType 'Integration
+#. Idempotency Key'
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:28
+msgid "Idempotency key"
+msgstr ""
+
 #. Name of a DocType
 #: tcf_core/party/doctype/identifier_type/identifier_type.json:42
 msgid "Identifier Type"
@@ -320,6 +353,21 @@ msgstr ""
 #. 'Classification Level'
 #: tcf_core/classification/doctype/classification_level/classification_level.json:65
 msgid "Indexed only in restricted search collections (BE-SRCH-100)."
+msgstr ""
+
+#. Name of a DocType
+#: tcf_core/integration/doctype/integration_client/integration_client.json:93
+msgid "Integration Client"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_core/integration/doctype/integration_client_scope/integration_client_scope.json:24
+msgid "Integration Client Scope"
+msgstr ""
+
+#. Name of a DocType
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:57
+msgid "Integration Idempotency Key"
 msgstr ""
 
 #. Label of the kind (Select) field in DocType 'Party'
@@ -391,6 +439,11 @@ msgstr ""
 msgid "Not screened"
 msgstr ""
 
+#. Label of the description (Small Text) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:86
+msgid "Notes"
+msgstr ""
+
 #: tcf_core/party/errors.py:39
 msgid "Only website users can be members of a party."
 msgstr "只有网站用户才能成为参与方的成员。"
@@ -412,9 +465,11 @@ msgid "Parent party"
 msgstr ""
 
 #. Label of the party (Data) field in DocType 'Audit Event'
+#. Label of the party (Link) field in DocType 'Integration Client'
 #. Name of a DocType
 #. Label of the party (Link) field in DocType 'Party Member'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:87
+#: tcf_core/integration/doctype/integration_client/integration_client.json:41
 #: tcf_core/party/doctype/party/party.json:130
 #: tcf_core/party/doctype/party_member/party_member.json:32
 msgid "Party"
@@ -523,10 +578,27 @@ msgstr ""
 msgid "Request"
 msgstr ""
 
+#. Label of the request_hash (Data) field in DocType 'Integration Idempotency
+#. Key'
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:36
+msgid "Request hash"
+msgstr ""
+
+#. Label of the rate_limit (Int) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:65
+msgid "Requests per minute"
+msgstr ""
+
 #. Label of the requires_authorisation (Check) field in DocType 'Classification
 #. Level'
 #: tcf_core/classification/doctype/classification_level/classification_level.json:57
 msgid "Requires authorisation"
+msgstr ""
+
+#. Label of the response (Long Text) field in DocType 'Integration Idempotency
+#. Key'
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:48
+msgid "Response"
 msgstr ""
 
 #. Label of the restricted_search (Check) field in DocType 'Classification
@@ -538,6 +610,18 @@ msgstr ""
 #. Label of the member_role (Data) field in DocType 'Party Member'
 #: tcf_core/party/doctype/party_member/party_member.json:40
 msgid "Role in the party"
+msgstr ""
+
+#. Label of the scope (Data) field in DocType 'Integration Client Scope'
+#: tcf_core/integration/doctype/integration_client_scope/integration_client_scope.json:14
+msgid "Scope"
+msgstr ""
+
+#. Label of the scopes_section (Section Break) field in DocType 'Integration
+#. Client'
+#. Label of the scopes (Table) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:74
+msgid "Scopes"
 msgstr ""
 
 #. Label of the screening_section (Section Break) field in DocType 'Party'
@@ -553,6 +637,11 @@ msgstr ""
 #. Label of the seq (Int) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:181
 msgid "Sequence number"
+msgstr ""
+
+#. Label of the service_user (Link) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:56
+msgid "Service account"
 msgstr ""
 
 #. Description of the 'Screening' (Section Break) field in DocType 'Party'
@@ -591,6 +680,12 @@ msgstr "出现了问题。请稍后重试。"
 msgid "Status"
 msgstr ""
 
+#. Label of the status_code (Int) field in DocType 'Integration Idempotency
+#. Key'
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:42
+msgid "Status code"
+msgstr ""
+
 #. Label of the stream (Link) field in DocType 'Audit Event'
 #. Label of the stream (Data) field in DocType 'Audit Stream'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:173
@@ -603,6 +698,8 @@ msgstr ""
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:47
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:80
 #: tcf_core/classification/doctype/classification_level/classification_level.json:76
+#: tcf_core/integration/doctype/integration_client/integration_client.json:97
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:61
 #: tcf_core/party/doctype/identifier_type/identifier_type.json:46
 #: tcf_core/party/doctype/party/party.json:134
 #: tcf_core/party/doctype/party_member/party_member.json:74
@@ -635,13 +732,35 @@ msgstr "无法加载应用。请重试。"
 msgid "The classification level {level} does not require an authorisation."
 msgstr "密级 {level} 不需要授权。"
 
+#. Description of the 'Requests per minute' (Int) field in DocType 'Integration
+#. Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:69
+msgid "The client's own rate limit (SEC-RATE-001, tier integration)."
+msgstr ""
+
 #: tcf_core/classification/errors.py:27 tcf_core/party/errors.py:30
 msgid "The end date cannot be before the start date."
 msgstr "结束日期不能早于开始日期。"
 
+#. Description of the 'Client name' (Data) field in DocType 'Integration
+#. Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:27
+msgid "The external system, e.g. the supplier's ERP."
+msgstr ""
+
+#. Description of a DocType
+#: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:5
+msgid "The first result of each integration write sent with an Idempotency-Key, replayed for 24 hours (BE-API-013)."
+msgstr ""
+
 #. Description of the 'Parent party' (Link) field in DocType 'Party'
 #: tcf_core/party/doctype/party/party.json:62
 msgid "The group or parent organisation."
+msgstr ""
+
+#. Description of the 'Party' (Link) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:46
+msgid "The party the client acts for (BE-API-011)."
 msgstr ""
 
 #: tcf_core/party/errors.py:37
@@ -654,13 +773,30 @@ msgstr "参与方类型 {party_type} 未启用。"
 msgid "The portal's name in the browser tab and the header. Empty: the portal's built-in name."
 msgstr ""
 
+#: tcf_core/integration/errors.py:19
+msgid "The service account must be a Website User without Desk access."
+msgstr "服务账户必须是无法访问 Desk 的网站用户。"
+
+#: tcf_core/integration/errors.py:22
+msgid "The service account must be a member of this party and of no other."
+msgstr "服务账户必须是此交易方的成员，且不属于其他任何交易方。"
+
 #: tcf_core/party/errors.py:28
 msgid "The validation pattern is not a valid regular expression."
 msgstr "验证模式不是有效的正则表达式。"
 
+#: tcf_core/integration/errors.py:31
+msgid "This Idempotency-Key was already used for a different request."
+msgstr "此 Idempotency-Key 已用于另一个请求。"
+
 #: tcf_core/launcher/errors.py:12
 msgid "This app is not available."
 msgstr "此应用不可用。"
+
+#: tcf_core/integration/errors.py:28
+#, python-brace-format
+msgid "This client is not granted the scope {scope}."
+msgstr "此客户端未被授予范围 {scope}。"
 
 #: tcf_core/sdk/errors.py:217
 msgid "This field is required."
@@ -731,6 +867,10 @@ msgstr "请输入不小于 {limit} 的值。"
 msgid "Use a value of at most {limit}."
 msgstr "请输入不大于 {limit} 的值。"
 
+#: tcf_core/integration/errors.py:34
+msgid "Use an Idempotency-Key of at most 200 characters."
+msgstr "请使用不超过 200 个字符的 Idempotency-Key。"
+
 #: tcf_core/sdk/errors.py:219
 #, python-brace-format
 msgid "Use at least {limit} characters."
@@ -790,6 +930,11 @@ msgstr ""
 #. Label of the value (Data) field in DocType 'Party Identifier'
 #: tcf_core/party/doctype/party_identifier/party_identifier.json:26
 msgid "Value"
+msgstr ""
+
+#. Description of the 'Scopes' (Table) field in DocType 'Integration Client'
+#: tcf_core/integration/doctype/integration_client/integration_client.json:81
+msgid "What the client may read or write: <resource>:read or <resource>:write (BE-API-012)."
 msgstr ""
 
 #. Description of the 'Capability providers' (Section Break) field in DocType
@@ -893,6 +1038,11 @@ msgstr ""
 #, python-brace-format
 msgid "{level} is below this record's minimum classification, {minimum}."
 msgstr "{level} 低于此记录的最低密级 {minimum}。"
+
+#: tcf_core/integration/errors.py:25
+#, python-brace-format
+msgid "{scope} is not a scope: use <resource>:read or <resource>:write."
+msgstr "{scope} 不是有效的范围：请使用 <resource>:read 或 <resource>:write。"
 
 #: tcf_core/party/errors.py:35
 #, python-brace-format

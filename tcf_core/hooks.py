@@ -90,8 +90,12 @@ has_permission = {"*": "tcf_core.sdk.classification.has_permission"}
 permission_query_conditions = {"*": "tcf_core.sdk.classification.query_conditions"}
 
 # The audit chains are verified every night; the outcome is logged (SEC-AUD-006). Every tick,
-# a heartbeat proves the scheduler and the workers run (SEC-OBS-007).
+# a heartbeat proves the scheduler and the workers run (SEC-OBS-007). Idempotency keys older
+# than a day are forgotten (BE-API-013).
 scheduler_events = {
     "all": ["tcf_core.health.checks.heartbeat"],
-    "daily": ["tcf_core.audit.jobs.verify_chains"],
+    "daily": [
+        "tcf_core.audit.jobs.verify_chains",
+        "tcf_core.integration.router.purge_idempotency_keys",
+    ],
 }

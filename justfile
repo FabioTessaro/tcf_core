@@ -100,6 +100,9 @@ generate: (_fe "generate")
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.roles_export {{ app }} "$roles"
     # API types of each feature's schemas.py (guide 31, FE-STR-008).
     types=$(PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.schemas_export {{ app }} "{{ root }}/frontend")
+    # The integration API's OpenAPI documents, one per version (guide 31, BE-API-014); none
+    # without integration endpoints.
+    PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.openapi export {{ app }} "{{ root }}/docs/openapi" >/dev/null
     # The app's API contract, compared with the last release by api-diff (BE-API-032).
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.contracts export {{ app }} "{{ root }}/contracts.json"
     # The checkout's own Prettier: outside a development bench apps/{{ app }} is, until
