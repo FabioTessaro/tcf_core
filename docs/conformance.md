@@ -9,7 +9,7 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 
 | Rule | What is missing | Closes when |
 |---|---|---|
-| BE-API-032, CT-ERR-003 | `just api-diff` is inactive (ADR 0001); `errors.catalog.json` exists for it to compare | A release tag exists and the core sdk exports the contracts |
+| BE-API-032, CT-ERR-003 | The exporter (`tcf_core/sdk/contracts.py`, `contracts.json`) and `just api-diff` exist, but the step stays inactive until a release tag holds `contracts.json` (ADR 0001) | The first release tag |
 | BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal and guest), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`; not `integration_api`, pagination, capabilities, party, realtime, jobs, files, esign, classification, records (guide 202) | Each module exists as its first user needs it |
 | CT-BOOT-001 | Boot data has no `parties`, `capabilities` or portal-safe `settings` | The party model, capabilities and branding settings exist |
 | CT-REG-002 | The app list filters by role only: entries with `party_types` or `requires_capabilities` are hidden (fail closed), as the party model and capabilities do not exist | The party model and capabilities exist |
