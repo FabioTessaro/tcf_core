@@ -24,9 +24,12 @@ class TestPortalPage(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
             self.assertEqual(self.location("hr/leave"), "/portal/login?redirect=%2Fhr%2Fleave")
             self.assertIsNone(self.location("login"))
             self.assertIsNone(self.location("forgot-password"))
+            self.assertIsNone(self.location("set-password"))
 
     def test_sys_acc_001_logged_in_users_skip_the_auth_pages(self) -> None:
         with self.set_user("Administrator"):
             self.assertEqual(self.location("login"), "/portal")
             self.assertIsNone(self.location(""))
             self.assertIsNone(self.location("hr/leave"))
+            # A reset link is for the account in its key, whoever is signed in (FE-SHELL-010).
+            self.assertIsNone(self.location("set-password"))

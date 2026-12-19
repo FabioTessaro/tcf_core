@@ -9,6 +9,7 @@ sign in with these addresses and E2E_PASSWORD (frontend/tests/e2e/fixtures/users
 from __future__ import annotations
 
 import frappe
+from frappe.utils.data import now_datetime, sha256_hash
 from frappe.utils.password import update_password
 
 from tcf_core.sdk import preferences
@@ -20,6 +21,14 @@ E2E_PASSWORD = "Tolerance-Lathe-42-Granite"  # noqa: S105  # gitleaks:allow (syn
 # Internal users (System User) and external users (Website User), by role in the specs.
 INTERNAL = ("e2e.employee@example.com", "e2e.signin@example.com", "e2e.language@example.com")
 EXTERNAL = ("e2e.external@example.com",)
+
+# External users whose password the set-password spec changes, one per spec project, each
+# with a known reset key (FE-SHELL-010): Frappe stores only the key's hash, so the spec
+# could not read a key Frappe made.
+RESET_KEYS = {
+    "e2e.reset.desktop@example.com": "e2e0" * 14,
+    "e2e.reset.mobile@example.com": "e2e1" * 14,
+}
 
 # Each spec project (desktop, mobile) keeps its own sessions of the same accounts:
 # more than Frappe's default of two at once.
@@ -33,6 +42,17 @@ def seed() -> None:
         _account(make_user(email, first_name="E2E"))
     for email in EXTERNAL:
         _account(make_user(email, website_user=True, first_name="E2E"))
+    for email, key in RESET_KEYS.items():
+        _account(make_user(email, website_user=True, first_name="E2E"))
+        frappe.db.set_value(
+            "User",
+            email,
+            {
+                "reset_password_key": sha256_hash(key),
+                "last_reset_password_key_generated_on": now_datetime(),
+            },
+            update_modified=False,
+        )
 
 
 def _account(email: str) -> None:

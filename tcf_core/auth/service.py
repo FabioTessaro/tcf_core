@@ -1,19 +1,42 @@
-"""Login, logout and the password-reset request (BE-API-022).
+"""Login, logout, the password-reset request and setting a new password (BE-API-022).
 
-Frappe does the work: credential checks, lockout, the session and the reset token. This
-service maps Frappe's outcomes to the auth error codes and records what Frappe's own log
-does not (a locked attempt, a reset request) as security events (SEC-AUD-001).
+Frappe does the work: credential checks, lockout, the session, reset keys, their expiry and
+the password policy. This service maps Frappe's outcomes to the auth error codes and records
+what Frappe's own log does not (a locked attempt, a reset request, a reset key used or
+refused) as security events (SEC-AUD-001).
+
+Reset emails lead to the portal's set-password page (FE-SHELL-010). Welcome emails and
+Desk's "Reset password" still lead to Frappe's `/update-password` (ADR 0006).
 """
 
 from __future__ import annotations
 
+from typing import Any
+from urllib.parse import parse_qs, urlencode, urlparse
+
 import frappe
 from frappe.auth import LoginManager
-from frappe.utils import cint
+from frappe.core.doctype.user.user import (
+    User,
+    _get_user_for_update_password,
+    reset_user_data,
+    test_password_strength,
+)
+from frappe.utils import cint, get_url, today
+from frappe.utils.password import update_password
 
 from tcf_core.audit import service as audit
 from tcf_core.auth.errors import AuthErrors
-from tcf_core.sdk.errors import AppError
+from tcf_core.sdk.errors import AppError, FieldError
+from tcf_core.sdk.logging import get_logger
+
+SET_PASSWORD_PATH = "/portal/set-password"  # noqa: S105  # a page address, not a secret
+
+# The fields Frappe's password policy compares a new password with (zxcvbn user inputs).
+_POLICY_INPUTS = ["first_name", "middle_name", "last_name", "email", "birth_date"]
+
+# Reset links on development sites without a mail server, and nothing else (SEC-OBS-005).
+dev_links = get_logger("tcf_core.auth.dev_links")
 
 
 def login(login_manager: LoginManager, email: str, password: str) -> None:
@@ -26,9 +49,7 @@ def login(login_manager: LoginManager, email: str, password: str) -> None:
         login_manager.authenticate(user=email, pwd=password)
         frappe.clear_cache(user=login_manager.user)
         if login_manager.force_user_to_reset_password():
-            frappe.get_doc("User", login_manager.user)._reset_password(
-                send_email=True, password_expired=True
-            )
+            send_reset_link(frappe.get_doc("User", login_manager.user), expired=True)
             _record_and_commit("password_expired", login_manager.user)
             raise AuthErrors.PASSWORD_EXPIRED()
         login_manager.post_login()
@@ -60,7 +81,7 @@ def request_password_reset(email: str) -> None:
     sent = bool(user and user.enabled and user.name not in frappe.STANDARD_USERS)
     if sent:
         try:
-            frappe.get_doc("User", user.name)._reset_password(send_email=True)
+            send_reset_link(frappe.get_doc("User", user.name))
         except Exception:
             frappe.log_error(title="Password reset email could not be sent")
     audit.record(
@@ -73,7 +94,98 @@ def request_password_reset(email: str) -> None:
     frappe.clear_messages()
 
 
-def _record_and_commit(event: str, user: str, data: dict[str, str] | None = None) -> None:
+def send_reset_link(user: User, *, expired: bool = False) -> None:
+    """Email USER a link to the portal's set-password page (FE-SHELL-010).
+
+    Frappe makes and stores the key and sends its own email template; only the link's
+    address is the portal's. EXPIRED: the password expired, the page says so.
+    """
+    frappe_link = user._reset_password(send_email=False)
+    key = parse_qs(urlparse(frappe_link).query)["key"][0]
+    query = {"key": key, **({"expired": "1"} if expired else {})}
+    link = get_url(f"{SET_PASSWORD_PATH}?{urlencode(query)}", allow_header_override=False)
+    if _log_link_without_mail(user.name, link):
+        return
+    user.password_reset_mail(link)
+
+
+def _log_link_without_mail(user: str, link: str) -> bool:
+    """Until a mail server exists, a developer reads the link in
+    `logs/tcf_core.auth.dev_links.log`; True when it went there instead of an email.
+
+    Only in developer mode and only without an outgoing email account: a reset link is a
+    credential, so it goes to this development log only, never to the operational logs
+    (SEC-OBS-005). A warning, because Frappe's loggers drop info records (WARNING under the
+    dev server, ERROR otherwise).
+    """
+    if not frappe.conf.get("developer_mode") or frappe.db.exists(
+        "Email Account", {"enable_outgoing": 1}
+    ):
+        return False
+    dev_links.warning("password_reset_link", account=user, link=link)
+    return True
+
+
+def check_reset_key(key: str) -> str:
+    """The email of the account KEY resets, or `reset_link_invalid`."""
+    return _account_for_key(key)
+
+
+def set_password(login_manager: LoginManager, key: str, password: str) -> None:
+    """Set the password of KEY's account to PASSWORD and sign in as that account.
+
+    Frappe checks the key and its expiry and applies the password policy, compared with the
+    account's own name and email; the key is spent, and the account's other sessions end
+    when the site's `logout_on_password_reset` says so.
+    """
+    user = _account_for_key(key)
+    _check_policy(user, password)
+    update_password(
+        user,
+        password,
+        logout_all_sessions=bool(cint(frappe.get_system_settings("logout_on_password_reset"))),
+    )
+    # As Frappe's update_password: clear the key and the redirect, run the apps' hooks,
+    # and mark the reset (it also ends an expired password).
+    user_doc, _ = reset_user_data(user)
+    user_doc.validate_reset_password()
+    frappe.db.set_value("User", user, "last_password_reset_date", today())
+    frappe.db.set_value("User", user, "reset_password_key", "")
+    audit.record("password_reset_completed", category="security", user=user)
+    login_manager.login_as(user)
+
+
+def _account_for_key(key: str) -> str:
+    """The enabled account KEY belongs to; otherwise one answer for every case."""
+    found = _get_user_for_update_password(key, None)
+    user: str | None = None if found.get("message") else found.get("user")
+    if (
+        not user
+        or user in frappe.STANDARD_USERS
+        or not frappe.db.get_value("User", user, "enabled")
+    ):
+        _record_and_commit("password_reset_key_refused", "Guest", {"known": bool(user)})
+        raise AuthErrors.RESET_LINK_INVALID()
+    return user
+
+
+def _check_policy(user: str, password: str) -> None:
+    """Frappe's password policy, with USER's own details as the words to avoid."""
+    inputs = frappe.db.get_value("User", user, _POLICY_INPUTS)
+    result = test_password_strength(password, user_data=inputs) or {}
+    feedback = result.get("feedback") or {}
+    if not feedback or feedback.get("password_policy_validation_passed"):
+        return
+    parts = [feedback.get("warning") or "", *(feedback.get("suggestions") or [])]
+    hint = " ".join(str(part).strip() for part in parts if part).strip()
+    hint = hint or frappe._("Better add a few more letters or another word")
+    raise AuthErrors.PASSWORD_TOO_WEAK(
+        hint=hint,
+        fields=[FieldError("password", AuthErrors.PASSWORD_TOO_WEAK.code, {"hint": hint})],
+    )
+
+
+def _record_and_commit(event: str, user: str, data: dict[str, Any] | None = None) -> None:
     """Record a security event that must outlive the failed request: the API layer rolls
     back on every error, so commit it first, as Frappe does for its failed-login log."""
     audit.record(event, category="security", user=user, data=data)

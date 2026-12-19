@@ -39,6 +39,20 @@
       "params": {},
       "deprecated": false
     },
+    "core.auth.password_too_weak": {
+      "status": 422,
+      "message": "This password is too easy to guess. {hint}",
+      "params": {
+        "hint": "string"
+      },
+      "deprecated": false
+    },
+    "core.auth.reset_link_invalid": {
+      "status": 410,
+      "message": "This link has expired or was already used. Ask for a new one.",
+      "params": {},
+      "deprecated": false
+    },
     "core.conflict": {
       "status": 409,
       "message": "Someone else changed this record. Reload it and try again.",

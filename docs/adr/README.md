@@ -15,3 +15,4 @@ Platform Architecture Guide (rule `FND-GOV-004`).
 | [0003](0003-component-library.md) | The portal component library | accepted |
 | [0004](0004-component-localisation.md) | Localisation in the component library | accepted |
 | [0005](0005-core-request-hooks.md) | Core's request hooks and the files the core app adds | accepted |
+| [0006](0006-set-password-links.md) | Which emails lead to the portal's set-password page | accepted |

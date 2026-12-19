@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 23:29+0000\n"
-"PO-Revision-Date: 2026-12-16 23:29+0000\n"
+"POT-Creation-Date: 2026-12-19 09:36+0000\n"
+"PO-Revision-Date: 2026-12-19 09:36+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -34,6 +34,10 @@ msgstr ""
 #: tcf_core/audit/doctype/audit_event/audit_event.json:218
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:51
 msgid "Auditor"
+msgstr ""
+
+#: tcf_core/auth/service.py:174
+msgid "Better add a few more letters or another word"
 msgstr ""
 
 #. Label of the category (Select) field in DocType 'Audit Event'
@@ -80,7 +84,7 @@ msgstr ""
 msgid "Document type"
 msgstr ""
 
-#: tcf_core/auth/errors.py:20
+#: tcf_core/auth/errors.py:25
 msgid "Email or password is incorrect."
 msgstr ""
 
@@ -203,7 +207,7 @@ msgstr ""
 msgid "Settings of the core app, changed by administrators at runtime (DOM-SET-001)."
 msgstr ""
 
-#: tcf_core/auth/errors.py:16
+#: tcf_core/auth/errors.py:21
 msgid "Signing in did not work. Try again."
 msgstr ""
 
@@ -254,6 +258,15 @@ msgstr ""
 msgid "This language is not available."
 msgstr ""
 
+#: tcf_core/auth/errors.py:35
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#: tcf_core/auth/errors.py:39
+#, python-brace-format
+msgid "This password is too easy to guess. {hint}"
+msgstr ""
+
 #: tcf_core/sdk/errors.py:188
 msgid "This record does not exist or you cannot see it."
 msgstr ""
@@ -267,7 +280,7 @@ msgstr ""
 msgid "Timestamp (UTC)"
 msgstr ""
 
-#: tcf_core/auth/errors.py:22
+#: tcf_core/auth/errors.py:27
 #, python-brace-format
 msgid "Too many failed attempts. Try again in {minutes} minutes."
 msgstr ""
@@ -330,7 +343,7 @@ msgstr ""
 msgid "Your account could not be updated. Try again."
 msgstr ""
 
-#: tcf_core/auth/errors.py:25
+#: tcf_core/auth/errors.py:30
 msgid "Your password has expired. We sent you an email to choose a new one."
 msgstr ""
 

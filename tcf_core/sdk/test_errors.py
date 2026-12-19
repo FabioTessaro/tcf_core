@@ -1,5 +1,7 @@
 """Error catalog and envelope (guide 30)."""
 
+import json
+
 import frappe
 from frappe.tests import IntegrationTestCase
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -13,6 +15,8 @@ from tcf_core.sdk.errors import (
     from_exception,
     generic_messages,
 )
+from tcf_core.sdk.logging import trace_id
+from tcf_core.sdk.testing import captured_log
 
 
 class Dates(BaseModel):
@@ -98,3 +102,24 @@ class TestErrors(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untype
             body = from_exception(exc).envelope()["error"]
         self.assertEqual(body["code"], "core.internal")
         self.assertNotIn("secret", str(body))
+
+    def test_sec_obs_004_unexpected_errors_reach_the_error_log_and_the_log(self) -> None:
+        with captured_log("tcf_core.sdk") as lines:
+            try:
+                raise RuntimeError("secret detail")
+            except RuntimeError as exc:
+                from_exception(exc)
+        self.assertTrue(
+            frappe.db.exists("Error Log", {"method": f"core.internal trace_id={trace_id()}"})
+        )
+        self.assertEqual(
+            {k: lines[0][k] for k in ("level", "event", "error_code", "exception", "trace_id")},
+            {
+                "level": "ERROR",
+                "event": "unexpected_error",
+                "error_code": "core.internal",
+                "exception": "RuntimeError",
+                "trace_id": trace_id(),
+            },
+        )
+        self.assertNotIn("secret", json.dumps(lines))  # SEC-OBS-005

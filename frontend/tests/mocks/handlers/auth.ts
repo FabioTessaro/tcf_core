@@ -8,11 +8,15 @@ export const authHandlers = [
   http.post(`${api}.login`, () => HttpResponse.json({ message: null })),
   http.post(`${api}.logout`, () => HttpResponse.json({ message: null })),
   http.post(`${api}.request_password_reset`, () => HttpResponse.json({ message: null })),
+  http.post(`${api}.check_reset_key`, () =>
+    HttpResponse.json({ message: { email: "member@example.com" } }),
+  ),
+  http.post(`${api}.set_password`, () => HttpResponse.json({ message: null })),
 ];
 
 /** METHOD of the auth API answers with the error envelope of CODE. */
 export function authFailure(
-  method: "login" | "logout" | "request_password_reset",
+  method: "login" | "logout" | "request_password_reset" | "check_reset_key" | "set_password",
   code: string,
   status: number,
   extra: { params?: Record<string, unknown>; fields?: unknown[] } = {},

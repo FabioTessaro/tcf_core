@@ -28,7 +28,9 @@ from frappe.utils.translations import N_
 from pydantic import BaseModel, ConfigDict
 from werkzeug.wrappers import Response  # type: ignore[import-not-found]  # werkzeug comes with Frappe
 
-from tcf_core.sdk.logging import trace_id
+from tcf_core.sdk.logging import get_logger, trace_id
+
+_log = get_logger("tcf_core.sdk")
 
 _SEGMENT = re.compile(r"^[a-z][a-z0-9_]*$")
 
@@ -268,4 +270,6 @@ def from_exception(exc: BaseException) -> AppError:
     if isinstance(exc, frappe.ValidationError):
         return CoreErrors.VALIDATION_FAILED()
     frappe.log_error(title=f"core.internal trace_id={trace_id()}")
+    # The line the log store finds by trace id; the details stay in the Error Log.
+    _log.error("unexpected_error", code=CoreErrors.INTERNAL.code, exception=type(exc).__name__)
     return CoreErrors.INTERNAL()

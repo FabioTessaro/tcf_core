@@ -18,6 +18,12 @@ export const users = {
 
 export type User = keyof typeof users;
 
+/** The account each spec project resets, with the reset key the seed stored for it. */
+export const resetAccounts: Record<"desktop" | "mobile", { email: string; key: string }> = {
+  desktop: { email: "e2e.reset.desktop@example.com", key: "e2e0".repeat(14) },
+  mobile: { email: "e2e.reset.mobile@example.com", key: "e2e1".repeat(14) },
+};
+
 const emails = new Map(Object.entries(users) as [User, string][]);
 
 /** USER's email address. */

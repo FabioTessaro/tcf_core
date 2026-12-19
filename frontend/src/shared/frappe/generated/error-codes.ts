@@ -8,6 +8,8 @@ export type ErrorCode =
   | "core.auth.account_locked"
   | "core.auth.invalid_credentials"
   | "core.auth.password_expired"
+  | "core.auth.password_too_weak"
+  | "core.auth.reset_link_invalid"
   | "core.conflict"
   | "core.field.invalid_choice"
   | "core.field.invalid_format"
@@ -32,6 +34,8 @@ export interface ErrorParams {
   "core.auth.account_locked": { minutes: number };
   "core.auth.invalid_credentials": Record<string, never>;
   "core.auth.password_expired": Record<string, never>;
+  "core.auth.password_too_weak": { hint: string };
+  "core.auth.reset_link_invalid": Record<string, never>;
   "core.conflict": Record<string, never>;
   "core.field.invalid_choice": Record<string, never>;
   "core.field.invalid_format": Record<string, never>;
