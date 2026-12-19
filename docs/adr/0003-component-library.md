@@ -735,7 +735,7 @@ these decisions came out of it.
 ## Outcome of the guide candidates
 
 All became rules, except the table's automatic table or grid role and its card roles on phones:
-those stay in the component's own specification and tests (dev-environment ADR 0010). The rest:
+those stay in the component's own specification and tests (platform ADR 0008, formerly dev-environment ADR 0010). The rest:
 runtime libraries and subset-font (504, guide 1.11.0), density (FE-STY-007), media in `data/` and
 private parts (101), back, F6 and the context menu (FE-SHELL-007…009), shared behaviour
 (FE-STR-009), remembered state and "don't ask again" (FE-SDK-004, 005, guide 2.0.0), the list
