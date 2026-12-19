@@ -1,3 +1,4 @@
+import { enableAutoUnmount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { h } from "vue";
 import { axe } from "vitest-axe";
@@ -9,6 +10,10 @@ import BlockUI from "./BlockUI.vue";
 
 const slots = { default: () => h("button", { class: "edit" }, "Edit") };
 const polite = () => document.querySelector('[data-announcer="polite"]')?.textContent;
+
+// Unmounting clears the 200 ms card timer: left running, it fired after the test
+// environment was torn down and failed the run (document is not defined).
+enableAutoUnmount(afterEach);
 
 afterEach(() => {
   resetAnnouncer();
