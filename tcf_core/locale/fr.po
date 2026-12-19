@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 18:05+0000\n"
+"POT-Creation-Date: 2026-12-19 18:56+0000\n"
 "PO-Revision-Date: 2026-12-15 22:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "A Website User (SEC-MOD-003)."
 msgstr ""
 
-#: tcf_core/classification/errors.py:14 tcf_core/party/errors.py:26
+#: tcf_core/classification/errors.py:26 tcf_core/party/errors.py:26
 msgid "A code cannot be changed once it is created."
 msgstr "Un code ne peut plus être modifié une fois créé."
 
@@ -40,6 +40,12 @@ msgstr ""
 #. Description of a DocType
 #: tcf_core/classification/doctype/classification_level/classification_level.json:5
 msgid "A level of the data classification scheme (guide 23). Referenced in code by code only (DOM-CLS-006)."
+msgstr ""
+
+#. Description of the 'Classification level' (Link) field in DocType
+#. 'Classification Authorisation'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:37
+msgid "A level that requires authorisation (DOM-CLS-003)."
 msgstr ""
 
 #: tcf_core/party/errors.py:32
@@ -90,6 +96,7 @@ msgstr ""
 #. Name of a role
 #: tcf_core/audit/doctype/audit_event/audit_event.json:218
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:51
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:89
 msgid "Auditor"
 msgstr ""
 
@@ -144,8 +151,19 @@ msgid "Classification"
 msgstr ""
 
 #. Name of a DocType
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:76
+msgid "Classification Authorisation"
+msgstr ""
+
+#. Name of a DocType
 #: tcf_core/classification/doctype/classification_level/classification_level.json:72
 msgid "Classification Level"
+msgstr ""
+
+#. Label of the classification_level (Link) field in DocType 'Classification
+#. Authorisation'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:32
+msgid "Classification level"
 msgstr ""
 
 #. Option for the 'Screening status' (Select) field in DocType 'Party'
@@ -229,6 +247,17 @@ msgstr ""
 #. Member'
 #: tcf_core/party/doctype/party_member/party_member.json:41
 msgid "For example: purchasing contact."
+msgstr ""
+
+#. Description of a DocType
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:5
+msgid "Gives one user access to records of one classification level that requires authorisation (DOM-CLS-003). Every grant and change is audited."
+msgstr ""
+
+#. Label of the granted_by (Link) field in DocType 'Classification
+#. Authorisation'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:68
+msgid "Granted by"
 msgstr ""
 
 #. Label of the rate_limit_guest (Int) field in DocType 'Core Settings'
@@ -477,7 +506,10 @@ msgid "Reads."
 msgstr ""
 
 #. Label of the reason (Small Text) field in DocType 'Audit Event'
+#. Label of the reason (Small Text) field in DocType 'Classification
+#. Authorisation'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:124
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:42
 msgid "Reason"
 msgstr ""
 
@@ -569,6 +601,7 @@ msgstr ""
 #. Name of a role
 #: tcf_core/audit/doctype/audit_event/audit_event.json:212
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:47
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:80
 #: tcf_core/classification/doctype/classification_level/classification_level.json:76
 #: tcf_core/party/doctype/identifier_type/identifier_type.json:46
 #: tcf_core/party/doctype/party/party.json:134
@@ -597,7 +630,12 @@ msgstr ""
 msgid "The apps could not be loaded. Try again."
 msgstr "Impossible de charger les applications. Réessayez."
 
-#: tcf_core/party/errors.py:30
+#: tcf_core/classification/errors.py:37
+#, python-brace-format
+msgid "The classification level {level} does not require an authorisation."
+msgstr "Le niveau de classification {level} ne nécessite pas d'autorisation."
+
+#: tcf_core/classification/errors.py:27 tcf_core/party/errors.py:30
 msgid "The end date cannot be before the start date."
 msgstr "La date de fin ne peut pas précéder la date de début."
 
@@ -644,6 +682,10 @@ msgstr "Ce mot de passe est trop facile à deviner. {hint}"
 #: tcf_core/sdk/errors.py:190
 msgid "This record does not exist or you cannot see it."
 msgstr "Cet enregistrement n’existe pas, ou vous n’avez pas l’autorisation de le consulter."
+
+#: tcf_core/classification/errors.py:40
+msgid "This user already holds an authorisation for this level in that period."
+msgstr "Cet utilisateur détient déjà une autorisation pour ce niveau sur cette période."
 
 #: tcf_core/party/errors.py:40
 msgid "This user is already a member of this party."
@@ -699,13 +741,15 @@ msgstr "Utilisez au moins {limit} caractères."
 msgid "Use at most {limit} characters."
 msgstr "Utilisez au maximum {limit} caractères."
 
-#: tcf_core/classification/errors.py:12 tcf_core/party/errors.py:24
+#: tcf_core/classification/errors.py:24 tcf_core/party/errors.py:24
 msgid "Use lowercase letters, digits and underscores, starting with a letter."
 msgstr "Utilisez des lettres minuscules, des chiffres et des tirets bas, en commençant par une lettre."
 
 #. Label of the user (Link) field in DocType 'Audit Event'
+#. Label of the user (Link) field in DocType 'Classification Authorisation'
 #. Label of the user (Link) field in DocType 'Party Member'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:73
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:22
 #: tcf_core/party/doctype/party_member/party_member.json:22
 msgid "User"
 msgstr ""
@@ -715,18 +759,23 @@ msgstr ""
 msgid "User agent"
 msgstr ""
 
+#. Label of the valid_from (Date) field in DocType 'Classification
+#. Authorisation'
 #. Label of the valid_from (Date) field in DocType 'Party Identifier'
 #. Label of the valid_from (Date) field in DocType 'Party Member'
 #. Label of the valid_from (Date) field in DocType 'Party Role'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:53
 #: tcf_core/party/doctype/party_identifier/party_identifier.json:33
 #: tcf_core/party/doctype/party_member/party_member.json:56
 #: tcf_core/party/doctype/party_role/party_role.json:25
 msgid "Valid from"
 msgstr ""
 
+#. Label of the valid_to (Date) field in DocType 'Classification Authorisation'
 #. Label of the valid_to (Date) field in DocType 'Party Identifier'
 #. Label of the valid_to (Date) field in DocType 'Party Member'
 #. Label of the valid_to (Date) field in DocType 'Party Role'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:61
 #: tcf_core/party/doctype/party_identifier/party_identifier.json:39
 #: tcf_core/party/doctype/party_member/party_member.json:62
 #: tcf_core/party/doctype/party_role/party_role.json:31
@@ -749,6 +798,12 @@ msgstr ""
 msgid "When several installed apps provide a capability, the one chosen here serves it (DOM-CAP-004)."
 msgstr ""
 
+#. Description of the 'Reason' (Small Text) field in DocType 'Classification
+#. Authorisation'
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:44
+msgid "Why this person needs access, e.g. the export licence or contract."
+msgstr ""
+
 #. Label of the rate_limit_write (Int) field in DocType 'Core Settings'
 #: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:64
 msgid "Write (per user)"
@@ -762,6 +817,11 @@ msgstr ""
 #: tcf_core/sdk/errors.py:191
 msgid "You are not allowed to do this."
 msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
+
+#: tcf_core/classification/errors.py:34
+#, python-brace-format
+msgid "You are not authorised for the classification level {level}."
+msgstr "Vous n'êtes pas autorisé pour le niveau de classification {level}."
 
 #: tcf_core/account/errors.py:10
 msgid "Your account could not be updated. Try again."
@@ -828,6 +888,11 @@ msgstr ""
 #: tcf_core/audit/doctype/audit_event/audit_event.json:95
 msgid "system"
 msgstr ""
+
+#: tcf_core/classification/errors.py:30
+#, python-brace-format
+msgid "{level} is below this record's minimum classification, {minimum}."
+msgstr "{level} est inférieur à la classification minimale de cet enregistrement, {minimum}."
 
 #: tcf_core/party/errors.py:35
 #, python-brace-format

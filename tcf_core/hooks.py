@@ -73,9 +73,55 @@ doc_events = {
         "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
     },
     "Classification Level": {
+        "on_update": "tcf_core.classification.events.on_level_update",
+        "on_trash": "tcf_core.classification.events.on_level_trash",
+    },
+    "Classification Authorisation": {
         "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
         "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
     },
-    # Members of a party never get Desk access (SEC-MOD-003).
-    "User": {"validate": "tcf_core.party.events.on_user_validate"},
+    # Who may do what (SEC-AUD-001): roles, permission rules, user permissions, profiles.
+    "Role": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Custom DocPerm": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "User Permission": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Role Profile": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    "Module Profile": {
+        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
+        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+    },
+    # Members of a party never get Desk access (SEC-MOD-003); access changes are audited.
+    "User": {
+        "validate": [
+            "tcf_core.party.events.on_user_validate",
+            "tcf_core.audit.events.on_user_validate",
+        ],
+        "on_update": "tcf_core.audit.events.on_user_update",
+        "on_trash": "tcf_core.audit.events.on_user_trash",
+    },
+    # Classification on every classified doctype (DOM-CLS-002, 004); a no-op elsewhere.
+    "*": {
+        "validate": "tcf_core.sdk.classification.check_level",
+        "onload": "tcf_core.sdk.classification.record_read",
+        "before_print": "tcf_core.sdk.classification.record_read",
+    },
 }
+
+# Classification authorisation on every doctype (DOM-CLS-003, SEC-MOD-004): records of a level
+# the user is not authorised for are denied and left out of lists, links, reports and search.
+has_permission = {"*": "tcf_core.sdk.classification.has_permission"}
+permission_query_conditions = {"*": "tcf_core.sdk.classification.query_conditions"}
+
+# The audit chains are verified every night; the outcome is logged (SEC-AUD-006).
+scheduler_events = {"daily": ["tcf_core.audit.jobs.verify_chains"]}

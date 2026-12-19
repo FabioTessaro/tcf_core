@@ -10,8 +10,13 @@ export type ErrorCode =
   | "core.auth.password_expired"
   | "core.auth.password_too_weak"
   | "core.auth.reset_link_invalid"
+  | "core.classification.authorisation_duplicate"
+  | "core.classification.authorisation_not_needed"
+  | "core.classification.below_default"
   | "core.classification.code_immutable"
   | "core.classification.code_invalid"
+  | "core.classification.not_authorised"
+  | "core.classification.validity_invalid"
   | "core.conflict"
   | "core.field.invalid_choice"
   | "core.field.invalid_format"
@@ -48,8 +53,13 @@ export interface ErrorParams {
   "core.auth.password_expired": Record<string, never>;
   "core.auth.password_too_weak": { hint: string };
   "core.auth.reset_link_invalid": Record<string, never>;
+  "core.classification.authorisation_duplicate": Record<string, never>;
+  "core.classification.authorisation_not_needed": { level: string };
+  "core.classification.below_default": { level: string; minimum: string };
   "core.classification.code_immutable": Record<string, never>;
   "core.classification.code_invalid": Record<string, never>;
+  "core.classification.not_authorised": { level: string };
+  "core.classification.validity_invalid": Record<string, never>;
   "core.conflict": Record<string, never>;
   "core.field.invalid_choice": Record<string, never>;
   "core.field.invalid_format": Record<string, never>;
