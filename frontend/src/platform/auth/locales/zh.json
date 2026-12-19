@@ -33,6 +33,21 @@
         "resend": "重新发送",
         "resend_in": "重新发送 · {time}",
         "resent": "已重新发送。"
+      },
+      "set_password": {
+        "title": "设置新密码",
+        "intro": "请使用一个未在其他地方使用过的密码。",
+        "intro_expired": "您的密码已过期。请设置新密码以继续。",
+        "account": "账户：{email}",
+        "password": "新密码",
+        "confirm": "再次输入新密码",
+        "password_required": "请输入新密码。",
+        "submit": "保存并登录",
+        "submitting": "正在保存…",
+        "checking": "正在验证链接…",
+        "invalid_title": "此链接无效",
+        "request_new": "重新获取链接",
+        "retry": "重试"
       }
     }
   }

@@ -33,6 +33,21 @@
         "resend": "Volver a enviar",
         "resend_in": "Volver a enviar · {time}",
         "resent": "Enviado de nuevo."
+      },
+      "set_password": {
+        "title": "Elige una nueva contraseña",
+        "intro": "Usa una contraseña que no uses en ningún otro sitio.",
+        "intro_expired": "Tu contraseña ha caducado. Elige una nueva para continuar.",
+        "account": "Para {email}",
+        "password": "Nueva contraseña",
+        "confirm": "Repite la nueva contraseña",
+        "password_required": "Introduce una nueva contraseña.",
+        "submit": "Guardar e iniciar sesión",
+        "submitting": "Guardando…",
+        "checking": "Comprobando el enlace…",
+        "invalid_title": "Este enlace no funciona",
+        "request_new": "Pedir un nuevo enlace",
+        "retry": "Reintentar"
       }
     }
   }

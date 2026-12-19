@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 23:29+0000\n"
-"PO-Revision-Date: 2026-12-16 23:29+0000\n"
+"POT-Creation-Date: 2026-12-19 10:34+0000\n"
+"PO-Revision-Date: 2026-12-19 10:34+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -36,6 +36,10 @@ msgstr ""
 msgid "Auditor"
 msgstr ""
 
+#: tcf_core/auth/service.py:181
+msgid "Better add a few more letters or another word"
+msgstr ""
+
 #. Label of the category (Select) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:48
 msgid "Category"
@@ -51,7 +55,7 @@ msgstr ""
 msgid "Channel"
 msgstr ""
 
-#: tcf_core/sdk/errors.py:220
+#: tcf_core/sdk/errors.py:222
 msgid "Choose one of the options."
 msgstr ""
 
@@ -80,11 +84,11 @@ msgstr ""
 msgid "Document type"
 msgstr ""
 
-#: tcf_core/auth/errors.py:20
+#: tcf_core/auth/errors.py:25
 msgid "Email or password is incorrect."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:146
+#: tcf_core/sdk/errors.py:148
 msgid "Error"
 msgstr ""
 
@@ -203,19 +207,19 @@ msgstr ""
 msgid "Settings of the core app, changed by administrators at runtime (DOM-SET-001)."
 msgstr ""
 
-#: tcf_core/auth/errors.py:16
+#: tcf_core/auth/errors.py:21
 msgid "Signing in did not work. Try again."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:192
+#: tcf_core/sdk/errors.py:194
 msgid "Some values are not valid."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:191
+#: tcf_core/sdk/errors.py:193
 msgid "Someone else changed this record. Reload it and try again."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:186 tcf_core/sdk/errors.py:196
+#: tcf_core/sdk/errors.py:188 tcf_core/sdk/errors.py:198
 msgid "Something went wrong. Try again later."
 msgstr ""
 
@@ -246,7 +250,7 @@ msgstr ""
 msgid "This app is not available."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:215
+#: tcf_core/sdk/errors.py:217
 msgid "This field is required."
 msgstr ""
 
@@ -254,11 +258,20 @@ msgstr ""
 msgid "This language is not available."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:188
+#: tcf_core/auth/errors.py:35
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr ""
+
+#: tcf_core/auth/errors.py:39
+#, python-brace-format
+msgid "This password is too easy to guess. {hint}"
+msgstr ""
+
+#: tcf_core/sdk/errors.py:190
 msgid "This record does not exist or you cannot see it."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:213 tcf_core/sdk/errors.py:221
+#: tcf_core/sdk/errors.py:215 tcf_core/sdk/errors.py:223
 msgid "This value is not valid."
 msgstr ""
 
@@ -267,12 +280,12 @@ msgstr ""
 msgid "Timestamp (UTC)"
 msgstr ""
 
-#: tcf_core/auth/errors.py:22
+#: tcf_core/auth/errors.py:27
 #, python-brace-format
 msgid "Too many failed attempts. Try again in {minutes} minutes."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:194
+#: tcf_core/sdk/errors.py:196
 #, python-brace-format
 msgid "Too many requests. Try again in {retry_after} seconds."
 msgstr ""
@@ -282,22 +295,22 @@ msgstr ""
 msgid "Trace id"
 msgstr ""
 
-#: tcf_core/sdk/errors.py:218
+#: tcf_core/sdk/errors.py:220
 #, python-brace-format
 msgid "Use a value of at least {limit}."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:219
+#: tcf_core/sdk/errors.py:221
 #, python-brace-format
 msgid "Use a value of at most {limit}."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:217
+#: tcf_core/sdk/errors.py:219
 #, python-brace-format
 msgid "Use at least {limit} characters."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:216
+#: tcf_core/sdk/errors.py:218
 #, python-brace-format
 msgid "Use at most {limit} characters."
 msgstr ""
@@ -322,7 +335,7 @@ msgstr ""
 msgid "Writes."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:189
+#: tcf_core/sdk/errors.py:191
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -330,11 +343,11 @@ msgstr ""
 msgid "Your account could not be updated. Try again."
 msgstr ""
 
-#: tcf_core/auth/errors.py:25
+#: tcf_core/auth/errors.py:30
 msgid "Your password has expired. We sent you an email to choose a new one."
 msgstr ""
 
-#: tcf_core/sdk/errors.py:190
+#: tcf_core/sdk/errors.py:192
 msgid "Your session has expired. Sign in again."
 msgstr ""
 

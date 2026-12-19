@@ -33,6 +33,21 @@
         "resend": "Send again",
         "resend_in": "Send again · {time}",
         "resent": "Sent again."
+      },
+      "set_password": {
+        "title": "Choose a new password",
+        "intro": "Use a password you don't use anywhere else.",
+        "intro_expired": "Your password has expired. Choose a new one to continue.",
+        "account": "For {email}",
+        "password": "New password",
+        "confirm": "Repeat the new password",
+        "password_required": "Enter a new password.",
+        "submit": "Save and sign in",
+        "submitting": "Saving…",
+        "checking": "Checking the link…",
+        "invalid_title": "This link doesn't work",
+        "request_new": "Ask for a new link",
+        "retry": "Try again"
       }
     }
   }

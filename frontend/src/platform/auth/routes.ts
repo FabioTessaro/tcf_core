@@ -14,4 +14,11 @@ export const authRoutes: RouteRecordRaw[] = [
     component: () => import("./views/ForgotPasswordView"),
     meta: { public: true, title: "tcf_core.auth.forgot_password.title" },
   },
+  {
+    // The link in reset emails (FE-SHELL-010): open signed in or not.
+    path: "set-password",
+    name: "set-password",
+    component: () => import("./views/SetPasswordView"),
+    meta: { public: true, title: "tcf_core.auth.set_password.title" },
+  },
 ];

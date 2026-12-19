@@ -11,6 +11,11 @@ class LockMinutes(BaseModel):
     minutes: int
 
 
+class PasswordHint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hint: str
+
+
 class AuthErrors(ErrorCatalog):
     namespace = "core.auth"
     generic = N_("Signing in did not work. Try again.")
@@ -23,4 +28,13 @@ class AuthErrors(ErrorCatalog):
     )
     PASSWORD_EXPIRED = ErrorCode(
         403, N_("Your password has expired. We sent you an email to choose a new one.")
+    )
+    # One answer for a key that is unknown, expired or already used, and for a disabled
+    # account (FE-SHELL-010).
+    RESET_LINK_INVALID = ErrorCode(
+        410, N_("This link has expired or was already used. Ask for a new one.")
+    )
+    # Frappe's password policy refused it; HINT is its feedback, already translated.
+    PASSWORD_TOO_WEAK = ErrorCode(
+        422, N_("This password is too easy to guess. {hint}"), PasswordHint
     )

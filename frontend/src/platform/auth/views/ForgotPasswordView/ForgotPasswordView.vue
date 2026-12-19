@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // Forgot password (12.01.2): ask for a link, then "check your email" with a
 // cooldown before sending again. The answer never says whether the account
-// exists (BE-API-022). The new password is chosen on Frappe's own page,
-// from the link in the email.
+// exists (BE-API-022). The link in the email opens the set-password page.
 import { reactive } from "vue";
 import { useI18n } from "vue-i18n";
 

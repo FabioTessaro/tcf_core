@@ -10,3 +10,19 @@ export interface LoginIn {
 export interface PasswordResetIn {
   email: string;
 }
+
+/** A reset key, from the link in the email. */
+export interface ResetKeyIn {
+  key: string;
+}
+
+/** The account a valid reset key belongs to, for the browser's password manager. */
+export interface ResetKeyOut {
+  email: string;
+}
+
+/** Choose a new password with a reset key. */
+export interface SetPasswordIn {
+  key: string;
+  password: string;
+}

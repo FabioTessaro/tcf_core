@@ -21,7 +21,10 @@ no_cache = 1
 
 PORTAL_PATH = "/portal"
 # The portal's public routes (FE-SHELL-001); every other portal path needs a session.
+# Signed-in users asking for the first two go to the launcher; a reset link (set-password)
+# opens for anyone, as it is for the account in its key (FE-SHELL-010).
 AUTH_PATHS = frozenset({"login", "forgot-password"})
+PUBLIC_PATHS = AUTH_PATHS | {"set-password"}
 
 
 def get_context(context: Any) -> None:
@@ -33,7 +36,7 @@ def get_context(context: Any) -> None:
 def _redirect(app_path: str) -> None:
     path = app_path.strip("/")
     guest = frappe.session.user == "Guest"
-    if guest and path not in AUTH_PATHS:
+    if guest and path not in PUBLIC_PATHS:
         if not path:
             _go(f"{PORTAL_PATH}/login")
         # A router path, as the login wall writes it (FE-SHELL-003): "/hr/leave?tab=1".

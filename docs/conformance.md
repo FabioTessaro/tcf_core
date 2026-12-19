@@ -1,6 +1,6 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 2.0.0
+This repository **targets** Platform Architecture Guide 2.2.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
@@ -24,9 +24,9 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | FE-STR-002 | No check covers the slice layout | The structure contract test exists |
 | TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, the connection-lost banner, an external user sees only their party's records (only the closed generic API is checked), the public website's portal button, an upload waiting for its antivirus scan | Their apps, the `ConnectionBanner`, the party model, the website and file uploads exist |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
-| FE-SHELL-010 | Reset emails still lead to Frappe's `/update-password` page; the portal has no set-password page and core no endpoint for it (BE-API-022 allows one) | The set-password page exists |
 | BE-API-034, 035 | No list endpoint yet, and no `sdk.pagination.ListQuery` | The first list endpoint, with `sdk.pagination` |
 | FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate (open decision 7) and have no native-speaker review | Weblate runs and the translations are reviewed there |
+| SEC-OBS-003, 006, 007 | No staging or production deployment yet: `frappe.monitor` is not switched on, logs are not shipped to a central store, and there are no health checks | The first deployment (reference deployment, guide 90) |
 
 ## Implemented
 
@@ -67,6 +67,10 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | BE-I18N-002, 004, FE-TYP-003 | Portal languages en, it, de, es, fr, ja, zh: `src/shared/i18n/languages.ts`, `tcf_core/account/constants.py`, one `.po` each in `tcf_core/locale/` translating every catalogued message (generated into `errors.*`); enabled on the site by `tcf_core/account/patches/enable_portal_languages.py`; `tcf_core/account/tests/test_languages.py`. Japanese and simplified Chinese script rules in `src/styles/typography/scripts/`; `tests/contract/typography.test.ts` |
 | FE-SDK-001…003, FE-STR-006, FE-I18N-001, TST-CT-001, DEL-TOOL-004 | Frontend sdk boundaries and version, re-export files only at boundaries, portal-only keys, contract tests, pinned tool versions (already in place, recorded 2026-12-14) |
 | BE-API-022, FE-SHELL-003 | `tcf_core/auth/` (login, logout and password-reset request: same answer either way, audited); `src/platform/auth/` (sign-in and forgot-password views, `internalRedirect` from `src/shared/utils/redirect.ts`) |
+| FE-SHELL-010, BE-API-022 | Reset emails from the portal lead to `src/platform/auth/views/SetPasswordView` (key checked on open, one message for invalid and expired, Frappe's policy feedback, signs in, works with password managers); `tcf_core.auth.api.check_reset_key` and `set_password` (guest tier, audited); `set-password.spec.ts`. Welcome and Desk reset emails: ADR 0006 |
+| SEC-OBS-001, 002, 004, 005, 012, TST-BE-004 | `tcf_core/sdk/logging.py`: `get_logger("<app>.<feature>")` writes one JSON line per event (timestamp, level, logger, app, feature, event, error code, trace id, user, site), looks the site's logger up on every line, and keeps INFO and above on every server (`platform_log_level` changes it, SEC-OBS-012). `core.internal` goes to the Error Log with its trace id and to the log as `unexpected_error`. The only secret ever logged is a reset link on development sites, in its own file (guide 2.1.0). Tests: `sdk/test_logging.py` and `sdk.testing.captured_log` on each log point |
+| FE-SHELL-011, BE-API-036 | Sign-in and set-password are real forms with `username` and `current-password`/`new-password` fields and a page load after success (`LoginView`, `SetPasswordView`); passwords and reset keys go by POST only (`tcf_core.auth.api`, `test_api.py`) |
+| FE-STR-010 | `vue/no-mutating-props` (eslint-plugin-vue's recommended rules, `eslint.shared.js`); data components emit changes (`update:*`, the tree table's structure events) |
 | FE-STR-008, CT-GEN-001 (API types) | `tcf_core/sdk/schemas_export.py`: each feature's `schemas.py` to `api/<feature>.api.types.ts` (`just generate`) |
 | FE-SHELL-002, 006 | `src/app/router/guards.ts`: login wall, then the roles of every matched route; routes for party types stay closed (fail closed, as the launcher). A blocked route shows the not-found view at the same address |
 | TST-STR-001, TST-E2E-001, TST-DATA-002, 004, 006, BE-DATA-005 | Integration tests in `tests/integration/` (`login-wall`, `role-guard`, `registry`, `errors`) with `tests/utils/portal.ts`; e2e in `tests/e2e/` (`global-setup.ts`, `fixtures/`, `pages/`, specs: guest to login and back, session expiry, chunk reload and build prompt, external user and the generic API, launcher, sign out, language, forgot password), each page scanned with axe, desktop and mobile; `just test-e2e` seeds the full test site (`tcf_core.sdk.testing.run_seeds`, `tcf_core/account/seed.py`) and serves it for the run |
@@ -81,3 +85,4 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | Rule       | Decision                                                                                                                            |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | FE-STY-003 | Component styling, layout and spacing included, stays in the component's SCSS file, which follows its specification page (ADR 0003) |
+| FE-SHELL-010 | Welcome emails and Desk's "Reset password" still lead to Frappe's `/update-password` page, until the Desk style pass (ADR 0006). Does not block the first release |

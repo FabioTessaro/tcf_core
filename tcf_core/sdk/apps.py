@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from tcf_core.sdk.logging import get_logger
 
-_log = get_logger(__name__)
+_log = get_logger("tcf_core.launcher")
 
 
 class PortalApp(BaseModel):
@@ -55,7 +55,11 @@ def declared_apps(entries: Iterable[Any] | None = None) -> list[PortalApp]:
         try:
             found.append(PortalApp.model_validate(entry))
         except ValidationError as exc:
-            _log.warning("invalid portal_apps entry %r: %s", entry, exc)
+            _log.warning(
+                "portal_app_invalid",
+                entry=entry,
+                errors=[".".join(map(str, e["loc"])) or "entry" for e in exc.errors()],
+            )
     return found
 
 

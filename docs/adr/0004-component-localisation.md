@@ -127,3 +127,9 @@ language would still need:
   above, before the language is enabled.
 - Four guide candidates for 108: the plural-form order, numbers in texts,
   whole-sentence messages, writing direction.
+
+## Outcome of the guide candidates
+
+All four became rules: plural order (FE-I18N-008) and whole sentences with numbers by language
+(FE-I18N-009) in guide 1.11.0, writing direction (FE-I18N-012, left to right until an ADR) in
+guide 2.0.0.

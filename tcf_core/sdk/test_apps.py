@@ -3,6 +3,7 @@
 from unittest import TestCase
 
 from tcf_core.sdk.apps import apps_for, declared_apps
+from tcf_core.sdk.testing import captured_log
 
 HR = {"id": "hr", "title": "hr.app.title", "icon": "group", "route": "/hr", "roles": ["HR User"]}
 QA = {
@@ -23,7 +24,12 @@ class TestApps(TestCase):
             {**HR, "colour": "red"},
             "hr",
         ]
-        self.assertEqual([a.id for a in declared_apps([*bad, QA])], ["quality"])
+        with captured_log("tcf_core.launcher") as lines:
+            self.assertEqual([a.id for a in declared_apps([*bad, QA])], ["quality"])
+        # Each one is logged, so the app's developer finds why it is missing (SEC-OBS-002).
+        self.assertEqual([line["event"] for line in lines], ["portal_app_invalid"] * len(bad))
+        self.assertEqual(lines[1]["errors"], ["route"])
+        self.assertEqual(lines[0]["level"], "WARNING")
 
     def test_ct_reg_001_apps_are_filtered_by_role_in_declaration_order(self) -> None:
         self.assertEqual([a.id for a in apps_for(["HR User"], [HR, QA])], ["hr", "quality"])

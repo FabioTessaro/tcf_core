@@ -33,6 +33,21 @@
         "resend": "再送信",
         "resend_in": "再送信 · {time}",
         "resent": "再送信しました。"
+      },
+      "set_password": {
+        "title": "新しいパスワードの設定",
+        "intro": "他では使っていないパスワードを設定してください。",
+        "intro_expired": "パスワードの有効期限が切れています。続けるには新しいパスワードを設定してください。",
+        "account": "{email} のパスワード",
+        "password": "新しいパスワード",
+        "confirm": "新しいパスワード（確認）",
+        "password_required": "新しいパスワードを入力してください。",
+        "submit": "保存してログイン",
+        "submitting": "保存しています…",
+        "checking": "リンクを確認しています…",
+        "invalid_title": "このリンクは使用できません",
+        "request_new": "新しいリンクをリクエスト",
+        "retry": "再試行"
       }
     }
   }

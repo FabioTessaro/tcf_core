@@ -1,6 +1,6 @@
 // Forgot password: ask for a reset link, then a neutral "check your email"
 // that never says whether the account exists (BE-API-022). Sending again
-// waits for a cooldown. Choosing the new password is Frappe's own page.
+// waits for a cooldown. The link opens the set-password page (FE-SHELL-010).
 import { onScopeDispose, ref } from "vue";
 import { useI18n } from "vue-i18n";
 

@@ -393,3 +393,12 @@ msgstr ""
 #: tcf_core/audit/doctype/audit_event/audit_event.json:95
 msgid "system"
 msgstr ""
+
+#: tcf_core/auth/errors.py
+msgid "This link has expired or was already used. Ask for a new one."
+msgstr "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau."
+
+#: tcf_core/auth/errors.py
+#, python-brace-format
+msgid "This password is too easy to guess. {hint}"
+msgstr "Ce mot de passe est trop facile à deviner. {hint}"

@@ -33,6 +33,21 @@
         "resend": "Erneut senden",
         "resend_in": "Erneut senden · {time}",
         "resent": "Erneut gesendet."
+      },
+      "set_password": {
+        "title": "Neues Passwort festlegen",
+        "intro": "Verwenden Sie ein Passwort, das Sie nirgendwo sonst nutzen.",
+        "intro_expired": "Ihr Passwort ist abgelaufen. Legen Sie ein neues fest, um fortzufahren.",
+        "account": "Für {email}",
+        "password": "Neues Passwort",
+        "confirm": "Neues Passwort wiederholen",
+        "password_required": "Geben Sie ein neues Passwort ein.",
+        "submit": "Speichern und anmelden",
+        "submitting": "Wird gespeichert…",
+        "checking": "Link wird geprüft…",
+        "invalid_title": "Dieser Link funktioniert nicht",
+        "request_new": "Neuen Link anfordern",
+        "retry": "Erneut versuchen"
       }
     }
   }

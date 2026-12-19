@@ -23,6 +23,9 @@ export const errorMessages: Record<string, Messages> = {
           invalid_credentials: "E-Mail-Adresse oder Passwort ist falsch.",
           password_expired:
             "Ihr Passwort ist abgelaufen. Wir haben Ihnen eine E-Mail gesendet, um ein neues festzulegen.",
+          password_too_weak: "Dieses Passwort ist zu leicht zu erraten. {hint}",
+          reset_link_invalid:
+            "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
         },
         conflict:
           "Jemand anderes hat diesen Datensatz geändert. Laden Sie ihn neu und versuchen Sie es erneut.",
@@ -66,6 +69,8 @@ export const errorMessages: Record<string, Messages> = {
           account_locked: "Too many failed attempts. Try again in {minutes} minutes.",
           invalid_credentials: "Email or password is incorrect.",
           password_expired: "Your password has expired. We sent you an email to choose a new one.",
+          password_too_weak: "This password is too easy to guess. {hint}",
+          reset_link_invalid: "This link has expired or was already used. Ask for a new one.",
         },
         conflict: "Someone else changed this record. Reload it and try again.",
         field: {
@@ -110,6 +115,8 @@ export const errorMessages: Record<string, Messages> = {
           invalid_credentials: "El correo electrónico o la contraseña no son correctos.",
           password_expired:
             "Tu contraseña ha caducado. Te hemos enviado un correo para que elijas una nueva.",
+          password_too_weak: "Esta contraseña es demasiado fácil de adivinar. {hint}",
+          reset_link_invalid: "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
         },
         conflict:
           "Otra persona ha modificado este registro. Vuelve a cargarlo e inténtalo de nuevo.",
@@ -155,6 +162,8 @@ export const errorMessages: Record<string, Messages> = {
           invalid_credentials: "Adresse e-mail ou mot de passe incorrect.",
           password_expired:
             "Votre mot de passe a expiré. Nous vous avons envoyé un e-mail pour en choisir un nouveau.",
+          password_too_weak: "Ce mot de passe est trop facile à deviner. {hint}",
+          reset_link_invalid: "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
         },
         conflict: "Quelqu’un d’autre a modifié cet enregistrement. Rechargez-le et réessayez.",
         field: {
@@ -199,6 +208,8 @@ export const errorMessages: Record<string, Messages> = {
           invalid_credentials: "Email o password non corretti.",
           password_expired:
             "La tua password è scaduta. Ti abbiamo inviato un’email per sceglierne una nuova.",
+          password_too_weak: "Questa password è troppo facile da indovinare. {hint}",
+          reset_link_invalid: "Questo link è scaduto o è già stato usato. Richiedine uno nuovo.",
         },
         conflict: "Qualcun altro ha modificato questo record. Ricaricalo e riprova.",
         field: {
@@ -242,6 +253,9 @@ export const errorMessages: Record<string, Messages> = {
           invalid_credentials: "メールアドレスまたはパスワードが正しくありません。",
           password_expired:
             "パスワードの有効期限が切れています。新しいパスワードを設定するためのメールをお送りしました。",
+          password_too_weak: "このパスワードは推測されやすすぎます。{hint}",
+          reset_link_invalid:
+            "このリンクは有効期限が切れているか、すでに使用されています。新しいリンクをリクエストしてください。",
         },
         conflict:
           "このレコードは他のユーザーによって変更されました。再読み込みしてからもう一度お試しください。",
@@ -285,6 +299,8 @@ export const errorMessages: Record<string, Messages> = {
           account_locked: "失败次数过多。请在 {minutes} 分钟后重试。",
           invalid_credentials: "电子邮箱或密码不正确。",
           password_expired: "您的密码已过期。我们已向您发送一封电子邮件，用于设置新密码。",
+          password_too_weak: "此密码太容易被猜到。{hint}",
+          reset_link_invalid: "此链接已过期或已被使用。请重新申请一个。",
         },
         conflict: "此记录已被其他人更改。请重新加载后重试。",
         field: {
