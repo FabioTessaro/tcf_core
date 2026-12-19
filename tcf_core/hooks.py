@@ -54,52 +54,10 @@ doc_events = {
     "Activity Log": {"after_insert": "tcf_core.audit.events.on_activity_log"},
     # Settings cache and configuration audit (DOM-SET-002, DOM-SET-006).
     "Core Settings": {"on_update": "tcf_core.tcf_core_shared.events.on_core_settings_update"},
-    # Parties are business data (SEC-AUD-002); membership and the catalogues are configuration
-    # (SEC-AUD-001).
-    "Party": {
-        "on_update": "tcf_core.party.events.on_party_update",
-        "on_trash": "tcf_core.party.events.on_party_trash",
-    },
-    "Party Member": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "Party Type": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "Identifier Type": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
+    # Classification levels are cached (their changes are audited as configuration below).
     "Classification Level": {
-        "on_update": "tcf_core.classification.events.on_level_update",
-        "on_trash": "tcf_core.classification.events.on_level_trash",
-    },
-    "Classification Authorisation": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    # Who may do what (SEC-AUD-001): roles, permission rules, user permissions, profiles.
-    "Role": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "Custom DocPerm": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "User Permission": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "Role Profile": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
-    },
-    "Module Profile": {
-        "on_update": "tcf_core.tcf_core_shared.events.on_configuration_update",
-        "on_trash": "tcf_core.tcf_core_shared.events.on_configuration_trash",
+        "on_update": "tcf_core.classification.events.on_level_change",
+        "on_trash": "tcf_core.classification.events.on_level_change",
     },
     # Members of a party never get Desk access (SEC-MOD-003); access changes are audited.
     "User": {
@@ -111,10 +69,18 @@ doc_events = {
         "on_trash": "tcf_core.audit.events.on_user_trash",
     },
     # Classification on every classified doctype (DOM-CLS-002, 004); a no-op elsewhere.
+    # Changes of every app's doctypes, as data or configuration as their feature declares
+    # (SEC-AUD-001, 002; `audit/changes.py`), in the transaction of the change (SEC-AUD-003).
     "*": {
         "validate": "tcf_core.sdk.classification.check_level",
         "onload": "tcf_core.sdk.classification.record_read",
         "before_print": "tcf_core.sdk.classification.record_read",
+        "on_update": "tcf_core.audit.changes.on_change",
+        "on_update_after_submit": "tcf_core.audit.changes.on_change",
+        "on_submit": "tcf_core.audit.changes.on_submit",
+        "on_cancel": "tcf_core.audit.changes.on_cancel",
+        "on_trash": "tcf_core.audit.changes.on_trash",
+        "after_rename": "tcf_core.audit.changes.after_rename",
     },
 }
 
@@ -123,5 +89,13 @@ doc_events = {
 has_permission = {"*": "tcf_core.sdk.classification.has_permission"}
 permission_query_conditions = {"*": "tcf_core.sdk.classification.query_conditions"}
 
-# The audit chains are verified every night; the outcome is logged (SEC-AUD-006).
-scheduler_events = {"daily": ["tcf_core.audit.jobs.verify_chains"]}
+# The audit chains are verified every night; the outcome is logged (SEC-AUD-006). Every tick,
+# a heartbeat proves the scheduler and the workers run (SEC-OBS-007). Idempotency keys older
+# than a day are forgotten (BE-API-013).
+scheduler_events = {
+    "all": ["tcf_core.health.checks.heartbeat"],
+    "daily": [
+        "tcf_core.audit.jobs.verify_chains",
+        "tcf_core.integration.router.purge_idempotency_keys",
+    ],
+}

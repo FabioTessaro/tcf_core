@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -53,6 +53,18 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "Verwenden Sie einen Wert von mindestens {limit}.",
         },
         forbidden: "Sie sind dazu nicht berechtigt.",
+        integration: {
+          idempotency_key_invalid: "Verwenden Sie einen Idempotency-Key mit höchstens 200 Zeichen.",
+          idempotency_key_reused:
+            "Dieser Idempotency-Key wurde bereits für eine andere Anfrage verwendet.",
+          scope_invalid:
+            "{scope} ist kein Bereich: Verwenden Sie <resource>:read oder <resource>:write.",
+          scope_missing: "Diesem Client ist der Bereich {scope} nicht gewährt.",
+          service_user_not_external:
+            "Das Dienstkonto muss ein Website-Benutzer ohne Desk-Zugriff sein.",
+          service_user_party:
+            "Das Dienstkonto muss Mitglied dieser Partei und keiner anderen sein.",
+        },
         internal: "Etwas ist schiefgelaufen. Versuchen Sie es später erneut.",
         launcher: {
           _generic: "Die Apps konnten nicht geladen werden. Versuchen Sie es erneut.",
@@ -122,6 +134,15 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "Use a value of at least {limit}.",
         },
         forbidden: "You are not allowed to do this.",
+        integration: {
+          idempotency_key_invalid: "Use an Idempotency-Key of at most 200 characters.",
+          idempotency_key_reused: "This Idempotency-Key was already used for a different request.",
+          scope_invalid: "{scope} is not a scope: use <resource>:read or <resource>:write.",
+          scope_missing: "This client is not granted the scope {scope}.",
+          service_user_not_external:
+            "The service account must be a Website User without Desk access.",
+          service_user_party: "The service account must be a member of this party and of no other.",
+        },
         internal: "Something went wrong. Try again later.",
         launcher: {
           _generic: "The apps could not be loaded. Try again.",
@@ -192,6 +213,16 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "Usa un valor de {limit} como mínimo.",
         },
         forbidden: "No tienes permiso para hacer esto.",
+        integration: {
+          idempotency_key_invalid: "Use una Idempotency-Key de 200 caracteres como máximo.",
+          idempotency_key_reused: "Esta Idempotency-Key ya se usó para una solicitud diferente.",
+          scope_invalid: "{scope} no es un ámbito: use <resource>:read o <resource>:write.",
+          scope_missing: "A este cliente no se le ha concedido el ámbito {scope}.",
+          service_user_not_external:
+            "La cuenta de servicio debe ser un usuario del sitio web sin acceso a Desk.",
+          service_user_party:
+            "La cuenta de servicio debe ser miembro de esta parte y de ninguna otra.",
+        },
         internal: "Algo ha fallado. Inténtalo de nuevo más tarde.",
         launcher: {
           _generic: "No se han podido cargar las aplicaciones. Inténtalo de nuevo.",
@@ -264,6 +295,17 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "Utilisez une valeur d’au moins {limit}.",
         },
         forbidden: "Vous n’avez pas l’autorisation d’effectuer cette action.",
+        integration: {
+          idempotency_key_invalid: "Utilisez une Idempotency-Key de 200 caractères au maximum.",
+          idempotency_key_reused:
+            "Cette Idempotency-Key a déjà été utilisée pour une autre requête.",
+          scope_invalid:
+            "{scope} n'est pas une portée : utilisez <resource>:read ou <resource>:write.",
+          scope_missing: "La portée {scope} n'est pas accordée à ce client.",
+          service_user_not_external:
+            "Le compte de service doit être un utilisateur du site web sans accès à Desk.",
+          service_user_party: "Le compte de service doit être membre de ce tiers et d'aucun autre.",
+        },
         internal: "Une erreur s’est produite. Réessayez plus tard.",
         launcher: {
           _generic: "Impossible de charger les applications. Réessayez.",
@@ -337,6 +379,17 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "Usa un valore non inferiore a {limit}.",
         },
         forbidden: "Non hai l’autorizzazione per eseguire questa operazione.",
+        integration: {
+          idempotency_key_invalid: "Usa una Idempotency-Key di al massimo 200 caratteri.",
+          idempotency_key_reused:
+            "Questa Idempotency-Key è già stata usata per una richiesta diversa.",
+          scope_invalid: "{scope} non è un ambito: usa <resource>:read o <resource>:write.",
+          scope_missing: "A questo client non è concesso l'ambito {scope}.",
+          service_user_not_external:
+            "L'account di servizio deve essere un utente del sito web senza accesso a Desk.",
+          service_user_party:
+            "L'account di servizio deve essere membro di questa controparte e di nessun'altra.",
+        },
         internal: "Si è verificato un errore. Riprova più tardi.",
         launcher: {
           _generic: "Non è stato possibile caricare le app. Riprova.",
@@ -406,6 +459,17 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "{limit} 以上の値を入力してください。",
         },
         forbidden: "この操作を行う権限がありません。",
+        integration: {
+          idempotency_key_invalid: "Idempotency-Key は 200 文字以内にしてください。",
+          idempotency_key_reused: "この Idempotency-Key は別のリクエストですでに使用されています。",
+          scope_invalid:
+            "{scope} はスコープではありません。<resource>:read または <resource>:write を使用してください。",
+          scope_missing: "このクライアントにはスコープ {scope} が付与されていません。",
+          service_user_not_external:
+            "サービスアカウントは、Desk にアクセスできないウェブサイトユーザーである必要があります。",
+          service_user_party:
+            "サービスアカウントは、この取引先のメンバーであり、他の取引先のメンバーであってはなりません。",
+        },
         internal: "問題が発生しました。しばらくしてからもう一度お試しください。",
         launcher: {
           _generic: "アプリを読み込めませんでした。もう一度お試しください。",
@@ -471,6 +535,14 @@ export const errorMessages: Record<string, Messages> = {
           too_small: "请输入不小于 {limit} 的值。",
         },
         forbidden: "您无权执行此操作。",
+        integration: {
+          idempotency_key_invalid: "请使用不超过 200 个字符的 Idempotency-Key。",
+          idempotency_key_reused: "此 Idempotency-Key 已用于另一个请求。",
+          scope_invalid: "{scope} 不是有效的范围：请使用 <resource>:read 或 <resource>:write。",
+          scope_missing: "此客户端未被授予范围 {scope}。",
+          service_user_not_external: "服务账户必须是无法访问 Desk 的网站用户。",
+          service_user_party: "服务账户必须是此交易方的成员，且不属于其他任何交易方。",
+        },
         internal: "出现了问题。请稍后重试。",
         launcher: {
           _generic: "无法加载应用。请重试。",
