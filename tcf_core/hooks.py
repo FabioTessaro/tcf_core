@@ -89,5 +89,9 @@ doc_events = {
 has_permission = {"*": "tcf_core.sdk.classification.has_permission"}
 permission_query_conditions = {"*": "tcf_core.sdk.classification.query_conditions"}
 
-# The audit chains are verified every night; the outcome is logged (SEC-AUD-006).
-scheduler_events = {"daily": ["tcf_core.audit.jobs.verify_chains"]}
+# The audit chains are verified every night; the outcome is logged (SEC-AUD-006). Every tick,
+# a heartbeat proves the scheduler and the workers run (SEC-OBS-007).
+scheduler_events = {
+    "all": ["tcf_core.health.checks.heartbeat"],
+    "daily": ["tcf_core.audit.jobs.verify_chains"],
+}

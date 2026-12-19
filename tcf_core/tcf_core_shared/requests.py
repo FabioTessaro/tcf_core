@@ -1,7 +1,8 @@
 """Request hooks of the core app (ADR 0005): trace ids, the request guard, response headers.
 
-- `before_request`: takes the client's `X-Trace-Id` or creates one (SYS-LIFE-001), then the
-  request guard (SEC-MOD-020) and the Desk gate (SYS-ACC-008).
+- `before_request`: takes the client's `X-Trace-Id` or creates one (SYS-LIFE-001), answers the
+  health URL (SEC-OBS-007), then the request guard (SEC-MOD-020) and the Desk gate
+  (SYS-ACC-008).
 - `guard` also runs as an auth hook: Frappe authenticates API keys and tokens after the
   before_request hooks, so service accounts are only known there.
 - `after_request`: `X-Trace-Id`, `X-Build-Id` (CT-BOOT-003) and the security headers
@@ -25,6 +26,7 @@ from werkzeug.utils import redirect  # type: ignore[import-not-found]  # werkzeu
 from werkzeug.wrappers import Request, Response  # type: ignore[import-not-found]  # werkzeug comes with Frappe
 
 from tcf_core.audit.denials import record_denial
+from tcf_core.health import endpoint as health
 from tcf_core.sdk.api import registry
 from tcf_core.sdk.boot import build_id
 from tcf_core.sdk.errors import AppError, CoreErrors
@@ -69,6 +71,7 @@ PORTAL_CSP = "; ".join(
 def before_request() -> None:
     request = frappe.local.request
     set_trace_id(request.headers.get(TRACE_HEADER))
+    health.answer()
     guard()
     desk_gate()
 
