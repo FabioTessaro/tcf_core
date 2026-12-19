@@ -26,6 +26,9 @@ after_install = [
     "tcf_core.account.patches.enable_portal_languages.execute",
 ]
 
+# Core refuses an app outside its core_sdk_version range (SYS-DEP-002).
+before_app_install = ["tcf_core.tcf_core_shared.install.before_app_install"]
+
 # Trace id and request guard (SYS-LIFE-001, SEC-MOD-020); response headers, error envelope
 # for Frappe's own errors (CT-BOOT-003, SEC-BASE-007, CT-ERR-001). ADR 0005.
 before_request = ["tcf_core.tcf_core_shared.requests.before_request"]
