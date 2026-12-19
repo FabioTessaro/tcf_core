@@ -95,13 +95,16 @@ generate: (_fe "generate")
     # Error catalog: catalog JSON, code union and portal messages (guide 31, CT-ERR-008).
     out="{{ root }}/frontend/src/shared/frappe/generated"
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.errors_export {{ app }} "$out"
+    # Role constants for the portal (guide 31, CT-GEN-001).
+    roles="{{ root }}/frontend/src/shared/constants/roles.ts"
+    PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.roles_export {{ app }} "$roles"
     # API types of each feature's schemas.py (guide 31, FE-STR-008).
     types=$(PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.schemas_export {{ app }} "{{ root }}/frontend")
     # The app's API contract, compared with the last release by api-diff (BE-API-032).
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.contracts export {{ app }} "{{ root }}/contracts.json"
     # The checkout's own Prettier: outside a development bench apps/{{ app }} is, until
     # the end of this recipe, the copy above, made without node_modules.
-    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" $types "{{ root }}/contracts.json"
+    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" "$roles" $types "{{ root }}/contracts.json"
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate
