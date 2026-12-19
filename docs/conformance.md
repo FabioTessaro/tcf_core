@@ -1,6 +1,6 @@
 # Conformance
 
-This repository **targets** Platform Architecture Guide 2.3.0
+This repository **targets** Platform Architecture Guide 2.4.0
 (`FND-CONF-001`). It switches to "Conforms to" when the list of open rules
 below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 `platform.lock` (`FND-CONF-005`).
@@ -10,20 +10,30 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | Rule | What is missing | Closes when |
 |---|---|---|
 | BE-API-032, CT-ERR-003 | The exporter (`tcf_core/sdk/contracts.py`, `contracts.json`) and `just api-diff` exist, but the step stays inactive until a release tag holds `contracts.json` (ADR 0001) | The first release tag |
-| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal and guest), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`, `party`, `capabilities`; not `integration_api`, pagination, realtime, jobs, files, esign, classification, records (guide 202) | Each module exists as its first user needs it |
+| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal and guest), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`, `party`, `capabilities`, `classification`; not `integration_api`, pagination, realtime, jobs, files, esign, records (guide 202) | Each module exists as its first user needs it |
 | Guide 104 (client files) | No `resource.ts`, `realtime.ts`, `permissions.ts` | Their first user |
-| SEC-AUD-001, 002 | Captured: login, failed login, logout, business actions (`sdk.audit`), Core Settings, deploys. Not yet: data changes on audited doctypes (`doc_events["*"]`), other configuration changes (roles, permissions, …; Party, Party Member, Party Type, Identifier Type and Classification Level are captured), MFA, API key, session expiry and permission-denial events, reads of controlled data | The first business doctype; each event source as it is built |
-| SEC-AUD-005, 006, 011, 020 | No archive copy or signed checkpoints, no daily verification job (`audit.service.verify` exists), no Auditor reports, no anomaly alerts | The audit-archive storage class, the security incident doctype, the Auditor reports |
+| SEC-AUD-001, 002 | Not yet captured: data changes on audited doctypes (`doc_events["*"]`; only Party so far), MFA events (open decision 4), API key *use* (with the integration router), reads through file downloads (with files), workflow, file-policy and integration-client changes (with those features) | The first business doctype; each event source as it is built |
+| SEC-AUD-005, 006, 020 | No archive copy or signed checkpoints (key management: open decision 4); the daily check only logs; no anomaly alerts | The audit-archive storage class, key management, the security incident doctype |
 | SEC-MOD-020 | Integration service accounts are guarded like other Website Users; the integration router does not exist | The integration router exists |
 | CT-GEN-001, guide 31 | No role constants exporter; error messages of other apps are not exported yet | The first app role constant the portal needs; the second app with error codes |
 | TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, an external user sees only their party's records (only the closed generic API is checked; no doctype is party scoped yet), a supplier-only app hidden from other users, the public website's portal button, an upload waiting for its antivirus scan | Their apps, the first party-scoped doctype, the website and file uploads exist |
-| DOM-CLS-001…005 | Classification Level exists with the recommended levels; nothing enforces it yet: no default classification per doctype, no `requires_authorisation` check (SEC-MOD-004), no audited reads, no storage classes. Classification Level has no storage or retention fields (open decision on storage classes) | The first business doctype, the file storage classes |
+| DOM-CLS-001, 004, 005 | Files carry no classification, are not read through an audited download route and have no storage classes; Classification Level has no `allowed_storage_classes` or `default_retention_class`; nothing checks that every business doctype has a `classification` field | File storage classes and retention classes; the first business doctype |
 | Guide 22 (catalogue) | Only `party_screening` is defined (fallback: not screened); `competence_registry`, `approver_resolver`, `document_control`, `virus_scanner`, `semantic_search` are not | Each with its first consumer (DOM-CAP-001) |
-| DOM-PTY-010, 011 | No app provides `party_screening` and nothing calls it yet; Party Type and Identifier Type are editable in Desk by System Manager and Party Manager, without a portal admin view | The first screening provider; the portal admin views |
+| DOM-PTY-010 | No app provides `party_screening` and nothing calls it yet | The first screening provider |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
 | BE-API-034, 035 | No list endpoint yet, and no `sdk.pagination.ListQuery` | The first list endpoint, with `sdk.pagination` |
 | FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate (open decision 7) and have no native-speaker review | Weblate runs and the translations are reviewed there |
 | SEC-OBS-003, 006, 007 | No staging or production deployment yet: `frappe.monitor` is not switched on, logs are not shipped to a central store, and there are no health checks | The first deployment (reference deployment, guide 90) |
+
+## Delegated
+
+Rules whose user-facing part a feature app provides (FND-CONF-007, SYS-APP-003). Core provides
+the rest.
+
+| Rule | Core provides | Provided by |
+|---|---|---|
+| SEC-AUD-011 | The audit trail, the `Auditor` role, read-only access for it | `<governance-app>`: the auditors' reports and exports |
+| DOM-PTY-011 | Party Type and Identifier Type as data, editable without a release | `<governance-app>`: their admin screens |
 
 ## Implemented
 
@@ -76,13 +86,18 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | FE-SDK-004, 005 | `tcf_core/sdk/preferences.py` (user defaults `pref:<key>`, checked keys and sizes), `tcf_core.account.api.set_preferences`, core's `portal_boot` (`account/queries.py`); `src/shared/composables/usePreference.ts` (account by default, batched saves, device scope per user), re-exported by `src/sdk/preferences.ts`, installed by `src/app/providers/preferences.ts`; layouts, sorts, the theme (with a device copy for the sign-in pages) and recent apps on the account; density and "don't ask again today" on the device |
 | FE-I18N-008…012 | `src/shared/i18n/plural.ts` and the `locales-parity` plural check; `useTexts` and `textSegments`; `src/shared/utils/datetime.ts`; the language menus (`src/app/providers/language.ts`); every registered language `ltr` (`languages.test.ts`) |
 | SYS-DEP-002 | `tcf_core_shared/install.py` (`before_app_install`): an app without `core_sdk_version`, with a malformed one or outside its range is refused; Frappe and `EXEMPT_APPS` (empty) are not checked. CI half: the platform's dependency-graph check |
-| CT-ERR-004, guide 403 (backend contract tests) | `tcf_core/tests/contract/` on the full site: `whitelist` (sdk decorators only, guests only in `tcf_core.auth.api`), `hooks_schema` (`portal_apps`, `provides_capabilities`, `core_sdk_version`, `portal_boot`), `error_catalog` (codes unique, raised codes declared, declared codes translated in every portal language), `permissions` (role permissions on every doctype, none for `All` or `Guest`; each `party_scoped_doctypes` entry links to Party and has query conditions, SEC-MOD-002) |
+| CT-ERR-004, guide 403 (backend contract tests) | `tcf_core/tests/contract/` on the full site: `whitelist` (sdk decorators only, guests only in `tcf_core.auth.api`), `hooks_schema` (`portal_apps`, `provides_capabilities`, `core_sdk_version`, `portal_boot`, `desk_roles`), `error_catalog` (codes unique, raised codes declared, declared codes translated in every portal language), `permissions` (role permissions on every doctype, none for `All` or `Guest`; each `party_scoped_doctypes` entry links to Party and has query conditions, SEC-MOD-002) |
 | FE-STR-002 | `tests/contract/slices.test.ts`: every feature of `src/platform/` and of each feature app's `features/` holds only the slice's folders and files, has its `index.ts`, and has `routes.ts` when it has views |
 | DOM-PTY-001…008, SEC-MOD-002, 003 | `tcf_core/party/`: Party (several roles at once, identifiers checked against their type's pattern, parent without cycles, screening status), Party Type and Identifier Type (codes immutable, data only, none seeded), Party Member (Website Users only, one primary per user), Party Manager role; Desk access refused to party members (`party/events.py`). `tcf_core/sdk/party.py`: `has_party_role`, `parties_with_role`, `user_parties`, `scope_conditions`, `has_party_access`, the `party_scoped_doctypes` hook; `sdk.testing.make_party`, `make_member` |
 | DOM-CAP-001…006 | `tcf_core/sdk/capabilities.py`: `party_screening` (pydantic `PartyRef`, `ScreeningResult`; fallback "Not screened"), providers from `provides_capabilities`, a choice in Core Settings when two are installed, checked after every migrate (`after_migrate`); `sdk.testing.fake_provider`; `sdk/test_capabilities.py` |
 | DOM-CLS-006, 020 | `tcf_core/classification/`: Classification Level (code immutable) with the recommended levels installed once (`install_recommended_levels`); more levels are data |
 | CT-BOOT-001 | `sdk/boot.py`: portal-safe `settings` (`portal_name`) for everyone, active `capabilities` for logged-in users, `parties` with their types for external users; `src/shared/frappe/session.ts` (`partyTypes`, `hasCapability`, `portalName`) |
 | FE-CLI-005, FE-CACHE-005 | `src/shared/frappe/client.ts`: reads retried 3 times (0.5, 1, 2 s, jittered) on a network failure or `core.rate_limited` with `retry_after` up to 10 s, writes never; connection state with a ping from 2 s doubling to 30 s and the browser's `online` event; `ConnectionBanner` in `src/shared/components/feedback/`, shown by `App.vue`; `connection.spec.ts` |
+| SYS-ACC-008, SEC-MOD-007, SYS-APP-003, 004 | Desk gate in `tcf_core_shared/requests.py` (`desk_roles` hook; System Manager and Administrator always enter); `hooks_schema` checks every Desk role has Desk access; core ships no Desk workspace, report or apps-screen entry |
+| SEC-AUD-001 (access and denials) | `audit/events.py`: roles granted or revoked, accounts enabled or disabled, API keys created, renewed or revoked; configuration audit of Role, Custom DocPerm, User Permission, Role Profile, Module Profile and Classification Authorisation; `audit/denials.py`: every 403 and Desk-gate refusal of a signed-in user, one event per repeat window (SEC-AUD-020) |
+| SEC-AUD-006 (verification) | `audit/jobs.py`: `verify_chains` daily, `audit_chain_verified` / `audit_chain_broken` log lines |
+| DOM-CLS-002, 003, 006, SEC-MOD-004 | `tcf_core/sdk/classification.py`: the `classification` field and its JSON default, never lowered below it; Classification Authorisation (named, dated, audited); `has_permission` and `permission_query_conditions` on every doctype, so lists, links, reports and search leave out what a user is not authorised for; `export_controlled` requires authorisation; contract test `permissions` checks every `classification` field |
+| DOM-CLS-004 (records) | Desk form and print, and `sdk.classification.read` for portal read endpoints, record reads of `audit_reads` levels |
 | FE-STR-009, FE-SHELL-007…009, FE-STY-007 | Shared behaviour in `src/shared/composables/` and `src/shared/directives/`; `useBackClose`; `src/shared/components/navigation/f6-regions.ts`; `PageMenuHost` with `enablePageMenu`; density tokens in `src/styles/themes/` and the density store |
 
 ## Recorded deviations
