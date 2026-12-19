@@ -25,7 +25,7 @@ platform_repo := "https://github.com/FabioTessaro/tcf_platform"
 # Pinned platform commit: shared configuration, platform.lock and the CI
 # workflow come from it (DEL-TOOL-003). Renovate bumps it with the SHA in
 # .github/workflows/ci.yml.
-platform_ref := "4c1722ac3079b6c3e57f94ceb4bb4164f802c05c"
+platform_ref := "324068fedf541e4601805be76889204d8078ad52"
 
 # Python tools, the versions of the CI image of the pinned platform commit.
 # renovate: datasource=pypi depName=mypy
