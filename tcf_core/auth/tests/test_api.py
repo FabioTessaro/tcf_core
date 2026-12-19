@@ -24,7 +24,9 @@ class TestAuthApi(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyp
         # POST only: reset keys never sit in a URL.
         methods = (api.login, api.logout, api.request_password_reset)
         for method in (*methods, api.check_reset_key, api.set_password):
-            self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[method], ["POST"])
+            self.assertEqual(
+                list(frappe.allowed_http_methods_for_whitelisted_func[method]), ["POST"]
+            )
 
     def test_be_lay_005_input_is_validated(self) -> None:
         with self.set_user("Guest"):
