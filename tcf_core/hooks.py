@@ -11,7 +11,7 @@ app_license = "AGPL-3.0-only"
 required_apps: list[str] = []
 
 # The core sdk version this app provides (SYS-DEP-002, FE-SDK-002, BE-SDK-003).
-core_sdk_version = "0.2.0"
+core_sdk_version = "0.3.0"
 
 # Every portal path is served by the portal page (FE-COMP-010).
 website_route_rules = [
