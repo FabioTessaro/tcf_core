@@ -4,6 +4,7 @@ export * from "./ActivityFeed";
 export * from "./Card";
 export * from "./CardGrid";
 export * from "./Carousel";
+export * from "./ChangeList";
 export * from "./Compare";
 export * from "./DataTable";
 export * from "./DataView";

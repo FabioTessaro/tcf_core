@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 11:59+0000\n"
-"PO-Revision-Date: 2026-12-20 11:59+0000\n"
+"POT-Creation-Date: 2026-12-20 12:53+0000\n"
+"PO-Revision-Date: 2026-12-20 12:53+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -176,6 +176,8 @@ msgstr ""
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:341
 #: tcf_core/integration/doctype/integration_client/integration_client.json:106
 #: tcf_core/party/doctype/identifier_type/identifier_type.json:72
+#: tcf_core/party/doctype/party/party.json:157
+#: tcf_core/party/doctype/party_member/party_member.json:97
 #: tcf_core/party/doctype/party_type/party_type.json:81
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:168
 #: tcf_core/records/doctype/retention_class/retention_class.json:115

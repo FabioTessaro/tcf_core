@@ -108,6 +108,8 @@ def export_rows(query: ListQuery) -> Iterator[AuditEventRow]:
         category="read",
         data={"filters": query.model_dump(mode="json")["filters"]},
     )
+    # A read request (GET) is not committed by Frappe: the export's own event must be.
+    frappe.local.flags.commit = True
     sort = query.sort or list(EVENTS.default_sort)
     done = 0
     page = 1

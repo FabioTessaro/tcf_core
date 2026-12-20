@@ -11,7 +11,7 @@ import { Logo } from "@shared/components/primitives";
 
 import { useLanguage } from "../../providers/language";
 
-import UserMenu from "./UserMenu.vue";
+import UserMenu from "../UserMenu";
 
 const { options, current } = useLanguage((code) => saveAccountLanguage({ code }));
 </script>

@@ -65,6 +65,9 @@ class TestAuditReads(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
             fields=["category"],
         )
         self.assertEqual({e.category for e in exported}, {"read"})
+        # Committed even when the export is a read request (GET).
+        self.assertTrue(frappe.local.flags.commit)
+        frappe.local.flags.commit = False
 
     def test_export_cells_never_run_as_formulas(self) -> None:
         name = service.record("=HYPERLINK(1)", category="action")

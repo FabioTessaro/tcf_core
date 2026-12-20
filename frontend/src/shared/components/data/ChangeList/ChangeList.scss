@@ -1,0 +1,95 @@
+@use "@/styles/abstracts" as *;
+
+// Change list: three columns (field, before, after) sharing one grid, a
+// caption-sized header, rows split by the line colour. The before value is
+// muted, the after value in ink; empty values and hidden secrets in italics;
+// lists and objects in mono. Phones stack each row: the field, then the two
+// values, each led by its side's name.
+
+.change-list {
+  --change-list-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.change-list-none {
+  @include type-role("body-s");
+
+  color: var(--color-ink-muted);
+}
+
+.change-list-head,
+.change-list-row {
+  display: grid;
+  grid-template-columns: var(--change-list-columns);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.change-list-head {
+  @include type-role("caption");
+
+  border-bottom: var(--line-hair) solid var(--color-line-strong);
+  color: var(--color-ink-muted);
+
+  @include phone {
+    display: none;
+  }
+}
+
+.change-list-rows {
+  margin: 0;
+}
+
+.change-list-row {
+  border-bottom: var(--line-hair) solid var(--color-line);
+
+  @include phone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+.change-list-field {
+  @include type-role("body-s-strong");
+
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.change-list-value {
+  @include type-role("body-s");
+
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+
+  &[data-side="before"] {
+    color: var(--color-ink-muted);
+  }
+
+  &[data-kind="empty"],
+  &[data-kind="hidden"] {
+    font-style: italic;
+  }
+
+  &[data-kind="code"] .change-list-text {
+    @include type-role("mono-s");
+  }
+}
+
+// The side's name: read on every screen, seen only on phones.
+.change-list-side {
+  @include type-role("caption");
+
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+  font-style: normal;
+
+  @include from("tablet") {
+    @include visually-hidden;
+  }
+}

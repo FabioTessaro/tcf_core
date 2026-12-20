@@ -60,6 +60,8 @@ class TestGovernanceRoles(IntegrationTestCase):  # type: ignore[misc]  # Frappe 
             "Legal Hold",
             "Party Type",
             "Identifier Type",
+            "Party",
+            "Party Member",
             "Security Incident",
         ):
             self.assertTrue(can(AUDITOR, doctype, "read"), doctype)

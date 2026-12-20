@@ -447,6 +447,15 @@
         "failed": "failed"
       }
     },
+    "changeList": {
+      "label": "Changes",
+      "field": "Field",
+      "before": "Before",
+      "after": "After",
+      "empty": "Empty",
+      "hidden": "Hidden",
+      "none": "No field changed."
+    },
     "feed": {
       "system": "System",
       "new": "New activity: {entry}",
