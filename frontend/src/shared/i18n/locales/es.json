@@ -447,6 +447,15 @@
         "failed": "con errores"
       }
     },
+    "changeList": {
+      "label": "Cambios",
+      "field": "Campo",
+      "before": "Antes",
+      "after": "Después",
+      "empty": "Vacío",
+      "hidden": "Oculto",
+      "none": "Ningún campo ha cambiado."
+    },
     "feed": {
       "system": "Sistema",
       "new": "Nueva actividad: {entry}",

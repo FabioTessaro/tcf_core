@@ -447,6 +447,15 @@
         "failed": "失败"
       }
     },
+    "changeList": {
+      "label": "更改",
+      "field": "字段",
+      "before": "更改前",
+      "after": "更改后",
+      "empty": "空",
+      "hidden": "已隐藏",
+      "none": "没有字段被更改。"
+    },
     "feed": {
       "system": "系统",
       "new": "新动态：{entry}",
