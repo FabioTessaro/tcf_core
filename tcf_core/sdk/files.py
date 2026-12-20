@@ -42,6 +42,7 @@ from tcf_core.sdk.pagination import ListPage, ListQuery
 __all__ = [
     "QUARANTINE_LIST",
     "Antivirus",
+    "DeclaredPolicy",
     "DownloadLink",
     "FilePolicy",
     "FileRef",
@@ -53,6 +54,7 @@ __all__ = [
     "download_link",
     "file_ref",
     "open_stream",
+    "policies",
     "policy_of",
     "quarantine",
     "storage_classes",
@@ -100,6 +102,21 @@ class FilePolicy(BaseModel):
     previews: bool = False
     # Show safe types (images, PDF) in the browser; every other type is always downloaded.
     inline: bool = True
+
+
+class DeclaredPolicy(BaseModel):
+    """One declared policy (BE-FILE-005): where it comes from, what the code says and what
+    applies after Core Settings' tightening (BE-FILE-006). `id` names it in the tightening."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    id: str
+    app: str
+    feature: str
+    # None: core's default; a doctype and no field: the record's other attachments.
+    doctype: str | None
+    field: str | None
+    declared: FilePolicy
+    effective: FilePolicy
 
 
 class FileRef(BaseModel):
@@ -187,6 +204,26 @@ def quarantine(query: ListQuery) -> ListPage[QuarantinedFile]:
     from tcf_core.files import queries
 
     return queries.quarantine(query)
+
+
+def policies() -> list[DeclaredPolicy]:
+    """Every installed app's file policies and core's default, by id, each as declared and as
+    tightened: for the Security Manager's screen, which tightens them in Core Settings
+    (BE-FILE-006). The caller checks the role."""
+    from tcf_core.files import policies as _policies
+
+    return [
+        DeclaredPolicy(
+            id=r.id,
+            app=r.app,
+            feature=r.feature,
+            doctype=r.doctype,
+            field=r.field,
+            declared=r.policy,
+            effective=_policies.tightened(r).policy,
+        )
+        for r in sorted(_policies.declared().values(), key=lambda r: r.id)
+    ]
 
 
 def storage_classes() -> list[str]:
