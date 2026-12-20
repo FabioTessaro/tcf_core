@@ -140,6 +140,7 @@ the rest.
 | SEC-PRIV-004 (accounts) | Frappe's User is in core's inventory (`account/constants.py`); erasing an account disables it, removes its API keys and sessions and anonymises its fields |
 | SEC-PRIV-006, SEC-AUD-010 | `docs/privacy/audit-trail-assessment.md`: no DPIA needed, with the purposes of auditing employee activity (the Data Protection Officer reviews the WP248 criteria) |
 | Governance roles (guide candidate), SEC-MOD-001 | `sdk/roles.py`: Platform Administrator, Security Manager, Integration Manager, Data Protection Officer, Access Manager, installed by core; Core Settings' file-policy section editable only by Security Manager and System Manager |
+| Guide 102 (`AppShellLayout`), FE-SHELL-002 | `src/app/layouts/AppShellLayout/`: the page shell with the top bar (logo to the launcher, the app's title, language and user menus), the side bar from the active app's manifest navigation without the entries the user's roles do not open, a title bar with the side bar as a drawer on phones |
 
 ## Recorded deviations
 

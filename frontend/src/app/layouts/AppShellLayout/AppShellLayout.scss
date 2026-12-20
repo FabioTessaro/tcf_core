@@ -1,0 +1,49 @@
+@use "@/styles/abstracts" as *;
+
+// The top bar as the launcher's: surface under a hair line, the logo's
+// symbol and the app's title at the start, the menus at the end. Pages sit
+// on bg with the launcher's padding.
+
+.app-shell {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.app-shell-bar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--line-hair) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.app-shell-bar-start,
+.app-shell-bar-end {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.app-shell-home {
+  @include focus-ring;
+
+  display: flex;
+}
+
+.app-shell-logo {
+  --logo-height: var(--size-control-s);
+}
+
+.app-shell-title {
+  @include type-role("body-strong");
+}
+
+.app-shell-page {
+  padding: var(--space-5) var(--space-6) var(--space-7);
+
+  @include phone {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+}

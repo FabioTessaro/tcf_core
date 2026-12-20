@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The user menu (private part of LauncherLayout): the avatar and first name
+// The user menu (top bar of the signed-in layouts): the avatar and first name
 // open the name and email, the theme (light, dark, auto: the system's) and
 // sign out.
 import { computed } from "vue";
