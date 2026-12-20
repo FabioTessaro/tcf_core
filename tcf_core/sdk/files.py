@@ -55,6 +55,7 @@ __all__ = [
     "open_stream",
     "policy_of",
     "quarantine",
+    "storage_classes",
     "store",
 ]
 
@@ -186,3 +187,11 @@ def quarantine(query: ListQuery) -> ListPage[QuarantinedFile]:
     from tcf_core.files import queries
 
     return queries.quarantine(query)
+
+
+def storage_classes() -> list[str]:
+    """The storage classes of this site, by name (DOM-CLS-005): the reference table with the
+    site's additions. A Classification Level allows some of them."""
+    from tcf_core.files import store as _store
+
+    return sorted(_store.storage_classes())

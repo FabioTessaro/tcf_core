@@ -32,6 +32,13 @@ class TestStorage(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyp
     def assertCode(self, error: AppError, code: str) -> None:  # noqa: N802
         self.assertEqual(error.code.code, code)
 
+    def test_dom_cls_005_the_sdk_lists_the_site_s_storage_classes(self) -> None:
+        from tcf_core.sdk import files
+
+        names = files.storage_classes()
+        self.assertEqual(names, sorted(store.storage_classes()))
+        self.assertIn("attachments", names)
+
     def test_be_file_001_an_upload_is_stored_in_the_object_store_not_on_disk(self) -> None:
         doc = attach("ToDo", self.todo)
         self.assertTrue(object_exists(doc))
