@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 11:39+0000\n"
-"PO-Revision-Date: 2026-12-20 11:39+0000\n"
+"POT-Creation-Date: 2026-12-20 11:59+0000\n"
+"PO-Revision-Date: 2026-12-20 11:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -1051,7 +1051,7 @@ msgstr ""
 msgid "Released on"
 msgstr ""
 
-#: tcf_core/incidents/service.py:175
+#: tcf_core/incidents/service.py:173
 msgid "Repeated failed logins"
 msgstr ""
 
