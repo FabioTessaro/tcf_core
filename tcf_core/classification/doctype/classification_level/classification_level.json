@@ -87,7 +87,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-19 22:00:00.000000",
+ "modified": "2026-12-20 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Classification",
  "name": "Classification Level",
@@ -106,6 +106,21 @@
    "role": "Desk User",
    "read": 1,
    "report": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Security Manager",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor"
   }
  ],
  "show_title_field_in_link": 1,

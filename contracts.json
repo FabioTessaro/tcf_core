@@ -542,6 +542,7 @@
         "description": "The account a valid reset key belongs to, for the browser's password manager.",
         "properties": {
           "email": {
+            "pii": true,
             "title": "Email",
             "type": "string"
           }
@@ -561,6 +562,7 @@
           "email": {
             "maxLength": 140,
             "minLength": 1,
+            "pii": true,
             "title": "Email",
             "type": "string"
           },
@@ -596,6 +598,7 @@
             "maxLength": 140,
             "minLength": 3,
             "pattern": "^[^@\\s]+@[^@\\s]+$",
+            "pii": true,
             "title": "Email",
             "type": "string"
           }

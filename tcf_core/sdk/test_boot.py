@@ -48,6 +48,8 @@ class TestBoot(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
         # Core's own part: the user's preferences (FE-SDK-004).
         self.assertEqual(set(data["app_boot"]), {"tcf_core"})
         self.assertIsInstance(data["app_boot"]["tcf_core"]["preferences"], dict)
+        # The site, whose socket.io namespace the portal joins (CT-RT-005).
+        self.assertEqual(data["app_boot"]["tcf_core"]["site"], frappe.local.site)
 
     def test_ct_boot_001_users_get_the_active_capabilities_and_externals_their_parties(
         self,

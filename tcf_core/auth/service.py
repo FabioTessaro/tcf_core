@@ -7,6 +7,13 @@ refused) as security events (SEC-AUD-001).
 
 Reset emails lead to the portal's set-password page (FE-SHELL-010). Welcome emails and
 Desk's "Reset password" still lead to Frappe's `/update-password` (ADR 0006).
+
+Session lifetimes (SEC-BASE-003): Frappe keeps one inactivity lifetime for every session
+(System Settings' `session_expiry`); the platform's depend on the kind of user and live in Core
+Settings. A new session gets its user's lifetime (`events.on_session_creation`), Frappe's cache
+ends it after that; every request checks it again (`enforce_lifetime`), as Frappe reloads a
+session missing from the cache checking only the site-wide lifetime, which is kept at the
+longest of the two (`sync_site_lifetime`).
 """
 
 from __future__ import annotations
@@ -22,11 +29,14 @@ from frappe.core.doctype.user.user import (
     reset_user_data,
     test_password_strength,
 )
-from frappe.utils import cint, get_url, today
+from frappe.sessions import delete_session
+from frappe.utils import cint, get_url, now_datetime, time_diff_in_seconds, today
 from frappe.utils.password import update_password
 
 from tcf_core.audit import service as audit
+from tcf_core.auth.constants import MIN_SESSION_MINUTES
 from tcf_core.auth.errors import AuthErrors
+from tcf_core.interface.settings import settings
 from tcf_core.sdk.errors import AppError, FieldError
 from tcf_core.sdk.logging import get_logger
 
@@ -190,3 +200,48 @@ def _record_and_commit(event: str, user: str, data: dict[str, Any] | None = None
     back on every error, so commit it first, as Frappe does for its failed-login log."""
     audit.record(event, category="security", user=user, data=data)
     frappe.db.commit()  # nosemgrep: the security event must survive the rollback
+
+
+# --- Session lifetimes (SEC-BASE-003) ---------------------------------------------------
+
+
+def lifetime_minutes(user_type: str | None) -> int:
+    """The inactivity lifetime of a session of a user of USER_TYPE, in minutes."""
+    current = settings()
+    if user_type == "Website User":
+        minutes = current.session_minutes_website_users
+    else:
+        minutes = current.session_minutes_system_users
+    return max(minutes, MIN_SESSION_MINUTES)
+
+
+def as_expiry(minutes: int) -> str:
+    """MINUTES as Frappe's `session_expiry` ("HH:MM:SS")."""
+    return f"{minutes // 60:02d}:{minutes % 60:02d}:00"
+
+
+def enforce_lifetime() -> None:
+    """End the request's session when it was inactive for longer than its user's lifetime
+    (hooks.py: before_request, through the request hooks)."""
+    session = getattr(frappe.local, "session_obj", None)
+    if session is None or not session.sid or session.user == "Guest":
+        return
+    data = session.data.data
+    last = data.get("last_updated")
+    if not last:
+        return
+    idle = time_diff_in_seconds(now_datetime(), last)
+    if idle > lifetime_minutes(data.get("user_type")) * 60:
+        delete_session(sid_hash=session.sid_hash, reason="Session Expired")
+        raise frappe.SessionExpired
+
+
+def sync_site_lifetime() -> None:
+    """Keep System Settings' `session_expiry` at the longest platform lifetime, and sessions
+    ending on a password reset (SEC-BASE-003)."""
+    longest = max(lifetime_minutes("System User"), lifetime_minutes("Website User"))
+    # Set directly: a site whose setup wizard has not run cannot save System Settings yet.
+    frappe.db.set_single_value(
+        "System Settings",
+        {"session_expiry": as_expiry(longest), "logout_on_password_reset": 1},
+    )

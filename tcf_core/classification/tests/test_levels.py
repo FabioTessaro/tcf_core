@@ -7,6 +7,7 @@ from tcf_core.classification.constants import RECOMMENDED_LEVELS
 from tcf_core.classification.errors import ClassificationErrors
 from tcf_core.classification.patches.install_recommended_levels import execute
 from tcf_core.sdk.errors import AppError
+from tcf_core.sdk.testing import make_classification_level
 
 
 class TestClassificationLevels(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
@@ -24,11 +25,8 @@ class TestClassificationLevels(IntegrationTestCase):  # type: ignore[misc]  # Fr
         )
 
     def test_dom_cls_006_codes_follow_the_pattern_and_never_change(self) -> None:
-        doc = frappe.get_doc(
-            {"doctype": "Classification Level", "code": "Top Secret", "label": "T", "rank": 50}
-        )
         with self.assertRaises(AppError) as caught:
-            doc.insert()
+            make_classification_level("Top Secret", label="T", rank=50)
         self.assertEqual(caught.exception.code, ClassificationErrors.CODE_INVALID)
         level = frappe.get_doc("Classification Level", "public")
         level.code = "open"

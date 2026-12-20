@@ -1,6 +1,7 @@
 """Request hooks of the core app (ADR 0005): trace ids, the request guard, response headers.
 
-- `before_request`: takes the client's `X-Trace-Id` or creates one (SYS-LIFE-001), answers the
+- `before_request`: takes the client's `X-Trace-Id` or creates one (SYS-LIFE-001), ends a
+  session inactive for longer than its user's lifetime (SEC-BASE-003), answers the
   health URL (SEC-OBS-007) and stored files' URLs (guide 208), hands integration URLs to the
   router (BE-API-010), then the request guard (SEC-MOD-020) and the Desk gate (SYS-ACC-008).
 - `guard` also runs as an auth hook: Frappe authenticates API keys and tokens after the
@@ -26,6 +27,7 @@ from werkzeug.utils import redirect  # type: ignore[import-not-found]  # werkzeu
 from werkzeug.wrappers import Request, Response  # type: ignore[import-not-found]  # werkzeug comes with Frappe
 
 from tcf_core.audit.denials import record_denial
+from tcf_core.auth.service import enforce_lifetime
 from tcf_core.files import download
 from tcf_core.files import store as file_store
 from tcf_core.health import endpoint as health
@@ -80,6 +82,7 @@ def portal_csp(store_origin: str | None) -> str:
 def before_request() -> None:
     request = frappe.local.request
     set_trace_id(request.headers.get(TRACE_HEADER))
+    enforce_lifetime()
     health.answer()
     download.answer()
     router.route()

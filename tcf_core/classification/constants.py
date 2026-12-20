@@ -1,5 +1,7 @@
 """Constants of the classification scheme (guide 23)."""
 
+from tcf_core.privacy.declarations import Inventory, PersonalField
+
 # Codes of the recommended levels (DOM-CLS-006: code refers to levels by code only).
 PUBLIC = "public"
 INTERNAL = "internal"
@@ -27,3 +29,22 @@ RECOMMENDED_LEVELS = (
 
 # Classification data and authorisations are configuration (SEC-AUD-001, guide 302).
 CONFIGURATION_DOCTYPES = frozenset({"Classification Level", "Classification Authorisation"})
+
+# Personal data (SEC-PRIV-001, guide 305).
+PERSONAL_DATA = {
+    "Classification Authorisation": Inventory(
+        purpose="Who may see records of a classification level, granted by whom and why",
+        legal_basis="legal_obligation",
+        fields={
+            "user": PersonalField(category="identification", subject="user"),
+            "granted_by": PersonalField(category="identification", subject="user"),
+            "reason": PersonalField(category="free_text"),
+        },
+        erasure="retain",
+        erasure_reason=(
+            "Evidence of who could read classified records, kept with the audit trail "
+            "(DOM-CLS-003, SEC-MOD-004)"
+        ),
+    ),
+}
+NO_PERSONAL_DATA = frozenset({"Classification Level"})

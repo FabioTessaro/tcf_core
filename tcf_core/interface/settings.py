@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict
 
+from tcf_core.auth.constants import SESSION_MINUTES_SYSTEM_USERS, SESSION_MINUTES_WEBSITE_USERS
 from tcf_core.sdk.settings import SettingsAccessor
 
 
@@ -36,6 +37,10 @@ class CoreSettings(BaseModel):
     rate_limit_write: int = 120
     rate_limit_expensive: int = 10
     rate_limit_guest: int = 30
+
+    # Minutes without activity before a session ends (SEC-BASE-003).
+    session_minutes_system_users: int = SESSION_MINUTES_SYSTEM_USERS
+    session_minutes_website_users: int = SESSION_MINUTES_WEBSITE_USERS
 
 
 settings = SettingsAccessor("Core Settings", CoreSettings)

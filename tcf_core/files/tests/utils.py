@@ -12,6 +12,7 @@ import frappe
 from tcf_core.files import policies, store
 from tcf_core.files.policies import Registered, policy_id
 from tcf_core.sdk.files import Antivirus, FilePolicy
+from tcf_core.sdk.testing import make_todo
 
 TEXT = b"Hello, stored world.\n"
 PNG = (
@@ -55,10 +56,7 @@ def declared(*entries: tuple[str, str | None, FilePolicy]) -> Iterator[None]:
 
 
 def todo(description: str = "file test") -> str:
-    doc = frappe.get_doc({"doctype": "ToDo", "description": description})
-    # perm-bypass: test fixtures are created as the system.
-    doc.insert(ignore_permissions=True)
-    return str(doc.name)
+    return make_todo(description)
 
 
 def attach(

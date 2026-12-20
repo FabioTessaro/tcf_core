@@ -164,6 +164,10 @@ def _request_details() -> dict[str, Any]:
 def _impersonated_by() -> str | None:
     data = getattr(frappe.session, "data", None) or {}
     value: str | None = data.get("impersonated_by")
+    if value is None:
+        # A job enqueued through `sdk.jobs` carries its request's audit context (BE-ASYNC-001).
+        job = getattr(frappe.local, "job_context", None)
+        value = job.impersonated_by if job is not None else None
     return value
 
 

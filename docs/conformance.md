@@ -10,22 +10,26 @@ below is empty and CI passes (`FND-CONF-006`); until then it stays out of
 | Rule | What is missing | Closes when |
 |---|---|---|
 | BE-API-032, CT-ERR-003 | The exporter (`tcf_core/sdk/contracts.py`, `contracts.json`) and `just api-diff` exist, but the step stays inactive until a release tag holds `contracts.json` (ADR 0001) | The first release tag |
-| BE-SDK-002, BE-SDK-020 | The sdk has `api` (portal, guest and integration), `errors`, `settings`, `audit`, `logging`, `testing`, `boot`, `roles`, `party`, `capabilities`, `classification`, `pagination`, `files`, `records`; not realtime, jobs, esign (guide 202) | Each module exists as its first user needs it |
-| Guide 104 (client files) | No `realtime.ts` | `sdk.realtime` |
-| SEC-AUD-001 | Not yet captured: MFA events (open decision 4), workflow changes (with workflows), changes of Core Settings (single doctypes are not audited), file-policy tightening included | Each event source as it is built |
-| SEC-AUD-005, 006, 020 | No archive copy or signed checkpoints (key management: open decision 4); the daily check only logs; no anomaly alerts | The audit-archive storage class, key management, the security incident doctype |
-| BE-API-016 | No outbound webhooks: signing, retries, delivery log and replay | The first event an app sends to integration clients |
+| BE-SDK-002, BE-SDK-020, SEC-SIG-001…007 | Every module of guide 202 exists except `esign`: no electronic signatures; waits for its first consumer (decided 2026-12-20) | The first app that signs records |
+| SEC-AUD-001 | Not yet captured: MFA events (open decision 4), workflow changes (with workflows) | Each event source as it is built |
+| SEC-AUD-005, 006 (checkpoints) | Events are copied to `audit-archive` and the daily check raises an incident (see Implemented); there are no signed checkpoints, as key management is open decision 4 | Open decision 4 |
+| BE-API-016 | No outbound webhooks: signing, retries, delivery log and replay; waits for its first consumer (decided 2026-12-20) | The first event an app sends to integration clients |
 | CT-GEN-001, guide 31 | Core's role constants and error messages are exported; other apps' (`interface/roles.py`, their catalogs) are not, and where their frontends receive them is not decided | The first feature app with roles or error codes the portal needs |
 | TST-STR-004 | Core journeys (guide 404) without a spec, as what they exercise does not exist: the launcher shows exactly the allowed apps (no app installed: only its empty state is checked), opening an app and its sidebar, a direct URL to a forbidden app, an external user sees only their party's records (only the closed generic API is checked; no doctype is party scoped yet), a supplier-only app hidden from other users, the public website's portal button, an upload waiting for its antivirus scan | Their apps, the first party-scoped doctype, the website and a portal screen that uploads files exist |
 | Guide 22 (catalogue) | Only `party_screening` (fallback: not screened) and `virus_scanner` (fallback: no scanner; core's ClamAV provider when the site configures it) are defined; `competence_registry`, `approver_resolver`, `document_control`, `semantic_search` are not | Each with its first consumer (DOM-CAP-001) |
 | DOM-PTY-010 | No app provides `party_screening` and nothing calls it yet | The first screening provider |
 | CMP-REG-003, CMP-TRC-003 | No traceability rows for the norms the app covers | The first feature covering a norm |
-| FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate (open decision 7) and have no native-speaker review | Weblate runs and the translations are reviewed there |
+| FE-I18N-007, BE-I18N-005 | The it, de, es, fr, ja and zh strings were written without Weblate and have no native-speaker review (open decision 7) | Weblate runs and the translations are reviewed there |
 | BE-FILE-010, 021 | No previews or thumbnails: Frappe's thumbnail and image optimisation are turned off for stored files | The first app that needs previews (a job per format, inheriting classification and permissions) |
 | BE-FILE-012…015, 022 | No derivation pipeline, extractors or OCR (deep search, open decision 14) | Search (guide 209) |
-| SEC-REC-001 (doctypes), 002, 005, 007 | File policies and classification levels declare a retention class; doctypes do not declare one, nor the state at which a record is declared; deletion of declared records is not blocked; record metadata is not collected | The first feature app with business records |
+| SEC-REC-001 (doctypes), 002, 005, 007, SEC-AUD-008, SEC-INC-003 | File policies and classification levels declare a retention class; doctypes do not declare one, nor the state at which a record is declared; deletion of declared records is not blocked; record metadata is not collected. The `security-incident` class (10 years from closure, review) is installed, but Security Incident cannot declare it until doctypes can; waits for its first consumer (decided 2026-12-20) | The first feature app with business records |
 | SEC-REC-003 | Retention classes exist; no disposition job, disposition lists or disposition records | The first retention class whose period ends on a live site |
 | SEC-REC-006 | No exports in open formats (PDF/A, CSV/JSON) with metadata, signatures and audit trail | The first feature app with declared records |
+| SEC-PRIV-004 (restriction) | Restriction of processing has no mechanism: how a restricted record is marked and what it blocks is waiting for the product owner's input (guide candidate) | Restriction designed and built |
+| SEC-PRIV-005 | The inventories exist; doctypes declare no retention class, so personal data follows retention classes only for files | SEC-REC-001 for doctypes |
+| SEC-BASE-001 | MFA is not enforced for System Users or administrative roles, and cannot be required per Party Type (MFA methods: open decision 4) | Open decision 4 settles the methods; then enforced, and a Party Type setting |
+| BE-SRCH-*, CT-SRCH-*, CT-REG-005, SEC-OBS-009, 010 | No search: no search declarations on core's business doctypes (Party, Legal Hold; BE-SRCH-020, 021), no declaration schema, no `search_declarations` contract test, no index, indexer or search API (open decisions 9, 11–16) | Search (guide 210), declarations first |
+| BE-WF-001…006 | No workflow system (open decision 3) | Open decision 3, then the first workflow |
 | SEC-OBS-003, 006, 007 | No staging or production deployment yet: `frappe.monitor` is not switched on, logs are not shipped to a central store, the deploy smoke test does not run the health checks; no check of search, which does not exist yet | The first deployment (reference deployment, guide 90); search with its check |
 
 ## Delegated
@@ -35,8 +39,14 @@ the rest.
 
 | Rule | Core provides | Provided by |
 |---|---|---|
-| SEC-AUD-011 | The audit trail, the `Auditor` role, read-only access for it | `<governance-app>`: the auditors' reports and exports |
+| SEC-AUD-011 | The audit trail, the `Auditor` role, read-only access for it; `sdk.audit.events`, `export_rows`, `export_csv` (exports are audited, cells guarded against formula injection) and `last_verification` | `<governance-app>`: the auditors' reports and exports |
+| SEC-INC-001, 004 | The Security Incident doctype (Security Manager, Data Protection Officer, Auditor), its detectors and the breach task | `<governance-app>`: the incident screens (Security Manager) |
+| Guide 208 (antivirus flow: quarantine) | `sdk.files.quarantine()`: files pending, infected or failed in their scan | `<governance-app>`: the quarantine screen (Security Manager) |
+| Guide 602 (`key-rotation.md`: API keys) | `sdk.integration.rotate_key` and `revoke_key` (audited) | `<governance-app>`: the integration clients screen (Integration Manager) |
 | DOM-PTY-011 | Party Type and Identifier Type as data, editable without a release | `<governance-app>`: their admin screens |
+| SEC-PRIV-001 | The inventories and `sdk.privacy.record_of_processing()` (every installed app) | `<governance-app>`: the record of processing screen (Data Protection Officer) |
+| SEC-PRIV-004 | `sdk.privacy.locate`, `export` and `erase` (audited, no permission check of their own) | `<governance-app>`: the data-subject requests, their tracking and who may ask (Data Protection Officer) |
+| SEC-BASE-010 | `sdk.access.access_review()` | `<governance-app>`: the access review screen (Access Manager) |
 
 ## Implemented
 
@@ -111,6 +121,25 @@ the rest.
 | BE-FILE-001…009, 011, 020 | `files/`: SeaweedFS through its S3 API (`store.py`), Frappe's File kept as the record of each object (`file.py` extends it, `storage.py` the `write_file` hook) with object keys `<class>/<app>/<feature>/<uuid>`; policies are code (`sdk.files.FilePolicy`, each feature's `files.py`), tightened in Core Settings; core's endpoints for uploads and transfers in parts (`api.py`, `transfer.py`); antivirus through the `virus_scanner` capability (`scan.py`, `clamav.py`), external sources always scanned; the download route on Frappe's file URLs answers with a signed link of 5 minutes (`download.py`); SHA-256 of every object, verified after transfers and on read for controlled levels, re-verified by a job (`jobs.py`); orphans deleted after 24 h; storage classes and buckets configurable (`file_buckets`); `bench core-files setup` and `migrate`. On a development site without an object store, files stay on disk. Tests: `files/tests/`, `tests/contract/test_files.py` |
 | DOM-CLS-001, 004, 005 | Every file carries its record's classification (raised with it), is read through the download route, which records reads of external users, integration clients and levels with `audit_reads`; Classification Level's `allowed_storage_classes` and `default_retention_class` |
 | SEC-REC-001 (files), 004 | `records/`: Retention Class (core default: permanent, review), Legal Hold (a record, a doctype or a party) blocking changes and deletion of what it covers, files included; the `Records Manager` role; `sdk.records` |
+| SEC-PRIV-001 | `tcf_core/privacy/` (`declarations.py`: `Inventory`, `PersonalField`; `inventory.py`: doctypes read from their JSON, the `PERSONAL_DATA` and `NO_PERSONAL_DATA` of each feature's `constants.py`, the record of processing); `sdk/privacy_export.py` writes `docs/privacy/record-of-processing.json` (`just generate`); contract test `personal_data` (every doctype declared, fields checked) |
+| SEC-PRIV-002 | `sdk.privacy.pii()` (`json_schema_extra={"pii": True}`); the auth schemas' e-mail fields and the access review's full name |
+| SEC-PRIV-003 | `privacy/redaction.py`, applied to every field of `sdk.logging` lines: `pii()` fields of models and personal field names (`email`, `full_name`, ...) at any depth |
+| SEC-PRIV-004 (access, portability, erasure, rectification) | `privacy/service.py`: `locate` (by User or Party, child rows included), `export` (audited as a read), `erase` (delete, anonymise or retain as declared; anonymised where linked; never a record under legal hold; anonymised values never reach the audit diff). Rectification: `locate` names the records, their own screens correct them |
+| SEC-PRIV-007 | Party scoping keeps external users to their parties' records (`sdk/party.py`); core's schemas return only what their screens need (reviewed 2026-12-20: the reset key's account e-mail, the boot session's name and roles) |
+| SEC-BASE-003 | `auth/service.py` and `auth/events.py`: lifetimes in Core Settings (8 h System Users, 2 h Website Users, at least 15 minutes), given to each new session (`on_session_creation`) and checked on every request; System Settings' lifetime kept at the longest; sessions end on a password reset (`logout_on_password_reset`), a password set in Desk and changed roles; patch `enforce_session_lifetimes` |
+| SEC-BASE-010 (data) | `account/queries.py` (`access_review`), `sdk.access.access_review()`: every account with its granted roles, parties today, service-account flag, last login and last activity |
+| BE-LAY-004 | `# perm-bypass: <reason>` above every `frappe.get_all`, `ignore_permissions` and `frappe.db.sql` outside tests; none in `api.py` (checked 2026-12-20, manual review) |
+| BE-ASYNC-006 | Cache keys `tcf_core:<feature>:…` (`tcf_core:settings:<doctype>` for the settings accessors) |
+| BE-ASYNC-001 | `tcf_core/sdk/jobs.py`: `enqueue` carries the trace id, the acting user and the impersonator into the job, after commit, deduplicated by job id; core's file jobs use it |
+| Guide 104 (`realtime.ts`), CT-RT-001…005 | `tcf_core/sdk/realtime.py` (`publish`: `<app>:<feature>:<event>` names, a pydantic payload with the trace id, to a user or a document room, after commit); `src/shared/frappe/realtime.ts` (`subscribe`, `subscribeDocument`, `useRealtime`, `useDocumentRealtime`; rooms rejoined on reconnect); the file scan and rejection events |
+| BE-STR-001, 002 | Every feature is a module in `modules.txt`; core's extra slice files are listed in ADR 0007 |
+| BE-I18N-003 | `auth/user.py` (`PlatformUser`): reset, welcome, password and login emails rendered in the recipient's language |
+| TST-BE-003 | `sdk.testing` factories for every doctype the tests create |
+| SEC-INC-001, 002, 004 | `tcf_core/incidents/`: Security Incident (`SI-YYYY-#####`, NIS2 and CRA milestones, no deletion); candidates from the audit chain check, antivirus detections and repeated authentication failures (10 in 15 minutes), deduplicated per detector; a personal-data breach gives every Data Protection Officer a task due at 72 hours |
+| SEC-AUD-005 (archive), 006 (chain) | `audit/jobs.py`: `archive_events` hourly, JSON lines to the `audit-archive` storage class (append-only: an object is never rewritten); `verify_chains` daily, audited, a broken chain raises a High incident |
+| SEC-PRIV-004 (accounts) | Frappe's User is in core's inventory (`account/constants.py`); erasing an account disables it, removes its API keys and sessions and anonymises its fields |
+| SEC-PRIV-006, SEC-AUD-010 | `docs/privacy/audit-trail-assessment.md`: no DPIA needed, with the purposes of auditing employee activity (the Data Protection Officer reviews the WP248 criteria) |
+| Governance roles (guide candidate), SEC-MOD-001 | `sdk/roles.py`: Platform Administrator, Security Manager, Integration Manager, Data Protection Officer, Access Manager, installed by core; Core Settings' file-policy section editable only by Security Manager and System Manager |
 
 ## Recorded deviations
 
@@ -118,3 +147,13 @@ the rest.
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | FE-STY-003 | Component styling, layout and spacing included, stays in the component's SCSS file, which follows its specification page (ADR 0003) |
 | FE-SHELL-010 | Welcome emails and Desk's "Reset password" still lead to Frappe's `/update-password` page, until the Desk style pass (ADR 0006). Does not block the first release |
+| SEC-AUD-020 | No anomaly alerts per person; auditors read denials and reads on demand (ADR 0008) |
+
+## Guide candidates
+
+Solved here; to propose to the guide (platform repository):
+
+- `sdk.integration`, `sdk.access` and `sdk.privacy` are not in guide 202's module list.
+- Retention class codes forbid underscores, so core's incident class is `security-incident`, not guide 309's `security_incident`.
+- ADR 0007 (core's platform-service modules and their extra slice files) and ADR 0008 (no per-person anomaly alerts, SEC-AUD-020).
+- Restriction of processing (SEC-PRIV-004): how a restricted record is marked and what it blocks.

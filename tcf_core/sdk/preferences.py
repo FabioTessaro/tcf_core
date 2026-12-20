@@ -52,7 +52,7 @@ def _user(user: str | None) -> str:
 
 
 def _stored(user: str) -> dict[str, str]:
-    # User defaults of this user only: the account's own key-value store.
+    # perm-bypass: user defaults of this user only, the account's own key-value store.
     rows = frappe.get_all(
         "DefaultValue",
         filters={"parent": user, "defkey": ["like", f"{PREFIX}%"]},

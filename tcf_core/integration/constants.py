@@ -1,5 +1,7 @@
 """Constants of the integration API (guide 204)."""
 
+from tcf_core.privacy.declarations import Inventory, PersonalField
+
 # Integration clients are configuration (SEC-AUD-001, guide 302).
 CONFIGURATION_DOCTYPES = frozenset({"Integration Client"})
 
@@ -26,3 +28,14 @@ IDEMPOTENCY_KEY_MAX_LENGTH = 200
 KEY_USE_WINDOW_SECONDS = 60 * 60
 
 DEFAULT_RATE_LIMIT = 300
+
+# Personal data (SEC-PRIV-001, guide 305). Service accounts are not people.
+PERSONAL_DATA = {
+    "Integration Idempotency Key": Inventory(
+        purpose="Replaying an integration write retried within a day (BE-API-013)",
+        legal_basis="contract",
+        fields={"response": PersonalField(category="free_text")},
+        erasure="delete",
+    ),
+}
+NO_PERSONAL_DATA = frozenset({"Integration Client", "Integration Client Scope"})

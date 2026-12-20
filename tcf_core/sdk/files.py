@@ -35,13 +35,18 @@ from typing import IO, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from tcf_core.files.constants import GiB, MiB
+from tcf_core.files.queries import QUARANTINE as QUARANTINE_LIST
+from tcf_core.files.queries import QuarantinedFile
+from tcf_core.sdk.pagination import ListPage, ListQuery
 
 __all__ = [
+    "QUARANTINE_LIST",
     "Antivirus",
     "DownloadLink",
     "FilePolicy",
     "FileRef",
     "GiB",
+    "QuarantinedFile",
     "MiB",
     "ScanStatus",
     "Source",
@@ -49,6 +54,7 @@ __all__ = [
     "file_ref",
     "open_stream",
     "policy_of",
+    "quarantine",
     "store",
 ]
 
@@ -170,3 +176,13 @@ def file_ref(file: str) -> FileRef:
     from tcf_core.files import service
 
     return service.ref(service.load(file))
+
+
+def quarantine(query: ListQuery) -> ListPage[QuarantinedFile]:
+    """The files the antivirus has not released (pending, infected, failed), with their scan
+    results, for the Security Manager's screen; metadata only, restricted classification levels
+    left out. The caller checks the role. QUARANTINE_LIST says which keys QUERY may sort and
+    filter."""
+    from tcf_core.files import queries
+
+    return queries.quarantine(query)

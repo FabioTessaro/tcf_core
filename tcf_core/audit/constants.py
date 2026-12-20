@@ -2,9 +2,18 @@
 
 from typing import Literal
 
+from tcf_core.privacy.declarations import Inventory, PersonalField
+
 # One hash chain for the site. More streams (one per app, per party) are possible later:
 # every event names its stream, and each stream has its own head.
 MAIN_STREAM = "main"
+
+# Events per object of the audit archive (SEC-AUD-005).
+ARCHIVE_BATCH = 5000
+
+# The daily verification's outcome, recorded as security events of the main stream (SEC-AUD-006).
+VERIFIED = "chain_verified"
+BROKEN = "chain_broken"
 
 Category = Literal["data", "action", "read", "security", "configuration"]
 Channel = Literal["portal", "desk", "integration", "job", "system"]
@@ -58,3 +67,26 @@ AUDIT_EXCLUDED = {
     "Audit Event": "The audit trail itself: its records are immutable and never change",
     "Audit Stream": "The head of each hash chain, moved by every event it records",
 }
+
+# Personal data (SEC-PRIV-001, guide 305). The trail is immutable (SEC-AUD-004) and kept for
+# its retention period: erasure never changes it.
+PERSONAL_DATA = {
+    "Audit Event": Inventory(
+        purpose="Who did what and when, for security, compliance and investigations",
+        legal_basis="legal_obligation",
+        fields={
+            "user": PersonalField(category="identification", subject="user"),
+            "impersonated_by": PersonalField(category="identification", subject="user"),
+            "ip": PersonalField(category="online"),
+            "user_agent": PersonalField(category="online"),
+            "reason": PersonalField(category="free_text"),
+            "changes": PersonalField(category="free_text"),
+            "data": PersonalField(category="free_text"),
+        },
+        erasure="retain",
+        erasure_reason=(
+            "The audit trail is immutable and kept for its retention period (SEC-AUD-004, 005)"
+        ),
+    ),
+}
+NO_PERSONAL_DATA = frozenset({"Audit Stream"})

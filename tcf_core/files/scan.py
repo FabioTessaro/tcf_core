@@ -10,23 +10,27 @@ from __future__ import annotations
 
 import frappe
 from frappe.model.document import Document
+from pydantic import BaseModel
 
 from tcf_core.audit import service as audit
 from tcf_core.files import service, store
+from tcf_core.incidents import service as incidents
+from tcf_core.sdk import jobs, realtime
 from tcf_core.sdk.capabilities import VIRUS_SCANNER, ScanRequest, capability
 
-SCAN_EVENT = "file_scan_finished"
+# Realtime events of the files feature (CT-RT-002): `tcf_core:files:scan-finished`.
+SCAN_EVENT = "scan-finished"
+
+
+class ScanFinished(BaseModel):
+    """A stored file's scan finished: the client reads the file again (CT-RT-004)."""
+
+    file: str
+    scan_status: str
 
 
 def enqueue(name: str) -> None:
-    frappe.enqueue(
-        "tcf_core.files.scan.run",
-        queue="default",
-        file=name,
-        enqueue_after_commit=True,
-        job_id=f"tcf_core:file_scan:{name}",
-        deduplicate=True,
-    )
+    jobs.enqueue("tcf_core.files.scan.run", job_id=f"tcf_core:files:scan:{name}", file=name)
 
 
 def run(file: str) -> str:
@@ -71,6 +75,19 @@ def scan_once(file: str) -> str:
             doc=doc,
             data={"signature": result.signature, "engine": result.engine},
         )
+        if infected:
+            # An antivirus detection opens a security incident candidate (SEC-INC-002).
+            incidents.raise_candidate(
+                "antivirus",
+                f"antivirus:{file}",
+                frappe._("Malware detected in an uploaded file"),
+                evidence={
+                    "file": file,
+                    "signature": result.signature,
+                    "engine": result.engine,
+                    "attached_to": [doc.attached_to_doctype, doc.attached_to_name],
+                },
+            )
     doc.reload()
     notify(doc)
     return str(doc.scan_status)
@@ -78,13 +95,14 @@ def scan_once(file: str) -> str:
 
 def notify(doc: Document) -> None:
     """Tell the uploader and the record's open views that the scan finished (realtime)."""
-    message = {"file": doc.name, "scan_status": doc.scan_status}
-    frappe.publish_realtime(SCAN_EVENT, message, user=doc.owner, after_commit=True)
+    message = ScanFinished(file=str(doc.name), scan_status=str(doc.scan_status))
+    realtime.publish("tcf_core", "files", SCAN_EVENT, message, user=doc.owner)
     if doc.attached_to_doctype and doc.attached_to_name:
-        frappe.publish_realtime(
+        realtime.publish(
+            "tcf_core",
+            "files",
             SCAN_EVENT,
             message,
             doctype=doc.attached_to_doctype,
             docname=doc.attached_to_name,
-            after_commit=True,
         )

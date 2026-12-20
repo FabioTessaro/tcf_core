@@ -20,7 +20,8 @@ class SettingsAccessor[M: BaseModel]:
     def __init__(self, doctype: str, model: type[M]) -> None:
         self.doctype = doctype
         self.model = model
-        self._key = f"app_settings:{doctype}"
+        # Namespaced as the sdk feature that owns the cache (BE-ASYNC-006).
+        self._key = f"tcf_core:settings:{frappe.scrub(doctype)}"
 
     def __call__(self) -> M:
         cached = frappe.cache.get_value(self._key)
@@ -44,6 +45,7 @@ class SettingsAccessor[M: BaseModel]:
                 continue
             row_model = _row_model(field.annotation)
             fields = list(row_model.model_fields) if row_model else ["*"]
+            # perm-bypass: settings are read for every user's code; the model limits the fields.
             tables[df.fieldname] = frappe.get_all(
                 df.options,
                 filters={

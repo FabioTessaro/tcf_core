@@ -16,7 +16,11 @@
   "rate_limit_write",
   "rate_limits_column",
   "rate_limit_expensive",
-  "rate_limit_guest"
+  "rate_limit_guest",
+  "sessions_section",
+  "session_minutes_system_users",
+  "sessions_column",
+  "session_minutes_website_users"
  ],
  "fields": [
   {
@@ -47,13 +51,15 @@
    "fieldname": "files_section",
    "fieldtype": "Section Break",
    "label": "File policies",
-   "description": "Tighten the file policies of the code (BE-FILE-006): never looser than the code."
+   "description": "Tighten the file policies of the code (BE-FILE-006): never looser than the code.",
+   "permlevel": 1
   },
   {
    "fieldname": "file_policy_tightening",
    "fieldtype": "Table",
    "label": "File policy tightening",
-   "options": "File Policy Tightening"
+   "options": "File Policy Tightening",
+   "permlevel": 1
   },
   {
    "description": "Limits of the API rate tiers (SEC-RATE-002, guide 307).",
@@ -100,11 +106,39 @@
    "label": "Guest (per IP address)",
    "non_negative": 1,
    "reqd": 1
+  },
+  {
+   "description": "A session ends after this long without activity (SEC-BASE-003). At least 15 minutes.",
+   "fieldname": "sessions_section",
+   "fieldtype": "Section Break",
+   "label": "Sessions (minutes without activity)"
+  },
+  {
+   "default": "480",
+   "description": "Employees.",
+   "fieldname": "session_minutes_system_users",
+   "fieldtype": "Int",
+   "label": "System users",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sessions_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "120",
+   "description": "External users: suppliers, customers, other parties.",
+   "fieldname": "session_minutes_website_users",
+   "fieldtype": "Int",
+   "label": "Website users",
+   "non_negative": 1,
+   "reqd": 1
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-19 22:00:00.000000",
+ "modified": "2026-12-20 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Tcf Core Shared",
  "name": "Core Settings",
@@ -115,6 +149,42 @@
    "read": 1,
    "role": "System Manager",
    "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Platform Administrator",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Platform Administrator"
+  },
+  {
+   "read": 1,
+   "role": "Security Manager"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Security Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Auditor"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Auditor"
   }
  ],
  "sort_field": "creation",

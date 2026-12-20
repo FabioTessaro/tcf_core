@@ -103,11 +103,14 @@ generate: (_fe "generate")
     # The integration API's OpenAPI documents, one per version (guide 31, BE-API-014); none
     # without integration endpoints.
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.openapi export {{ app }} "{{ root }}/docs/openapi" >/dev/null
+    # The app's part of the record of processing, from its personal-data inventories (SEC-PRIV-001).
+    privacy="{{ root }}/docs/privacy/record-of-processing.json"
+    PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.privacy_export {{ app }} "$privacy"
     # The app's API contract, compared with the last release by api-diff (BE-API-032).
     PYTHONPATH="{{ root }}" "{{ bench }}/env/bin/python" -m tcf_core.sdk.contracts export {{ app }} "{{ root }}/contracts.json"
     # The checkout's own Prettier: outside a development bench apps/{{ app }} is, until
     # the end of this recipe, the copy above, made without node_modules.
-    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" "$roles" $types "{{ root }}/contracts.json"
+    "{{ root }}/frontend/node_modules/.bin/prettier" --log-level warn --write "$out" "$roles" $types "{{ root }}/contracts.json" "$privacy"
 
 # `just generate`, then fail if a committed file changed or a new one appeared (CT-GEN-002)
 check-generated: generate

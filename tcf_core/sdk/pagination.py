@@ -131,10 +131,18 @@ class ListSpec:
     max_rows: int = MAX_ROWS
 
     def read(
-        self, query: ListQuery, *, filters: list[Any] | None = None
+        self,
+        query: ListQuery,
+        *,
+        filters: list[Any] | None = None,
+        ignore_permissions: bool = False,
     ) -> ListPage[dict[str, Any]]:
         """The page QUERY asks for, as dicts keyed by the client's keys. FILTERS: the
-        endpoint's own conditions (Frappe filter lists), applied before the client's."""
+        endpoint's own conditions (Frappe filter lists), applied before the client's.
+
+        IGNORE_PERMISSIONS: a report over every record (an administration screen), whose
+        caller checks the role and keeps out what the user may not see; the call carries a
+        `# perm-bypass:` reason (BE-LAY-004)."""
         self._check(query)
         if any(spec.values == [] for spec in query.filters.values()):
             return ListPage[dict[str, Any]](items=[], total=0, page=query.page)  # none of no values
@@ -147,13 +155,13 @@ class ListSpec:
             order_by=self._order(query),
             limit=query.rows,
             offset=(query.page - 1) * query.rows,
-            ignore_permissions=False,
+            ignore_permissions=ignore_permissions,
         ).run(as_dict=True)
         total = frappe.qb.get_query(
             self.doctype,
             fields=[{"COUNT": "*", "as": "total"}],
             filters=conditions,
-            ignore_permissions=False,
+            ignore_permissions=ignore_permissions,
         ).run(as_dict=True)
         return ListPage[dict[str, Any]](
             items=[dict(row) for row in rows], total=int(total[0].total), page=query.page

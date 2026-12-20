@@ -1,6 +1,7 @@
 """The download route: permission, classification, scan, integrity, audit, signed links
 (guide 208, BE-FILE-008, 009, 011, DOM-CLS-003, 004)."""
 
+from typing import Any
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -12,9 +13,13 @@ from tcf_core.files import download, store
 from tcf_core.files.tests.utils import PNG, attach, declared, policy, requires_store, todo
 from tcf_core.sdk.errors import AppError
 from tcf_core.sdk.files import download_link
-from tcf_core.sdk.testing import fake_request, make_user
+from tcf_core.sdk.testing import fake_request, make_party, make_user
 
 OUTSIDER = "file-outsider@example.com"
+
+
+def classified_party(level: str) -> Any:
+    return frappe.get_doc("Party", make_party("T Export Party", classification=level))
 
 
 def query(url: str) -> dict[str, str]:
@@ -53,13 +58,7 @@ class TestDownload(IntegrationTestCase):  # type: ignore[misc]  # Frappe is unty
         self.assertEqual(caught.exception.code.code, "core.not_found")
 
     def test_dom_cls_003_a_classified_file_needs_the_authorisation(self) -> None:
-        party = frappe.get_doc(
-            {
-                "doctype": "Party",
-                "party_name": "T Export Party",
-                "classification": "export_controlled",
-            }
-        ).insert()
+        party = classified_party("export_controlled")
         with declared(("Party", None, policy(storage_class="engineering"))):
             doc = attach("Party", party.name)
         self.assertEqual(doc.classification, "export_controlled")
@@ -68,13 +67,7 @@ class TestDownload(IntegrationTestCase):  # type: ignore[misc]  # Frappe is unty
             download.signed_url(doc, OUTSIDER, download=False)
 
     def test_dom_cls_004_reads_of_audited_levels_are_recorded(self) -> None:
-        party = frappe.get_doc(
-            {
-                "doctype": "Party",
-                "party_name": "T Export Party",
-                "classification": "export_controlled",
-            }
-        ).insert()
+        party = classified_party("export_controlled")
         with declared(("Party", None, policy(storage_class="engineering"))):
             doc = attach("Party", party.name)
         download.signed_url(doc, "Administrator", download=False)
@@ -85,13 +78,7 @@ class TestDownload(IntegrationTestCase):  # type: ignore[misc]  # Frappe is unty
         )
 
     def test_be_file_009_a_changed_object_of_a_controlled_level_is_not_served(self) -> None:
-        party = frappe.get_doc(
-            {
-                "doctype": "Party",
-                "party_name": "T Export Party",
-                "classification": "export_controlled",
-            }
-        ).insert()
+        party = classified_party("export_controlled")
         with declared(("Party", None, policy(storage_class="engineering"))):
             doc = attach("Party", party.name)
         store.put(store.bucket(doc.storage_class), doc.object_key, b"tampered", "text/plain")

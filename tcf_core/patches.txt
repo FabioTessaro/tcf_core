@@ -3,11 +3,14 @@
 tcf_core.audit.patches.create_auditor_role
 tcf_core.party.patches.create_party_manager_role
 tcf_core.records.patches.create_records_manager_role
+tcf_core.tcf_core_shared.patches.create_governance_roles
 
 [post_model_sync]
 # Patches that run after doctypes are migrated
 tcf_core.auth.patches.apply_security_settings
+tcf_core.auth.patches.enforce_session_lifetimes
 tcf_core.account.patches.enable_portal_languages
 tcf_core.classification.patches.install_recommended_levels
 tcf_core.records.patches.install_default_retention_class
+tcf_core.incidents.patches.install_retention_class
 tcf_core.classification.patches.restrict_storage_classes

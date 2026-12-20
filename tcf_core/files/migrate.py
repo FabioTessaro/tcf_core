@@ -20,6 +20,7 @@ FILE = "File"
 
 
 def candidates() -> list[str]:
+    # perm-bypass: the migration command moves every file, run by an operator.
     rows = frappe.get_all(
         FILE,
         filters={"is_folder": 0, "object_key": ["is", "not set"]},

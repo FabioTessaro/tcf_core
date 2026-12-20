@@ -8,7 +8,7 @@ from frappe.tests import IntegrationTestCase
 
 from tcf_core.audit import denials, jobs, service
 from tcf_core.sdk.roles import AUDITOR
-from tcf_core.sdk.testing import captured_log, make_user
+from tcf_core.sdk.testing import captured_log, make_user, make_user_permission
 
 
 def events_of(doctype: str, name: str) -> list[frappe._dict]:
@@ -65,11 +65,9 @@ class TestAccessEvents(IntegrationTestCase):  # type: ignore[misc]  # Frappe is 
 
     def test_sec_aud_001_user_permissions_are_configuration(self) -> None:
         user = make_user("access-userperm@example.com")
-        doc = frappe.get_doc(
-            {"doctype": "User Permission", "user": user, "allow": "User", "for_value": user}
-        ).insert(ignore_permissions=True)
+        name = make_user_permission(user, "User", user)
         self.assertEqual(
-            [(e.event, e.category) for e in events_of("User Permission", doc.name)],
+            [(e.event, e.category) for e in events_of("User Permission", name)],
             [("created", "configuration")],
         )
 

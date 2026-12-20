@@ -8,6 +8,7 @@ from datetime import timedelta
 import frappe
 from frappe.model.document import Document
 from frappe.utils import add_to_date, now_datetime
+from pydantic import BaseModel
 
 from tcf_core.audit import service as audit
 from tcf_core.files import checks, policies, service, store
@@ -17,20 +18,31 @@ from tcf_core.files.constants import (
     REVERIFY_DAYS,
     SCAN_RETRY_MINUTES,
 )
+from tcf_core.sdk import jobs, realtime
 from tcf_core.sdk.logging import AppLogger
 
 FILE = "File"
+# Realtime event (CT-RT-002): `tcf_core:files:rejected`.
+REJECTED_EVENT = "rejected"
+
+
+class FileRejected(BaseModel):
+    """A large upload's content is not of an allowed type: the file was removed (CT-RT-004)."""
+
+    file: str
+    code: str
+    content_type: str
+
+
 log = AppLogger("tcf_core.files")
 
 
 def enqueue_verify(name: str) -> None:
-    frappe.enqueue(
+    jobs.enqueue(
         "tcf_core.files.jobs.verify",
         queue="long",
+        job_id=f"tcf_core:files:verify:{name}",
         file=name,
-        enqueue_after_commit=True,
-        job_id=f"tcf_core:file_verify:{name}",
-        deduplicate=True,
     )
 
 
@@ -102,11 +114,12 @@ def _reject(doc: Document, content_type: str) -> None:
     owner, name = doc.owner, doc.name
     # perm-bypass: the system removes what its policy refuses.
     frappe.delete_doc(FILE, name, ignore_permissions=True, force=True)
-    frappe.publish_realtime(
-        "file_rejected",
-        {"file": name, "code": "core.files.type_not_allowed", "content_type": content_type},
+    realtime.publish(
+        "tcf_core",
+        "files",
+        REJECTED_EVENT,
+        FileRejected(file=str(name), code="core.files.type_not_allowed", content_type=content_type),
         user=owner,
-        after_commit=True,
     )
 
 
@@ -115,6 +128,7 @@ def retry_scans() -> None:
     from tcf_core.files import scan
 
     before = add_to_date(now_datetime(), minutes=-SCAN_RETRY_MINUTES)
+    # perm-bypass: an hourly job over every stored file.
     for name in frappe.get_all(
         FILE,
         filters={"scan_status": "pending", "transfer_status": "stored", "modified": ["<", before]},
@@ -128,6 +142,7 @@ def purge_orphans() -> None:
     """Daily: delete stored files never attached to a record within a day (BE-FILE-004), and
     abort large-file uploads never completed."""
     before = add_to_date(now_datetime(), hours=-ORPHAN_HOURS)
+    # perm-bypass: a daily job over every stored file.
     names = frappe.get_all(
         FILE,
         filters={
@@ -164,6 +179,7 @@ def reverify() -> None:
     """Daily: read in full again the immutable files of controlled levels last verified more
     than REVERIFY_DAYS ago (BE-FILE-009)."""
     before = add_to_date(now_datetime(), days=-REVERIFY_DAYS)
+    # perm-bypass: a daily job over every stored file.
     for row in frappe.get_all(
         FILE,
         filters={"immutable": 1, "transfer_status": "stored", "verified_on": ["<", before]},

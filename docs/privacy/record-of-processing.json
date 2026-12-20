@@ -1,0 +1,238 @@
+{
+  "generated": "do not edit; generator: tcf_core.sdk.privacy_export",
+  "app": "tcf_core",
+  "doctypes": [
+    {
+      "app": "tcf_core",
+      "doctype": "Audit Event",
+      "purpose": "Who did what and when, for security, compliance and investigations",
+      "legal_basis": "legal_obligation",
+      "categories": ["free_text", "identification", "online"],
+      "special_categories": false,
+      "fields": {
+        "changes": {
+          "category": "free_text"
+        },
+        "data": {
+          "category": "free_text"
+        },
+        "impersonated_by": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "ip": {
+          "category": "online"
+        },
+        "reason": {
+          "category": "free_text"
+        },
+        "user": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "user_agent": {
+          "category": "online"
+        }
+      },
+      "erasure": "retain",
+      "erasure_reason": "The audit trail is immutable and kept for its retention period (SEC-AUD-004, 005)"
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Classification Authorisation",
+      "purpose": "Who may see records of a classification level, granted by whom and why",
+      "legal_basis": "legal_obligation",
+      "categories": ["free_text", "identification"],
+      "special_categories": false,
+      "fields": {
+        "granted_by": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "reason": {
+          "category": "free_text"
+        },
+        "user": {
+          "category": "identification",
+          "subject": "user"
+        }
+      },
+      "erasure": "retain",
+      "erasure_reason": "Evidence of who could read classified records, kept with the audit trail (DOM-CLS-003, SEC-MOD-004)"
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Security Incident",
+      "purpose": "Security incidents, their handling and the reports NIS2, CRA and GDPR require",
+      "legal_basis": "legal_obligation",
+      "categories": ["free_text"],
+      "special_categories": false,
+      "fields": {
+        "affected_data": {
+          "category": "free_text"
+        },
+        "description": {
+          "category": "free_text"
+        },
+        "evidence": {
+          "category": "free_text"
+        },
+        "resolution": {
+          "category": "free_text"
+        }
+      },
+      "erasure": "retain",
+      "erasure_reason": "Incident records are evidence of reporting obligations (SEC-INC-003)"
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Integration Idempotency Key",
+      "purpose": "Replaying an integration write retried within a day (BE-API-013)",
+      "legal_basis": "contract",
+      "categories": ["free_text"],
+      "special_categories": false,
+      "fields": {
+        "response": {
+          "category": "free_text"
+        }
+      },
+      "erasure": "delete",
+      "erasure_reason": null
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Party",
+      "purpose": "The organisations and people the company deals with, in every app",
+      "legal_basis": "contract",
+      "categories": ["identification"],
+      "special_categories": false,
+      "fields": {
+        "party_name": {
+          "category": "identification"
+        }
+      },
+      "erasure": "anonymise",
+      "erasure_reason": "Business records, memberships and the audit trail link to the party; the record stays without the person's name and identifiers"
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Party Identifier",
+      "purpose": "Tax, registration and other identifiers of a party",
+      "legal_basis": "legal_obligation",
+      "categories": ["identification"],
+      "special_categories": false,
+      "fields": {
+        "value": {
+          "category": "identification"
+        }
+      },
+      "erasure": "with its parent",
+      "erasure_reason": null
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Party Member",
+      "purpose": "Which users act for which party in the portal, and as what",
+      "legal_basis": "contract",
+      "categories": ["employment", "identification"],
+      "special_categories": false,
+      "fields": {
+        "member_role": {
+          "category": "employment"
+        },
+        "user": {
+          "category": "identification",
+          "subject": "user"
+        }
+      },
+      "erasure": "delete",
+      "erasure_reason": null
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "Legal Hold",
+      "purpose": "Records kept unchanged for litigation, investigations or audits",
+      "legal_basis": "legal_obligation",
+      "categories": ["free_text", "identification"],
+      "special_categories": false,
+      "fields": {
+        "hold_owner": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "reason": {
+          "category": "free_text"
+        },
+        "released_by": {
+          "category": "identification",
+          "subject": "user"
+        }
+      },
+      "erasure": "retain",
+      "erasure_reason": "A legal hold is evidence of the obligation it records (SEC-REC-004)"
+    },
+    {
+      "app": "tcf_core",
+      "doctype": "User",
+      "purpose": "Accounts of employees and external contacts: sign-in, roles, notifications",
+      "legal_basis": "contract",
+      "categories": ["contact", "free_text", "identification", "online"],
+      "special_categories": false,
+      "fields": {
+        "banner_image": {
+          "category": "identification"
+        },
+        "bio": {
+          "category": "free_text"
+        },
+        "birth_date": {
+          "category": "identification"
+        },
+        "email": {
+          "category": "contact"
+        },
+        "email_signature": {
+          "category": "free_text"
+        },
+        "first_name": {
+          "category": "identification"
+        },
+        "full_name": {
+          "category": "identification"
+        },
+        "gender": {
+          "category": "identification"
+        },
+        "interest": {
+          "category": "free_text"
+        },
+        "last_ip": {
+          "category": "online"
+        },
+        "last_name": {
+          "category": "identification"
+        },
+        "location": {
+          "category": "contact"
+        },
+        "middle_name": {
+          "category": "identification"
+        },
+        "mobile_no": {
+          "category": "contact"
+        },
+        "phone": {
+          "category": "contact"
+        },
+        "user_image": {
+          "category": "identification"
+        },
+        "username": {
+          "category": "identification"
+        }
+      },
+      "erasure": "anonymise",
+      "erasure_reason": "The account's id stays, disabled, because the audit trail names it (SEC-AUD-004)"
+    }
+  ]
+}

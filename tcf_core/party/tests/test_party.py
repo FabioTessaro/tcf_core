@@ -7,7 +7,13 @@ from frappe.utils import add_days, today
 from tcf_core.party.errors import PartyErrors
 from tcf_core.sdk.errors import AppError
 from tcf_core.sdk.roles import PARTY_MANAGER
-from tcf_core.sdk.testing import make_member, make_party, make_party_type, make_user
+from tcf_core.sdk.testing import (
+    make_identifier_type,
+    make_member,
+    make_party,
+    make_party_type,
+    make_user,
+)
 
 
 def audit_events(doctype: str, name: str) -> list[tuple[str, str]]:
@@ -27,8 +33,7 @@ class TestCatalogues(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
         self.assertEqual(caught.exception.code, code)
 
     def test_dom_pty_002_codes_follow_the_pattern(self) -> None:
-        doc = frappe.get_doc({"doctype": "Party Type", "code": "Supplier", "label": "Supplier"})
-        self.assertCode(PartyErrors.CODE_INVALID, doc.insert)
+        self.assertCode(PartyErrors.CODE_INVALID, lambda: make_party_type("Supplier"))
 
     def test_dom_pty_007_codes_never_change(self) -> None:
         make_party_type("t_fixed")
@@ -37,15 +42,7 @@ class TestCatalogues(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
         self.assertCode(PartyErrors.CODE_IMMUTABLE, doc.save)
 
     def test_identifier_values_match_their_types_pattern(self) -> None:
-        if not frappe.db.exists("Identifier Type", "t_vat"):
-            frappe.get_doc(
-                {
-                    "doctype": "Identifier Type",
-                    "code": "t_vat",
-                    "label": "VAT",
-                    "validation_pattern": r"[A-Z]{2}\d{8,12}",
-                }
-            ).insert()
+        make_identifier_type("t_vat", label="VAT", validation_pattern=r"[A-Z]{2}\d{8,12}")
         good = [{"identifier_type": "t_vat", "value": "IT12345678901"}]
         make_party("Valid Identifier", identifiers=good)
         bad = [{"identifier_type": "t_vat", "value": "12345"}]
@@ -55,15 +52,10 @@ class TestCatalogues(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
         )
 
     def test_an_identifier_pattern_must_be_a_regular_expression(self) -> None:
-        doc = frappe.get_doc(
-            {
-                "doctype": "Identifier Type",
-                "code": "t_broken",
-                "label": "B",
-                "validation_pattern": "(",
-            }
+        self.assertCode(
+            PartyErrors.PATTERN_INVALID,
+            lambda: make_identifier_type("t_broken", label="B", validation_pattern="("),
         )
-        self.assertCode(PartyErrors.PATTERN_INVALID, doc.insert)
 
 
 class TestParty(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
@@ -123,6 +115,7 @@ class TestPartyMember(IntegrationTestCase):  # type: ignore[misc]  # Frappe is u
     def test_sec_mod_003_members_are_website_users(self) -> None:
         party = make_party("Staffed")
         employee = make_user("employee.member@example.com")
+        # Not make_member: it would make the employee a Website User first.
         doc = frappe.get_doc({"doctype": "Party Member", "user": employee, "party": party})
         self.assertCode(PartyErrors.MEMBER_NOT_EXTERNAL, doc.insert)
 

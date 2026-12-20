@@ -1,5 +1,7 @@
 """Constants of records management (guide 304)."""
 
+from tcf_core.privacy.declarations import Inventory, PersonalField
+
 RETENTION_CLASS = "Retention Class"
 LEGAL_HOLD = "Legal Hold"
 
@@ -34,3 +36,19 @@ HOLDS_CACHE_KEY = "tcf_core:legal_holds"
 # Audited as configuration (SEC-AUD-001): what records keep and what holds them; changing either
 # changes what may be disposed of (SEC-REC-003, 004).
 CONFIGURATION_DOCTYPES = frozenset({"Retention Class", "Legal Hold"})
+
+# Personal data (SEC-PRIV-001, guide 305).
+PERSONAL_DATA = {
+    "Legal Hold": Inventory(
+        purpose="Records kept unchanged for litigation, investigations or audits",
+        legal_basis="legal_obligation",
+        fields={
+            "hold_owner": PersonalField(category="identification", subject="user"),
+            "released_by": PersonalField(category="identification", subject="user"),
+            "reason": PersonalField(category="free_text"),
+        },
+        erasure="retain",
+        erasure_reason="A legal hold is evidence of the obligation it records (SEC-REC-004)",
+    ),
+}
+NO_PERSONAL_DATA = frozenset({"Retention Class"})
