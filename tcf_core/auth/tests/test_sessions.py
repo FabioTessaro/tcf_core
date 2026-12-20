@@ -60,6 +60,8 @@ class TestSessions(IntegrationTestCase):  # type: ignore[misc]  # Frappe is unty
     def test_sec_base_003_a_new_session_gets_its_user_s_lifetime(self) -> None:
         make_user(EXTERNAL, website_user=True)
         frappe.local.request_ip = "127.0.0.1"
+        # A sid in form_dict keeps Session() off the request object, which tests do not bind.
+        frappe.form_dict["sid"] = "Guest"
         session = Session(user=EXTERNAL, resume=False, full_name="T", user_type="Website User")
         frappe.local.session_obj = session
         events.on_session_creation(None)
