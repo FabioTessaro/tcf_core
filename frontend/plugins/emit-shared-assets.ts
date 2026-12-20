@@ -31,7 +31,7 @@ import path from "node:path";
 import subsetFont from "subset-font";
 import type { Plugin } from "vite";
 
-import { coreApp, coreFrontend, generatedHeader, iconUnion } from "./apps.ts";
+import { coreApp, coreFrontend, discoverApps, generatedHeader, iconUnion } from "./apps.ts";
 
 const iconNamesFile = path.join(coreFrontend, "src", "icon-names.d.ts");
 export const iconSourceDir = path.join(coreFrontend, "src", "assets", "icons", "material-symbols");
@@ -192,11 +192,32 @@ export function writeSharedAssets(): { version: string; icons: string[]; brand: 
   return manifest;
 }
 
-export function emitSharedAssetsPlugin(): Plugin {
+/** Every app's icons.json, core's first: the files the icon union reads. */
+export function iconLists(): string[] {
+  return [coreFrontend, ...discoverApps().map((a) => a.frontend)].map((dir) =>
+    path.join(dir, "icons.json"),
+  );
+}
+
+/** REBUILD: how the icon assets are written again (tests pass their own). */
+export function emitSharedAssetsPlugin(rebuild: () => Promise<void> = writeIconAssets): Plugin {
   return {
     name: "portal:emit-shared-assets",
     async buildStart() {
       await writeIconAssets();
+    },
+    // The dev server: an icon added to an app's icons.json shows without a restart. A name
+    // not in Material Symbols is reported and the last good font stays.
+    configureServer(server) {
+      const lists = new Set(iconLists());
+      server.watcher.add([...lists]);
+      server.watcher.on("change", (file) => {
+        if (!lists.has(path.resolve(file))) return;
+        rebuild().then(
+          () => server.ws.send({ type: "full-reload" }),
+          (error: unknown) => server.config.logger.error(String(error)),
+        );
+      });
     },
     closeBundle() {
       writeSharedAssets();
