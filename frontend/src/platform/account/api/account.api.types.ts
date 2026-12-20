@@ -1,8 +1,22 @@
 // GENERATED — do not edit; source: tcf_core/account/schemas.py; generator: tcf_core.sdk.schemas_export
 
-/** Core's part of the boot data: the signed-in user's preferences (CT-BOOT-001). */
+/** One account in the access review report (SEC-BASE-010). */
+export interface AccessReviewRow {
+  user: string;
+  full_name?: null | string;
+  user_type: string;
+  enabled: boolean;
+  roles: string[];
+  parties: string[];
+  service_account: boolean;
+  last_login?: null | string;
+  last_active?: null | string;
+}
+
+/** Core's part of the boot data: the signed-in user's preferences (CT-BOOT-001), and the */
 export interface AccountBoot {
   preferences: Record<string, unknown>;
+  site: string;
 }
 
 /** Choose the language of your account. */

@@ -8,6 +8,7 @@ from tcf_core.files.constants import INTERNAL_CLASSES, PUBLIC
 
 
 def execute() -> None:
+    # perm-bypass: a patch runs as the system over every level.
     rows = frappe.get_all(
         "Classification Level", fields=["name", "rank", "allowed_storage_classes"]
     )

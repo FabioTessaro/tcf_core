@@ -6,12 +6,11 @@ from frappe.tests import IntegrationTestCase
 from tcf_core.files.tests.utils import PNG, attach, declared, policy, requires_store
 from tcf_core.sdk import classification
 from tcf_core.sdk.errors import AppError
+from tcf_core.sdk.testing import make_party
 
 
 def party(name: str = "T Follow Party", level: str = "internal") -> object:
-    return frappe.get_doc(
-        {"doctype": "Party", "party_name": name, "classification": level}
-    ).insert()
+    return frappe.get_doc("Party", make_party(name, classification=level))
 
 
 class TestFollow(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 22:14+0000\n"
-"PO-Revision-Date: 2026-12-19 22:14+0000\n"
+"POT-Creation-Date: 2026-12-20 11:39+0000\n"
+"PO-Revision-Date: 2026-12-20 11:39+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -56,8 +56,25 @@ msgstr ""
 msgid "A party cannot be its own parent, directly or through others."
 msgstr ""
 
+#. Description of the 'Personal data involved' (Check) field in DocType
+#. 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:142
+msgid "A personal-data breach: the Data Protection Officers get the GDPR 72-hour notification task (SEC-INC-004)."
+msgstr ""
+
 #: tcf_core/records/errors.py:23
 msgid "A released hold cannot be changed."
+msgstr ""
+
+#. Description of a DocType
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:5
+msgid "A security incident or an incident candidate from a detector, with its NIS2, CRA and GDPR reporting milestones (guide 309, SEC-INC-001). Never deleted."
+msgstr ""
+
+#. Description of the 'Sessions (minutes without activity)' (Section Break)
+#. field in DocType 'Core Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:111
+msgid "A session ends after this long without activity (SEC-BASE-003). At least 15 minutes."
 msgstr ""
 
 #. Description of a DocType
@@ -72,6 +89,23 @@ msgstr ""
 #: tcf_core/party/doctype/party_type/party_type.json:42
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:38
 msgid "Active"
+msgstr ""
+
+#. Label of the actively_exploited_vulnerability (Check) field in DocType
+#. 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:237
+msgid "Actively exploited vulnerability"
+msgstr ""
+
+#. Label of the affected_data (Small Text) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:132
+msgid "Affected data"
+msgstr ""
+
+#. Label of the affected_systems (Small Text) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:127
+msgid "Affected systems"
 msgstr ""
 
 #. Label of the allowed_storage_classes (Small Text) field in DocType
@@ -106,13 +140,18 @@ msgstr ""
 msgid "Any counterpart: supplier, customer, partner, … (guide 21, DOM-PTY-001)."
 msgstr ""
 
+#. Label of the archived_seq (Int) field in DocType 'Audit Stream'
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:40
+msgid "Archived up to"
+msgstr ""
+
 #. Name of a DocType
 #: tcf_core/audit/doctype/audit_event/audit_event.json:205
 msgid "Audit Event"
 msgstr ""
 
 #. Name of a DocType
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:42
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:50
 msgid "Audit Stream"
 msgstr ""
 
@@ -125,18 +164,50 @@ msgstr ""
 msgid "Audit reads"
 msgstr ""
 
+#: tcf_core/audit/jobs.py:38
+msgid "Audit trail chain broken"
+msgstr ""
+
 #. Name of a role
 #: tcf_core/audit/doctype/audit_event/audit_event.json:218
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:51
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:59
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:89
+#: tcf_core/classification/doctype/classification_level/classification_level.json:123
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:341
 #: tcf_core/integration/doctype/integration_client/integration_client.json:106
+#: tcf_core/party/doctype/identifier_type/identifier_type.json:72
+#: tcf_core/party/doctype/party_type/party_type.json:81
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:168
 #: tcf_core/records/doctype/retention_class/retention_class.json:115
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:182
 msgid "Auditor"
 msgstr ""
 
-#: tcf_core/auth/service.py:181
+#: tcf_core/auth/service.py:191
 msgid "Better add a few more letters or another word"
+msgstr ""
+
+#. Label of the breach_notification_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:147
+msgid "Breach notification due (GDPR, 72 h)"
+msgstr ""
+
+#. Label of the breach_tasks_created (Check) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:160
+msgid "Breach tasks created"
+msgstr ""
+
+#. Label of the cra_section (Section Break) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:231
+msgid "CRA reporting"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:64
+msgid "Candidate"
 msgstr ""
 
 #. Label of the capability (Data) field in DocType 'Capability Provider'
@@ -152,7 +223,7 @@ msgstr ""
 #. Label of the capabilities_section (Section Break) field in DocType 'Core
 #. Settings'
 #. Label of the capability_providers (Table) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:38
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:42
 msgid "Capability providers"
 msgstr ""
 
@@ -180,9 +251,11 @@ msgstr ""
 msgid "Choose one of the options."
 msgstr ""
 
+#. Label of the classification (Link) field in DocType 'Security Incident'
 #. Label of the classification (Link) field in DocType 'Party'
 #. Label of the classification (Link) field in DocType 'Legal Hold'
 #. Label of the classification (Link) field in DocType 'Retention Class'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:114
 #: tcf_core/party/doctype/party/party.json:68
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:136
 #: tcf_core/records/doctype/retention_class/retention_class.json:83
@@ -220,6 +293,16 @@ msgstr ""
 msgid "Client name"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:64
+msgid "Closed"
+msgstr ""
+
+#. Label of the closed_on (Datetime) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:306
+msgid "Closed on"
+msgstr ""
+
 #. Label of the code (Data) field in DocType 'Classification Level'
 #. Label of the code (Data) field in DocType 'Identifier Type'
 #. Label of the code (Data) field in DocType 'Party Type'
@@ -231,9 +314,20 @@ msgstr ""
 msgid "Code"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:64
+msgid "Contained"
+msgstr ""
+
 #. Name of a DocType
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:110
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:144
 msgid "Core Settings"
+msgstr ""
+
+#. Label of the corrective_measure_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:277
+msgid "Corrective measure available on"
 msgstr ""
 
 #. Description of the 'Retention period' (Int) field in DocType 'Retention
@@ -257,13 +351,23 @@ msgstr ""
 msgid "Created until"
 msgstr ""
 
+#. Option for the 'Severity' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:75
+msgid "Critical"
+msgstr ""
+
 #. Label of the data (JSON) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:136
 msgid "Data"
 msgstr ""
 
+#. Name of a role
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:334
+msgid "Data Protection Officer"
+msgstr ""
+
 #. Label of the rate_limit_default (Int) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:69
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:75
 msgid "Default (per user)"
 msgstr ""
 
@@ -273,7 +377,11 @@ msgstr ""
 msgid "Default retention class"
 msgstr ""
 
+#. Label of the description_section (Section Break) field in DocType 'Security
+#. Incident'
+#. Label of the description (Text) field in DocType 'Security Incident'
 #. Label of the description (Small Text) field in DocType 'Retention Class'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:167
 #: tcf_core/records/doctype/retention_class/retention_class.json:40
 msgid "Description"
 msgstr ""
@@ -285,6 +393,26 @@ msgstr ""
 #: tcf_core/party/doctype/party_member/party_member.json:92
 #: tcf_core/party/doctype/party_type/party_type.json:73
 msgid "Desk User"
+msgstr ""
+
+#. Label of the detected_at (Datetime) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:88
+msgid "Detected at"
+msgstr ""
+
+#. Label of the detector_key (Data) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:106
+msgid "Detector key"
+msgstr ""
+
+#. Description of the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:69
+msgid "Detectors open candidates; triage makes them Open or Dismissed."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:64
+msgid "Dismissed"
 msgstr ""
 
 #. Label of the disposition (Select) field in DocType 'Retention Class'
@@ -309,8 +437,29 @@ msgstr ""
 msgid "Document type"
 msgstr ""
 
+#. Label of the early_warning_due (Datetime) field in DocType 'Security
+#. Incident'
+#. Label of the cra_early_warning_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:190
+msgid "Early warning due (24 h)"
+msgstr ""
+
+#. Label of the early_warning_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#. Label of the cra_early_warning_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:196
+msgid "Early warning sent on"
+msgstr ""
+
 #: tcf_core/auth/errors.py:25
 msgid "Email or password is incorrect."
+msgstr ""
+
+#. Description of the 'System users' (Int) field in DocType 'Core Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:118
+msgid "Employees."
 msgstr ""
 
 #. Description of the 'Max size (bytes)' (Int) field in DocType 'File Policy
@@ -339,15 +488,25 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
+#. Label of the evidence (JSON) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:177
+msgid "Evidence"
+msgstr ""
+
 #. Label of the rate_limit_expensive (Int) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:91
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:97
 msgid "Expensive (per user)"
 msgstr ""
 
 #. Description of the 'Expensive (per user)' (Int) field in DocType 'Core
 #. Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:88
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:94
 msgid "Exports, reports, bulk actions."
+msgstr ""
+
+#. Description of the 'Website users' (Int) field in DocType 'Core Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:131
+msgid "External users: suppliers, customers, other parties."
 msgstr ""
 
 #. Name of a DocType
@@ -356,12 +515,12 @@ msgid "File Policy Tightening"
 msgstr ""
 
 #. Label of the files_section (Section Break) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:49
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:53
 msgid "File policies"
 msgstr ""
 
 #. Label of the file_policy_tightening (Table) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:55
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:60
 msgid "File policy tightening"
 msgstr ""
 
@@ -377,6 +536,26 @@ msgstr ""
 #: tcf_core/files/errors.py:42
 #, python-brace-format
 msgid "Files of type {content_type} cannot be added here."
+msgstr ""
+
+#. Label of the final_report_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:220
+msgid "Final report due (1 month)"
+msgstr ""
+
+#. Label of the cra_final_report_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:283
+msgid "Final report due (14 days)"
+msgstr ""
+
+#. Label of the final_report_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#. Label of the cra_final_report_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:226
+msgid "Final report sent on"
 msgstr ""
 
 #. Option for the 'Screening status' (Select) field in DocType 'Party'
@@ -412,7 +591,7 @@ msgid "Granted by"
 msgstr ""
 
 #. Label of the rate_limit_guest (Int) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:100
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:106
 msgid "Guest (per IP address)"
 msgstr ""
 
@@ -429,6 +608,11 @@ msgstr ""
 #. Description of a DocType
 #: tcf_core/audit/doctype/audit_stream/audit_stream.json:5
 msgid "Head of one hash chain of Audit Events (SEC-AUD-004)."
+msgstr ""
+
+#. Option for the 'Severity' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:75
+msgid "High"
 msgstr ""
 
 #. Description of the 'Rank' (Int) field in DocType 'Classification Level'
@@ -468,14 +652,44 @@ msgstr ""
 msgid "Identifiers"
 msgstr ""
 
+#. Description of the 'Detector key' (Data) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:109
+msgid "Identifies what a detector found, so it opens one candidate for it."
+msgstr ""
+
+#. Label of the impact_section (Section Break) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:122
+msgid "Impact"
+msgstr ""
+
 #. Label of the impersonated_by (Link) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:80
 msgid "Impersonated by"
 msgstr ""
 
+#. Description of the 'Actively exploited vulnerability' (Check) field in
+#. DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:238
+msgid "In a product with digital elements (CRA Art. 14)."
+msgstr ""
+
 #. Option for the 'Status' (Select) field in DocType 'Party'
 #: tcf_core/party/doctype/party/party.json:46
 msgid "Inactive"
+msgstr ""
+
+#. Label of the notification_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:205
+msgid "Incident notification due (72 h)"
+msgstr ""
+
+#. Label of the notification_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:211
+msgid "Incident notification sent on"
 msgstr ""
 
 #. Description of the 'Restricted search' (Check) field in DocType
@@ -499,6 +713,11 @@ msgstr ""
 msgid "Integration Idempotency Key"
 msgstr ""
 
+#. Name of a role
+#: tcf_core/integration/doctype/integration_client/integration_client.json:117
+msgid "Integration Manager"
+msgstr ""
+
 #. Label of the kind (Select) field in DocType 'Party'
 #: tcf_core/party/doctype/party/party.json:39
 msgid "Kind"
@@ -516,12 +735,12 @@ msgid "Label"
 msgstr ""
 
 #. Label of the last_hash (Data) field in DocType 'Audit Stream'
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:33
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:34
 msgid "Last hash"
 msgstr ""
 
 #. Label of the last_seq (Int) field in DocType 'Audit Stream'
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:27
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:28
 msgid "Last sequence number"
 msgstr ""
 
@@ -532,7 +751,7 @@ msgstr ""
 
 #. Description of the 'Rate limits (requests per minute)' (Section Break) field
 #. in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:59
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:65
 msgid "Limits of the API rate tiers (SEC-RATE-002, guide 307)."
 msgstr ""
 
@@ -548,8 +767,13 @@ msgstr ""
 
 #. Description of the 'Guest (per IP address)' (Int) field in DocType 'Core
 #. Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:97
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:103
 msgid "Login and password reset."
+msgstr ""
+
+#. Option for the 'Severity' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:75
+msgid "Low"
 msgstr ""
 
 #. Description of the 'Code' (Data) field in DocType 'Retention Class'
@@ -572,13 +796,28 @@ msgstr ""
 msgid "MIME types, one per line, among the code's. Empty: the code's types."
 msgstr ""
 
+#: tcf_core/files/scan.py:83
+msgid "Malware detected in an uploaded file"
+msgstr ""
+
 #. Label of the max_size (Int) field in DocType 'File Policy Tightening'
 #: tcf_core/tcf_core_shared/doctype/file_policy_tightening/file_policy_tightening.json:26
 msgid "Max size (bytes)"
 msgstr ""
 
+#. Option for the 'Severity' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:75
+msgid "Medium"
+msgstr ""
+
 #: tcf_core/party/errors.py:41
 msgid "Members of a party cannot have Desk access."
+msgstr ""
+
+#. Label of the nis2_section (Section Break) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:184
+msgid "NIS2 reporting"
 msgstr ""
 
 #. Label of the party_name (Data) field in DocType 'Party'
@@ -598,6 +837,11 @@ msgstr ""
 
 #: tcf_core/party/errors.py:39
 msgid "Only website users can be members of a party."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:64
+msgid "Open"
 msgstr ""
 
 #. Description of the 'Validation pattern' (Data) field in DocType 'Identifier
@@ -669,6 +913,11 @@ msgstr ""
 msgid "Party type"
 msgstr ""
 
+#: tcf_core/auth/tests/test_emails.py:31
+msgctxt "it"
+msgid "Password Reset"
+msgstr ""
+
 #. Label of the period_unit (Select) field in DocType 'Retention Class'
 #: tcf_core/records/doctype/retention_class/retention_class.json:57
 msgid "Period unit"
@@ -679,18 +928,34 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
+#. Label of the personal_data_involved (Check) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:141
+msgid "Personal data involved"
+msgstr ""
+
+#: tcf_core/incidents/service.py:125
+#, python-brace-format
+msgid "Personal-data breach in security incident {0}: notify the supervisory authority by {1} (GDPR Art. 33)."
+msgstr ""
+
+#. Name of a role
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:162
+msgid "Platform Administrator"
+msgstr ""
+
 #. Label of the policy (Data) field in DocType 'File Policy Tightening'
 #: tcf_core/tcf_core_shared/doctype/file_policy_tightening/file_policy_tightening.json:18
 msgid "Policy"
 msgstr ""
 
 #. Label of the portal_section (Section Break) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:26
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:30
 msgid "Portal"
 msgstr ""
 
 #. Label of the portal_name (Data) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:32
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:36
 msgid "Portal name"
 msgstr ""
 
@@ -721,13 +986,13 @@ msgstr ""
 
 #. Label of the rate_limits_section (Section Break) field in DocType 'Core
 #. Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:62
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:68
 msgid "Rate limits (requests per minute)"
 msgstr ""
 
 #. Description of the 'Default (per user)' (Int) field in DocType 'Core
 #. Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:66
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:72
 msgid "Reads."
 msgstr ""
 
@@ -786,6 +1051,10 @@ msgstr ""
 msgid "Released on"
 msgstr ""
 
+#: tcf_core/incidents/service.py:175
+msgid "Repeated failed logins"
+msgstr ""
+
 #. Label of the request_section (Section Break) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:142
 msgid "Request"
@@ -806,6 +1075,13 @@ msgstr ""
 #. Level'
 #: tcf_core/classification/doctype/classification_level/classification_level.json:60
 msgid "Requires authorisation"
+msgstr ""
+
+#. Label of the resolution_section (Section Break) field in DocType 'Security
+#. Incident'
+#. Label of the resolution (Text) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:296
+msgid "Resolution"
 msgstr ""
 
 #. Label of the response (Long Text) field in DocType 'Integration Idempotency
@@ -863,6 +1139,19 @@ msgstr ""
 msgid "Screening status"
 msgstr ""
 
+#. Name of a DocType
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:314
+msgid "Security Incident"
+msgstr ""
+
+#. Name of a role
+#: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:100
+#: tcf_core/classification/doctype/classification_level/classification_level.json:116
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:326
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:172
+msgid "Security Manager"
+msgstr ""
+
 #. Label of the seq (Int) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:181
 msgid "Sequence number"
@@ -871,6 +1160,12 @@ msgstr ""
 #. Label of the service_user (Link) field in DocType 'Integration Client'
 #: tcf_core/integration/doctype/integration_client/integration_client.json:56
 msgid "Service account"
+msgstr ""
+
+#. Label of the sessions_section (Section Break) field in DocType 'Core
+#. Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:114
+msgid "Sessions (minutes without activity)"
 msgstr ""
 
 #. Description of the 'Screening' (Section Break) field in DocType 'Party'
@@ -888,8 +1183,13 @@ msgstr ""
 msgid "Settings of the core app, changed by administrators at runtime (DOM-SET-001)."
 msgstr ""
 
+#. Label of the severity (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:74
+msgid "Severity"
+msgstr ""
+
 #. Description of the 'Portal' (Section Break) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:23
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:27
 msgid "Shown to everyone, signed in or not (DOM-SET-004, guide 32)."
 msgstr ""
 
@@ -913,8 +1213,15 @@ msgstr ""
 msgid "Something went wrong. Try again later."
 msgstr ""
 
+#. Label of the source (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:96
+msgid "Source"
+msgstr ""
+
+#. Label of the status (Select) field in DocType 'Security Incident'
 #. Label of the status (Select) field in DocType 'Party'
 #. Label of the status (Select) field in DocType 'Legal Hold'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:63
 #: tcf_core/party/doctype/party/party.json:48
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:37
 msgid "Status"
@@ -941,8 +1248,14 @@ msgstr ""
 #. Label of the stream (Link) field in DocType 'Audit Event'
 #. Label of the stream (Data) field in DocType 'Audit Stream'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:173
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:18
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:19
 msgid "Stream"
+msgstr ""
+
+#. Label of the authority_notified_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:154
+msgid "Supervisory authority notified on"
 msgstr ""
 
 #. Description of a DocType
@@ -952,9 +1265,10 @@ msgstr ""
 
 #. Name of a role
 #: tcf_core/audit/doctype/audit_event/audit_event.json:212
-#: tcf_core/audit/doctype/audit_stream/audit_stream.json:47
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:55
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:80
 #: tcf_core/classification/doctype/classification_level/classification_level.json:97
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:318
 #: tcf_core/integration/doctype/integration_client/integration_client.json:97
 #: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:61
 #: tcf_core/party/doctype/identifier_type/identifier_type.json:46
@@ -963,8 +1277,14 @@ msgstr ""
 #: tcf_core/party/doctype/party_type/party_type.json:55
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:150
 #: tcf_core/records/doctype/retention_class/retention_class.json:97
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:116
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:150
 msgid "System Manager"
+msgstr ""
+
+#. Label of the session_minutes_system_users (Int) field in DocType 'Core
+#. Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:121
+msgid "System users"
 msgstr ""
 
 #. Description of a DocType
@@ -1039,6 +1359,11 @@ msgstr ""
 msgid "The group or parent organisation."
 msgstr ""
 
+#. Description of the 'Archived up to' (Int) field in DocType 'Audit Stream'
+#: tcf_core/audit/doctype/audit_stream/audit_stream.json:42
+msgid "The last event copied to the audit-archive storage class (SEC-AUD-005)."
+msgstr ""
+
 #. Description of the 'Party' (Link) field in DocType 'Integration Client'
 #: tcf_core/integration/doctype/integration_client/integration_client.json:46
 msgid "The party the client acts for (BE-API-011)."
@@ -1055,7 +1380,7 @@ msgid "The policy's id, e.g. tcf_core.files:Communication."
 msgstr ""
 
 #. Description of the 'Portal name' (Data) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:29
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:33
 msgid "The portal's name in the browser tab and the header. Empty: the portal's built-in name."
 msgstr ""
 
@@ -1141,7 +1466,7 @@ msgstr ""
 
 #. Description of the 'File policies' (Section Break) field in DocType 'Core
 #. Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:50
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:54
 msgid "Tighten the file policies of the code (BE-FILE-006): never looser than the code."
 msgstr ""
 
@@ -1155,7 +1480,9 @@ msgstr ""
 msgid "Timestamp (UTC)"
 msgstr ""
 
+#. Label of the title (Data) field in DocType 'Security Incident'
 #. Label of the title (Data) field in DocType 'Legal Hold'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:56
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:30
 msgid "Title"
 msgstr ""
@@ -1184,6 +1511,11 @@ msgstr ""
 #. Label of the roles (Table) field in DocType 'Party'
 #: tcf_core/party/doctype/party/party.json:75
 msgid "Types"
+msgstr ""
+
+#. Option for the 'Severity' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:75
+msgid "Unassessed"
 msgstr ""
 
 #: tcf_core/files/errors.py:68
@@ -1273,14 +1605,37 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
+#. Label of the cra_notification_due (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:260
+msgid "Vulnerability notification due (72 h)"
+msgstr ""
+
+#. Label of the cra_notification_sent_on (Datetime) field in DocType 'Security
+#. Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:267
+msgid "Vulnerability notification sent on"
+msgstr ""
+
+#. Label of the session_minutes_website_users (Int) field in DocType 'Core
+#. Settings'
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:134
+msgid "Website users"
+msgstr ""
+
 #. Description of the 'Scopes' (Table) field in DocType 'Integration Client'
 #: tcf_core/integration/doctype/integration_client/integration_client.json:81
 msgid "What the client may read or write: <resource>:read or <resource>:write (BE-API-012)."
 msgstr ""
 
+#. Description of the 'Evidence' (JSON) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:179
+msgid "What the detector found."
+msgstr ""
+
 #. Description of the 'Capability providers' (Section Break) field in DocType
 #. 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:35
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:39
 msgid "When several installed apps provide a capability, the one chosen here serves it (DOM-CAP-004)."
 msgstr ""
 
@@ -1300,12 +1655,12 @@ msgid "Why this person needs access, e.g. the export licence or contract."
 msgstr ""
 
 #. Label of the rate_limit_write (Int) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:78
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:84
 msgid "Write (per user)"
 msgstr ""
 
 #. Description of the 'Write (per user)' (Int) field in DocType 'Core Settings'
-#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:75
+#: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:81
 msgid "Writes."
 msgstr ""
 
@@ -1339,9 +1694,19 @@ msgstr ""
 msgid "action"
 msgstr ""
 
+#. Option for the 'Source' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:97
+msgid "anomaly"
+msgstr ""
+
 #. Option for the 'Disposition' (Select) field in DocType 'Retention Class'
 #: tcf_core/records/doctype/retention_class/retention_class.json:75
 msgid "anonymise"
+msgstr ""
+
+#. Option for the 'Source' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:97
+msgid "antivirus"
 msgstr ""
 
 #. Option for the 'Disposition' (Select) field in DocType 'Retention Class'
@@ -1353,6 +1718,16 @@ msgstr ""
 #. Tightening'
 #: tcf_core/tcf_core_shared/doctype/file_policy_tightening/file_policy_tightening.json:35
 msgid "async"
+msgstr ""
+
+#. Option for the 'Source' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:97
+msgid "audit_chain"
+msgstr ""
+
+#. Option for the 'Source' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:97
+msgid "authentication"
 msgstr ""
 
 #. Option for the 'Trigger' (Select) field in DocType 'Retention Class'
@@ -1403,6 +1778,11 @@ msgstr ""
 #. Option for the 'Channel' (Select) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:95
 msgid "job"
+msgstr ""
+
+#. Option for the 'Source' (Select) field in DocType 'Security Incident'
+#: tcf_core/incidents/doctype/security_incident/security_incident.json:97
+msgid "manual"
 msgstr ""
 
 #. Option for the 'Period unit' (Select) field in DocType 'Retention Class'

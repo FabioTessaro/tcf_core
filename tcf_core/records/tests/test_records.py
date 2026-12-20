@@ -6,20 +6,17 @@ from frappe.tests import IntegrationTestCase
 from tcf_core.files.tests.utils import attach, requires_store
 from tcf_core.records import service
 from tcf_core.records.constants import DEFAULT_RETENTION_CLASS
-from tcf_core.sdk import records
+from tcf_core.sdk import records, testing
 from tcf_core.sdk.errors import AppError
+from tcf_core.sdk.testing import make_legal_hold, make_retention_class
 
 
 def hold(**fields: object) -> str:
-    doc = frappe.get_doc(
-        {"doctype": "Legal Hold", "title": "T Hold", "reason": "Litigation", **fields}
-    )
-    doc.insert()
-    return str(doc.name)
+    return make_legal_hold(title="T Hold", **fields)
 
 
 def make_party(name: str = "T Held Party") -> object:
-    return frappe.get_doc({"doctype": "Party", "party_name": name}).insert()
+    return frappe.get_doc("Party", testing.make_party(name))
 
 
 class TestRetentionClass(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
@@ -29,32 +26,14 @@ class TestRetentionClass(IntegrationTestCase):  # type: ignore[misc]  # Frappe i
         self.assertEqual((found.period_unit, found.disposition), ("permanent", "review"))
 
     def test_a_class_needs_a_period_unless_permanent(self) -> None:
-        doc = frappe.get_doc(
-            {
-                "doctype": "Retention Class",
-                "code": "t-ten-years",
-                "label": "Ten years",
-                "period_unit": "years",
-                "retention_period": 0,
-            }
-        )
         with self.assertRaises(AppError) as caught:
-            doc.insert()
+            make_retention_class("t-ten-years", label="Ten years", retention_period=0)
         self.assertEqual(caught.exception.code.code, "core.records.period_required")
-        doc.retention_period = 10
-        doc.insert()
+        make_retention_class("t-ten-years", label="Ten years", retention_period=10)
 
     def test_codes_are_lowercase(self) -> None:
-        doc = frappe.get_doc(
-            {
-                "doctype": "Retention Class",
-                "code": "Ten Years",
-                "label": "x",
-                "period_unit": "permanent",
-            }
-        )
         with self.assertRaises(AppError) as caught:
-            doc.insert()
+            make_retention_class("Ten Years", label="x", period_unit="permanent")
         self.assertEqual(caught.exception.code.code, "core.records.code_invalid")
 
 

@@ -23,6 +23,7 @@ class PartyMember(Document):  # type: ignore[misc]  # Frappe is untyped
             raise PartyErrors.MEMBER_DUPLICATE()
         if self.is_primary:
             # One primary party per user: the new primary replaces the old one.
+            # perm-bypass: the user's other memberships, whoever may edit this one.
             others = frappe.get_all(
                 "Party Member",
                 filters={"user": self.user, "is_primary": 1, "name": ["!=", self.name]},

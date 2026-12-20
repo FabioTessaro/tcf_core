@@ -1,5 +1,4 @@
-// Everything that talks to Frappe (guide 104). realtime.ts comes with
-// sdk.realtime (docs/conformance.md).
+// Everything that talks to Frappe (guide 104).
 export { call, type CallOptions } from "./call";
 export {
   checkConnection,
@@ -26,6 +25,17 @@ export {
   type UploadOptions,
 } from "./files";
 export { can, canAny } from "./permissions";
+export {
+  disconnectRealtime,
+  realtimeSite,
+  subscribe,
+  subscribeDocument,
+  useDocumentRealtime,
+  useRealtime,
+  type EventName,
+  type Handler as RealtimeHandler,
+  type RealtimeMessage,
+} from "./realtime";
 export {
   useList,
   useResource,

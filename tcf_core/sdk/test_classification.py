@@ -10,42 +10,28 @@ from tcf_core.classification.errors import ClassificationErrors
 from tcf_core.sdk import classification
 from tcf_core.sdk.errors import AppError
 from tcf_core.sdk.roles import PARTY_MANAGER
-from tcf_core.sdk.testing import make_party, make_user
+from tcf_core.sdk.testing import (
+    make_authorisation,
+    make_classification_level,
+    make_party,
+    make_user,
+)
 
 RESTRICTED = "t_restricted"  # a test level: authorisation required, reads audited
 LOW = "public"
 
 
 def grant(user: str, level: str = RESTRICTED, **fields: object) -> str:
-    doc = frappe.get_doc(
-        {
-            "doctype": classification.AUTHORISATION,
-            "user": user,
-            "classification_level": level,
-            "reason": "Export licence EX-1",
-            "valid_from": today(),
-            **fields,
-        }
-    ).insert()
-    classification.forget_grants()
-    return str(doc.name)
+    return make_authorisation(user, level, reason="Export licence EX-1", **fields)
 
 
 class TestClassification(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
-        if not frappe.db.exists(classification.LEVEL, RESTRICTED):
-            frappe.get_doc(
-                {
-                    "doctype": classification.LEVEL,
-                    "code": RESTRICTED,
-                    "label": "Test secret",
-                    "rank": 45,
-                    "requires_authorisation": 1,
-                    "audit_reads": 1,
-                }
-            ).insert()
+        make_classification_level(
+            RESTRICTED, rank=45, label="Test secret", requires_authorisation=1, audit_reads=1
+        )
         classification.clear_cache()
         cls.cleared = make_user("cls-cleared@example.com", roles=[PARTY_MANAGER])
         cls.other = make_user("cls-other@example.com", roles=[PARTY_MANAGER])

@@ -1,0 +1,353 @@
+{
+ "actions": [],
+ "autoname": "format:SI-{YYYY}-{#####}",
+ "creation": "2026-12-20 12:00:00.000000",
+ "description": "A security incident or an incident candidate from a detector, with its NIS2, CRA and GDPR reporting milestones (guide 309, SEC-INC-001). Never deleted.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "severity",
+  "main_column",
+  "detected_at",
+  "source",
+  "detector_key",
+  "classification",
+  "impact_section",
+  "affected_systems",
+  "affected_data",
+  "impact_column",
+  "personal_data_involved",
+  "breach_notification_due",
+  "authority_notified_on",
+  "breach_tasks_created",
+  "description_section",
+  "description",
+  "evidence",
+  "nis2_section",
+  "early_warning_due",
+  "early_warning_sent_on",
+  "nis2_column",
+  "notification_due",
+  "notification_sent_on",
+  "nis2_final_column",
+  "final_report_due",
+  "final_report_sent_on",
+  "cra_section",
+  "actively_exploited_vulnerability",
+  "cra_early_warning_due",
+  "cra_early_warning_sent_on",
+  "cra_column",
+  "cra_notification_due",
+  "cra_notification_sent_on",
+  "cra_final_column",
+  "corrective_measure_on",
+  "cra_final_report_due",
+  "cra_final_report_sent_on",
+  "resolution_section",
+  "resolution",
+  "closed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Candidate\nOpen\nContained\nClosed\nDismissed",
+   "default": "Open",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Detectors open candidates; triage makes them Open or Dismissed."
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Unassessed\nLow\nMedium\nHigh\nCritical",
+   "default": "Unassessed",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "main_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "detected_at",
+   "fieldtype": "Datetime",
+   "label": "Detected at",
+   "reqd": 1,
+   "default": "Now",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "manual\naudit_chain\nantivirus\nauthentication\nanomaly",
+   "default": "manual",
+   "reqd": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "detector_key",
+   "fieldtype": "Data",
+   "label": "Detector key",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Identifies what a detector found, so it opens one candidate for it."
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification Level",
+   "default": "confidential",
+   "reqd": 1
+  },
+  {
+   "fieldname": "impact_section",
+   "fieldtype": "Section Break",
+   "label": "Impact"
+  },
+  {
+   "fieldname": "affected_systems",
+   "fieldtype": "Small Text",
+   "label": "Affected systems"
+  },
+  {
+   "fieldname": "affected_data",
+   "fieldtype": "Small Text",
+   "label": "Affected data"
+  },
+  {
+   "fieldname": "impact_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "personal_data_involved",
+   "fieldtype": "Check",
+   "label": "Personal data involved",
+   "description": "A personal-data breach: the Data Protection Officers get the GDPR 72-hour notification task (SEC-INC-004)."
+  },
+  {
+   "fieldname": "breach_notification_due",
+   "fieldtype": "Datetime",
+   "label": "Breach notification due (GDPR, 72 h)",
+   "read_only": 1,
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "authority_notified_on",
+   "fieldtype": "Datetime",
+   "label": "Supervisory authority notified on",
+   "depends_on": "personal_data_involved"
+  },
+  {
+   "fieldname": "breach_tasks_created",
+   "fieldtype": "Check",
+   "label": "Breach tasks created",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "JSON",
+   "label": "Evidence",
+   "read_only": 1,
+   "description": "What the detector found."
+  },
+  {
+   "fieldname": "nis2_section",
+   "fieldtype": "Section Break",
+   "label": "NIS2 reporting",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "early_warning_due",
+   "fieldtype": "Datetime",
+   "label": "Early warning due (24 h)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "early_warning_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Early warning sent on"
+  },
+  {
+   "fieldname": "nis2_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notification_due",
+   "fieldtype": "Datetime",
+   "label": "Incident notification due (72 h)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notification_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Incident notification sent on"
+  },
+  {
+   "fieldname": "nis2_final_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "final_report_due",
+   "fieldtype": "Datetime",
+   "label": "Final report due (1 month)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_report_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Final report sent on"
+  },
+  {
+   "fieldname": "cra_section",
+   "fieldtype": "Section Break",
+   "label": "CRA reporting",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "actively_exploited_vulnerability",
+   "fieldtype": "Check",
+   "label": "Actively exploited vulnerability",
+   "description": "In a product with digital elements (CRA Art. 14)."
+  },
+  {
+   "fieldname": "cra_early_warning_due",
+   "fieldtype": "Datetime",
+   "label": "Early warning due (24 h)",
+   "read_only": 1,
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_early_warning_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Early warning sent on",
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cra_notification_due",
+   "fieldtype": "Datetime",
+   "label": "Vulnerability notification due (72 h)",
+   "read_only": 1,
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_notification_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Vulnerability notification sent on",
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_final_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "corrective_measure_on",
+   "fieldtype": "Datetime",
+   "label": "Corrective measure available on",
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_final_report_due",
+   "fieldtype": "Datetime",
+   "label": "Final report due (14 days)",
+   "read_only": 1,
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "cra_final_report_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Final report sent on",
+   "depends_on": "actively_exploited_vulnerability"
+  },
+  {
+   "fieldname": "resolution_section",
+   "fieldtype": "Section Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolution",
+   "fieldtype": "Text",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed on",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Incidents",
+ "name": "Security Incident",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Security Manager",
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "detected_at",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0
+}

@@ -2,8 +2,8 @@
 
 Every denial of a signed-in user is recorded as a security event: a 403 answer, and the Desk
 gate (SYS-ACC-008). Repeats of the same denial (same user, method and path) within
-`REPEAT_WINDOW` seconds are one event, so a page retrying a call does not flood the trail; the
-anomaly alerts of SEC-AUD-020 work on these events.
+`REPEAT_WINDOW` seconds are one event, so a page retrying a call does not flood the trail.
+Auditors read them on demand; there are no alerts on them (ADR 0008).
 
 A denial ends its request's transaction with a rollback, so the event is written and committed
 on its own, after the response is built.

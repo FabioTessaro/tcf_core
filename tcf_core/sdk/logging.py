@@ -11,9 +11,10 @@ Every app logs through `get_logger("<app>.<feature>")`:
 
 Each call writes one JSON line: timestamp, level, logger, app, feature, event, error code,
 trace id, user and site, plus the call's fields. Fields MUST NOT hold secrets or personal data
-beyond identifiers (SEC-OBS-005). Lines go to Frappe's log files, `logs/<name>.log` for the
-bench and `sites/<site>/logs/<name>.log` for the site serving the call, or to stderr when
-`FRAPPE_STREAM_LOGGING` is set.
+beyond identifiers (SEC-OBS-005); as a safety net, the `pii()` fields of a pydantic model and
+fields named like personal data (`email`, `full_name`, ...) are redacted (SEC-PRIV-003). Lines
+go to Frappe's log files, `logs/<name>.log` for the bench and `sites/<site>/logs/<name>.log` for
+the site serving the call, or to stderr when `FRAPPE_STREAM_LOGGING` is set.
 
 The level is `platform_log_level` from the site or common configuration, INFO by default, on every
 kind of server: Frappe's own default (WARNING under `bench start`, ERROR elsewhere) would drop
@@ -31,6 +32,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 import frappe
+
+from tcf_core.privacy.redaction import redact
 
 TRACE_HEADER = "X-Trace-Id"
 _VALID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
@@ -127,7 +130,9 @@ class AppLogger:
             "trace_id": trace_id(),
             "user": getattr(session, "user", None),
             "site": getattr(frappe.local, "site", None),
-            **fields,
+            # Personal data never reaches the line (SEC-PRIV-003): `pii()` fields of models
+            # and personal field names are redacted.
+            **{name: redact(name, value) for name, value in fields.items()},
         }
         logger.log(level, event, extra={"platform_line": line})
 

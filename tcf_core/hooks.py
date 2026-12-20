@@ -11,26 +11,30 @@ app_license = "AGPL-3.0-only"
 required_apps: list[str] = []
 
 # The core sdk version this app provides (SYS-DEP-002, FE-SDK-002, BE-SDK-003).
-core_sdk_version = "0.1.0"
+core_sdk_version = "0.2.0"
 
 # Every portal path is served by the portal page (FE-COMP-010).
 website_route_rules = [
     {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
 ]
 
-# Install: the Auditor, Party Manager and Records Manager roles, the recommended classification
-# levels (guide 23), the default retention class (guide 304), the levels' storage classes,
-# Frappe's login lockout and password policy, then the portal's languages (patches are not run
-# on a new site, so the same code runs here). The File fields of stored objects come first.
+# Install: the Auditor, Party Manager and Records Manager roles, the governance roles, the
+# recommended classification levels (guide 23), the default retention class (guide 304) and
+# security incidents' (SEC-INC-003), the levels' storage classes, Frappe's login lockout and
+# password policy, the session lifetimes, then the portal's languages (patches are not run on a
+# new site, so the same code runs here). The File fields of stored objects come first.
 after_install = [
     "tcf_core.files.setup.after_migrate",
     "tcf_core.audit.patches.create_auditor_role.execute",
     "tcf_core.party.patches.create_party_manager_role.execute",
     "tcf_core.records.patches.create_records_manager_role.execute",
+    "tcf_core.tcf_core_shared.patches.create_governance_roles.execute",
     "tcf_core.classification.patches.install_recommended_levels.execute",
     "tcf_core.records.patches.install_default_retention_class.execute",
+    "tcf_core.incidents.patches.install_retention_class.execute",
     "tcf_core.classification.patches.restrict_storage_classes.execute",
     "tcf_core.auth.patches.apply_security_settings.execute",
+    "tcf_core.auth.patches.enforce_session_lifetimes.execute",
     "tcf_core.account.patches.enable_portal_languages.execute",
 ]
 
@@ -42,7 +46,11 @@ after_migrate = ["tcf_core.files.setup.after_migrate", "tcf_core.sdk.capabilitie
 # storage hooks, and its File class answering from the store.
 write_file = "tcf_core.files.storage.write_file"
 delete_file_data_content = "tcf_core.files.storage.delete_file_data_content"
-extend_doctype_class = {"File": ["tcf_core.files.file.StoredFile"]}
+# Users: account emails (welcome, password reset) in the recipient's language (BE-I18N-003).
+extend_doctype_class = {
+    "File": ["tcf_core.files.file.StoredFile"],
+    "User": ["tcf_core.auth.user.PlatformUser"],
+}
 
 # Core provides the antivirus of the reference deployment (ClamAV), where it is configured.
 provides_capabilities = {"virus_scanner": "tcf_core.interface.virus_scanner.ClamAV"}
@@ -57,6 +65,9 @@ before_request = ["tcf_core.tcf_core_shared.requests.before_request"]
 auth_hooks = ["tcf_core.tcf_core_shared.requests.guard"]
 after_request = ["tcf_core.tcf_core_shared.requests.after_request"]
 
+# A new session gets its user's inactivity lifetime from Core Settings (SEC-BASE-003).
+on_session_creation = ["tcf_core.auth.events.on_session_creation"]
+
 # Core's part of the portal's boot data: the user's preferences (CT-BOOT-001, FE-SDK-004).
 portal_boot = ["tcf_core.account.queries.portal_boot"]
 
@@ -66,7 +77,13 @@ ignore_links_on_delete = ["Audit Event"]
 
 doc_events = {
     # Login, failed login and logout, from Frappe's authentication log (SEC-AUD-001).
-    "Activity Log": {"after_insert": "tcf_core.audit.events.on_activity_log"},
+    # Repeated failed logins open a security incident candidate (SEC-INC-002).
+    "Activity Log": {
+        "after_insert": [
+            "tcf_core.audit.events.on_activity_log",
+            "tcf_core.incidents.events.on_activity_log",
+        ]
+    },
     # Settings cache and configuration audit (DOM-SET-002, DOM-SET-006).
     "Core Settings": {"on_update": "tcf_core.tcf_core_shared.events.on_core_settings_update"},
     # Classification levels are cached (their changes are audited as configuration below).
@@ -79,13 +96,18 @@ doc_events = {
         "validate": "tcf_core.files.events.on_file_validate",
         "on_trash": "tcf_core.files.events.on_file_trash",
     },
-    # Members of a party never get Desk access (SEC-MOD-003); access changes are audited.
+    # Members of a party never get Desk access (SEC-MOD-003); access changes are audited;
+    # a new password or changed roles end the user's sessions (SEC-BASE-003).
     "User": {
         "validate": [
             "tcf_core.party.events.on_user_validate",
             "tcf_core.audit.events.on_user_validate",
+            "tcf_core.auth.events.on_user_validate",
         ],
-        "on_update": "tcf_core.audit.events.on_user_update",
+        "on_update": [
+            "tcf_core.audit.events.on_user_update",
+            "tcf_core.auth.events.on_user_update",
+        ],
         "on_trash": "tcf_core.audit.events.on_user_trash",
     },
     # Classification on every classified doctype (DOM-CLS-002, 004); a no-op elsewhere.
@@ -117,14 +139,14 @@ doc_events = {
 has_permission = {"*": "tcf_core.sdk.classification.has_permission"}
 permission_query_conditions = {"*": "tcf_core.sdk.classification.query_conditions"}
 
-# The audit chains are verified every night; the outcome is logged (SEC-AUD-006). Every tick,
-# a heartbeat proves the scheduler and the workers run (SEC-OBS-007). Idempotency keys older
-# than a day are forgotten (BE-API-013).
+# The audit chains are verified every night (SEC-AUD-006) and copied to the audit archive every
+# hour (SEC-AUD-005). Every tick, a heartbeat proves the scheduler and the workers run
+# (SEC-OBS-007). Idempotency keys older than a day are forgotten (BE-API-013).
 # Stored files: pending scans retried hourly; orphans and abandoned uploads removed, immutable
 # files of controlled levels read again, every day (guide 208, BE-FILE-004, 009).
 scheduler_events = {
     "all": ["tcf_core.health.checks.heartbeat"],
-    "hourly": ["tcf_core.files.jobs.retry_scans"],
+    "hourly": ["tcf_core.files.jobs.retry_scans", "tcf_core.audit.jobs.archive_events"],
     "daily": [
         "tcf_core.audit.jobs.verify_chains",
         "tcf_core.integration.router.purge_idempotency_keys",

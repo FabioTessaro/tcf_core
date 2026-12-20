@@ -1,5 +1,8 @@
 """The antivirus flow: quarantine, scan, release (guide 208 §4, BE-FILE-007, 008)."""
 
+import json
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
 
@@ -7,7 +10,8 @@ from tcf_core.files import clamav, download, scan
 from tcf_core.files.tests.utils import EICAR, attach, declared, policy, requires_store, todo
 from tcf_core.sdk.capabilities import VIRUS_SCANNER, ScanRequest, ScanResult
 from tcf_core.sdk.errors import AppError
-from tcf_core.sdk.files import Antivirus
+from tcf_core.sdk.files import Antivirus, quarantine
+from tcf_core.sdk.pagination import ListFilter, ListQuery
 from tcf_core.sdk.testing import fake_provider
 
 
@@ -61,6 +65,49 @@ class TestScan(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
         with self.assertRaises(AppError) as caught:
             download.check_readable(doc)
         self.assertEqual(caught.exception.code.code, "core.files.infected")
+
+    def test_ct_rt_001_the_finished_scan_is_announced(self) -> None:
+        doc = attach("ToDo", self.todo)
+        with (
+            fake_provider(VIRUS_SCANNER, Scanner("clean")),
+            patch.object(frappe, "publish_realtime") as publish,
+        ):
+            scan.scan_once(doc.name)
+        sent = [
+            (c.args[0], c.args[1]["file"], c.kwargs.get("user"))
+            for c in publish.call_args_list
+            if c.args and str(c.args[0]).startswith("tcf_core:")
+        ]
+        self.assertIn(("tcf_core:files:scan-finished", doc.name, doc.owner), sent)
+
+    def test_sec_inc_002_an_infected_file_opens_an_incident_candidate(self) -> None:
+        doc = attach("ToDo", self.todo)
+        with fake_provider(VIRUS_SCANNER, Scanner("infected", "Test.Virus")):
+            scan.scan_once(doc.name)
+        incident = frappe.get_all(
+            "Security Incident",
+            filters={"detector_key": f"antivirus:{doc.name}"},
+            fields=["status", "source", "evidence"],
+        )
+        self.assertEqual([(i.status, i.source) for i in incident], [("Candidate", "antivirus")])
+        self.assertEqual(json.loads(incident[0].evidence)["signature"], "Test.Virus")
+
+    def test_be_file_008_the_quarantine_lists_files_not_released(self) -> None:
+        clean = attach("ToDo", self.todo)
+        infected = attach("ToDo", self.todo)
+        with fake_provider(VIRUS_SCANNER, Scanner("clean")):
+            scan.scan_once(clean.name)
+        with fake_provider(VIRUS_SCANNER, Scanner("infected", "Test.Virus")):
+            scan.scan_once(infected.name)
+        page = quarantine(ListQuery(rows=500))
+        found = {row.name: row for row in page.items}
+        self.assertNotIn(clean.name, found)
+        self.assertEqual(found[infected.name].scan_status, "infected")
+        self.assertEqual(found[infected.name].scan_detail, "Test.Virus")
+        only = quarantine(
+            ListQuery(rows=500, filters={"scan_status": ListFilter(values=["pending"])})
+        )
+        self.assertNotIn(infected.name, {row.name for row in only.items})
 
     def test_dom_cap_006_without_a_scanner_required_files_stay_blocked(self) -> None:
         doc = attach("ToDo", self.todo, source="external")

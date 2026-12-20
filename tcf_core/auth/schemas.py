@@ -4,6 +4,8 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from tcf_core.sdk.privacy import pii
+
 # Frappe refuses longer passwords (frappe.auth.MAX_PASSWORD_SIZE).
 MAX_PASSWORD_LENGTH = 512
 # Frappe's reset keys are hex hashes (frappe.generate_hash: 56 characters).
@@ -15,7 +17,7 @@ class LoginIn(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    email: str = Field(min_length=1, max_length=140)
+    email: str = pii(min_length=1, max_length=140)
     password: str = Field(min_length=1, max_length=MAX_PASSWORD_LENGTH)
 
 
@@ -24,7 +26,7 @@ class PasswordResetIn(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    email: str = Field(min_length=3, max_length=140, pattern=r"^[^@\s]+@[^@\s]+$")
+    email: str = pii(min_length=3, max_length=140, pattern=r"^[^@\s]+@[^@\s]+$")
 
 
 class ResetKeyIn(BaseModel):
@@ -38,7 +40,7 @@ class ResetKeyIn(BaseModel):
 class ResetKeyOut(BaseModel):
     """The account a valid reset key belongs to, for the browser's password manager."""
 
-    email: str
+    email: str = pii()
 
 
 class SetPasswordIn(BaseModel):

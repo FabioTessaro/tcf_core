@@ -4,5 +4,7 @@
 
 Modules are added here as the platform needs them (guide 202): api, errors,
 pagination, capabilities, party, settings, realtime, jobs, files, audit, esign,
-classification, records, roles, boot, logging, testing.
+classification, records, roles, boot, logging, testing; privacy (guide 305), access
+(SEC-BASE-010) and integration (API key rotation). esign is not built
+yet.
 """

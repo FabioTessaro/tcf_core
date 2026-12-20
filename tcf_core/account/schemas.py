@@ -1,8 +1,11 @@
-"""Request models of the user's own account (BE-LAY-005)."""
+"""Request and response models of the account feature (BE-LAY-005)."""
 
+from datetime import datetime
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
+
+from tcf_core.privacy.declarations import pii
 
 
 class LanguageIn(BaseModel):
@@ -22,6 +25,23 @@ class PreferencesIn(BaseModel):
 
 
 class AccountBoot(BaseModel):
-    """Core's part of the boot data: the signed-in user's preferences (CT-BOOT-001)."""
+    """Core's part of the boot data: the signed-in user's preferences (CT-BOOT-001), and the
+    site, whose socket.io namespace the portal's realtime client joins (CT-RT-005)."""
 
     preferences: dict[str, Any]
+    site: str
+
+
+class AccessReviewRow(BaseModel):
+    """One account in the access review report (SEC-BASE-010)."""
+
+    model_config = ConfigDict(frozen=True)
+    user: str  # the account's id
+    full_name: str | None = pii(None)
+    user_type: str
+    enabled: bool
+    roles: list[str]  # granted roles, sorted
+    parties: list[str]  # parties the account is a valid member of today, sorted
+    service_account: bool  # an integration client's service account (guide 204)
+    last_login: datetime | None = None
+    last_active: datetime | None = None

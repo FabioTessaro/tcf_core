@@ -20,6 +20,7 @@ from tcf_core.files.tests.utils import (
 )
 from tcf_core.sdk.errors import AppError
 from tcf_core.sdk.files import Antivirus
+from tcf_core.sdk.testing import make_party
 
 
 class TestStorage(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
@@ -105,15 +106,11 @@ class TestStorage(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyp
 
     def test_dom_cls_001_every_file_carries_a_classification(self) -> None:
         self.assertEqual(attach("ToDo", self.todo).classification, "internal")
-        party = frappe.get_doc(
-            {"doctype": "Party", "party_name": "T File Party", "classification": "confidential"}
-        ).insert()
+        party = frappe.get_doc("Party", make_party("T File Party", classification="confidential"))
         self.assertEqual(attach("Party", party.name).classification, "confidential")
 
     def test_dom_cls_005_files_stay_in_the_classes_their_level_allows(self) -> None:
-        party = frappe.get_doc(
-            {"doctype": "Party", "party_name": "T File Party", "classification": "confidential"}
-        ).insert()
+        party = frappe.get_doc("Party", make_party("T File Party", classification="confidential"))
         public = policy(storage_class="public")
         with declared(("Party", None, public)), self.assertRaises(AppError) as caught:
             attach("Party", party.name, PNG, file_name="x.png")

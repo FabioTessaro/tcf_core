@@ -13,7 +13,13 @@ from tcf_core.integration import router
 from tcf_core.integration.errors import IntegrationErrors
 from tcf_core.sdk.api import integration_api, integration_routes
 from tcf_core.sdk.errors import AppError
-from tcf_core.sdk.testing import fake_request, make_member, make_party, make_user
+from tcf_core.sdk.testing import (
+    fake_request,
+    make_integration_client,
+    make_member,
+    make_party,
+    make_user,
+)
 from tcf_core.tcf_core_shared import requests
 
 SERVICE = "integration-client@example.com"
@@ -67,20 +73,11 @@ def make_client(user: str, party: str, scopes: list[str], name: str = "T Client"
 def _make_client(user: str, party: str, scopes: list[str], name: str) -> str:
     if frappe.db.exists("Integration Client", name):
         frappe.delete_doc("Integration Client", name, ignore_permissions=True)
-    doc = frappe.get_doc(
-        {
-            "doctype": "Integration Client",
-            "client_name": name,
-            "party": party,
-            "service_user": user,
-            "rate_limit": 1000,
-            "scopes": [{"scope": s} for s in scopes],
-        }
+    client = make_integration_client(
+        name, party=party, service_user=user, scopes=scopes, rate_limit=1000
     )
-    # perm-bypass: test fixtures are created as the system.
-    doc.insert(ignore_permissions=True)
     frappe.db.commit()  # survives the router's rollbacks
-    return str(doc.name)
+    return client
 
 
 def call(

@@ -9,6 +9,7 @@ form with the id first (`/private/files/<id>/<name>`), answered by `download.ans
 
 from __future__ import annotations
 
+import hashlib
 import io
 import uuid
 from dataclasses import dataclass
@@ -21,6 +22,7 @@ from frappe.utils import now_datetime
 from tcf_core.audit import service as audit
 from tcf_core.files import checks, policies, store
 from tcf_core.files.constants import (
+    AUDIT_ARCHIVE,
     GENERIC_TYPE,
     PRIVATE_PREFIX,
     PUBLIC,
@@ -338,6 +340,7 @@ def follow(doc: Document, method: str | None = None) -> None:
 
 
 def _attached(doc: Document, **filters: Any) -> list[Any]:
+    # perm-bypass: a record's files follow it whoever saves the record.
     rows: list[Any] = frappe.get_all(
         FILE,
         filters={
@@ -454,3 +457,19 @@ def adopt(name: str) -> None:
         from tcf_core.files import scan
 
         scan.enqueue(name)
+
+
+def archive(key: str, body: bytes) -> bool:
+    """Write BODY to the `audit-archive` storage class at KEY, append-only (SEC-AUD-005): an
+    object is never replaced. Writing the same bytes again is a no-op (a retried job); other
+    bytes at an existing KEY raise. False when the site has no object store. Object lock
+    (WORM) is the bucket's default retention, set by the deployment."""
+    if not store.configured():
+        return False
+    bucket = store.bucket(AUDIT_ARCHIVE)
+    if store.exists(bucket, key):
+        if store.sha256_of(bucket, key) != hashlib.sha256(body).hexdigest():
+            raise RuntimeError(f"audit archive object {key} exists with other content")
+        return True
+    store.put(bucket, key, body, "application/x-ndjson")
+    return True

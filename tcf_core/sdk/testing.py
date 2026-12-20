@@ -14,7 +14,7 @@ import frappe
 from werkzeug.test import EnvironBuilder  # type: ignore[import-not-found]  # werkzeug comes with Frappe
 from werkzeug.wrappers import Request  # type: ignore[import-not-found]  # werkzeug comes with Frappe
 
-from tcf_core.sdk import capabilities
+from tcf_core.sdk import capabilities, classification
 from tcf_core.sdk.logging import AppLogger, JsonFormatter
 
 
@@ -151,6 +151,123 @@ def make_member(user: str, party: str, **fields: Any) -> str:
     # perm-bypass: test fixtures are created as the system.
     doc.insert(ignore_permissions=True)
     return str(doc.name)
+
+
+def _insert(values: dict[str, Any]) -> Any:
+    doc = frappe.get_doc(values)
+    # perm-bypass: test fixtures are created as the system.
+    doc.insert(ignore_permissions=True)
+    return doc
+
+
+def make_identifier_type(
+    code: str, *, label: str | None = None, validation_pattern: str | None = None
+) -> str:
+    """Create (or return) the Identifier Type CODE (guide 21)."""
+    if not frappe.db.exists("Identifier Type", code):
+        _insert(
+            {
+                "doctype": "Identifier Type",
+                "code": code,
+                "label": label or code,
+                "validation_pattern": validation_pattern,
+            }
+        )
+    return code
+
+
+def make_classification_level(code: str, *, rank: int, **fields: Any) -> str:
+    """Create (or return) the Classification Level CODE at RANK (guide 23); FIELDS such as
+    `requires_authorisation`, `audit_reads`."""
+    if not frappe.db.exists("Classification Level", code):
+        _insert(
+            {
+                "doctype": "Classification Level",
+                "code": code,
+                "label": fields.pop("label", code),
+                "rank": rank,
+                **fields,
+            }
+        )
+    return code
+
+
+def make_authorisation(user: str, level: str, **fields: Any) -> str:
+    """Authorise USER for the classification LEVEL from today (DOM-CLS-003); its name."""
+    values = {
+        "doctype": "Classification Authorisation",
+        "user": user,
+        "classification_level": level,
+        "reason": "Test authorisation",
+        "valid_from": frappe.utils.today(),
+        **fields,
+    }
+    name = str(_insert(values).name)
+    classification.forget_grants()  # this request's cached grants
+    return name
+
+
+def make_retention_class(
+    code: str, *, period_unit: str = "years", retention_period: int = 10, **fields: Any
+) -> str:
+    """Create (or return) the Retention Class CODE (guide 304)."""
+    if not frappe.db.exists("Retention Class", code):
+        _insert(
+            {
+                "doctype": "Retention Class",
+                "code": code,
+                "label": fields.pop("label", code),
+                "period_unit": period_unit,
+                "retention_period": retention_period,
+                **fields,
+            }
+        )
+    return code
+
+
+def make_legal_hold(**fields: Any) -> str:
+    """Create a Legal Hold with FIELDS (its scope: `scope_type`, `reference_doctype`, ...);
+    its name (SEC-REC-004)."""
+    values = {"doctype": "Legal Hold", "title": "Test hold", "reason": "Litigation", **fields}
+    return str(_insert(values).name)
+
+
+def make_integration_client(
+    name: str, *, party: str, service_user: str, scopes: Iterable[str] = (), **fields: Any
+) -> str:
+    """Create the Integration Client NAME for PARTY, acting as SERVICE_USER (a member of PARTY)
+    with SCOPES (guide 204); its name."""
+    values = {
+        "doctype": "Integration Client",
+        "client_name": name,
+        "party": party,
+        "service_user": service_user,
+        "scopes": [{"scope": scope} for scope in scopes],
+        **fields,
+    }
+    return str(_insert(values).name)
+
+
+def make_todo(description: str = "Test task", **fields: Any) -> str:
+    """Create a ToDo: Frappe's simplest record, for tests that need any record at all."""
+    return str(_insert({"doctype": "ToDo", "description": description, **fields}).name)
+
+
+def make_user_permission(user: str, allow: str, for_value: str, **fields: Any) -> str:
+    """Restrict USER to the ALLOW record FOR_VALUE (Frappe's User Permission); its name."""
+    values = {
+        "doctype": "User Permission",
+        "user": user,
+        "allow": allow,
+        "for_value": for_value,
+        **fields,
+    }
+    return str(_insert(values).name)
+
+
+def make_security_incident(title: str = "Test incident", **fields: Any) -> str:
+    """Create a Security Incident (SEC-INC-001); its name."""
+    return str(_insert({"doctype": "Security Incident", "title": title, **fields}).name)
 
 
 @contextmanager
