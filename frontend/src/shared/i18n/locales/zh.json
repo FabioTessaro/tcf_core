@@ -456,6 +456,12 @@
       "hidden": "已隐藏",
       "none": "没有字段被更改。"
     },
+    "secretReveal": {
+      "warning": "请立即复制此密钥并妥善保存。它不会再次显示。",
+      "copy": "复制{label}",
+      "copied": "已复制",
+      "copy_failed": "此处无法复制：请选中该值后复制。"
+    },
     "feed": {
       "system": "系统",
       "new": "新动态：{entry}",

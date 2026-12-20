@@ -1,5 +1,8 @@
 """The access review report (SEC-BASE-010)."""
 
+from unittest.mock import patch
+
+import frappe
 from frappe.tests import IntegrationTestCase
 
 from tcf_core.sdk import access, privacy
@@ -25,3 +28,11 @@ class TestAccessReview(IntegrationTestCase):  # type: ignore[misc]  # Frappe is 
 
     def test_sec_priv_002_the_full_name_is_personal_data(self) -> None:
         self.assertTrue(privacy.is_pii(AccessReviewRow, "full_name"))
+
+    def test_fe_shell_010_a_new_account_gets_the_portal_s_set_password_link(self) -> None:
+        user = make_user("t-review-new@example.com")
+        with patch("tcf_core.auth.service.send_reset_link") as send:
+            access.send_set_password_link(user)
+        self.assertEqual(send.call_args.args[0].name, user)
+        event = frappe.get_last_doc("Audit Event", filters={"event": "set_password_link_sent"})
+        self.assertIn(user, event.data)

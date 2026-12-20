@@ -1,6 +1,7 @@
 """Storing files: the object store, keys, policies, classification (guide 208)."""
 
 import os
+from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
@@ -38,6 +39,23 @@ class TestStorage(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyp
         names = files.storage_classes()
         self.assertEqual(names, sorted(store.storage_classes()))
         self.assertIn("attachments", names)
+
+    def test_be_file_006_the_sdk_lists_policies_as_declared_and_tightened(self) -> None:
+        from tcf_core.sdk import files
+
+        base = policy(max_size=100, antivirus=Antivirus.OFF)
+        row = frappe._dict(policy="tcf_core.t_feature:ToDo", max_size=10, antivirus="required")
+        with (
+            declared(("ToDo", None, base)),
+            patch.object(policies, "_tightening", lambda: {row.policy: row}),
+        ):
+            found = {p.id: p for p in files.policies()}
+        todo = found["tcf_core.t_feature:ToDo"]
+        self.assertEqual((todo.doctype, todo.field), ("ToDo", None))
+        self.assertEqual(todo.declared.max_size, 100)
+        self.assertEqual(todo.effective.max_size, 10)
+        self.assertEqual(todo.effective.antivirus, Antivirus.REQUIRED)
+        self.assertIn("tcf_core.files:*", found)
 
     def test_be_file_001_an_upload_is_stored_in_the_object_store_not_on_disk(self) -> None:
         doc = attach("ToDo", self.todo)

@@ -1,5 +1,6 @@
 // discover-apps (FE-COMP-002): the virtual registry module of every installed
-// app's frontend, with its manifest, locale files and app-scoped style entry.
+// app's frontend, with its manifest, locale files, generated error messages
+// (generated/error-messages.ts, CT-GEN-001) and app-scoped style entry.
 // Manifests are small and imported eagerly; their routes load views lazily
 // (FE-COMP-007), and app styles load with the app.
 /* eslint-disable security/detect-non-literal-fs-filename -- build tooling: paths come from the bench layout, never from user input */
@@ -50,6 +51,14 @@ export function registrySource(apps: PortalApp[]): string {
         `  { app: ${JSON.stringify(app.name)}, lang: ${JSON.stringify(lang)}, messages: locale${i}_${j} },`,
       );
     });
+    // The app's error catalog, by language: `errors.<app>.*` beside core's `errors.core.*`.
+    const errors = path.join(app.frontend, "generated", "error-messages.ts");
+    if (existsSync(errors)) {
+      lines.push(`import { errorMessages as errors${i} } from ${JSON.stringify(errors)};`);
+      locales.push(
+        `  ...Object.entries(errors${i}).map(([lang, messages]) => ({ app: ${JSON.stringify(app.name)}, lang, messages })),`,
+      );
+    }
   });
   return [
     ...lines,

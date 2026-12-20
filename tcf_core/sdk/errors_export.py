@@ -10,6 +10,10 @@ deterministically (CT-GEN-004):
 - `error-codes.ts`: the `ErrorCode` union and the params type of each code;
 - `error-messages.ts`: the portal's `errors.*` messages per language (FE-I18N-006,
   CT-ERR-008): English from the catalog, other languages from the app's .po files.
+
+Core writes them to `frontend/src/shared/frappe/generated/`; another app to its
+`frontend/generated/`, where the portal's registry finds its messages and merges them with
+core's (CT-GEN-001).
 """
 
 from __future__ import annotations
@@ -84,9 +88,12 @@ def _describe(code: ErrorCode) -> dict[str, Any]:
 def _codes_ts(header: str, codes: dict[str, ErrorCode]) -> str:
     lines = [f"// {header}", "", "/** Every error code of this app's catalog (guide 30). */"]
     names = list(codes)
-    lines.append("export type ErrorCode =")
-    lines += [f'  | "{name}"' for name in names[:-1]]
-    lines.append(f'  | "{names[-1]}";')
+    if names:
+        lines.append("export type ErrorCode =")
+        lines += [f'  | "{name}"' for name in names[:-1]]
+        lines.append(f'  | "{names[-1]}";')
+    else:
+        lines.append("export type ErrorCode = never;")
     lines += ["", "/** The params of each code. */", "export interface ErrorParams {"]
     for name, code in codes.items():
         props = _describe(code)["params"]
