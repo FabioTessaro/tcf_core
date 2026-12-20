@@ -456,6 +456,12 @@
       "hidden": "Masqué",
       "none": "Aucun champ modifié."
     },
+    "secretReveal": {
+      "warning": "Copiez ce secret maintenant et conservez-le en lieu sûr. Il ne sera plus affiché.",
+      "copy": "Copier {label}",
+      "copied": "Copié",
+      "copy_failed": "La copie n’est pas disponible ici : sélectionnez la valeur et copiez-la."
+    },
     "feed": {
       "system": "Système",
       "new": "Nouvelle activité : {entry}",

@@ -5,6 +5,7 @@ export * from "./BlockUI";
 export * from "./ConnectionBanner";
 export * from "./LifeBar";
 export * from "./Message";
+export * from "./SecretReveal";
 export * from "./ProgressBar";
 export * from "./Skeleton";
 export * from "./SkeletonShape";
