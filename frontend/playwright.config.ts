@@ -5,11 +5,21 @@
 // (`just test-e2e`). tests/e2e/global-setup.ts, when there is one, signs the
 // stored users in.
 import { existsSync } from "node:fs";
+import Module from "node:module";
 import path from "node:path";
 
 import { defineConfig, devices } from "@playwright/test";
 
 import { coreApp, coreFrontend, discoverApps } from "./plugins/apps.ts";
+
+// Other apps' specs sit outside this folder, so Node would not find
+// @playwright/test from them: they resolve packages from this app's
+// node_modules (FE-COMP-006: feature apps have no tooling of their own). The
+// workers inherit NODE_PATH; this process re-reads it now.
+process.env.NODE_PATH = [path.join(coreFrontend, "node_modules"), process.env.NODE_PATH]
+  .filter(Boolean)
+  .join(path.delimiter);
+(Module as unknown as { _initPaths: () => void })._initPaths();
 
 const suites = [
   { name: coreApp, dir: path.join(coreFrontend, "tests", "e2e", "specs") },
