@@ -1,6 +1,8 @@
 """Constants of the party model (guide 21)."""
 
 from tcf_core.privacy.declarations import Inventory, PersonalField
+from tcf_core.records.constants import DEFAULT_RETENTION_CLASS
+from tcf_core.records.declarations import Retention
 
 # Configuration, not business data (SEC-AUD-001, guide 302): memberships and the catalogues.
 # Parties themselves are business data (SEC-AUD-002).
@@ -35,3 +37,12 @@ PERSONAL_DATA = {
     ),
 }
 NO_PERSONAL_DATA = frozenset({"Party Type", "Identifier Type", "Party Role"})
+
+# Retention (SEC-REC-001): parties are master data, kept for as long as anything links to them.
+RETENTION = {
+    "Party": Retention(
+        retention_class=DEFAULT_RETENTION_CLASS,
+        declared_at="never",
+        reason="Master data: Frappe keeps a party while any record links to it",
+    ),
+}

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CORE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 13:27+0000\n"
-"PO-Revision-Date: 2026-12-20 13:27+0000\n"
+"POT-Creation-Date: 2026-12-23 18:21+0000\n"
+"PO-Revision-Date: 2026-12-23 18:21+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -62,7 +62,7 @@ msgstr ""
 msgid "A personal-data breach: the Data Protection Officers get the GDPR 72-hour notification task (SEC-INC-004)."
 msgstr ""
 
-#: tcf_core/records/errors.py:23
+#: tcf_core/records/errors.py:31
 msgid "A released hold cannot be changed."
 msgstr ""
 
@@ -84,9 +84,11 @@ msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Party'
 #. Label of the is_active (Check) field in DocType 'Party Type'
+#. Option for the 'Status' (Select) field in DocType 'Processing Restriction'
 #. Option for the 'Status' (Select) field in DocType 'Legal Hold'
 #: tcf_core/party/doctype/party/party.json:46
 #: tcf_core/party/doctype/party_type/party_type.json:42
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:61
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:38
 msgid "Active"
 msgstr ""
@@ -145,6 +147,10 @@ msgstr ""
 msgid "Archived up to"
 msgstr ""
 
+#: tcf_core/templates/privacy/export.html:31
+msgid "Attached to"
+msgstr ""
+
 #. Name of a DocType
 #: tcf_core/audit/doctype/audit_event/audit_event.json:205
 msgid "Audit Event"
@@ -179,6 +185,7 @@ msgstr ""
 #: tcf_core/party/doctype/party/party.json:157
 #: tcf_core/party/doctype/party_member/party_member.json:97
 #: tcf_core/party/doctype/party_type/party_type.json:81
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:182
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:168
 #: tcf_core/records/doctype/retention_class/retention_class.json:115
 #: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:182
@@ -255,10 +262,12 @@ msgstr ""
 
 #. Label of the classification (Link) field in DocType 'Security Incident'
 #. Label of the classification (Link) field in DocType 'Party'
+#. Label of the classification (Link) field in DocType 'Processing Restriction'
 #. Label of the classification (Link) field in DocType 'Legal Hold'
 #. Label of the classification (Link) field in DocType 'Retention Class'
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:114
 #: tcf_core/party/doctype/party/party.json:68
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:89
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:136
 #: tcf_core/records/doctype/retention_class/retention_class.json:83
 msgid "Classification"
@@ -365,6 +374,7 @@ msgstr ""
 
 #. Name of a role
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:334
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:176
 msgid "Data Protection Officer"
 msgstr ""
 
@@ -422,8 +432,10 @@ msgstr ""
 msgid "Disposition"
 msgstr ""
 
+#. Label of the ref_doctype (Link) field in DocType 'Restricted Record'
 #. Option for the 'Covers' (Select) field in DocType 'Legal Hold'
 #. Label of the reference_doctype (Link) field in DocType 'Legal Hold'
+#: tcf_core/privacy/doctype/restricted_record/restricted_record.json:16
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:62
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:70
 msgid "Doctype"
@@ -511,6 +523,10 @@ msgstr ""
 msgid "External users: suppliers, customers, other parties."
 msgstr ""
 
+#: tcf_core/templates/privacy/export.html:31
+msgid "File"
+msgstr ""
+
 #. Name of a DocType
 #: tcf_core/tcf_core_shared/doctype/file_policy_tightening/file_policy_tightening.json:51
 msgid "File Policy Tightening"
@@ -528,6 +544,10 @@ msgstr ""
 
 #: tcf_core/files/errors.py:39
 msgid "File storage is not available. Try again later."
+msgstr ""
+
+#: tcf_core/templates/privacy/export.html:30
+msgid "Files"
 msgstr ""
 
 #: tcf_core/files/errors.py:48
@@ -575,6 +595,11 @@ msgstr ""
 #. 'Classification Level'
 #: tcf_core/classification/doctype/classification_level/classification_level.json:86
 msgid "For records of this level that name no retention class (guide 304)."
+msgstr ""
+
+#: tcf_core/templates/privacy/export.html:11
+#, python-brace-format
+msgid "Generated on {0}"
 msgstr ""
 
 #: tcf_core/records/errors.py:15
@@ -751,6 +776,21 @@ msgstr ""
 msgid "Legal Hold"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:61
+msgid "Lifted"
+msgstr ""
+
+#. Label of the lifted_by (Link) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:132
+msgid "Lifted by"
+msgstr ""
+
+#. Label of the lifted_on (Datetime) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:126
+msgid "Lifted on"
+msgstr ""
+
 #. Description of the 'Rate limits (requests per minute)' (Section Break) field
 #. in DocType 'Core Settings'
 #: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:65
@@ -827,6 +867,10 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+#: tcf_core/privacy/errors.py:29
+msgid "No such person."
+msgstr ""
+
 #. Option for the 'Screening status' (Select) field in DocType 'Party'
 #: tcf_core/party/doctype/party/party.json:103
 msgid "Not screened"
@@ -871,12 +915,14 @@ msgstr ""
 #. Label of the party (Link) field in DocType 'Integration Client'
 #. Name of a DocType
 #. Label of the party (Link) field in DocType 'Party Member'
+#. Label of the party (Link) field in DocType 'Processing Restriction'
 #. Option for the 'Covers' (Select) field in DocType 'Legal Hold'
 #. Label of the party (Link) field in DocType 'Legal Hold'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:87
 #: tcf_core/integration/doctype/integration_client/integration_client.json:41
 #: tcf_core/party/doctype/party/party.json:130
 #: tcf_core/party/doctype/party_member/party_member.json:32
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:51
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:62
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:86
 msgid "Party"
@@ -930,6 +976,12 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
+#. Label of the notified_on (Datetime) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:145
+msgid "Person told on"
+msgstr ""
+
 #. Label of the personal_data_involved (Check) field in DocType 'Security
 #. Incident'
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:141
@@ -971,6 +1023,23 @@ msgstr ""
 msgid "Primary party of the user"
 msgstr ""
 
+#. Name of a DocType
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:166
+msgid "Processing Restriction"
+msgstr ""
+
+#: tcf_core/privacy/errors.py:17
+msgid "Processing of this person's data is already restricted."
+msgstr ""
+
+#: tcf_core/privacy/errors.py:19
+msgid "Processing of this person's data is not restricted."
+msgstr ""
+
+#: tcf_core/privacy/errors.py:14
+msgid "Processing of this person's data is restricted: the record can only be read."
+msgstr ""
+
 #. Label of the profile_doctype (Link) field in DocType 'Party Type'
 #: tcf_core/party/doctype/party_type/party_type.json:36
 msgid "Profile doctype"
@@ -1001,21 +1070,31 @@ msgstr ""
 #. Label of the reason (Small Text) field in DocType 'Audit Event'
 #. Label of the reason (Small Text) field in DocType 'Classification
 #. Authorisation'
+#. Label of the reason (Small Text) field in DocType 'Processing Restriction'
 #. Label of the reason_section (Section Break) field in DocType 'Legal Hold'
 #. Label of the reason (Small Text) field in DocType 'Legal Hold'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:124
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:42
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:102
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:108
 msgid "Reason"
 msgstr ""
 
 #. Label of the record_section (Section Break) field in DocType 'Audit Event'
+#. Label of the ref_name (Dynamic Link) field in DocType 'Restricted Record'
 #. Option for the 'Covers' (Select) field in DocType 'Legal Hold'
 #. Label of the reference_name (Dynamic Link) field in DocType 'Legal Hold'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:101
+#: tcf_core/privacy/doctype/restricted_record/restricted_record.json:24
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:62
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:78
 msgid "Record"
+msgstr ""
+
+#. Label of the records_section (Section Break) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:152
+msgid "Records"
 msgstr ""
 
 #. Name of a role
@@ -1034,7 +1113,7 @@ msgstr ""
 msgid "Records of the doctype created on or before this date. Empty: to this day and after."
 msgstr ""
 
-#: tcf_core/records/errors.py:24
+#: tcf_core/records/errors.py:32
 msgid "Release this hold before deleting it."
 msgstr ""
 
@@ -1058,7 +1137,10 @@ msgid "Repeated failed logins"
 msgstr ""
 
 #. Label of the request_section (Section Break) field in DocType 'Audit Event'
+#. Label of the reference_name (Dynamic Link) field in DocType 'Processing
+#. Restriction'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:142
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:82
 msgid "Request"
 msgstr ""
 
@@ -1066,6 +1148,12 @@ msgstr ""
 #. Key'
 #: tcf_core/integration/doctype/integration_idempotency_key/integration_idempotency_key.json:36
 msgid "Request hash"
+msgstr ""
+
+#. Label of the reference_doctype (Link) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:75
+msgid "Requested in"
 msgstr ""
 
 #. Label of the rate_limit (Int) field in DocType 'Integration Client'
@@ -1092,10 +1180,31 @@ msgstr ""
 msgid "Response"
 msgstr ""
 
+#. Name of a DocType
+#: tcf_core/privacy/doctype/restricted_record/restricted_record.json:35
+msgid "Restricted Record"
+msgstr ""
+
+#. Label of the records (Table) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:157
+msgid "Restricted records"
+msgstr ""
+
 #. Label of the restricted_search (Check) field in DocType 'Classification
 #. Level'
 #: tcf_core/classification/doctype/classification_level/classification_level.json:66
 msgid "Restricted search"
+msgstr ""
+
+#. Label of the start_section (Section Break) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:97
+msgid "Restriction"
+msgstr ""
+
+#. Description of a DocType
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:5
+msgid "Restriction of processing of a person's data (GDPR Art. 18, SEC-PRIV-004): their records are kept, read-only, and left out of lists, the integration API and e-mails."
 msgstr ""
 
 #. Name of a DocType
@@ -1113,7 +1222,7 @@ msgstr ""
 msgid "Role in the party"
 msgstr ""
 
-#: tcf_core/records/errors.py:21
+#: tcf_core/records/errors.py:29
 msgid "Say which records this hold covers."
 msgstr ""
 
@@ -1220,11 +1329,23 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
+#. Label of the started_by (Link) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:115
+msgid "Started by"
+msgstr ""
+
+#. Label of the started_on (Datetime) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:109
+msgid "Started on"
+msgstr ""
+
 #. Label of the status (Select) field in DocType 'Security Incident'
 #. Label of the status (Select) field in DocType 'Party'
+#. Label of the status (Select) field in DocType 'Processing Restriction'
 #. Label of the status (Select) field in DocType 'Legal Hold'
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:63
 #: tcf_core/party/doctype/party/party.json:48
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:60
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:37
 msgid "Status"
 msgstr ""
@@ -1254,6 +1375,11 @@ msgstr ""
 msgid "Stream"
 msgstr ""
 
+#. Label of the subject_kind (Select) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:33
+msgid "Subject"
+msgstr ""
+
 #. Label of the authority_notified_on (Datetime) field in DocType 'Security
 #. Incident'
 #: tcf_core/incidents/doctype/security_incident/security_incident.json:154
@@ -1277,6 +1403,7 @@ msgstr ""
 #: tcf_core/party/doctype/party/party.json:134
 #: tcf_core/party/doctype/party_member/party_member.json:74
 #: tcf_core/party/doctype/party_type/party_type.json:55
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:170
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:150
 #: tcf_core/records/doctype/retention_class/retention_class.json:97
 #: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:150
@@ -1292,6 +1419,14 @@ msgstr ""
 #. Description of a DocType
 #: tcf_core/audit/doctype/audit_event/audit_event.json:5
 msgid "Tamper-evident record of what happened (guide 302). Never changed or deleted (SEC-AUD-007)."
+msgstr ""
+
+#: tcf_core/privacy/errors.py:22
+msgid "Tell the person that the restriction will be lifted before lifting it."
+msgstr ""
+
+#: tcf_core/privacy/errors.py:24
+msgid "The Administrator and Guest accounts cannot be erased."
 msgstr ""
 
 #. Description of a DocType
@@ -1320,7 +1455,7 @@ msgid "The client's own rate limit (SEC-RATE-001, tier integration)."
 msgstr ""
 
 #: tcf_core/classification/errors.py:27 tcf_core/party/errors.py:30
-#: tcf_core/records/errors.py:22
+#: tcf_core/records/errors.py:30
 msgid "The end date cannot be before the start date."
 msgstr ""
 
@@ -1427,6 +1562,14 @@ msgstr ""
 
 #: tcf_core/files/errors.py:58
 msgid "This file cannot be changed: upload a new one instead."
+msgstr ""
+
+#: tcf_core/records/errors.py:25
+msgid "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends."
+msgstr ""
+
+#: tcf_core/privacy/errors.py:27
+msgid "This is the last enabled System Manager: give the role to someone else first."
 msgstr ""
 
 #: tcf_core/account/errors.py:12
@@ -1563,9 +1706,11 @@ msgstr ""
 #. Label of the user (Link) field in DocType 'Audit Event'
 #. Label of the user (Link) field in DocType 'Classification Authorisation'
 #. Label of the user (Link) field in DocType 'Party Member'
+#. Label of the user (Link) field in DocType 'Processing Restriction'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:73
 #: tcf_core/classification/doctype/classification_authorisation/classification_authorisation.json:22
 #: tcf_core/party/doctype/party_member/party_member.json:22
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:42
 msgid "User"
 msgstr ""
 
@@ -1635,10 +1780,20 @@ msgstr ""
 msgid "What the detector found."
 msgstr ""
 
+#: tcf_core/templates/privacy/export.html:36
+msgid "What you did, as the audit trail recorded it"
+msgstr ""
+
 #. Description of the 'Capability providers' (Section Break) field in DocType
 #. 'Core Settings'
 #: tcf_core/tcf_core_shared/doctype/core_settings/core_settings.json:39
 msgid "When several installed apps provide a capability, the one chosen here serves it (DOM-CAP-004)."
+msgstr ""
+
+#. Description of the 'Person told on' (Datetime) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:147
+msgid "When the person was told the restriction would be lifted (GDPR Art. 18(3))."
 msgstr ""
 
 #: tcf_core/files/errors.py:63
@@ -1648,6 +1803,12 @@ msgstr ""
 #. Description of the 'Owner' (Link) field in DocType 'Legal Hold'
 #: tcf_core/records/doctype/legal_hold/legal_hold.json:51
 msgid "Who answers for this hold."
+msgstr ""
+
+#. Label of the lift_reason (Small Text) field in DocType 'Processing
+#. Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:139
+msgid "Why it was lifted"
 msgstr ""
 
 #. Description of the 'Reason' (Small Text) field in DocType 'Classification
@@ -1681,6 +1842,10 @@ msgstr ""
 
 #: tcf_core/auth/errors.py:30
 msgid "Your password has expired. We sent you an email to choose a new one."
+msgstr ""
+
+#: tcf_core/templates/privacy/export.html:10
+msgid "Your personal data"
 msgstr ""
 
 #: tcf_core/sdk/errors.py:192
@@ -1792,6 +1957,11 @@ msgstr ""
 msgid "months"
 msgstr ""
 
+#. Option for the 'Subject' (Select) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:34
+msgid "party"
+msgstr ""
+
 #. Option for the 'Period unit' (Select) field in DocType 'Retention Class'
 #: tcf_core/records/doctype/retention_class/retention_class.json:58
 msgid "permanent"
@@ -1831,6 +2001,11 @@ msgstr ""
 #. Option for the 'Channel' (Select) field in DocType 'Audit Event'
 #: tcf_core/audit/doctype/audit_event/audit_event.json:95
 msgid "system"
+msgstr ""
+
+#. Option for the 'Subject' (Select) field in DocType 'Processing Restriction'
+#: tcf_core/privacy/doctype/processing_restriction/processing_restriction.json:34
+msgid "user"
 msgstr ""
 
 #. Option for the 'Period unit' (Select) field in DocType 'Retention Class'

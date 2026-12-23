@@ -147,6 +147,12 @@ class ListSpec:
         if any(spec.values == [] for spec in query.filters.values()):
             return ListPage[dict[str, Any]](items=[], total=0, page=query.page)  # none of no values
         where = [*(filters or []), *self._filters(query)]
+        if ignore_permissions:
+            # Restricted records stay out of every list, reports included (SEC-PRIV-004).
+            from tcf_core.privacy.restriction import hidden
+
+            if names := hidden(self.doctype):
+                where.append(["name", "not in", names])
         conditions = _joined(where)
         rows = frappe.qb.get_query(
             self.doctype,

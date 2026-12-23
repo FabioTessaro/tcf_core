@@ -3,6 +3,7 @@
 from typing import Literal
 
 from tcf_core.privacy.declarations import Inventory, PersonalField
+from tcf_core.records.declarations import Retention
 
 SECURITY_INCIDENT = "Security Incident"
 
@@ -64,3 +65,11 @@ PERSONAL_DATA = {
     ),
 }
 NO_PERSONAL_DATA: frozenset[str] = frozenset()
+
+# Retention (SEC-REC-001, SEC-INC-003): an incident becomes a controlled record once it is
+# closed or dismissed; the ten years run from then.
+RETENTION = {
+    SECURITY_INCIDENT: Retention(
+        retention_class=RETENTION_CLASS, declared_at="status", states=ENDED_STATES
+    ),
+}

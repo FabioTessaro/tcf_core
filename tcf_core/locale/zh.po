@@ -1472,3 +1472,45 @@ msgstr "{scope} 不是有效的范围：请使用 <resource>:read 或 <resource>
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr "{value} 不是有效的 {identifier_type}。"
+
+msgid "Processing of this person's data is restricted: the record can only be read."
+msgstr "此人的数据处理受到限制：该记录只能查看。"
+
+msgid "Processing of this person's data is already restricted."
+msgstr "此人的数据处理已受到限制。"
+
+msgid "Processing of this person's data is not restricted."
+msgstr "此人的数据处理未受到限制。"
+
+msgid "Tell the person that the restriction will be lifted before lifting it."
+msgstr "在解除限制之前，请先告知本人限制将被解除。"
+
+msgid "The Administrator and Guest accounts cannot be erased."
+msgstr "Administrator 和 Guest 账户无法删除。"
+
+msgid "This is the last enabled System Manager: give the role to someone else first."
+msgstr "这是最后一个启用的 System Manager：请先将该角色授予其他人。"
+
+msgid "No such person."
+msgstr "没有此人。"
+
+msgid "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends."
+msgstr "这是受控记录：不能删除，只能在保留期结束时处置。"
+
+msgid "Your personal data"
+msgstr "您的个人数据"
+
+msgid "Generated on {0}"
+msgstr "生成于 {0}"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Attached to"
+msgstr "附加到"
+
+msgid "What you did, as the audit trail recorded it"
+msgstr "审计记录中记录的您的操作"

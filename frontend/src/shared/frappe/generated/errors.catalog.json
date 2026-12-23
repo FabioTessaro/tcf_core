@@ -1,5 +1,5 @@
 {
-  "//": "GENERATED \u2014 do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
+  "//": "GENERATED \u2014 do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/privacy/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export",
   "codes": {
     "core.account.language_unavailable": {
       "status": 422,
@@ -402,6 +402,48 @@
       "params": {},
       "deprecated": false
     },
+    "core.privacy.already_restricted": {
+      "status": 409,
+      "message": "Processing of this person's data is already restricted.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.last_system_manager": {
+      "status": 409,
+      "message": "This is the last enabled System Manager: give the role to someone else first.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.not_restricted": {
+      "status": 409,
+      "message": "Processing of this person's data is not restricted.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.notice_required": {
+      "status": 409,
+      "message": "Tell the person that the restriction will be lifted before lifting it.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.restricted": {
+      "status": 409,
+      "message": "Processing of this person's data is restricted: the record can only be read.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.standard_account": {
+      "status": 409,
+      "message": "The Administrator and Guest accounts cannot be erased.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.privacy.subject_not_found": {
+      "status": 404,
+      "message": "No such person.",
+      "params": {},
+      "deprecated": false
+    },
     "core.rate_limited": {
       "status": 429,
       "message": "Too many requests. Try again in {retry_after} seconds.",
@@ -413,6 +455,12 @@
     "core.records.code_invalid": {
       "status": 422,
       "message": "Use lowercase letters, digits and hyphens, starting with a letter.",
+      "params": {},
+      "deprecated": false
+    },
+    "core.records.declared_record": {
+      "status": 409,
+      "message": "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends.",
       "params": {},
       "deprecated": false
     },

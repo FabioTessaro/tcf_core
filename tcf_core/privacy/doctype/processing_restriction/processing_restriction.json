@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "autoname": "format:PR-{#####}",
+ "creation": "2026-12-20 18:00:00.000000",
+ "description": "Restriction of processing of a person's data (GDPR Art. 18, SEC-PRIV-004): their records are kept, read-only, and left out of lists, the integration API and e-mails.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subject_kind",
+  "user",
+  "party",
+  "status",
+  "main_column",
+  "reference_doctype",
+  "reference_name",
+  "classification",
+  "start_section",
+  "reason",
+  "started_on",
+  "started_by",
+  "lift_column",
+  "lifted_on",
+  "lifted_by",
+  "lift_reason",
+  "notified_on",
+  "records_section",
+  "records"
+ ],
+ "fields": [
+  {
+   "fieldname": "subject_kind",
+   "fieldtype": "Select",
+   "label": "Subject",
+   "options": "user\nparty",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "depends_on": "eval:doc.subject_kind=='user'",
+   "search_index": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "read_only": 1,
+   "depends_on": "eval:doc.subject_kind=='party'",
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nLifted",
+   "default": "Active",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "main_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Requested in",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Request",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification Level",
+   "default": "confidential",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_section",
+   "fieldtype": "Section Break",
+   "label": "Restriction"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_by",
+   "fieldtype": "Link",
+   "label": "Started by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lift_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lifted_on",
+   "fieldtype": "Datetime",
+   "label": "Lifted on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lifted_by",
+   "fieldtype": "Link",
+   "label": "Lifted by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lift_reason",
+   "fieldtype": "Small Text",
+   "label": "Why it was lifted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notified_on",
+   "fieldtype": "Datetime",
+   "label": "Person told on",
+   "read_only": 1,
+   "description": "When the person was told the restriction would be lifted (GDPR Art. 18(3))."
+  },
+  {
+   "fieldname": "records_section",
+   "fieldtype": "Section Break",
+   "label": "Records"
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "label": "Restricted records",
+   "options": "Restricted Record",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Privacy",
+ "name": "Processing Restriction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Data Protection Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

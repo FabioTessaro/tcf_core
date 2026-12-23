@@ -1472,3 +1472,45 @@ msgstr "{scope} はスコープではありません。<resource>:read または
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr "{value} は有効な {identifier_type} ではありません。"
+
+msgid "Processing of this person's data is restricted: the record can only be read."
+msgstr "この人物のデータの処理は制限されています。このレコードは閲覧のみ可能です。"
+
+msgid "Processing of this person's data is already restricted."
+msgstr "この人物のデータの処理はすでに制限されています。"
+
+msgid "Processing of this person's data is not restricted."
+msgstr "この人物のデータの処理は制限されていません。"
+
+msgid "Tell the person that the restriction will be lifted before lifting it."
+msgstr "制限を解除する前に、解除することを本人に通知してください。"
+
+msgid "The Administrator and Guest accounts cannot be erased."
+msgstr "Administrator と Guest のアカウントは消去できません。"
+
+msgid "This is the last enabled System Manager: give the role to someone else first."
+msgstr "有効な System Manager はこのアカウントだけです。先に別の人にロールを付与してください。"
+
+msgid "No such person."
+msgstr "該当する人物はいません。"
+
+msgid "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends."
+msgstr "これは管理対象レコードです。削除できません。保存期間の終了時に廃棄されます。"
+
+msgid "Your personal data"
+msgstr "あなたの個人データ"
+
+msgid "Generated on {0}"
+msgstr "{0} に作成"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Attached to"
+msgstr "添付先"
+
+msgid "What you did, as the audit trail recorded it"
+msgstr "監査証跡に記録されたあなたの操作"

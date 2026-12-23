@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/privacy/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 /** Every error code of this app's catalog (guide 30). */
 export type ErrorCode =
@@ -62,8 +62,16 @@ export type ErrorCode =
   | "core.party.pattern_invalid"
   | "core.party.type_inactive"
   | "core.party.validity_invalid"
+  | "core.privacy.already_restricted"
+  | "core.privacy.last_system_manager"
+  | "core.privacy.not_restricted"
+  | "core.privacy.notice_required"
+  | "core.privacy.restricted"
+  | "core.privacy.standard_account"
+  | "core.privacy.subject_not_found"
   | "core.rate_limited"
   | "core.records.code_invalid"
+  | "core.records.declared_record"
   | "core.records.hold_active"
   | "core.records.hold_period_invalid"
   | "core.records.hold_released"
@@ -135,8 +143,16 @@ export interface ErrorParams {
   "core.party.pattern_invalid": Record<string, never>;
   "core.party.type_inactive": { party_type: string };
   "core.party.validity_invalid": Record<string, never>;
+  "core.privacy.already_restricted": Record<string, never>;
+  "core.privacy.last_system_manager": Record<string, never>;
+  "core.privacy.not_restricted": Record<string, never>;
+  "core.privacy.notice_required": Record<string, never>;
+  "core.privacy.restricted": Record<string, never>;
+  "core.privacy.standard_account": Record<string, never>;
+  "core.privacy.subject_not_found": Record<string, never>;
   "core.rate_limited": { retry_after: number };
   "core.records.code_invalid": Record<string, never>;
+  "core.records.declared_record": Record<string, never>;
   "core.records.hold_active": Record<string, never>;
   "core.records.hold_period_invalid": Record<string, never>;
   "core.records.hold_released": Record<string, never>;

@@ -139,6 +139,11 @@ def _lock_head(stream: str) -> tuple[int, str | None]:
     return int(last_seq or 0), last_hash or None
 
 
+def channel() -> Channel:
+    """The channel of the current request or job: portal, desk, integration, job or system."""
+    return _channel()
+
+
 def _channel() -> Channel:
     request = getattr(frappe.local, "request", None)
     if request is not None:

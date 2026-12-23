@@ -18,6 +18,14 @@ class RecordsErrors(ErrorCatalog):
     LEGAL_HOLD = ErrorCode(
         409, N_("This record is under legal hold: it cannot be changed or deleted.")
     )
+    # SEC-REC-005: a declared record leaves only through disposition.
+    DECLARED_RECORD = ErrorCode(
+        409,
+        N_(
+            "This is a controlled record: it cannot be deleted, only disposed of when its "
+            "retention period ends."
+        ),
+    )
     HOLD_SCOPE_INCOMPLETE = ErrorCode(422, N_("Say which records this hold covers."))
     HOLD_PERIOD_INVALID = ErrorCode(422, N_("The end date cannot be before the start date."))
     HOLD_RELEASED = ErrorCode(409, N_("A released hold cannot be changed."))

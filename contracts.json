@@ -403,6 +403,48 @@
         "params": {},
         "status": 422
       },
+      "core.privacy.already_restricted": {
+        "deprecated": false,
+        "message": "Processing of this person's data is already restricted.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.last_system_manager": {
+        "deprecated": false,
+        "message": "This is the last enabled System Manager: give the role to someone else first.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.not_restricted": {
+        "deprecated": false,
+        "message": "Processing of this person's data is not restricted.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.notice_required": {
+        "deprecated": false,
+        "message": "Tell the person that the restriction will be lifted before lifting it.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.restricted": {
+        "deprecated": false,
+        "message": "Processing of this person's data is restricted: the record can only be read.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.standard_account": {
+        "deprecated": false,
+        "message": "The Administrator and Guest accounts cannot be erased.",
+        "params": {},
+        "status": 409
+      },
+      "core.privacy.subject_not_found": {
+        "deprecated": false,
+        "message": "No such person.",
+        "params": {},
+        "status": 404
+      },
       "core.rate_limited": {
         "deprecated": false,
         "message": "Too many requests. Try again in {retry_after} seconds.",
@@ -416,6 +458,12 @@
         "message": "Use lowercase letters, digits and hyphens, starting with a letter.",
         "params": {},
         "status": 422
+      },
+      "core.records.declared_record": {
+        "deprecated": false,
+        "message": "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends.",
+        "params": {},
+        "status": 409
       },
       "core.records.hold_active": {
         "deprecated": false,

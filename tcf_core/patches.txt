@@ -13,4 +13,5 @@ tcf_core.account.patches.enable_portal_languages
 tcf_core.classification.patches.install_recommended_levels
 tcf_core.records.patches.install_default_retention_class
 tcf_core.incidents.patches.install_retention_class
+tcf_core.privacy.patches.install_retention_class
 tcf_core.classification.patches.restrict_storage_classes
