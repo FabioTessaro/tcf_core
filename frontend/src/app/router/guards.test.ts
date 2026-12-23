@@ -3,7 +3,7 @@ import { createMemoryHistory, createRouter } from "vue-router";
 
 import type { SessionInfo } from "@shared/frappe";
 
-import { installGuards, loginWall, roleGuard } from "./guards";
+import { installGuards, loginWall, portalGuard, roleGuard } from "./guards";
 
 const view = { template: "<div />" };
 
@@ -76,6 +76,10 @@ describe("loginWall (FE-SHELL-002)", () => {
   it("is a pure function of the route and the session", () => {
     const to = { meta: {}, fullPath: "/x", name: undefined } as never;
     expect(loginWall(to, true)).toBe(true);
+  });
+  it("is asked outside a navigation too, reading the boot data (a guest here)", () => {
+    const to = { meta: {}, fullPath: "/hr", name: "hr", matched: [] } as never;
+    expect(portalGuard(to)).toEqual({ name: "login", query: { redirect: "/hr" } });
   });
 });
 

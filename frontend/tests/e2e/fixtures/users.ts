@@ -14,6 +14,8 @@ export const users = {
   language: "e2e.language@example.com",
   /** External user (Website User). */
   external: "e2e.external@example.com",
+  /** System Manager: every installed app that admits administrators is in their launcher. */
+  admin: "e2e.admin@example.com",
 } as const;
 
 export type User = keyof typeof users;
@@ -32,7 +34,7 @@ export function emailOf(user: User): string {
 }
 
 /** The users global-setup signs in once, for the specs to reuse. */
-export const stored: User[] = ["employee", "language", "external"];
+export const stored: User[] = ["employee", "language", "external", "admin"];
 
 /** Where USER's signed-in browser state is kept between global-setup and the specs. */
 export function storageFile(user: User): string {
