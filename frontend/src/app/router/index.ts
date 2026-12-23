@@ -4,7 +4,7 @@ import type { AppManifest } from "@sdk";
 
 import AppShellLayout from "../layouts/AppShellLayout";
 
-import { installGuards } from "./guards";
+import { installGuards, portalGuard } from "./guards";
 import { appRoutes } from "./register-apps";
 import { catchAllRoute, coreRoutes } from "./routes";
 
@@ -14,7 +14,11 @@ export const portalPath = "/portal";
 export function createPortalRouter(manifests: readonly AppManifest[]): Router {
   const router = createRouter({
     history: createWebHistory(portalPath),
-    routes: [...coreRoutes, ...appRoutes(manifests, AppShellLayout), catchAllRoute],
+    routes: [
+      ...coreRoutes,
+      ...appRoutes(manifests, AppShellLayout, (to) => portalGuard(to)),
+      catchAllRoute,
+    ],
   });
   installGuards(router);
   return router;

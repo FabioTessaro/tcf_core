@@ -1,6 +1,6 @@
-// The launcher (guide 404, CT-REG-002): with no app installed it shows its
-// empty state ("exactly the allowed apps" waits for the first app,
-// docs/conformance.md); the user menu signs out; a language chosen there is
+// The launcher (guide 404, CT-REG-002): with no app open to the employee it
+// shows its empty state (apps.spec.ts checks that it shows exactly the allowed
+// apps); the user menu signs out; a language chosen there is
 // kept on the account (User.language) and survives a reload; the theme is a
 // preference kept on the account, so another device gets it (FE-SDK-004).
 import { expect, test } from "@playwright/test";
@@ -14,7 +14,7 @@ import { LoginPage } from "../pages/login";
 test.describe("as an internal user", () => {
   test.use(as("employee"));
 
-  test("shows the empty state when no app is installed", async ({ page }) => {
+  test("shows the empty state when no app admits the user", async ({ page }) => {
     const launcher = new LauncherPage(page);
     await launcher.goto();
     await expect(launcher.heading()).toBeVisible();

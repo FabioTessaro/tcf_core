@@ -1,4 +1,7 @@
-import type { RouteLocationNormalized, RouteLocationRaw, Router } from "vue-router";
+import type { RouteLocation, RouteLocationNormalized, RouteLocationRaw, Router } from "vue-router";
+
+/** Where a navigation goes: resolved by a guard, or by a redirect (register-apps). */
+type Target = RouteLocationNormalized | RouteLocation;
 
 import { hasAnyRole, hasPartyType } from "@sdk";
 import { boot, partyTypes, type SessionInfo } from "@shared/frappe";
@@ -8,7 +11,7 @@ import { boot, partyTypes, type SessionInfo } from "@shared/frappe";
  * enforce access). Guests go to login and come back to where they were going;
  * logged-in users don't see the login page.
  */
-export function loginWall(to: RouteLocationNormalized, loggedIn: boolean): true | RouteLocationRaw {
+export function loginWall(to: Target, loggedIn: boolean): true | RouteLocationRaw {
   if (to.meta.public) return loggedIn && to.name === "login" ? { name: "launcher" } : true;
   return loggedIn ? true : { name: "login", query: { redirect: to.fullPath } };
 }
@@ -21,7 +24,7 @@ export function loginWall(to: RouteLocationNormalized, loggedIn: boolean): true 
  * the portal doesn't say whether an app exists (FE-SHELL-006).
  */
 export function roleGuard(
-  to: RouteLocationNormalized,
+  to: Target,
   roles: readonly string[],
   types?: readonly string[],
 ): true | RouteLocationRaw {
@@ -37,16 +40,26 @@ export function roleGuard(
   };
 }
 
-/** Both guards, reading the session and party types of the boot data by default. */
+/**
+ * Both guards for TO, reading the session and party types of the boot data by
+ * default: true, or where to go instead.
+ */
+export function portalGuard(
+  to: Target,
+  session: () => SessionInfo | undefined = () => boot.session,
+  types: () => readonly string[] | undefined = () => partyTypes(),
+): true | RouteLocationRaw {
+  const current = session();
+  const wall = loginWall(to, current !== undefined);
+  if (wall !== true || !current) return wall;
+  return roleGuard(to, current.roles, types());
+}
+
+/** Both guards on every navigation (portalGuard). */
 export function installGuards(
   router: Router,
   session: () => SessionInfo | undefined = () => boot.session,
   types: () => readonly string[] | undefined = () => partyTypes(),
 ): void {
-  router.beforeEach((to) => {
-    const current = session();
-    const wall = loginWall(to, current !== undefined);
-    if (wall !== true || !current) return wall;
-    return roleGuard(to, current.roles, types());
-  });
+  router.beforeEach((to) => portalGuard(to, session, types));
 }

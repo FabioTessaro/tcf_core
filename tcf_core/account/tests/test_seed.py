@@ -18,7 +18,9 @@ class TestAccountSeed(IntegrationTestCase):  # type: ignore[misc]  # Frappe is u
             self.assertEqual(frappe.db.get_value("User", email, "user_type"), "System User")
         for email in seed.EXTERNAL:
             self.assertEqual(frappe.db.get_value("User", email, "user_type"), "Website User")
-        for email in (*seed.INTERNAL, *seed.EXTERNAL):
+        for email in seed.ADMINS:
+            self.assertIn("System Manager", frappe.get_roles(email))
+        for email in (*seed.INTERNAL, *seed.EXTERNAL, *seed.ADMINS):
             self.assertEqual(check_password(email, seed.E2E_PASSWORD), email)
 
     def test_tst_data_004_running_again_resets_what_the_specs_change(self) -> None:

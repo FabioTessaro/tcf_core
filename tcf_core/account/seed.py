@@ -21,6 +21,9 @@ E2E_PASSWORD = "Tolerance-Lathe-42-Granite"  # noqa: S105  # gitleaks:allow (syn
 # Internal users (System User) and external users (Website User), by role in the specs.
 INTERNAL = ("e2e.employee@example.com", "e2e.signin@example.com", "e2e.language@example.com")
 EXTERNAL = ("e2e.external@example.com",)
+# The administrator of the apps-and-shell spec (guide 404): System Manager, so every installed
+# app that admits administrators is in their launcher, whatever the apps are.
+ADMINS = ("e2e.admin@example.com",)
 
 # External users whose password the set-password spec changes, one per spec project, each
 # with a known reset key (FE-SHELL-010): Frappe stores only the key's hash, so the spec
@@ -42,6 +45,8 @@ def seed() -> None:
         _account(make_user(email, first_name="E2E"))
     for email in EXTERNAL:
         _account(make_user(email, website_user=True, first_name="E2E"))
+    for email in ADMINS:
+        _account(make_user(email, roles=("System Manager",), first_name="E2E"))
     for email, key in RESET_KEYS.items():
         _account(make_user(email, website_user=True, first_name="E2E"))
         frappe.db.set_value(
