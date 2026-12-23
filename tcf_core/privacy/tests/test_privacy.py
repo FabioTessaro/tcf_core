@@ -293,6 +293,10 @@ class TestExportFile(IntegrationTestCase):  # type: ignore[misc]  # Frappe is un
     def test_sec_rec_006_the_access_export_is_a_pdf(self) -> None:
         if not shutil.which("wkhtmltopdf"):
             self.skipTest("wkhtmltopdf is not installed")
+        # Frappe's PDF reads the built print stylesheet: a bench without built assets (CI)
+        # cannot print any PDF.
+        if not frappe.utils.get_assets_json():
+            self.skipTest("the site's assets are not built")
         content = privacy_render.render(privacy.export(DataSubject(kind="user", id=USER)), "pdf")
         self.assertTrue(content.startswith(b"%PDF"))
 
