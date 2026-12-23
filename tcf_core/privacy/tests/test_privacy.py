@@ -1,14 +1,24 @@
 """Personal-data declarations, redaction and data-subject requests (guide 305)."""
 
 import json
+import shutil
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
 from pydantic import BaseModel, ValidationError
 
-from tcf_core.privacy import inventory
+from tcf_core.audit import service as audit_service
+from tcf_core.audit.constants import HASHED_FIELDS
+from tcf_core.files.tests.utils import requires_store
+from tcf_core.privacy import inventory, ledger
+from tcf_core.privacy import render as privacy_render
+from tcf_core.privacy import service as privacy_service
 from tcf_core.privacy.declarations import Inventory, PersonalField
 from tcf_core.sdk import privacy
+from tcf_core.sdk.errors import AppError
 from tcf_core.sdk.privacy import DataSubject
 from tcf_core.sdk.privacy_export import render
 from tcf_core.sdk.testing import (
@@ -126,15 +136,17 @@ class TestDataSubjectRequests(IntegrationTestCase):  # type: ignore[misc]  # Fra
         self.assertIn(("User", USER), {(r.doctype, r.name) for r in privacy.locate(subject)})
         outcomes = {(o.doctype, o.outcome) for o in privacy.erase(subject, reason="Erasure")}
         self.assertIn(("User", "anonymised"), outcomes)
+        # The account is renamed to a pseudonym (ADR 0009); its records follow.
+        self.assertFalse(frappe.db.exists("User", USER))
+        renamed = frappe.get_last_doc("User", filters={"name": ["like", "erased-%"]})
         user = frappe.db.get_value(
-            "User", USER, ["enabled", "first_name", "phone", "bio", "email"], as_dict=True
+            "User", renamed.name, ["enabled", "first_name", "phone", "bio", "email"], as_dict=True
         )
         self.assertEqual(user.enabled, 0)
         self.assertTrue(user.first_name.startswith("anonymised-"))
-        self.assertTrue(user.email.startswith("anonymised-"))
+        self.assertEqual(user.email, renamed.name)
         self.assertIsNone(user.phone)
         self.assertIsNone(user.bio)
-        self.assertTrue(frappe.db.exists("User", USER))  # the id the audit trail names
 
     def test_sec_rec_004_a_held_record_is_not_erased(self) -> None:
         make_legal_hold(
@@ -146,3 +158,153 @@ class TestDataSubjectRequests(IntegrationTestCase):  # type: ignore[misc]  # Fra
         outcomes = privacy.erase(DataSubject(kind="party", id=self.party), reason="Erasure")
         self.assertEqual([o.outcome for o in outcomes], ["held"])
         self.assertEqual(frappe.db.get_value("Party", self.party, "party_name"), "T Person")
+
+
+class TestErasureHardening(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
+    def setUp(self) -> None:
+        frappe.set_user("Administrator")
+        make_user(USER, website_user=True)
+        self.party = make_party("T Hardened Supplier")
+        self.member = make_member(USER, self.party)
+        self.subject = DataSubject(kind="user", id=USER)
+
+    def tearDown(self) -> None:
+        frappe.set_user("Administrator")
+        frappe.db.rollback()
+
+    def assertCode(self, code: str, action: object) -> None:  # noqa: N802
+        with self.assertRaises(AppError) as caught:
+            action()  # type: ignore[operator]
+        self.assertEqual(caught.exception.code.code, code)
+
+    def test_sec_priv_004_an_erased_account_keeps_its_id_in_the_audit_trail(self) -> None:
+        frappe.set_user(USER)
+        audit_service.record("t_privacy_probe", category="action")
+        frappe.set_user("Administrator")
+        privacy.erase(self.subject, reason="Erasure request")
+        self.assertTrue(frappe.db.exists("Audit Event", {"event": "t_privacy_probe", "user": USER}))
+        # The event is unchanged: its hash still matches (SEC-AUD-004).
+        row = frappe.get_all(
+            "Audit Event",
+            filters={"event": "t_privacy_probe"},
+            fields=["hash", *HASHED_FIELDS],
+        )[0]
+        self.assertEqual(audit_service.event_hash(row), row.hash)
+
+    def test_sec_priv_004_exempt_records_are_retained(self) -> None:
+        outcomes = privacy.erase(
+            self.subject, "Erasure", exempt={f"Party Member/{self.member}": "Legal claims"}
+        )
+        member = next(o for o in outcomes if o.doctype == "Party Member")
+        self.assertEqual((member.outcome, member.reason), ("retained", "Legal claims"))
+        self.assertTrue(frappe.db.exists("Party Member", self.member))
+
+    def test_sec_priv_004_erasing_again_finds_nothing(self) -> None:
+        privacy.erase(self.subject, reason="Erasure request")
+        self.assertEqual(privacy.erase(self.subject, reason="Erasure request"), [])
+
+    def test_sec_priv_004_standard_accounts_and_the_last_admin_are_not_erased(self) -> None:
+        self.assertCode(
+            "core.privacy.standard_account",
+            lambda: privacy.erase(DataSubject(kind="user", id="Administrator"), "x"),
+        )
+        admins = frappe.get_all("Has Role", filters={"role": "System Manager"}, pluck="parent")
+        only = "t-only-admin@example.com"
+        make_user(only, roles=["System Manager"])
+        for name in set(admins) - {only, *frappe.STANDARD_USERS}:
+            frappe.db.set_value("User", name, "enabled", 0)
+        self.assertCode(
+            "core.privacy.last_system_manager",
+            lambda: privacy.erase(DataSubject(kind="user", id=only), "x"),
+        )
+
+    def test_sec_priv_004_a_controlled_record_is_not_deleted(self) -> None:
+        with patch("tcf_core.privacy.service.is_declared", return_value=True):
+            outcomes = privacy.erase(self.subject, reason="Erasure request")
+        member = next(o for o in outcomes if o.doctype == "Party Member")
+        self.assertNotEqual(member.outcome, "deleted")
+        self.assertTrue(frappe.db.exists("Party Member", self.member))
+
+    def test_sec_priv_004_the_export_redacts_other_people(self) -> None:
+        other = "t-colleague@example.com"
+        make_user(other, website_user=True)
+        frappe.db.set_value("Party Member", self.member, "owner", other)
+        record = privacy.export(self.subject)["records"]["Party Member"][0]
+        self.assertEqual(record["user"], USER)
+        inv = Inventory(
+            purpose="p",
+            legal_basis="contract",
+            fields={
+                "party": PersonalField(category="identification", subject="party"),
+                "colleague": PersonalField(category="identification", subject="user"),
+            },
+        )
+        person = make_party("T Person Two", kind="Person")
+        values = privacy_service._redacted(
+            {"party": person, "colleague": other}, ["party", "colleague"], inv, self.subject
+        )
+        self.assertEqual(values, {"party": privacy.REDACTED, "colleague": privacy.REDACTED})
+        organisation = privacy_service._redacted(
+            {"party": self.party}, ["party"], inv, self.subject
+        )
+        self.assertEqual(organisation["party"], self.party)
+
+    def test_sec_priv_004_the_export_lists_files_and_the_person_s_actions(self) -> None:
+        frappe.set_user(USER)
+        audit_service.record("t_privacy_action", category="action")
+        frappe.set_user("Administrator")
+        exported = privacy.export(self.subject)
+        self.assertIn("t_privacy_action", [e["event"] for e in exported["audit_events"]])
+        self.assertNotIn("changes", exported["audit_events"][0])
+        self.assertEqual(exported["files"], [])
+        self.assertTrue(json.loads(privacy_render.render(exported, "json"))["records"])
+
+    def test_sec_priv_004_erasures_are_replayed_after_a_restore(self) -> None:
+        key = ledger.key("user", USER)
+        self.assertEqual(key, ledger.key("user", USER.upper()))
+        self.assertNotIn(USER, key)
+        with tempfile.TemporaryDirectory() as folder:
+            event = {
+                "event": "personal_data_erased",
+                "timestamp": "2026-12-20 10:00:00",
+                "data": json.dumps({"subject": "user", "subject_key": key}),
+            }
+            (Path(folder) / "000001-000001.jsonl").write_text(json.dumps(event) + "\n")
+            keys = ledger.keys_from_archive(Path(folder), since="2026-12-01")
+            self.assertEqual(keys, {key})
+            self.assertEqual(ledger.keys_from_archive(Path(folder), since="2027-01-01"), set())
+        erased = privacy.replay_erasures(list(keys), "Replayed")
+        self.assertEqual(erased, [("user", USER)])
+        self.assertFalse(frappe.db.exists("User", USER))
+        event = frappe.get_last_doc("Audit Event", filters={"event": "personal_data_erased"})
+        self.assertEqual(json.loads(event.data)["subject_key"], key)
+
+
+class TestExportFile(IntegrationTestCase):  # type: ignore[misc]  # Frappe is untyped
+    def setUp(self) -> None:
+        frappe.set_user("Administrator")
+        make_user(USER, website_user=True)
+        self.party = make_party("T Exported Supplier")
+        make_member(USER, self.party)
+
+    def tearDown(self) -> None:
+        frappe.db.rollback()
+
+    def test_sec_rec_006_the_access_export_is_a_pdf(self) -> None:
+        if not shutil.which("wkhtmltopdf"):
+            self.skipTest("wkhtmltopdf is not installed")
+        content = privacy_render.render(privacy.export(DataSubject(kind="user", id=USER)), "pdf")
+        self.assertTrue(content.startswith(b"%PDF"))
+
+    def test_sec_priv_004_the_export_is_stored_as_a_file_of_the_request(self) -> None:
+        requires_store(self)
+        ref = privacy.export_file(
+            DataSubject(kind="user", id=USER),
+            "Portability request",
+            fmt="json",
+            doctype="Party",
+            name=self.party,
+        )
+        file = frappe.get_doc("File", ref.name)
+        self.assertEqual(file.attached_to_name, self.party)
+        self.assertTrue(file.file_name.endswith(".json"))

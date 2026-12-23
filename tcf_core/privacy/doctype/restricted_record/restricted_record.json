@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "creation": "2026-12-20 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "editable_grid": 0,
+ "field_order": [
+  "ref_doctype",
+  "ref_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "label": "Doctype",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "ref_doctype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Privacy",
+ "name": "Restricted Record",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

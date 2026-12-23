@@ -56,9 +56,15 @@ or `queries.py` (BE-STR-005), and other apps use only `sdk` (BE-SDK-001). The fi
 | `health` | `endpoint.py` | `/api/ext/health` for monitors, behind the site's token (SEC-OBS-007) |
 | `integration` | `router.py` | The `/api/ext/` router: authentication, scopes, rate limits, idempotency (guide 204) |
 | `party` | `validation.py` | Party, identifier and membership checks shared by the party doctypes |
+| `privacy` | `account.py` | An erased account renamed to its pseudonym (ADR 0009) |
 | `privacy` | `declarations.py` | The personal-data declaration models and `pii()` (SEC-PRIV-001, 002) |
 | `privacy` | `inventory.py` | Reads every app's declarations without a site (the contract test, the record of processing) |
+| `privacy` | `ledger.py` | The erasure ledger: subject keys, replayed from the audit archive after a restore (ADR 0009) |
 | `privacy` | `redaction.py` | Log redaction (SEC-PRIV-003), used by `sdk.logging` |
+| `privacy` | `render.py` | A subject's export as a JSON or PDF file, stored through `sdk.files` (SEC-PRIV-004) |
+| `privacy` | `restriction.py` | Restriction of processing: the list, permission, document and e-mail hooks (ADR 0009) |
+| `records` | `declarations.py` | The doctype retention declaration model (SEC-REC-005) |
+| `records` | `retention.py` | Reads every app's retention declarations (the contract test, `sdk.records`) |
 | `tcf_core_shared` | `codes.py` | The code pattern of catalogue records: Party Type, Identifier Type, Classification Level (DOM-PTY-002, 007, DOM-CLS-006) |
 | `tcf_core_shared` | `install.py` | `before_app_install`: the `core_sdk_version` check (SYS-DEP-002) |
 

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}"><head><meta charset="utf-8">
+<style>
+body { font-family: sans-serif; font-size: 10pt; color: #111; }
+h1 { font-size: 16pt; } h2 { font-size: 12pt; margin-top: 18pt; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 8pt; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eee; width: 30%; }
+</style></head><body>
+<h1>{{ _("Your personal data") }}</h1>
+<p>{{ _("Generated on {0}").format(data.generated_on) }}</p>
+{% for doctype, records in data.records.items() %}
+<h2>{{ _(doctype) }}</h2>
+{% for record in records %}
+<table>
+{% for key, value in record.items() %}
+{% if value is mapping and value.rows is defined %}
+<tr><th>{{ _(value.doctype) }}</th><td>
+{% for row in value.rows %}<table>{% for k, v in row.items() %}
+<tr><th>{{ k }}</th><td>{{ v if v is not none else "" }}</td></tr>{% endfor %}</table>{% endfor %}
+</td></tr>
+{% else %}
+<tr><th>{{ key }}</th><td>{{ value if value is not none else "" }}</td></tr>
+{% endif %}
+{% endfor %}
+</table>
+{% endfor %}
+{% endfor %}
+{% if data.files %}
+<h2>{{ _("Files") }}</h2>
+<table><tr><th>{{ _("File") }}</th><td>{{ _("Attached to") }}</td></tr>
+{% for f in data.files %}<tr><th>{{ f.file_name }}</th><td>{{ _(f.doctype) }} {{ f.record }}</td></tr>
+{% endfor %}</table>
+{% endif %}
+{% if data.audit_events %}
+<h2>{{ _("What you did, as the audit trail recorded it") }}</h2>
+<table>
+{% for e in data.audit_events %}<tr><th>{{ e.timestamp }}</th>
+<td>{{ e.event }} · {{ e.channel }}{% if e.ref_doctype %} · {{ _(e.ref_doctype) }} {{ e.ref_name }}{% endif %}</td></tr>
+{% endfor %}</table>
+{% endif %}
+</body></html>

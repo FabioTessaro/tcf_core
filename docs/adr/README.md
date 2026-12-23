@@ -18,3 +18,4 @@ Platform Architecture Guide (rule `FND-GOV-004`).
 | [0006](0006-set-password-links.md) | Which emails lead to the portal's set-password page | accepted |
 | [0007](0007-platform-service-modules.md) | Core's platform-service modules and their extra files | accepted |
 | [0008](0008-no-per-person-anomaly-alerts.md) | No anomaly alerts on individual people's behaviour | accepted |
+| [0009](0009-restriction-and-erasure.md) | Restriction of processing, erased accounts and the erasure ledger | accepted |

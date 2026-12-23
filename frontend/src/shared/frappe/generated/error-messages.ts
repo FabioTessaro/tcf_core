@@ -1,4 +1,4 @@
-// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
+// GENERATED — do not edit; source: tcf_core/account/errors.py, tcf_core/audit/errors.py, tcf_core/auth/errors.py, tcf_core/classification/errors.py, tcf_core/files/errors.py, tcf_core/integration/errors.py, tcf_core/launcher/errors.py, tcf_core/party/errors.py, tcf_core/privacy/errors.py, tcf_core/records/errors.py, tcf_core/sdk/errors.py; generator: tcf_core.sdk.errors_export
 
 import type { Messages } from "@shared/i18n";
 
@@ -110,10 +110,24 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "Der Parteityp {party_type} ist nicht aktiv.",
           validity_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
         },
+        privacy: {
+          already_restricted: "Die Verarbeitung der Daten dieser Person ist bereits eingeschränkt.",
+          last_system_manager:
+            "Dies ist der letzte aktive System Manager: Geben Sie die Rolle zuerst jemand anderem.",
+          not_restricted: "Die Verarbeitung der Daten dieser Person ist nicht eingeschränkt.",
+          notice_required:
+            "Teilen Sie der Person mit, dass die Einschränkung aufgehoben wird, bevor Sie sie aufheben.",
+          restricted:
+            "Die Verarbeitung der Daten dieser Person ist eingeschränkt: Der Datensatz kann nur gelesen werden.",
+          standard_account: "Die Konten Administrator und Guest können nicht gelöscht werden.",
+          subject_not_found: "Diese Person gibt es nicht.",
+        },
         rate_limited: "Zu viele Anfragen. Versuchen Sie es in {retry_after} Sekunden erneut.",
         records: {
           code_invalid:
             "Verwenden Sie Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit einem Buchstaben.",
+          declared_record:
+            "Dies ist ein kontrollierter Datensatz: Er kann nicht gelöscht, sondern nur nach Ablauf der Aufbewahrungsfrist ausgesondert werden.",
           hold_active: "Heben Sie diese Sperre auf, bevor Sie sie löschen.",
           hold_period_invalid: "Das Enddatum darf nicht vor dem Startdatum liegen.",
           hold_released: "Eine aufgehobene Sperre kann nicht geändert werden.",
@@ -217,9 +231,22 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "The party type {party_type} is not active.",
           validity_invalid: "The end date cannot be before the start date.",
         },
+        privacy: {
+          already_restricted: "Processing of this person's data is already restricted.",
+          last_system_manager:
+            "This is the last enabled System Manager: give the role to someone else first.",
+          not_restricted: "Processing of this person's data is not restricted.",
+          notice_required: "Tell the person that the restriction will be lifted before lifting it.",
+          restricted:
+            "Processing of this person's data is restricted: the record can only be read.",
+          standard_account: "The Administrator and Guest accounts cannot be erased.",
+          subject_not_found: "No such person.",
+        },
         rate_limited: "Too many requests. Try again in {retry_after} seconds.",
         records: {
           code_invalid: "Use lowercase letters, digits and hyphens, starting with a letter.",
+          declared_record:
+            "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends.",
           hold_active: "Release this hold before deleting it.",
           hold_period_invalid: "The end date cannot be before the start date.",
           hold_released: "A released hold cannot be changed.",
@@ -333,10 +360,24 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "El tipo de parte {party_type} no está activo.",
           validity_invalid: "La fecha de fin no puede ser anterior a la fecha de inicio.",
         },
+        privacy: {
+          already_restricted: "El tratamiento de los datos de esta persona ya está limitado.",
+          last_system_manager:
+            "Es el último System Manager activo: asigne antes el rol a otra persona.",
+          not_restricted: "El tratamiento de los datos de esta persona no está limitado.",
+          notice_required:
+            "Informe a la persona de que se levantará la limitación antes de levantarla.",
+          restricted:
+            "El tratamiento de los datos de esta persona está limitado: el registro solo se puede leer.",
+          standard_account: "Las cuentas Administrator y Guest no se pueden borrar.",
+          subject_not_found: "No existe esa persona.",
+        },
         rate_limited:
           "Demasiadas solicitudes. Inténtalo de nuevo dentro de {retry_after} segundos.",
         records: {
           code_invalid: "Usa letras minúsculas, dígitos y guiones, empezando por una letra.",
+          declared_record:
+            "Es un registro controlado: no se puede eliminar, solo eliminar definitivamente al terminar su periodo de conservación.",
           hold_active: "Levanta esta retención antes de eliminarla.",
           hold_period_invalid: "La fecha de fin no puede ser anterior a la fecha de inicio.",
           hold_released: "Una retención levantada no se puede modificar.",
@@ -453,10 +494,24 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "Le type de partie {party_type} n'est pas actif.",
           validity_invalid: "La date de fin ne peut pas précéder la date de début.",
         },
+        privacy: {
+          already_restricted: "Le traitement des données de cette personne est déjà limité.",
+          last_system_manager:
+            "C'est le dernier System Manager actif : attribuez d'abord le rôle à quelqu'un d'autre.",
+          not_restricted: "Le traitement des données de cette personne n'est pas limité.",
+          notice_required:
+            "Informez la personne que la limitation va être levée avant de la lever.",
+          restricted:
+            "Le traitement des données de cette personne est limité : l'enregistrement ne peut être que consulté.",
+          standard_account: "Les comptes Administrator et Guest ne peuvent pas être effacés.",
+          subject_not_found: "Cette personne n'existe pas.",
+        },
         rate_limited: "Trop de requêtes. Réessayez dans {retry_after} secondes.",
         records: {
           code_invalid:
             "Utilisez des lettres minuscules, des chiffres et des tirets, en commençant par une lettre.",
+          declared_record:
+            "Il s'agit d'un enregistrement contrôlé : il ne peut pas être supprimé, seulement éliminé à la fin de sa durée de conservation.",
           hold_active: "Levez ce gel avant de le supprimer.",
           hold_period_invalid: "La date de fin ne peut pas précéder la date de début.",
           hold_released: "Un gel levé ne peut pas être modifié.",
@@ -569,9 +624,23 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "Il tipo di parte {party_type} non è attivo.",
           validity_invalid: "La data di fine non può precedere la data di inizio.",
         },
+        privacy: {
+          already_restricted: "Il trattamento dei dati di questa persona è già limitato.",
+          last_system_manager:
+            "È l'ultimo System Manager attivo: assegna prima il ruolo a qualcun altro.",
+          not_restricted: "Il trattamento dei dati di questa persona non è limitato.",
+          notice_required:
+            "Informa la persona che la limitazione sarà revocata prima di revocarla.",
+          restricted:
+            "Il trattamento dei dati di questa persona è limitato: il record può essere solo letto.",
+          standard_account: "Gli account Administrator e Guest non possono essere cancellati.",
+          subject_not_found: "Persona non trovata.",
+        },
         rate_limited: "Troppe richieste. Riprova tra {retry_after} secondi.",
         records: {
           code_invalid: "Usa lettere minuscole, cifre e trattini, iniziando con una lettera.",
+          declared_record:
+            "Questo è un record controllato: non può essere eliminato, solo smaltito al termine del periodo di conservazione.",
           hold_active: "Revoca questo blocco prima di eliminarlo.",
           hold_period_invalid: "La data di fine non può precedere la data di inizio.",
           hold_released: "Un blocco revocato non può essere modificato.",
@@ -680,9 +749,21 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "パーティー種別 {party_type} は有効ではありません。",
           validity_invalid: "終了日を開始日より前にすることはできません。",
         },
+        privacy: {
+          already_restricted: "この人物のデータの処理はすでに制限されています。",
+          last_system_manager:
+            "有効な System Manager はこのアカウントだけです。先に別の人にロールを付与してください。",
+          not_restricted: "この人物のデータの処理は制限されていません。",
+          notice_required: "制限を解除する前に、解除することを本人に通知してください。",
+          restricted: "この人物のデータの処理は制限されています。このレコードは閲覧のみ可能です。",
+          standard_account: "Administrator と Guest のアカウントは消去できません。",
+          subject_not_found: "該当する人物はいません。",
+        },
         rate_limited: "リクエストが多すぎます。{retry_after} 秒後にもう一度お試しください。",
         records: {
           code_invalid: "英小文字、数字、ハイフンを使い、先頭は英字にしてください。",
+          declared_record:
+            "これは管理対象レコードです。削除できません。保存期間の終了時に廃棄されます。",
           hold_active: "削除する前に、この保全を解除してください。",
           hold_period_invalid: "終了日を開始日より前にすることはできません。",
           hold_released: "解除された保全は変更できません。",
@@ -781,9 +862,19 @@ export const errorMessages: Record<string, Messages> = {
           type_inactive: "参与方类型 {party_type} 未启用。",
           validity_invalid: "结束日期不能早于开始日期。",
         },
+        privacy: {
+          already_restricted: "此人的数据处理已受到限制。",
+          last_system_manager: "这是最后一个启用的 System Manager：请先将该角色授予其他人。",
+          not_restricted: "此人的数据处理未受到限制。",
+          notice_required: "在解除限制之前，请先告知本人限制将被解除。",
+          restricted: "此人的数据处理受到限制：该记录只能查看。",
+          standard_account: "Administrator 和 Guest 账户无法删除。",
+          subject_not_found: "没有此人。",
+        },
         rate_limited: "请求过多。请在 {retry_after} 秒后重试。",
         records: {
           code_invalid: "请使用小写字母、数字和连字符，并以字母开头。",
+          declared_record: "这是受控记录：不能删除，只能在保留期结束时处置。",
           hold_active: "请先解除此保全，再将其删除。",
           hold_period_invalid: "结束日期不能早于开始日期。",
           hold_released: "已解除的保全无法更改。",

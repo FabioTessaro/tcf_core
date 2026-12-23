@@ -2,6 +2,7 @@
 
 import tempfile
 from pathlib import Path
+from typing import Literal
 from unittest import TestCase
 
 from pydantic import BaseModel, Field
@@ -24,6 +25,10 @@ class Bare(BaseModel):
 
 class Holder(BaseModel):
     items: list[Bare]
+
+
+class Choices(BaseModel):
+    picked: list[Literal["a", "b"]]
 
 
 class TestSchemasExport(TestCase):
@@ -50,3 +55,6 @@ class TestSchemasExport(TestCase):
 
     def test_ct_gen_004_output_is_deterministic(self) -> None:
         self.assertEqual(_types_ts("h", [Sample, Bare]), _types_ts("h", [Bare, Sample]))
+
+    def test_ct_gen_001_a_list_of_choices_keeps_its_union(self) -> None:
+        self.assertIn('  picked: ("a" | "b")[];', _types_ts("h", [Choices]))

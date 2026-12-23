@@ -77,4 +77,39 @@ def files_migrate(context: object, dry_run: bool) -> None:
         raise SystemExit(1)
 
 
-commands = [core_health, core_files]
+@click.group("core-privacy")  # type: ignore[untyped-decorator]  # click is untyped here
+def core_privacy() -> None:
+    """Data-subject requests of the core app (guide 305)."""
+
+
+@core_privacy.command("replay-erasures")  # type: ignore[untyped-decorator]  # click is untyped
+@click.option(  # type: ignore[untyped-decorator]  # click is untyped here
+    "--archive",
+    required=True,
+    type=click.Path(exists=True, file_okay=False),
+    help="A folder holding the site's audit archive (its .jsonl files).",
+)
+@click.option(  # type: ignore[untyped-decorator]  # click is untyped here
+    "--since", default=None, help="Only erasures from this date on: the backup's date."
+)
+@pass_context  # type: ignore[untyped-decorator]  # Frappe is untyped
+def replay_erasures(context: object, archive: str, since: str | None) -> None:
+    """After a backup is restored: erase again everyone erased since (SEC-PRIV-004, ADR 0009)."""
+    from pathlib import Path
+
+    from tcf_core.privacy import ledger
+
+    site = get_site(context)
+    with frappe.init_site(site):
+        frappe.connect()
+        frappe.set_user("Administrator")
+        try:
+            keys = ledger.keys_from_archive(Path(archive), since)
+            erased = ledger.replay(keys, "Erasure replayed after a backup was restored")
+            frappe.db.commit()  # nosemgrep: a command's work is kept once done
+        finally:
+            frappe.destroy()
+    click.echo(json.dumps({"site": site, "erasures": len(keys), "erased_again": len(erased)}))
+
+
+commands = [core_health, core_files, core_privacy]

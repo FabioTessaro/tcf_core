@@ -1,5 +1,8 @@
 """Legal holds and retention classes (guide 304).
 
+`guard_deletion` (on_trash of every doctype) refuses deleting a controlled record, one its
+doctype's retention declaration says is declared (SEC-REC-005, `retention.py`).
+
 `guard` is wired on every doctype (`doc_events["*"]`, validate and on_trash): a record a
 legal hold covers cannot be changed or deleted (SEC-REC-004), whatever the channel. It covers
 the doctypes core audits as business data and stored files, whose hold is also their record's.
@@ -129,6 +132,18 @@ def guard(doc: Document, method: str | None = None) -> None:
     stored = doc.get_doc_before_save() if method == "validate" else doc
     if on_hold(stored or doc):
         raise RecordsErrors.LEGAL_HOLD()
+
+
+def guard_deletion(doc: Document, method: str | None = None) -> None:
+    """doc_events `on_trash` of every doctype: refuse deleting a controlled record
+    (SEC-REC-005). Disposition, which alone may remove one (SEC-REC-003), is not built yet;
+    installs and migrations are not checked."""
+    if frappe.flags.in_install or frappe.flags.in_migrate or frappe.flags.in_patch:
+        return
+    from tcf_core.records.retention import is_declared
+
+    if is_declared(doc):
+        raise RecordsErrors.DECLARED_RECORD()
 
 
 def _holdable(doctype: str) -> bool:

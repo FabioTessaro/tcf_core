@@ -1472,3 +1472,45 @@ msgstr "{scope} ist kein Bereich: Verwenden Sie <resource>:read oder <resource>:
 #, python-brace-format
 msgid "{value} is not a valid {identifier_type}."
 msgstr "{value} ist keine gültige {identifier_type}."
+
+msgid "Processing of this person's data is restricted: the record can only be read."
+msgstr "Die Verarbeitung der Daten dieser Person ist eingeschränkt: Der Datensatz kann nur gelesen werden."
+
+msgid "Processing of this person's data is already restricted."
+msgstr "Die Verarbeitung der Daten dieser Person ist bereits eingeschränkt."
+
+msgid "Processing of this person's data is not restricted."
+msgstr "Die Verarbeitung der Daten dieser Person ist nicht eingeschränkt."
+
+msgid "Tell the person that the restriction will be lifted before lifting it."
+msgstr "Teilen Sie der Person mit, dass die Einschränkung aufgehoben wird, bevor Sie sie aufheben."
+
+msgid "The Administrator and Guest accounts cannot be erased."
+msgstr "Die Konten Administrator und Guest können nicht gelöscht werden."
+
+msgid "This is the last enabled System Manager: give the role to someone else first."
+msgstr "Dies ist der letzte aktive System Manager: Geben Sie die Rolle zuerst jemand anderem."
+
+msgid "No such person."
+msgstr "Diese Person gibt es nicht."
+
+msgid "This is a controlled record: it cannot be deleted, only disposed of when its retention period ends."
+msgstr "Dies ist ein kontrollierter Datensatz: Er kann nicht gelöscht, sondern nur nach Ablauf der Aufbewahrungsfrist ausgesondert werden."
+
+msgid "Your personal data"
+msgstr "Ihre personenbezogenen Daten"
+
+msgid "Generated on {0}"
+msgstr "Erstellt am {0}"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "File"
+msgstr "Datei"
+
+msgid "Attached to"
+msgstr "Angehängt an"
+
+msgid "What you did, as the audit trail recorded it"
+msgstr "Ihre Aktionen, wie das Audit-Protokoll sie aufgezeichnet hat"

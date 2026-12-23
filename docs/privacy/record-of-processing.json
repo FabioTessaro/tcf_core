@@ -150,6 +150,40 @@
     },
     {
       "app": "tcf_core",
+      "doctype": "Processing Restriction",
+      "purpose": "Restrictions of processing people asked for (GDPR Art. 18)",
+      "legal_basis": "legal_obligation",
+      "categories": ["free_text", "identification"],
+      "special_categories": false,
+      "fields": {
+        "lift_reason": {
+          "category": "free_text"
+        },
+        "lifted_by": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "party": {
+          "category": "identification",
+          "subject": "party"
+        },
+        "reason": {
+          "category": "free_text"
+        },
+        "started_by": {
+          "category": "identification",
+          "subject": "user"
+        },
+        "user": {
+          "category": "identification",
+          "subject": "user"
+        }
+      },
+      "erasure": "retain",
+      "erasure_reason": "Evidence that the request was handled (GDPR Art. 5(2)); an erased account's id is replaced by its pseudonym"
+    },
+    {
+      "app": "tcf_core",
       "doctype": "Legal Hold",
       "purpose": "Records kept unchanged for litigation, investigations or audits",
       "legal_basis": "legal_obligation",

@@ -77,7 +77,8 @@ def _ts_type(spec: dict[str, Any]) -> str:
     if kind == "null":
         return "null"
     if kind == "array":
-        return f"{_ts_type(spec.get('items', {}))}[]"
+        item = _ts_type(spec.get("items", {}))
+        return f"({item})[]" if " | " in item else f"{item}[]"
     if kind == "object":
         return "Record<string, unknown>"
     return _TS_TYPES.get(str(kind), "unknown")
